@@ -141,6 +141,8 @@ select.ctl-in{cursor:pointer;padding-right:26px;appearance:none;
 /* 누적 기준값 표시 */
 .kt td.kacc{cursor:cell}.kt td.kacc:hover{background:#f3f6f4}.kacc-m{display:block;font-size:9.5px;color:var(--dim);font-weight:600;line-height:1.1}
 /* ── 에비던스 페이지 ── */
+.ev-dayt{margin:10px 0;border:1px solid var(--ln);border-radius:6px;padding:6px 12px;background:#fff}.ev-dayt>summary{cursor:pointer;font-weight:800;color:var(--accentInk);font-size:13.5px}
+
 .ins{border:1px solid var(--ln);border-radius:6px;background:#fff;padding:12px 16px;font-size:13.6px;color:#000;line-height:1.7}
 
 .pill-btn{border:1px solid #c9cfd9;background:#fff;color:var(--dim);font-size:12px;font-weight:800;padding:4px 10px;border-radius:5px;cursor:pointer}.pill-btn.on{background:var(--accentInk);color:#fff;border-color:var(--accentInk)}
@@ -2736,7 +2738,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.11.28-M362</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.11.28-M364</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3366,7 +3368,7 @@ function roAutoSheet(force){   /* 팀원·공용 계정: 구글시트에서 읽�
   if(!force&&Date.now()-_roPull<30*60*1000)return;
   if(typeof cloudAvailable!=='function'||!cloudAvailable())return;
   _roPull=Date.now();
-  try{cloudAuth(()=>{doMasterPull('month',true);setTimeout(()=>doMasterPull('week',true),1500);},true);}catch(e){}
+  try{cloudAuth(()=>{doMasterPull('month',true);setTimeout(()=>doMasterPull('week',true),1500);setTimeout(()=>{try{doEvidPull(true);}catch(e){}},3000);},true);}catch(e){} /* 로그인 상태면 에비던스 시트도 시작 시 자동 갱신 */
 }
 function logout(){if(LOGIN_OFF){try{toast('로그인 기능이 임시 해제되어 있습니다');}catch(e){}return;}
   LOGINUID='team';VROLE='member';MEMBERID='';VALL=true;LOGINSWITCH=false;GUEST=true;
@@ -3623,28 +3625,42 @@ function evGrpNorm(s){s=String(s||'').replace(/\s/g,'');if(/签|계약|완료/.t
 function evNum(v){if(v==null||v==='')return null;const s=String(v).replace(/,/g,'').trim();const m=/^(-?\d+(?:\.\d+)?)\s*(万|만)?/.exec(s);if(!m)return null;let n=+m[1];if(m[2])n*=10000;return n;}
 function evWan(n){if(n==null)return '–';return (Math.round(n/1000)/10).toLocaleString('ko-KR')+'万';}
 /* 시트 「에비던스_DSO」 → 주차 스냅샷 */
+function evDateOf(v){const d=g2date(v);if(d)return d;const m=/(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(String(v||''));if(m)return `${YEAR}-${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;const m2=/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(String(v||'').trim());if(m2)return `${m2[1]}-${String(m2[2]).padStart(2,'0')}-${String(m2[3]).padStart(2,'0')}`;return '';}
+/* 시트 「일일보고」(에비던스 마스터) → 날짜별 스냅샷. 블록마다 「2026-11-24 Evidence 업무진척 …」 제목 줄 → 헤더 줄 → 행들 → 합계 줄이 반복된다.
+   날짜 제목이 없는 맨 위 블록은 "현재 표"로 보고 가장 최근 날짜 블록보다 뒤(오늘)로 둔다. */
 function evImportDso(hdr,body,ci,has){
   const cG=ci('구분'),cD=ci('DSO'),cH=ci('본부'),cDl=ci('대리상'),cT=ci('목표'),cQ=ci('식립량'),cS=(has('占比')?ci('占比'):ci('점유')),cC=(has('경쟁')?ci('경쟁'):ci('竞争')),cP=(has('报价')?ci('报价'):ci('견적')),cPr=(has('진도')?ci('진도'):ci('销售进度')),cSt=ci('현황'),cDu=(has('목표일')?ci('목표일'):ci('目标日期')),cW=ci('주차');
-  const byWk={};const defIso=(WEEKS[W]&&WEEKS[W].iso)||0;let grp='';
-  body.forEach(r=>{const dso=String(cD>=0?r[cD]||'':'').trim();if(!dso||/^합계|^合计/.test(dso))return;
+  const byDate={};let cur='__top';let grp='';
+  body.forEach(r=>{const c0=String(r[0]||'').trim();const dso=String(cD>=0?r[cD]||'':'').trim();const rest=r.slice(1).some(x=>String(x||'').trim()!=='');
+    if(c0&&!rest){const d=evDateOf(c0);if(d){cur=d;grp='';if(byDate[d])byDate[d]=[]; /* 같은 날짜 블록이 두 번 있으면(예: 「2026-11-24 …」와 「11월 24일(수) · 원문 표기」) 뒤의 블록이 그 날의 표 */}return;} /* 날짜 제목 줄 */
+    if(/^주차$|^DSO$/.test(c0)||dso==='DSO')return; /* 반복 헤더 */
+    if(!dso||/^합계|^合计/.test(dso)||/^합계|^合计/.test(String(cG>=0?r[cG]||'':'')))return;
     if(cG>=0&&String(r[cG]||'').trim())grp=String(r[cG]).trim();
-    let iso=defIso;if(cW>=0){const w=String(r[cW]||'').trim();const m=/W?(\d{1,2})/.exec(w);if(m)iso=+m[1];else{const d=g2date(w);if(d){try{iso=isoWeekOf(new Date(d));}catch(e){}}}}
     const tq=String(cT>=0?r[cT]||'':'').trim();let tgt=null,qty=null;
     if(cQ>=0&&String(r[cQ]||'').trim()!==''){tgt=evNum(tq);qty=evNum(r[cQ]);}else{const m=/^(.+?)[\/／](.+)$/.exec(tq);if(m){tgt=evNum(m[1]);qty=evNum(m[2]);}else tgt=evNum(tq);}
-    const row={grp:evGrpNorm(grp),dso,hq:String(cH>=0?r[cH]||'':'').trim(),dealer:String(cDl>=0?r[cDl]||'':'').trim(),tgt,qty,share:String(cS>=0?r[cS]||'':'').trim(),comp:String(cC>=0?r[cC]||'':'').trim(),price:String(cP>=0?r[cP]||'':'').trim(),prog:String(cPr>=0?r[cPr]||'':'').trim(),status:String(cSt>=0?r[cSt]||'':'').trim(),due:String(cDu>=0?r[cDu]||'':'').trim()};
-    (byWk[String(iso)]=byWk[String(iso)]||[]).push(row);});
-  let n=0;Object.keys(byWk).forEach(k=>{EVDSO[k]=byWk[k];n+=byWk[k].length;});if(n)evSave();return n;}
+    const row={grp:evGrpNorm(grp),dso,hq:String(cH>=0?r[cH]||'':'').trim(),dealer:String(cDl>=0?r[cDl]||'':'').trim(),tgt,qty,share:String(cS>=0?r[cS]||'':'').trim(),comp:String(cC>=0?r[cC]||'':'').trim(),price:String(cP>=0?r[cP]||'':'').trim(),prog:String(cPr>=0?r[cPr]||'':'').trim(),status:String(cSt>=0?r[cSt]||'':'').trim(),due:String(cDu>=0?r[cDu]||'':'').trim(),wk:String(cW>=0?r[cW]||'':'').trim()};
+    const arr=(byDate[cur]=byDate[cur]||[]);const di=arr.findIndex(x=>x.dso===row.dso&&x.hq===row.hq);if(di>=0)arr[di]=row;else arr.push(row);}); /* 같은 날·같은 DSO 중복 행은 뒤 행으로 대체 */
+  const dated=Object.keys(byDate).filter(k=>k!=='__top').sort();
+  if(byDate.__top){const last=dated[dated.length-1]||'';const t=todayStr();const key=(last&&last>=t)?last:t; /* 맨 위 무제목 블록 = 현재 표 */
+    if(!byDate[key])byDate[key]=byDate.__top;delete byDate.__top;}
+  let n=0;Object.keys(byDate).forEach(k=>{EVDSO[k]=byDate[k];n+=byDate[k].length;});
+  Object.keys(EVDSO).forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))delete EVDSO[k];}); /* 옛 주차 키 정리 */
+  if(n)evSave();return n;}
 function isoWeekOf(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7);}
 /* 시트 「에비던스_일보」 → 날짜별 본문 */
 function evImportDaily(hdr,body,ci,has){
-  const cD=ci('날짜'),cT=(has('보고내용')?ci('보고내용'):(has('일보')?ci('일보'):ci('내용'))),cW=ci('담당자'),cG=ci('구분'),cI=(has('항목')?ci('항목'):ci('대상'));let n=0;
-  if(has('보고내용')||has('일보')||cG<0){ /* 한 칸에 보고 전문 */
-    body.forEach(r=>{const d=g2date(cD>=0?r[cD]:'');const t=String(cT>=0?r[cT]||'':'').trim();if(!d||!t)return;
-      const old=EVDAILY[d];if(old&&old.src==='local'&&old.text===t)return;
-      EVDAILY[d]={text:t,who:String(cW>=0?r[cW]||'':'').trim(),src:'sheet'};n++;});
+  /* 「날짜」 열이 둘(주차·날짜)이면 실제 날짜 값이 들어 있는 쪽을 쓴다 */
+  const dCols=hdr.map((h,i)=>h==='날짜'?i:-1).filter(i=>i>=0);let cD=ci('날짜');
+  if(dCols.length>1){let best=cD,bs=-1;dCols.forEach(i=>{const sc=body.reduce((a,r)=>a+(evDateOf(r[i])?1:0),0);if(sc>bs){bs=sc;best=i;}});cD=best;}
+  const cT=(has('보고내용')?ci('보고내용'):(has('일보')?ci('일보'):ci('내용'))),cW=ci('담당자'),cG=ci('구분'),cI=(has('항목')?ci('항목'):ci('대상'));let n=0;
+  if(has('보고내용')||has('일보')||cG<0){ /* 한 칸에 보고 전문 · 같은 날짜가 여러 행이면 이어 붙인다 */
+    const byD={};
+    body.forEach(r=>{const d=evDateOf(cD>=0?r[cD]:'');const t=String(cT>=0?r[cT]||'':'').trim();if(!d||!t)return;const w=String(cW>=0?r[cW]||'':'').trim();
+      if(byD[d]){if(byD[d].text.indexOf(t)<0)byD[d].text+='\n\n'+t;}else byD[d]={text:t,who:w};});
+    Object.keys(byD).forEach(d=>{const old=EVDAILY[d];if(old&&old.src==='local'&&old.text===byD[d].text)return;EVDAILY[d]={text:byD[d].text,who:byD[d].who,src:'sheet'};n++;});
   }else{ /* 날짜 · 구분(영업/관리/일정) · 항목(DSO) · 내용 — 한 줄에 한 항목 → 날짜별로 본문을 조립 */
     const byD={};let lastD='';
-    body.forEach(r=>{let d=g2date(cD>=0?r[cD]:'');if(!d)d=lastD;if(!d)return;lastD=d;const g=String(cG>=0?r[cG]||'':'').trim(),it=String(cI>=0?r[cI]||'':'').trim(),t=String(cT>=0?r[cT]||'':'').trim();if(!t&&!it)return;
+    body.forEach(r=>{let d=evDateOf(cD>=0?r[cD]:'');if(!d)d=lastD;if(!d)return;lastD=d;const g=String(cG>=0?r[cG]||'':'').trim(),it=String(cI>=0?r[cI]||'':'').trim(),t=String(cT>=0?r[cT]||'':'').trim();if(!t&&!it)return;
       const o=byD[d]=byD[d]||{secs:[],who:''};if(cW>=0&&r[cW])o.who=String(r[cW]).trim();
       let sec=o.secs.find(x=>x.g===g);if(!sec){sec={g,subs:[]};o.secs.push(sec);}
       let sub=sec.subs.find(x=>x.it===it);if(!sub){sub={it,lines:[]};sec.subs.push(sub);}
@@ -3659,6 +3675,7 @@ function evParse(text){
   String(text||'').split(/\r?\n/).forEach(raw=>{const ln=raw.replace(/ /g,' ').trim();if(!ln)return;
     let m;
     if((m=/^(\d{1,2})\s*\.\s*(.+)$/.exec(ln))&&!/^\d+\.\d/.test(ln)){sec={no:m[1],title:m[2].trim(),subs:[],items:[]};secs.push(sec);sub=null;last=null;return;}
+    if((m=/^[■□◆●▶※]\s*(.+)$/.exec(ln))){sec={no:String(secs.length+1),title:m[1].trim(),subs:[],items:[]};secs.push(sec);sub=null;last=null;return;}
     if((m=/^(\d{1,2})\s*\)\s*(.+)$/.exec(ln))||(m=/^[（(](\d{1,2})[)）]\s*(.+)$/.exec(ln))){if(!sec){sec={no:'',title:'',subs:[],items:[]};secs.push(sec);}sub={no:m[1],title:m[2].trim(),items:[]};sec.subs.push(sub);last=null;return;}
     if((m=/^(?:->|→|=>|⇒)\s*(.+)$/.exec(ln))){const t=m[1].trim();if(last){last.next=(last.next?last.next+' / ':'')+t;}else{const it={t:t,arrow:true};(sub||sec||(sec={no:'',title:'',subs:[],items:[]},secs.push(sec),sec)).items.push(it);last=it;}return;}
     if((m=/^[-•·ㆍ*]\s*(.+)$/.exec(ln))){const it={t:m[1].trim()};if(sub)sub.items.push(it);else{if(!sec){sec={no:'',title:'',subs:[],items:[]};secs.push(sec);}sec.items.push(it);}last=it;return;}
@@ -3670,6 +3687,7 @@ const EV_ISSUE_RE=/불가|지연|문제|협상|확정\s*전|미확정|미정|대
 function evIssues(secs){const out=[];secs.forEach(s=>{const scan=(items,where)=>items.forEach(it=>{const full=it.t+(it.next?' → '+it.next:'');const m=EV_ISSUE_RE.exec(full);if(!m)return;if(/문제\s*없|이상\s*없|차질\s*없/.test(full)&&!EV_ISSUE_RE.test(full.replace(/문제\s*없[^,·\n]*|이상\s*없[^,·\n]*|차질\s*없[^,·\n]*/g,'')))return;out.push({where,t:full});});scan(s.items,s.title);s.subs.forEach(b=>scan(b.items,b.title));});return out;}
 /* 날짜 유틸 */
 function evDates(){return Object.keys(EVDAILY).sort();}
+function evDsoNear(d){const ks=Object.keys(EVDSO).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=d).sort();return ks.length?ks[ks.length-1]:'';}
 function evPickDate(){const ds=evDates();if(!ds.length)return '';if(EVDATE&&EVDAILY[EVDATE])return EVDATE;const t=todayStr();const le=ds.filter(d=>d<=t);return le.length?le[le.length-1]:ds[0];}
 function evGo(dir){const ds=evDates();if(!ds.length)return;const cur=EVDATE||evPickDate();let i=ds.indexOf(cur);if(i<0){i=ds.findIndex(d=>d>cur);if(i<0)i=ds.length-1;}else i=Math.max(0,Math.min(ds.length-1,i+dir));EVDATE=ds[i];render();}
 function evSetDate(v){EVDATE=v||'';render();}
@@ -3681,7 +3699,12 @@ function evPaste(){if(roBlock())return;const d=document.getElementById('evPasteD
   EVDAILY[date]={text:txt,who:'',src:'local'};evSave();EVDATE=date;t.value='';render();}
 function evDelDaily(d){if(roBlock())return;if(!confirm(evFmtDate(d)+' 일보를 이 기기에서 삭제할까요? (시트에 있으면 다음 동기화 때 다시 들어옵니다)'))return;delete EVDAILY[d];evSave();EVDATE='';render();}
 /* DSO 표: 고른 주차 이하 최신 스냅샷 */
-function evDsoSnap(){const cur=(WEEKS[W]&&WEEKS[W].iso)||0;const ks=Object.keys(EVDSO).map(Number).filter(k=>k&&k<=cur).sort((a,b)=>a-b);if(!ks.length){const all=Object.keys(EVDSO).map(Number).sort((a,b)=>a-b);return all.length?{iso:all[0],rows:EVDSO[String(all[0])],ahead:true}:null;}const k=ks[ks.length-1];return {iso:k,rows:EVDSO[String(k)],stale:k!==cur};}
+function evDsoSnap(dateKey){const ks=Object.keys(EVDSO).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();if(!ks.length)return null;
+  if(dateKey){return EVDSO[dateKey]?{date:dateKey,rows:EVDSO[dateKey],stale:false}:null;}
+  const asof=(WEEKS[W]&&WEEKS[W].asof)||todayStr();const le=ks.filter(k=>k<=asof);
+  if(!le.length)return {date:ks[0],rows:EVDSO[ks[0]],ahead:true,stale:true};
+  const k=le[le.length-1];let inWeek=false;try{inWeek=isoWeekOf(new Date(k))===(WEEKS[W]&&WEEKS[W].iso);}catch(e){}
+  return {date:k,rows:EVDSO[k],stale:!inWeek};}
 function evEditCell(el,iso,dso,f){if(roBlock())return;el.contentEditable='true';el.focus();}
 function evSaveCell(el,iso,dso,f){if(el.contentEditable!=='true')return;el.contentEditable='false';const v=el.innerText.trim();const k=iso+'|'+dso+'|'+f;if(v==='')delete EVEDIT[k];else EVEDIT[k]=v;evSave();el.classList.add('cell-ok');setTimeout(()=>el.classList.remove('cell-ok'),700);render();}
 function evVal(iso,r,f){const k=iso+'|'+r.dso+'|'+f;return EVEDIT[k]!=null?EVEDIT[k]:r[f];}
@@ -3691,11 +3714,11 @@ function viewEvid(){
   const tabs=[['week','주간 진척 (DSO)'],['daily','일일 업무보고']];
   let h=`<div class="pm-tabs gtabs-sm" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}</div>`;
   return h+(EVTAB==='daily'?evViewDaily():evViewWeek());}
-function evViewWeek(){
-  const S=evDsoSnap();const wk=WEEKS[W]||{};
-  let h=`<div class="sec-h"><h2>Evidence 업무진척 · ${wk.name||''}</h2><span class="hint">${S?(S.stale?`⚠ ${wk.name} 표 없음 — W${S.iso} 값 표시`:`W${S.iso} 기준`):'데이터 없음'} · 셀 더블클릭 수정(이 기기 저장) · 원본은 마스터 시트 「에비던스_DSO」</span><span class="line"></span></div>`;
-  if(!S)return h+`<div class="weeknote">아직 에비던스 DSO 진척표가 없습니다. 마스터 시트에 「에비던스_DSO」 탭(구분·DSO·본부·대리상·목표·식립량·占比·경쟁브랜드·报价·진도·현황·목표일·주차)을 만들고 [구글시트 불러오기]를 누르면 여기에 표시됩니다.</div>`;
-  const rows=S.rows.map(r=>{const o={...r};['tgt','qty','share','comp','price','prog','status','due','hq','dealer'].forEach(f=>{const v=evVal(S.iso,r,f);if(v!==r[f]){o[f]=(f==='tgt'||f==='qty')?evNum(v):v;}});return o;});
+function evViewWeek(dateKey){
+  const S=evDsoSnap(dateKey);const wk=WEEKS[W]||{};
+  let h=`<div class="sec-h"><h2>Evidence 업무진척 · ${dateKey?evFmtDate(dateKey):(wk.name||'')}</h2><span class="hint">${S?(S.stale?`⚠ ${wk.name} 표 없음 — ${evFmtDate(S.date)} 표 표시`:`${evFmtDate(S.date)} 표 기준`):'데이터 없음'} · 셀 더블클릭 수정(이 기기 저장) · 원본: 에비던스 마스터 시트 「일일보고」</span><span class="line"></span>${dateKey?'':'<span class="act"><button class="pill-btn" onclick="evPull()">↻ 에비던스 시트 불러오기</button></span>'}</div>`;
+  if(!S)return h+`<div class="weeknote">${dateKey?evFmtDate(dateKey)+' 진척표가 없습니다.':'아직 에비던스 진척표가 없습니다. 에비던스 마스터 시트(2026년도 에비던스_업무보고_마스터파일) 「일일보고」 탭을 읽어오려면 [↻ 에비던스 시트 불러오기]를 누르세요(구글 로그인 필요).'+evPullNote()}</div>`;
+  const rows=S.rows.map(r=>{const o={...r};['tgt','qty','share','comp','price','prog','status','due','hq','dealer'].forEach(f=>{const v=evVal(S.date,r,f);if(v!==r[f]){o[f]=(f==='tgt'||f==='qty')?evNum(v):v;}});return o;});
   const sum=k=>rows.reduce((s,r)=>s+(r[k]||0),0);const T=sum('tgt'),Q=sum('qty');
   const signed=rows.filter(r=>r.grp==='已签订'),g1=rows.filter(r=>r.grp==='第一目标'),g2=rows.filter(r=>r.grp==='第二目标');
   const sumG=a=>a.reduce((s,r)=>s+(r.tgt||0),0);
@@ -3705,9 +3728,9 @@ function evViewWeek(){
     <div class="om-tile"><div class="om-tl">1차 목표</div><div class="om-tv">${g1.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(g1))} · 계약완료 포함 ${evWan(sumG(signed)+sumG(g1))}</div></div>
     <div class="om-tile"><div class="om-tl">2차 목표</div><div class="om-tv">${g2.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(g2))}</div></div>
     <div class="om-tile"><div class="om-tl">진도 상태</div><div class="om-tv">${rows.filter(r=>/완료|签/.test(r.prog)).length}<small>/ ${rows.length}</small></div><div class="om-ts">계약 ${rows.filter(r=>/완료|签/.test(r.prog)).length} · 소개/협의 ${rows.filter(r=>/소개|협|미팅|test|테스트/i.test(r.prog)).length} · 미착수 ${rows.filter(r=>!r.prog||r.prog==='-'||r.prog==='–').length}</div></div></div>`;
-  const cell=(r,f,cls)=>`<td class="${cls||''} evc" ondblclick="evEditCell(this,${S.iso},'${esc(r.dso)}','${f}')" onblur="evSaveCell(this,${S.iso},'${esc(r.dso)}','${f}')" title="더블클릭 → 수정">${esc(r[f]==null?'':(f==='tgt'||f==='qty'?'':r[f]))}${(f==='tgt')?evWan(r.tgt):(f==='qty')?evWan(r.qty):''}</td>`;
+  const cell=(r,f,cls)=>`<td class="${cls||''} evc" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','${f}')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','${f}')" title="더블클릭 → 수정">${esc(r[f]==null?'':(f==='tgt'||f==='qty'?'':r[f]))}${(f==='tgt')?evWan(r.tgt):(f==='qty')?evWan(r.qty):''}</td>`;
   h+=`<div class="ov-wrap"><table class="ov-tbl ev-tbl"><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
-  EV_GRP_ORDER.forEach(g=>{const gr=rows.filter(r=>r.grp===g);gr.forEach((r,i)=>{h+=`<tr class="ev-${g==='已签订'?'s':g==='第一目标'?'1':g==='第二目标'?'2':'x'}">${i===0?`<td rowspan="${gr.length}" class="ev-grp">${EV_GRP_KO[g]||g}<br><small>${g}</small></td>`:''}<td class="zh b">${esc(r.dso)}</td><td class="zh">${esc(r.hq)}</td>${cell(r,'dealer','zh')}${cell(r,'tgt','n')}${cell(r,'qty','n')}<td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':''))}</td>${cell(r,'comp','zh')}${cell(r,'price','n')}<td class="evc ${evProgCls(r.prog)}" ondblclick="evEditCell(this,${S.iso},'${esc(r.dso)}','prog')" onblur="evSaveCell(this,${S.iso},'${esc(r.dso)}','prog')">${esc(r.prog||'-')}</td>${cell(r,'status','zh wrap')}${cell(r,'due','n')}</tr>`;});});
+  EV_GRP_ORDER.forEach(g=>{const gr=rows.filter(r=>r.grp===g);gr.forEach((r,i)=>{h+=`<tr class="ev-${g==='已签订'?'s':g==='第一目标'?'1':g==='第二目标'?'2':'x'}">${i===0?`<td rowspan="${gr.length}" class="ev-grp">${EV_GRP_KO[g]||g}<br><small>${g}</small></td>`:''}<td class="zh b">${esc(r.dso)}</td><td class="zh">${esc(r.hq)}</td>${cell(r,'dealer','zh')}${cell(r,'tgt','n')}${cell(r,'qty','n')}<td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':''))}</td>${cell(r,'comp','zh')}${cell(r,'price','n')}<td class="evc ${evProgCls(r.prog)}" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','prog')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','prog')">${esc(r.prog||'-')}</td>${cell(r,'status','zh wrap')}${cell(r,'due','n')}</tr>`;});});
   h+=`<tr class="sum"><td colspan="4">합계</td><td class="n">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="5"></td></tr></tbody></table></div>`;
   /* 이번 주 이슈: 진도 미완료 + 현황에 결정 대기/협상 키워드 */
   const iss=rows.filter(r=>!/완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
@@ -3720,8 +3743,10 @@ function evViewDaily(){
   let h=`<div class="sec-h"><h2>일일 업무보고 · 에비던스</h2><span class="hint">날짜별로 따로 넘겨 봅니다 · 원본은 마스터 시트 「에비던스_일보」(날짜 · 보고내용)</span><span class="line"></span></div>`;
   h+=`<div class="ev-nav"><button class="pill-btn" onclick="evGo(-1)">‹ 이전 보고</button><input type="date" class="ev-date" value="${esc(cur||'')}" onchange="evSetDate(this.value)"><b>${cur?evFmtDate(cur):'날짜 없음'}</b><button class="pill-btn" onclick="evGo(1)">다음 보고 ›</button>
     <span class="ev-wk">${wk.name||''} 보고일: ${inWeek.length?inWeek.map(d=>`<a href="#" onclick="evSetDate('${d}');return false" class="${d===cur?'on':''}">${d.slice(5).replace('-','/')}</a>`).join(' '):'없음'}</span><span style="margin-left:auto;font-size:11.5px;color:var(--dim)">전체 ${ds.length}건${ds.length?` · ${ds[0].slice(5)}~${ds[ds.length-1].slice(5)}`:''}</span></div>`;
+  if(!has&&cur){const nd=evDsoNear(cur);if(nd)h+=`<details class="ev-dayt" open><summary>Evidence 업무진척표 · ${evFmtDate(nd)} 기준${nd===cur?'':' (이 날 표 없음 → 직전 표)'}</summary>${evViewWeek(nd)}</details>`;}
   if(!has){h+=`<div class="weeknote" style="margin-top:10px"><b>${cur?evFmtDate(cur):'선택한 날짜'}</b> 보고가 없습니다.${ds.length?` 가장 가까운 보고: ${(()=>{const b=ds.filter(d=>d<cur).slice(-1)[0],a=ds.find(d=>d>cur);return [b?`<a href="#" onclick="evSetDate('${b}');return false">${evFmtDate(b)}</a>`:'',a?`<a href="#" onclick="evSetDate('${a}');return false">${evFmtDate(a)}</a>`:''].filter(Boolean).join(' · ');})()}`:' 아직 등록된 일보가 없습니다.'}</div>`;}
   else{const E=EVDAILY[cur];const secs=evParse(E.text);const iss=evIssues(secs);
+    {const nd=evDsoNear(cur);if(nd)h+=`<details class="ev-dayt"><summary>Evidence 업무진척표 · ${evFmtDate(nd)} 기준${nd===cur?'':' (이 날 표 없음 → 직전 표)'}</summary>${evViewWeek(nd)}</details>`;}
     h+=`<div class="ev-two"><div>`;
     secs.forEach(s=>{h+=`<div class="ev-sec"><div class="ev-sh">${s.no?`<span class="g2d-no">${esc(s.no)}</span>`:''}<b>${esc(s.title||'보고')}</b></div>`;
       if(s.items.length)h+=`<ul class="ev-ul">${s.items.map(it=>`<li>${esc(it.t)}${it.next?`<div class="ev-next">→ ${esc(it.next)}</div>`:''}</li>`).join('')}</ul>`;
@@ -4616,9 +4641,14 @@ function editKPIauto(item,f,v){if(roBlock())return;const o=KPIAUTOOV[item]||{};o
    적는 누적형(stock) 지표는 월 값을 더하면 안 된다(11월 67명을 1~11월 합산해 197명·256%로 표시되던 문제).
    → 누적 실적 = 가장 최근 달의 값, 연간 달성율 = 최근 달 값 ÷ 26년 목표 (67÷77=87%). 월 달성율은 그대로 그 달 값 ÷ 그 달 목표.
    적용 대상: 항목명에 KOL이 들어가거나, 기입방법에 「누적형」·「(누적)」·「누적 인원」·「누적 수」가 적힌 행. */
+/* 2026-11-28 추가 지시: 서혜민 「DSO 진입점」·「하부고객 확대」, 탁종민 「R2 Gate진입」도 달마다 누적 점수를 적는 누적형
+   (DSO 진입점 198→253점, R2 Gate 133→246점처럼 월 값이 계속 커짐 → 합산하면 2,465점·986%처럼 부풀려짐).
+   ※ 「DSO 판매수량」은 월 값이 4.5·2.9·6.3…(월별 판매량, 합계 47.8=시트 실적열)이라 누적형이 아니므로 합산 유지.
+   항목명 패턴 외에, 시트 「기입방법」에 「누적」이 들어가면(예: 월말 누적 ○○ 수) 자동으로 누적형으로 본다. */
+const KPI_STOCK_ITEMS=[/KOL/i,/DSO\s*진입/i,/하부고객\s*확대/,/R2\s*Gate\s*진입/i,/전문강사\s*육성/];
 function kpiIsStock(r){
   const m=String(r.method||''), it=String(r.item||'');
-  return /KOL/i.test(it)||/누적형|\(누적\)|누적\s*(인원|수|값|기준)/.test(m);
+  return KPI_STOCK_ITEMS.some(re=>re.test(it))||/누적형|\(누적\)|누적\s*(인원|수|값|기준|점)/.test(m)||/월말\s*누적/.test(m);
 }
 function kpiIsLatest(r){
   const m=String(r.method||''); const u=String(r.unit||'');
@@ -4636,8 +4666,10 @@ function kpiEffA(r){
       s+=kpiIsPctStr(ma)?(v/100)*(knum(r.mt[i])||0):v;}
     return any?Math.round(s*100)/100:knum(r.ya);}
   if(kpiMonthlyAvg(r)){const vs=kpiMaArr(r).map(knum).filter(v=>v!=null);if(vs.length)return Math.round(vs.reduce((a,b)=>a+b,0)/vs.length*10)/10;}
+  /* 2026-11-28 수정: 기준 누적(acc)이 있으면 기입방법과 무관하게 「기준값 + 이후 월 입력분」.
+     (BD·ARi 기입방법이 「해당월최종실적자동기입」이라 '최종' 규칙에 걸려 최근월 값(2,062)만 보이던 문제 — 기준 누적이 적용되지 않았음) */
   const acc=kpiAccOf(r);
-  if(acc&&!kpiIsLatest(r)){let s=acc.v;kpiMaArr(r).forEach((v,i)=>{if(i>=acc.m){const n=knum(v);if(n!=null)s+=n;}});return Math.round(s*100)/100;}
+  if(acc&&!kpiIsStock(r)){let s=acc.v;kpiMaArr(r).forEach((v,i)=>{if(i>=acc.m){const n=knum(v);if(n!=null)s+=n;}});return Math.round(s*100)/100;}
   const m=kpiAgg2(kpiMaArr(r),kpiIsLatest(r));return m!=null?m:knum(r.ya);}
 function kpiEffT(r){return knum(r.yt);}
 function kpiAutoA(r){return kpiAgg2(kpiMaArr(r),kpiIsLatest(r))!=null;}
@@ -4745,7 +4777,7 @@ function kpiStripFor(name,links,forceOpen,withPrev){
     h+=`<tr class="${doneY?'kdone':''}"><td class="l">${doneY?'<span class="kdn">완료</span>':''}${esc(r.item)}</td><td>${esc(r.unit||'')}</td>${pvCells}`
       +`<td>${mt!=null&&mt!==''?kfmt(mt):'–'}</td><td class="au">${ma!=null&&ma!==''?kfmt(ma):'–'}</td>`
       +`<td>${doneM?'<span class="kdn">완료</span>':(mr!=null?`<b class="${cls(mr)}">${mr}%</b>`:'–')}</td>`
-      +`<td class="au${r._auto?'':' kacc'}" ${r._auto?'':`ondblclick="editKpiAcc('${esc(kpiAccKey(r))}')" title="더블클릭 → ${MONTH}월까지 누적 실적(기준값) 입력"`}>${kpiAccDisp(r)}${(()=>{const a=kpiAccOf(r);return a&&!kpiIsLatest(r)?`<small class="kacc-m" title="기준 누적 ${kfmt(a.v)} (${a.m}월까지) + 이후 월 입력분">*${a.m}월 기준</small>`:'';})()}</td><td>${ktgt(r.yt)}</td>`
+      +`<td class="au${r._auto||kpiIsStock(r)?'':' kacc'}" ${r._auto||kpiIsStock(r)?(kpiIsStock(r)?'title="누적형 KPI · 누적 실적 = 가장 최근 달에 적은 값"':''):`ondblclick="editKpiAcc('${esc(kpiAccKey(r))}')" title="더블클릭 → ${MONTH}월까지 누적 실적(기준값) 입력"`}>${kpiAccDisp(r)}${(()=>{if(kpiIsStock(r))return '<small class="kacc-m">누적형·최근월</small>';const a=kpiAccOf(r);return a?`<small class="kacc-m" title="기준 누적 ${kfmt(a.v)} (${a.m}월까지) + 이후 월 입력분">*${a.m}월 기준</small>`:'';})()}</td><td>${ktgt(r.yt)}</td>`
       +`<td>${doneY?'<span class="kdn">완료</span>':(rt!=null?`<b class="${cls(rt)}">${rt}%</b>`:'–')}</td></tr>`;});
   return h+'</table></div>';
 }
@@ -12401,7 +12433,7 @@ async function doMasterPull(scope,silent){
     if(!silent)toast((scope==='month'?'[월간만] ':scope==='week'?'[주간만] ':'[월간+주간] ')+'마스터 반영 · '+(done.length?done.join(' / '):'해당 데이터 없음'));
   }catch(e){if(!silent)toast('마스터 불러오기 오류: '+((e&&e.message)||e));setSyncErr('마스터 불러오기 오류: '+((e&&e.message)||e));}
 }
-function cloudLoadSheet(){cloudAuth(()=>{ if(TAB==='goals'&&GOALSUB==='kpi'){doKpiPull(false);} else {doMasterPull('all',false); if(TAB==='meetrep'&&LOGINUID==='lee')doPrivatePull(false);} });}
+function cloudLoadSheet(){cloudAuth(()=>{ if(TAB==='goals'&&GOALSUB==='kpi'){doKpiPull(false);} else if(TAB==='evid'){doEvidPull(false);} else {doMasterPull('all',false); if(TAB==='meetrep'&&LOGINUID==='lee')doPrivatePull(false); try{doEvidPull(true);}catch(e){} } });}
 /* ═══ 공개(비로그인) 자동 동기화 ═══
    마스터 구글시트가 "링크가 있는 모든 사용자·뷰어"로 공개돼 있으면, 구글 로그인(OAuth) 없이도
    gviz CSV 엔드포인트로 각 탭을 읽어와 반영한다. 폰·게스트·팀원 계정처럼 [구글시트 불러오기]를
@@ -12628,10 +12660,43 @@ async function publicSyncMaster(silent){
     setPubSync('ok');
     render();
     if(!silent)toast('공개 동기화 완료 · '+(done.length?done.join(' / '):'해당 데이터 없음'));
+    try{publicSyncEvid();}catch(e){}
     return true;
   }catch(e){setPubSync('err',(e&&e.message)||e);if(!silent)toast('공개 동기화 오류: '+((e&&e.message)||e));return false;}
 }
 function loadKPISheet(){cloudAuth(()=>doKpiPull(false));}
+/* ═══ 에비던스 마스터 시트(별도 파일) 불러오기 — 2026-11-28 요청 ═══ */
+const EVID_SHEET_ID='1wBQQYiuZn3D-x8JmXcrVEdHfuWVYLdRoHMFCMNDd9D8'; /* 2026년도 에비던스_업무보고_마스터파일 (탭: 일일보고 · 에비던스_일보) */
+function evPull(){cloudAuth(()=>doEvidPull(false));}
+/* 마지막 에비던스 불러오기 결과(화면 안내용) — 빈 화면일 때 왜 비었는지 바로 보이게 */
+let EVPULL={at:'',ok:null,msg:''};try{EVPULL=JSON.parse(localStorage.getItem('wr_evpull')||'{}')||EVPULL;}catch(e){}
+function evPullMark(ok,msg){EVPULL={at:new Date().toISOString().slice(0,16).replace('T',' '),ok,msg};try{localStorage.setItem('wr_evpull',JSON.stringify(EVPULL));}catch(e){}}
+function evPullNote(){if(!EVPULL||!EVPULL.at)return '<br><small style="color:var(--dim)">아직 한 번도 불러오지 않았습니다.</small>';
+  return `<br><small style="color:${EVPULL.ok?'var(--dim)':'#b42318'}">마지막 불러오기 ${esc(EVPULL.at)} · ${EVPULL.ok?'성공':'실패'} · ${esc(EVPULL.msg||'')}</small>`;}
+async function doEvidPull(silent){
+  setSyncBadge('sync');
+  try{const url=`https://www.googleapis.com/drive/v3/files/${EVID_SHEET_ID}/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`;
+    const res=await fetch(url,{headers:{Authorization:'Bearer '+CLOUD.token}});
+    if(!res.ok){const why=res.status===404?'시트를 찾을 수 없음(ID 확인)':res.status===403?'권한 없음 — 로그인한 구글 계정에 이 시트가 공유돼 있어야 함':res.status===401?'로그인 만료 — 다시 로그인':('HTTP '+res.status);
+      evPullMark(false,why);if(!silent)toast('에비던스 시트 불러오기 실패 · '+why);setSyncErr('에비던스 시트 '+why,res.status===401);if(TAB==='evid')render();return;}
+    const buf=new Uint8Array(await res.arrayBuffer());
+    const wb=XLSX.read(buf,{type:'array',cellDates:true});
+    const done=(importG2Master(wb,'month')||[]).filter(x=>/에비던스/.test(x));
+    evPullMark(!!done.length,done.length?done.join(' / '):'탭 「일일보고」·「에비던스_일보」를 찾지 못함 (시트 탭 이름: '+wb.SheetNames.join(', ')+')');
+    render();setSyncBadge('ok');
+    if(!silent)toast(done.length?('에비던스 반영 · '+done.join(' / ')):'에비던스 탭(일일보고·에비던스_일보)을 찾지 못했습니다 · 탭: '+wb.SheetNames.join(', '));
+  }catch(e){const m=(e&&e.message)||String(e);evPullMark(false,m);if(!silent)toast('에비던스 불러오기 오류: '+m);setSyncErr('에비던스 오류: '+m);if(TAB==='evid')render();}
+}
+/* 비로그인: 에비던스 시트가 "링크가 있는 모든 사용자"로 공개돼 있으면 gviz CSV 로 조용히 읽는다 */
+async function publicSyncEvid(){
+  try{const wb={SheetNames:[],Sheets:{}};
+    for(const name of ['일일보고','에비던스_일보']){
+      try{const url=`https://docs.google.com/spreadsheets/d/${EVID_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_ts=${Date.now()}`;
+        const res=await fetch(url,{credentials:'omit',cache:'no-store'});if(!res.ok)continue;const text=await res.text();if(/^\s*<(!DOCTYPE|html)/i.test(text))continue;
+        const rows=csvParseG2(text);if(rows&&rows.length){wb.SheetNames.push(name);wb.Sheets[name]=XLSX.utils.aoa_to_sheet(rows);}}catch(e){}}
+    if(wb.SheetNames.length){importG2Master(wb,'month');if(TAB==='evid')render();}
+  }catch(e){}
+}
 async function doKpiPull(silent){
   setSyncBadge('sync');
   try{const url=`https://www.googleapis.com/drive/v3/files/${KPI_SHEET_ID}/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`;
