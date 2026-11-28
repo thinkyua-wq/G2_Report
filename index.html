@@ -2741,6 +2741,22 @@ body,input,select,textarea,button,table{font-size:inherit}
 @media(max-width:1100px){.pcol.evt-col{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "k" "b" "p"}.pcol.evt-col .pcol-body{border-right:0}}
 .pcol .wc-tt.zh{font-family:"Microsoft YaHei","Malgun Gothic",Arial,sans-serif}
 @media(max-width:900px){.evt-side{padding:10px 12px}}
+
+/* 에비던스 진척표 — 한 화면에 들어오게(가로 스크롤 없이 고정 열폭·줄바꿈·축소 글자) · 이슈 박스 표 위 */
+.ev-wrap{overflow:visible}
+.ev-tbl.ev-fit{table-layout:fixed;width:100%}
+.ev-tbl.ev-fit th,.ev-tbl.ev-fit td{font-size:12.2px;padding:5px 6px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-align:middle}
+.ev-tbl.ev-fit th{white-space:normal;font-size:12px}
+.ev-tbl.ev-fit td.wrap{min-width:0;white-space:pre-wrap;font-size:11.8px;text-align:left}
+.ev-tbl.ev-fit td.ev-grp{font-size:12px}
+.ev-tbl.ev-fit td.ev-grp small{display:block;font-size:10.5px}
+.ev-tbl.ev-fit tr.sum td{font-weight:800;background:#f6f8fb}
+.ev-iss-top{margin:0 0 10px;padding:8px 14px}
+.ev-iss-top .ev-sh{margin-bottom:4px;padding-bottom:4px;border-bottom:0}
+.ev-issl div{font-size:13px;color:#000;line-height:1.5}
+.ev-issl small{color:var(--dim)}
+@media(max-width:900px){.ev-wrap{overflow-x:auto}.ev-tbl.ev-fit{table-layout:auto;min-width:900px}}
+.ev-tiles .om-tile{padding:8px 12px}.ev-tiles .om-tv{font-size:21px;line-height:1.2}.ev-tiles .om-tl{font-size:11.5px}.ev-tiles .om-ts{font-size:11px}
 </style>
 </head>
 <body>
@@ -2757,7 +2773,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.11.28-M365</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.11.28-M366</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3736,38 +3752,39 @@ function viewEvid(){
   const tabs=[['week','주간 진척 (DSO)'],['daily','일일 업무보고']];
   let h=`<div class="pm-tabs gtabs-sm" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}</div>`;
   return h+(EVTAB==='daily'?evViewDaily():evViewWeek());}
-/* 그 주의 날짜 목록(월~토) — 주차 as-of(금요일) 기준 */
-function evWeekDays(){const wk=WEEKS[W]||{};const asof=wk.asof||todayStr();const [y,m,d]=asof.split('-').map(Number);const f=new Date(y,m-1,d);const dow=f.getDay()||7;const mon=new Date(f);mon.setDate(f.getDate()-(dow-1));
-  const out=[];for(let i=0;i<6;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);out.push(`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`);}return out;}
-function evSetDayW(d){EVDAYW=d||'';render();}
+function evDsoDates(){return Object.keys(EVDSO).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();}
+function evWkDate(){ /* 주간 탭에서 보여줄 표 날짜: 고른 날(EVDAYW) → 주 as-of 이하 최신 → 없으면 그 뒤 첫 표 */
+  const ks=evDsoDates();if(!ks.length)return '';if(EVDAYW&&EVDSO[EVDAYW])return EVDAYW;
+  const asof=(WEEKS[W]&&WEEKS[W].asof)||todayStr();const le=ks.filter(k=>k<=asof);return le.length?le[le.length-1]:ks[0];}
+function evGoW(dir){const ks=evDsoDates();if(!ks.length)return;const cur=evWkDate();let i=ks.indexOf(cur);i=Math.max(0,Math.min(ks.length-1,i+dir));EVDAYW=ks[i];render();}
+function evSetDayW(d){if(d&&!EVDSO[d]){const ks=evDsoDates();const near=ks.filter(k=>k<=d).slice(-1)[0]||ks.find(k=>k>d)||'';toast(evFmtDate(d)+' 표 없음'+(near?' → '+evFmtDate(near)+' 표':''));d=near;}EVDAYW=d||'';render();}
 function evViewWeek(dateKey){
-  const wk=WEEKS[W]||{};const days=evWeekDays();const t=todayStr();
-  /* 주간 탭: 그 주 안에서 고른 날(EVDAYW) → 없으면 그 주에 표가 있는 마지막 날(오늘 이하) → 없으면 as-of 이하 최신 표(이전 주) */
-  let dayPick='';if(!dateKey){if(EVDAYW&&days.includes(EVDAYW))dayPick=EVDAYW;else{const have=days.filter(d=>EVDSO[d]&&d<=t);dayPick=have.length?have[have.length-1]:'';}}
-  let S;if(dateKey)S=evDsoSnap(dateKey);else if(dayPick){S=EVDSO[dayPick]?{date:dayPick,rows:EVDSO[dayPick],stale:false}:(()=>{const nd=evDsoNear(dayPick);return nd?{date:nd,rows:EVDSO[nd],stale:true,miss:dayPick}:null;})();}else S=evDsoSnap();
-  let h=`<div class="sec-h"><h2>Evidence 업무진척 · ${dateKey?evFmtDate(dateKey):(wk.name||'')}${!dateKey&&S&&!S.stale?` · ${evFmtDate(S.date)}`:''}</h2><span class="hint">${S?(S.stale?`⚠ ${S.miss?evFmtDate(S.miss):wk.name} 표 없음 — 직전 ${evFmtDate(S.date)} 표 표시`:`${evFmtDate(S.date)} 표 기준`):'데이터 없음'} · 셀 더블클릭 수정(이 기기 저장) · 원본: 에비던스 마스터 시트 「일일보고」</span><span class="line"></span>${dateKey?'':'<span class="act"><button class="pill-btn" onclick="evPull()">↻ 에비던스 시트 불러오기</button></span>'}</div>`;
-  if(!dateKey){ /* 일자 선택 줄: 그 주 월~토 · 표가 있는 날은 점 표시 */
-    const wdn=['월','화','수','목','금','토'];
-    h+=`<div class="ev-nav" style="margin-bottom:12px"><span style="font-weight:800;color:var(--dim);font-size:12.5px">${wk.name||''} 일자별</span>${days.map((d,i)=>{const on=S&&!S.stale&&S.date===d||(S&&S.stale&&S.miss===d);const has=!!EVDSO[d];const fut=d>t;return `<button class="pill-btn${on?' on':''}" style="${fut?'opacity:.45;':''}${has?'':'border-style:dashed;'}" onclick="evSetDayW('${d}')" title="${has?'표 있음':'표 없음(직전 표로 대체)'}">${wdn[i]} ${d.slice(5).replace('-','/')}${has?' ●':''}</button>`;}).join('')}<span style="margin-left:auto;font-size:11.5px;color:var(--dim)">● 표 있는 날 · 없는 날은 직전 표를 보여줍니다</span></div>`;}
+  const wk=WEEKS[W]||{};const ks=evDsoDates();
+  const cur=dateKey||evWkDate();
+  const S=cur&&EVDSO[cur]?{date:cur,rows:EVDSO[cur],stale:(()=>{try{return isoWeekOf(new Date(cur))!==wk.iso;}catch(e){return false;}})()}:null;
+  const inWeek=ks.filter(d=>{try{return isoWeekOf(new Date(d))===wk.iso;}catch(e){return false;}});
+  let h=`<div class="sec-h"><h2>Evidence 업무진척 · ${wk.name||''}${S?' · '+evFmtDate(S.date):''}</h2><span class="hint">${S?(S.stale&&!dateKey?`⚠ ${wk.name}에는 표 없음 — ${evFmtDate(S.date)} 표 표시`:`${evFmtDate(S.date)} 표 기준`):'데이터 없음'} · 셀 더블클릭 수정(이 기기 저장) · 원본: 에비던스 마스터 시트 「일일보고」</span><span class="line"></span>${dateKey?'':'<span class="act"><button class="pill-btn" onclick="evPull()">↻ 에비던스 시트 불러오기</button></span>'}</div>`;
+  if(!dateKey){ /* 일일 업무보고와 같은 날짜 넘김: ‹ 이전 표 · 날짜 · 다음 표 › · 그 주 표 있는 날 */
+    h+=`<div class="ev-nav" style="margin-bottom:12px"><button class="pill-btn" onclick="evGoW(-1)">‹ 이전 표</button><input type="date" class="ev-date" value="${esc(cur||'')}" onchange="evSetDayW(this.value)"><b>${cur?evFmtDate(cur):'날짜 없음'}</b><button class="pill-btn" onclick="evGoW(1)">다음 표 ›</button>
+      <span class="ev-wk">${wk.name||''} 표 있는 날: ${inWeek.length?inWeek.map(d=>`<a href="#" onclick="evSetDayW('${d}');return false" class="${d===cur?'on':''}">${d.slice(5).replace('-','/')}</a>`).join(' '):'없음'}</span><span style="margin-left:auto;font-size:11.5px;color:var(--dim)">전체 ${ks.length}일${ks.length?` · ${ks[0].slice(5)}~${ks[ks.length-1].slice(5)}`:''}</span></div>`;}
   if(!S)return h+`<div class="weeknote">${dateKey?evFmtDate(dateKey)+' 진척표가 없습니다.':'아직 에비던스 진척표가 없습니다. 에비던스 마스터 시트(2026년도 에비던스_업무보고_마스터파일) 「일일보고」 탭을 읽어오려면 [↻ 에비던스 시트 불러오기]를 누르세요(구글 로그인 필요).'+evPullNote()}</div>`;
   const rows=S.rows.map(r=>{const o={...r};['tgt','qty','share','comp','price','prog','status','due','hq','dealer'].forEach(f=>{const v=evVal(S.date,r,f);if(v!==r[f]){o[f]=(f==='tgt'||f==='qty')?evNum(v):v;}});return o;});
   const sum=k=>rows.reduce((s,r)=>s+(r[k]||0),0);const T=sum('tgt'),Q=sum('qty');
   const signed=rows.filter(r=>r.grp==='已签订'),g1=rows.filter(r=>r.grp==='第一目标'),g2=rows.filter(r=>r.grp==='第二目标');
   const sumG=a=>a.reduce((s,r)=>s+(r.tgt||0),0);
-  h+=`<div class="om-tiles" style="grid-template-columns:repeat(5,1fr);margin-bottom:14px">
+  h+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(5,1fr);margin-bottom:10px">
     <div class="om-tile"><div class="om-tl">DSO 목표 합계</div><div class="om-tv">${evWan(T)}</div><div class="om-ts">${rows.length}개소 · 식립량 ${evWan(Q)} · 점유 ${Q?Math.round(T/Q*100):0}%</div></div>
     <div class="om-tile"><div class="om-tl">계약 완료</div><div class="om-tv">${signed.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(signed))}</div></div>
     <div class="om-tile"><div class="om-tl">1차 목표</div><div class="om-tv">${g1.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(g1))} · 계약완료 포함 ${evWan(sumG(signed)+sumG(g1))}</div></div>
     <div class="om-tile"><div class="om-tl">2차 목표</div><div class="om-tv">${g2.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(g2))}</div></div>
     <div class="om-tile"><div class="om-tl">진도 상태</div><div class="om-tv">${rows.filter(r=>/완료|签/.test(r.prog)).length}<small>/ ${rows.length}</small></div><div class="om-ts">계약 ${rows.filter(r=>/완료|签/.test(r.prog)).length} · 소개/협의 ${rows.filter(r=>/소개|협|미팅|test|테스트/i.test(r.prog)).length} · 미착수 ${rows.filter(r=>!r.prog||r.prog==='-'||r.prog==='–').length}</div></div></div>`;
+  /* 이슈 · 결정 필요 — 표 위에(2026-11-28 요청): 계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건 */
+  const iss=rows.filter(r=>!/완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
+  h+=`<div class="ev-sec ev-iss ev-iss-top"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건</span></div>${iss.length?`<div class="ev-issl">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> <small>(${esc(r.hq)} · ${esc(r.dealer)})</small> — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>'}</div>`;
   const cell=(r,f,cls)=>`<td class="${cls||''} evc" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','${f}')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','${f}')" title="더블클릭 → 수정">${esc(r[f]==null?'':(f==='tgt'||f==='qty'?'':r[f]))}${(f==='tgt')?evWan(r.tgt):(f==='qty')?evWan(r.qty):''}</td>`;
-  h+=`<div class="ov-wrap"><table class="ov-tbl ev-tbl"><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
+  h+=`<div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:5%"><col style="width:7%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:4.5%"><col style="width:15%"><col style="width:7%"><col style="width:8.5%"><col style="width:20%"><col style="width:5%"></colgroup><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
   EV_GRP_ORDER.forEach(g=>{const gr=rows.filter(r=>r.grp===g);gr.forEach((r,i)=>{h+=`<tr class="ev-${g==='已签订'?'s':g==='第一目标'?'1':g==='第二目标'?'2':'x'}">${i===0?`<td rowspan="${gr.length}" class="ev-grp">${EV_GRP_KO[g]||g}<br><small>${g}</small></td>`:''}<td class="zh b">${esc(r.dso)}</td><td class="zh">${esc(r.hq)}</td>${cell(r,'dealer','zh')}${cell(r,'tgt','n')}${cell(r,'qty','n')}<td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':''))}</td>${cell(r,'comp','zh')}${cell(r,'price','n')}<td class="evc ${evProgCls(r.prog)}" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','prog')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','prog')">${esc(r.prog||'-')}</td>${cell(r,'status','zh wrap')}${cell(r,'due','n')}</tr>`;});});
   h+=`<tr class="sum"><td colspan="4">합계</td><td class="n">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="5"></td></tr></tbody></table></div>`;
-  /* 이번 주 이슈: 진도 미완료 + 현황에 결정 대기/협상 키워드 */
-  const iss=rows.filter(r=>!/완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
-  h+=`<div class="sec-h" style="margin-top:18px"><h2>이슈 · 결정 필요</h2><span class="hint">계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건</span><span class="line"></span></div>`;
-  h+=iss.length?`<div class="ins">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> (${esc(r.hq)} · ${esc(r.dealer)}) — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:`<div class="weeknote">이번 주 표에서 자동으로 잡힌 이슈가 없습니다.</div>`;
   return h;}
 function evViewDaily(){
   const ds=evDates();const cur=EVDATE||evPickDate();const has=!!(cur&&EVDAILY[cur]);
@@ -3776,7 +3793,7 @@ function evViewDaily(){
   h+=`<div class="ev-nav"><button class="pill-btn" onclick="evGo(-1)">‹ 이전 보고</button><input type="date" class="ev-date" value="${esc(cur||'')}" onchange="evSetDate(this.value)"><b>${cur?evFmtDate(cur):'날짜 없음'}</b><button class="pill-btn" onclick="evGo(1)">다음 보고 ›</button>
     <span class="ev-wk">${wk.name||''} 보고일: ${inWeek.length?inWeek.map(d=>`<a href="#" onclick="evSetDate('${d}');return false" class="${d===cur?'on':''}">${d.slice(5).replace('-','/')}</a>`).join(' '):'없음'}</span><span style="margin-left:auto;font-size:11.5px;color:var(--dim)">전체 ${ds.length}건${ds.length?` · ${ds[0].slice(5)}~${ds[ds.length-1].slice(5)}`:''}</span></div>`;
   if(!has){h+=`<div class="weeknote" style="margin-top:10px"><b>${cur?evFmtDate(cur):'선택한 날짜'}</b> 보고가 없습니다.${ds.length?` 가장 가까운 보고: ${(()=>{const b=ds.filter(d=>d<cur).slice(-1)[0],a=ds.find(d=>d>cur);return [b?`<a href="#" onclick="evSetDate('${b}');return false">${evFmtDate(b)}</a>`:'',a?`<a href="#" onclick="evSetDate('${a}');return false">${evFmtDate(a)}</a>`:''].filter(Boolean).join(' · ');})()}`:' 아직 등록된 일보가 없습니다.'}${evPullNote()}</div>`;
-    const nd=cur?evDsoNear(cur):'';if(nd)h+=`<details class="ev-dayt" open style="margin-top:10px"><summary>Evidence 업무진척표 · ${evFmtDate(nd)} 기준${nd===cur?'':' (이 날 표 없음 → 직전 표)'}</summary>${evViewWeek(nd)}</details>`;}
+  }
   else h+=evOwnerCard(cur);
   /* 붙여넣기 */
   h+=`<details class="ev-paste"><summary>＋ 일보 붙여넣기 (날짜 자동 인식 · 이 기기 저장)</summary><div class="ev-paste-b"><input type="date" id="evPasteDate" class="ev-date"><textarea id="evPasteText" placeholder="11월26일(금)\n일일 업무보고\n\n1. 에비던스 영업 업무\n    1)上海创驰\n       - 딜러 계약서 완료 예정(차주 월요일)\n   ...\n2. 관리 업무\n3. 차주 주요 일정"></textarea><div><button class="pill-btn on" onclick="evPaste()">저장</button> <span class="foot-note">시트 「에비던스_일보」에 같은 날짜가 있으면 시트 값이 우선합니다. 1. / 1) / - / -> 구조를 그대로 붙여넣으면 자동으로 나눠집니다.</span></div></div></details>`;
@@ -3832,7 +3849,7 @@ function evOwnerCard(cur){const E=EVDAILY[cur];const secs=evParse(E.text);const 
       <div class="foot-note" style="padding:8px 14px">출처: ${E.src==='sheet'?'에비던스 마스터 시트 「에비던스_일보」':'화면에서 붙여넣기(이 기기 저장)'} · <a href="#" onclick="evDelDaily('${cur}');return false">삭제</a></div></div>
     <div class="evt-side"><div class="ev-sec ev-iss"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">보고 본문에서 자동 추출</span></div>${iss.length?`<ul class="evt-ul">${iss.map(x=>`<li><span class="ev-tag zh">${esc(x.where)}</span>${esc(x.t)}</li>`).join('')}</ul>`:'<div class="foot-note">걸리는 항목 없음</div>'}</div>
       <div class="ev-sec"><div class="ev-sh"><b>차주 · 다음 일정</b></div>${schedItems.length?`<ul class="evt-ul">${schedItems.map(it=>`<li>${esc(it.t)}</li>`).join('')}</ul>`:'<div class="foot-note">일정 항목 없음</div>'}</div>
-      ${nd?`<details class="ev-dayt"><summary>Evidence 업무진척표 · ${evFmtDate(nd)} 기준${nd===cur?'':' (이 날 표 없음 → 직전 표)'}</summary>${evViewWeek(nd)}</details>`:''}</div>
+      </div>
   </div></div>`;
   return h;}
 /* 내 KPI · 에비던스 — 직전 DSO 진척표 + 이유아 KPI 「Evidence 판매수량」 */
