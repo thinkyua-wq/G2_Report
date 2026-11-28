@@ -138,6 +138,8 @@ select.ctl-in{cursor:pointer;padding-right:26px;appearance:none;
 .goalbar .gb-v small{font-size:12.1px;color:var(--dim);font-weight:700}
 @media(max-width:640px){.goalbar .gb-targets{margin-left:0;gap:16px}}
 
+/* 누적 기준값 표시 */
+.kt td.kacc{cursor:cell}.kt td.kacc:hover{background:#f3f6f4}.kacc-m{display:block;font-size:9.5px;color:var(--dim);font-weight:600;line-height:1.1}
 /* ---------- section head ---------- */
 .sec-h{display:flex;align-items:center;gap:10px;margin:26px 0 13px}
 .sec-h h2{font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:var(--accentInk);padding-left:11px;border-left:4px solid var(--accent)}
@@ -2713,7 +2715,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.11.08-M359</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.11.28-M361</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4353,6 +4355,23 @@ KPIDATA=KPIDATA.filter(r=>!KPI_HIDDEN.includes(r.item));
 {const KPI_DATE_FIX={'신제품런칭 - ARi':'26/06/08','신제품런칭 - Evidence':'26/10/30','제품PM - AXA':'26/09/30'};
  KPIDATA.forEach(r=>{if(KPI_DATE_FIX[r.item]){r.yt=KPI_DATE_FIX[r.item];if(r.item==='신제품런칭 - Evidence')r.unit='일정';}});}
 function saveKPI(){try{localStorage.setItem('wr_kpi_v4',JSON.stringify(KPIDATA));}catch(e){}}
+/* 2026-11-28 요청(「BD·ARi 연간달성율은 11월까지 BD 30,686·ARi 820을 기준으로 % 하고, 다음달은 이 숫자에 내가 입력하는 숫자를 더해서」):
+   월별 실적을 중간부터 적기 시작한 KPI는 그 앞의 누적이 빠져 연간 달성율이 작게 나온다(BD 2,062/73,000=3%).
+   → 「기준 누적」(N월까지의 누적값)을 한 번 넣어두면 누적 실적 = 기준 누적 + (N월 이후 달에 입력한 월 실적 합).
+   입력: 내 KPI 표의 누적 실적 칸 더블클릭 → 「11월까지 누적」 입력. 시트 「실적」 열에 30686@11 처럼 적어도 같은 뜻.
+   저장은 담당자|항목 키로 따로 두어(wr_kpiacc) 마스터 시트를 다시 불러와도 지워지지 않는다. */
+let KPIACC={}; try{KPIACC=JSON.parse(localStorage.getItem('wr_kpiacc')||'{}')||{};}catch(e){KPIACC={};}
+/* 기본 기준값(2026-11-28 지시): 이유아 BD 30,686 · ARi 820 (11월까지 누적). 한 번도 입력한 적 없는 키에만 채운다(더블클릭으로 바꾸면 그 값이 우선). */
+(function(){const seed={'이유아|제품PM - BD 판매 수량(하부고객판매기준)':{v:30686,m:11},'이유아|제품PM - ARi 판매수량(하부고객판매기준)':{v:820,m:11}};
+  let ch=false;Object.keys(seed).forEach(k=>{if(KPIACC[k]===undefined&&!(KPIACC.__seen||{})[k]){KPIACC[k]=seed[k];ch=true;}});
+  if(ch){try{localStorage.setItem('wr_kpiacc',JSON.stringify(KPIACC));}catch(e){}}})();
+function kpiAccKey(r){return String(r.owner||'')+'|'+String(r.item||'');}
+function kpiAccOf(r){const o=KPIACC[kpiAccKey(r)];if(o&&o.v!=null&&o.m>=1)return o;
+  const ya=String(r.ya==null?'':r.ya).trim();const m=/^([\d,.\-]+)\s*@\s*(\d{1,2})$/.exec(ya);if(m){const v=+m[1].replace(/,/g,'');if(!isNaN(v))return {v,m:+m[2]};}return null;}
+function editKpiAcc(key){if(roBlock())return;const r=kpiAll().find(x=>kpiAccKey(x)===key);if(!r)return;const cur=KPIACC[key];
+  const v=prompt(`「${r.item}」 ${MONTH}월까지 누적 실적(기준값)을 입력하세요.\n이후 달에 입력하는 월 실적은 이 값에 더해집니다. 비우면 해제.`,cur?String(cur.v):'');
+  if(v===null)return;const n=+String(v).replace(/,/g,'');if(v.trim()===''||isNaN(n)){delete KPIACC[key];KPIACC.__seen=Object.assign(KPIACC.__seen||{},{[key]:1});}else KPIACC[key]={v:n,m:MONTH};
+  try{localStorage.setItem('wr_kpiacc',JSON.stringify(KPIACC));}catch(e){}render();}
 /* 2026-09-09 요청: 이유아 KPI 중 "BD 판매 수량"과 "ARi 판매수량"을 하나로 합쳐 합산 기준으로
    달성율이 자동 계산되게 함(나머지 KPI 항목은 지금처럼 항목별 목표·실적 그대로 자동계산) ·
    이미 값이 들어있는 localStorage 캐시에도 소급 적용(월별 목표·실적을 그달끼리 더하고 연간목표도
@@ -4435,9 +4454,17 @@ function kpiMonsShown(){return KPIMONS.length?KPIMONS:[1,2,3,4,5,6,7,8,9,10,11,1
 let KPIAUTOOV={}; try{KPIAUTOOV=JSON.parse(localStorage.getItem('wr_kpiautoov')||'{}')||{};}catch(e){KPIAUTOOV={};}
 function editKPIauto(item,f,v){if(roBlock())return;const o=KPIAUTOOV[item]||{};o[f]=v;if(f==='owner')o.chgd=todayStr();KPIAUTOOV[item]=o;try{localStorage.setItem('wr_kpiautoov',JSON.stringify(KPIAUTOOV));}catch(e){}render();}
 /* 기입방법 기반 집계: 최종실적형 → 최근월 값 · 그 외 수치 → 합계 */
+/* 2026-11-28 요청(「KOL확보는 누적이라 26년 목표 대비 매월 실적을 나눠서 달성율」): KOL 확보처럼 달마다 「지금까지 확보한 총 인원」을
+   적는 누적형(stock) 지표는 월 값을 더하면 안 된다(11월 67명을 1~11월 합산해 197명·256%로 표시되던 문제).
+   → 누적 실적 = 가장 최근 달의 값, 연간 달성율 = 최근 달 값 ÷ 26년 목표 (67÷77=87%). 월 달성율은 그대로 그 달 값 ÷ 그 달 목표.
+   적용 대상: 항목명에 KOL이 들어가거나, 기입방법에 「누적형」·「(누적)」·「누적 인원」·「누적 수」가 적힌 행. */
+function kpiIsStock(r){
+  const m=String(r.method||''), it=String(r.item||'');
+  return /KOL/i.test(it)||/누적형|\(누적\)|누적\s*(인원|수|값|기준)/.test(m);
+}
 function kpiIsLatest(r){
   const m=String(r.method||''); const u=String(r.unit||'');
-  return m.includes('최종')||m.includes('일정')||u==='%'||u==='일정'||u==='월'||u==='회수';
+  return kpiIsStock(r)||m.includes('최종')||m.includes('일정')||u==='%'||u==='일정'||u==='월'||u==='회수';
 }
 function kpiAgg2(arr,latest){
   const idx=[];arr.forEach((v,k)=>{const n=knum(v);if(n!=null)idx.push([k,n]);});
@@ -4451,6 +4478,8 @@ function kpiEffA(r){
       s+=kpiIsPctStr(ma)?(v/100)*(knum(r.mt[i])||0):v;}
     return any?Math.round(s*100)/100:knum(r.ya);}
   if(kpiMonthlyAvg(r)){const vs=kpiMaArr(r).map(knum).filter(v=>v!=null);if(vs.length)return Math.round(vs.reduce((a,b)=>a+b,0)/vs.length*10)/10;}
+  const acc=kpiAccOf(r);
+  if(acc&&!kpiIsLatest(r)){let s=acc.v;kpiMaArr(r).forEach((v,i)=>{if(i>=acc.m){const n=knum(v);if(n!=null)s+=n;}});return Math.round(s*100)/100;}
   const m=kpiAgg2(kpiMaArr(r),kpiIsLatest(r));return m!=null?m:knum(r.ya);}
 function kpiEffT(r){return knum(r.yt);}
 function kpiAutoA(r){return kpiAgg2(kpiMaArr(r),kpiIsLatest(r))!=null;}
@@ -4558,7 +4587,7 @@ function kpiStripFor(name,links,forceOpen,withPrev){
     h+=`<tr class="${doneY?'kdone':''}"><td class="l">${doneY?'<span class="kdn">완료</span>':''}${esc(r.item)}</td><td>${esc(r.unit||'')}</td>${pvCells}`
       +`<td>${mt!=null&&mt!==''?kfmt(mt):'–'}</td><td class="au">${ma!=null&&ma!==''?kfmt(ma):'–'}</td>`
       +`<td>${doneM?'<span class="kdn">완료</span>':(mr!=null?`<b class="${cls(mr)}">${mr}%</b>`:'–')}</td>`
-      +`<td class="au">${kpiAccDisp(r)}</td><td>${ktgt(r.yt)}</td>`
+      +`<td class="au${r._auto?'':' kacc'}" ${r._auto?'':`ondblclick="editKpiAcc('${esc(kpiAccKey(r))}')" title="더블클릭 → ${MONTH}월까지 누적 실적(기준값) 입력"`}>${kpiAccDisp(r)}${(()=>{const a=kpiAccOf(r);return a&&!kpiIsLatest(r)?`<small class="kacc-m" title="기준 누적 ${kfmt(a.v)} (${a.m}월까지) + 이후 월 입력분">*${a.m}월 기준</small>`:'';})()}</td><td>${ktgt(r.yt)}</td>`
       +`<td>${doneY?'<span class="kdn">완료</span>':(rt!=null?`<b class="${cls(rt)}">${rt}%</b>`:'–')}</td></tr>`;});
   return h+'</table></div>';
 }
