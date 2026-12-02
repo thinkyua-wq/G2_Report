@@ -2757,6 +2757,24 @@ body,input,select,textarea,button,table{font-size:inherit}
 .ev-issl small{color:var(--dim)}
 @media(max-width:900px){.ev-wrap{overflow-x:auto}.ev-tbl.ev-fit{table-layout:auto;min-width:900px}}
 .ev-tiles .om-tile{padding:8px 12px}.ev-tiles .om-tv{font-size:21px;line-height:1.2}.ev-tiles .om-tl{font-size:11.5px}.ev-tiles .om-ts{font-size:11px}
+
+/* 에비던스 파이프라인 표 · 출고/재고 (2026-12-02) */
+.evp-stg{display:inline-block;font-size:10.8px;font-weight:800;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.evp-grp{color:var(--dim);font-size:10.5px}
+.evp-chg{color:#c0652b;font-weight:900}
+.evp-bar{position:relative;height:7px;background:#eef1f4;border-radius:3px;margin:3px 0 1px;overflow:hidden}
+.evp-bar i{position:absolute;left:0;top:0;height:100%;background:#cfd8e3}
+.evp-bar b{position:absolute;left:0;top:0;height:100%;background:#1f6fb0}
+.evp-pb{height:7px;background:#eef1f4;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.evp-pb i{display:block;height:100%}
+.evp-neg{color:#b42318;font-weight:800}.evp-pos{color:#1f9d57;font-weight:800}
+.evp-ok{color:#1f9d57;font-weight:800}.evp-late{color:#b42318;font-weight:800}.evp-soon{color:#9a7a10;font-weight:800}
+.evp-tbl td{vertical-align:top}
+.evp-st{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;cursor:zoom-in;font-size:11.8px;line-height:1.35}
+.evp-st.open{display:block;-webkit-line-clamp:unset;cursor:zoom-out}
+.evp-tbl tr.evp-s5 td{background:#fbfdfc}
+.evp-diff{margin:0 0 10px;padding:8px 14px;border-color:#cfe3d6;background:#f6fbf8}
+.evp-diff .ev-sh{margin-bottom:4px;padding-bottom:4px;border-bottom:0}
 </style>
 </head>
 <body>
@@ -2773,7 +2791,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.02-M368</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.02-M369</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3647,6 +3665,32 @@ function periodWord(){return PERIOD==='month'?(EOMSEL?'월말':'당월'):(PERIOD
 let EVDSO={};   /* {iso주차: [row]}  row={grp,dso,hq,dealer,tgt,qty,share,comp,price,prog,status,due} */
 let EVDAILY={}; /* {YYYY-MM-DD: {text, who, src:'sheet'|'local'}} */
 let EVEDIT={};  /* {iso|dso|field: value} 표 더블클릭 수정값 */
+/* 2026-12-02: 닝보 법인 에비던스 출고·재고 엑셀(出库明细·现库量)을 마스터 시트 탭 「출고명세」「재고」「대리상매핑」으로 옮겨 같이 읽는다 */
+let EVSHIP=[];   /* [{d,dealer,kind,name,model,qty,lot,price,amt,note,no}] */
+let EVSTOCK={asof:'',rows:[]}; /* {asof, rows:[{model,qty}]} */
+let EVMAP=[];    /* [{ship:출고명세 代理商, dealer:진척표 대리상, dso}] */
+try{EVSHIP=JSON.parse(localStorage.getItem('wr_evship')||'[]')||[];}catch(e){EVSHIP=[];}
+try{EVSTOCK=JSON.parse(localStorage.getItem('wr_evstock')||'null')||{asof:'',rows:[]};}catch(e){EVSTOCK={asof:'',rows:[]};}
+try{EVMAP=JSON.parse(localStorage.getItem('wr_evmap')||'[]')||[];}catch(e){EVMAP=[];}
+function evSave2(){try{localStorage.setItem('wr_evship',JSON.stringify(EVSHIP));localStorage.setItem('wr_evstock',JSON.stringify(EVSTOCK));localStorage.setItem('wr_evmap',JSON.stringify(EVMAP));}catch(e){}}
+function evImportShip(hdr,body,ci,has){const cD=ci('日期'),cA=ci('代理商'),cK=ci('区分'),cN=ci('品名'),cM=ci('型号'),cO=ci('订货'),cQ=(has('出库合计')?ci('出库合计'):ci('出库')),cL=ci('批号'),cP=ci('单价'),cAm=ci('金额'),cNo=ci('备注'),cNum=(has('单号')?ci('单号'):-1);
+  const out=[];let lastNo='';
+  body.forEach(r=>{const d=evDateOf(r[cD]);const dealer=String(cA>=0?r[cA]||'':'').trim();const note=String(cNo>=0?r[cNo]||'':'').trim();
+    if(!dealer){const m=/单号[:：]?\s*([A-Z0-9]+)/.exec(note+' '+String(cNum>=0?r[cNum]||'':''));if(m){lastNo=m[1];for(let i=out.length-1;i>=0&&!out[i].no;i--)out[i].no=lastNo;}return;}
+    if(!d)return;const n=v=>{const x=+String(v==null?'':v).replace(/,/g,'');return isNaN(x)?0:x;};
+    out.push({d,dealer,kind:String(cK>=0?r[cK]||'':'').trim(),name:String(cN>=0?r[cN]||'':'').trim(),model:String(cM>=0?r[cM]||'':'').trim(),qty:n(cQ>=0?r[cQ]:(cO>=0?r[cO]:0)),lot:String(cL>=0?r[cL]||'':'').trim(),price:n(cP>=0?r[cP]:0),amt:n(cAm>=0?r[cAm]:0),note,no:String(cNum>=0?r[cNum]||'':'').trim()});});
+  if(out.length){EVSHIP=out;evSave2();}return out.length;}
+function evImportStock(hdr,body,ci,has){const cM=ci('型号'),cQ=ci('数量'),cAs=(has('기준일')?ci('기준일'):-1);const rows=[];let asof='';
+  body.forEach(r=>{const m=String(cM>=0?r[cM]||'':'').trim();if(!m||/^合计|^합계/.test(m))return;const q=+String(r[cQ]==null?'':r[cQ]).replace(/,/g,'');if(cAs>=0&&r[cAs]&&!asof)asof=evDateOf(r[cAs])||String(r[cAs]);rows.push({model:m,qty:isNaN(q)?0:q});});
+  if(rows.length){EVSTOCK={asof,rows};evSave2();}return rows.length;}
+function evImportMap(hdr,body,ci,has){const c0=0,c1=1,c2=2;const out=[];body.forEach(r=>{const a=String(r[c0]||'').trim(),b=String(r[c1]||'').trim();if(a&&b)out.push({ship:a,dealer:b,dso:String(r[c2]||'').trim()});});if(out.length){EVMAP=out;evSave2();}return out.length;}
+/* 출고명세 代理商 → 진척표 대리상 키 */
+function evDealerKey(ship){const m=EVMAP.find(x=>x.ship===ship);if(m)return m.dealer;const n=evNorm(ship);let best='';[...new Set(Object.values(EVDSO).flat().map(r=>r.dealer))].forEach(d=>{const k=evNorm(d);if(k.length>=2&&n.includes(k)&&k.length>best.length)best=d;});return best||ship;}
+function evIsFree(x){return !x.price&&!x.amt;}
+function evIsKit(x){return /工具盒|KIT/i.test(x.name+' '+x.model);}
+/* 대리상별 누적 출고(기준일 이하) */
+function evShipAgg(upto){const agg={};EVSHIP.forEach(x=>{if(upto&&x.d>upto)return;const k=evDealerKey(x.dealer);const a=agg[k]=agg[k]||{paid:0,free:0,kit:0,amt:0,last:'',n:new Set()};if(evIsKit(x))a.kit+=x.qty;else if(evIsFree(x))a.free+=x.qty;else a.paid+=x.qty;a.amt+=x.amt;if(x.d>a.last)a.last=x.d;if(x.no)a.n.add(x.no);});return agg;}
+function evShipTotal(upto){const t={paid:0,free:0,kit:0,amt:0,orders:new Set(),last:''};EVSHIP.forEach(x=>{if(upto&&x.d>upto)return;if(evIsKit(x))t.kit+=x.qty;else if(evIsFree(x))t.free+=x.qty;else t.paid+=x.qty;t.amt+=x.amt;if(x.no)t.orders.add(x.no);if(x.d>t.last)t.last=x.d;});return t;}
 let EVTAB='week'; let EVDATE=''; let EVDAYW=''; /* EVDAYW: 주간 진척 탭에서 고른 날짜(그 주 안에서 일자별로 넘겨 봄) */
 let EVOPEN={}; let EVOPENALL=null; /* 일일 업무보고 카드 펼침 상태 (날짜|번호) */
 /* 에비던스 담당자 (2026-11-28 요청: 윤동균 과장) — 일일 업무보고 카드 머리에 표시 */
@@ -3655,7 +3699,7 @@ try{EVDSO=JSON.parse(localStorage.getItem('wr_evdso')||'{}')||{};}catch(e){EVDSO
 try{EVDAILY=JSON.parse(localStorage.getItem('wr_evdaily')||'{}')||{};}catch(e){EVDAILY={};}
 try{EVEDIT=JSON.parse(localStorage.getItem('wr_evedit')||'{}')||{};}catch(e){EVEDIT={};}
 try{EVTAB=localStorage.getItem('wr_evtab')||'week';}catch(e){}
-function evSave(){try{localStorage.setItem('wr_evdso',JSON.stringify(EVDSO));localStorage.setItem('wr_evdaily',JSON.stringify(EVDAILY));localStorage.setItem('wr_evedit',JSON.stringify(EVEDIT));}catch(e){}}
+function evSave(){evSave2();try{localStorage.setItem('wr_evdso',JSON.stringify(EVDSO));localStorage.setItem('wr_evdaily',JSON.stringify(EVDAILY));localStorage.setItem('wr_evedit',JSON.stringify(EVEDIT));}catch(e){}}
 function setEvTab(t){EVTAB=t;try{localStorage.setItem('wr_evtab',t);}catch(e){}render();}
 const EV_GRP_ORDER=['已签订','第一目标','第二目标','기타'];
 const EV_GRP_KO={'已签订':'계약 완료','第一目标':'1차 목표','第二目标':'2차 목표','기타':'기타'};
@@ -3746,12 +3790,50 @@ function evDsoSnap(dateKey){const ks=Object.keys(EVDSO).filter(k=>/^\d{4}-\d{2}-
 function evEditCell(el,iso,dso,f){if(roBlock())return;el.contentEditable='true';el.focus();}
 function evSaveCell(el,iso,dso,f){if(el.contentEditable!=='true')return;el.contentEditable='false';const v=el.innerText.trim();const k=iso+'|'+dso+'|'+f;if(v==='')delete EVEDIT[k];else EVEDIT[k]=v;evSave();el.classList.add('cell-ok');setTimeout(()=>el.classList.remove('cell-ok'),700);render();}
 function evVal(iso,r,f){const k=iso+'|'+r.dso+'|'+f;return EVEDIT[k]!=null?EVEDIT[k]:r[f];}
+/* 진도 텍스트 → 단계(0~5) */
+const EV_STAGE=[{l:'미착수',c:'#8a8f98',p:4},{l:'사전미팅',c:'#5b6b8a',p:20},{l:'소개·협의',c:'#1f6fb0',p:40},{l:'테스트',c:'#9a7a10',p:60},{l:'협상·계약대기',c:'#c0652b',p:80},{l:'계약완료',c:'#1f9d57',p:100}];
+function evStage(p){p=String(p||'').trim();if(/계약\s*완료|签|完成/.test(p))return 5;if(/협의\s*완료|계약\s*대기|협상|조건/.test(p))return 4;if(/임상|test|테스트|샘플/i.test(p))return 3;if(/소개|협의|协|견적|报价|대리상/.test(p))return 2;if(/미팅|사전|일정/.test(p))return 1;return 0;}
+function evPriceOf(s){s=String(s||'');const m=/(\d{2,4})/.exec(s.replace(/[¥￥元]/g,''));return m?+m[1]:null;}
+function evCompMin(s){s=String(s||'');const ns=[];const re=/(\d{2,4})\s*元/g;let m;while((m=re.exec(s)))ns.push(+m[1]);if(!ns.length){const re2=/\/\s*(\d{2,4})\s*元?/g;while((m=re2.exec(s)))ns.push(+m[1]);}return ns.length?Math.min(...ns):null;}
+function evDueInfo(due,asof,stage){due=String(due||'').trim();if(!due||due==='-'||due==='–')return {t:'–',cls:'',sub:''};
+  let y,mo;let m=/^(\d{2})\.(\d{1,2})$/.exec(due);if(m){y=2000+(+m[1]);mo=+m[2];}else{m=/^(\d{2})\.(\d)Q$/.exec(due);if(m){y=2000+(+m[1]);mo=(+m[2])*3;}}
+  if(!y)return {t:due,cls:'',sub:''};const [ay,am]=asof.split('-').map(Number);const left=(y-ay)*12+(mo-am);const t=`${String(y).slice(2)}.${mo}`;
+  if(stage>=5)return {t,cls:'evp-ok',sub:'계약'};if(left<0)return {t,cls:'evp-late',sub:`${-left}개월 경과`};if(left===0)return {t,cls:'evp-soon',sub:'이달 마감'};return {t,cls:'',sub:`${left}개월 남음`};}
 function evProgCls(p){p=String(p||'');if(/계약\s*완료|签|完成/.test(p))return 'ev-done';if(/협의\s*완료|계약\s*대기/.test(p))return 'ev-plan';if(/예정|대기|协|소개|미팅/.test(p))return 'ev-plan';return '';}
 /* ───── 페이지 ───── */
 function viewEvid(){
-  const tabs=[['week','주간 진척 (DSO)'],['daily','일일 업무보고']];
+  const tabs=[['week','주간 진척 (DSO)'],['daily','일일 업무보고'],['ship','출고 · 재고']];
   let h=`<div class="pm-tabs gtabs-sm" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}</div>`;
-  return h+(EVTAB==='daily'?evViewDaily():evViewWeek());}
+  return h+(EVTAB==='daily'?evViewDaily():EVTAB==='ship'?evViewShip():evViewWeek());}
+/* 출고 · 재고 — 마스터 시트 「출고명세」(닝보 出库明细) · 「재고」(现库量) */
+function evViewShip(){
+  const t=evShipTotal();const stockT=EVSTOCK.rows.reduce((a,b)=>a+(b.qty||0),0);
+  let h=`<div class="sec-h"><h2>Evidence 출고 · 재고</h2><span class="hint">원본: 에비던스 마스터 시트 「출고명세」·「재고」 (닝보 법인 出库明细·现库量을 옮겨 적은 탭) · 대리상 연결은 「대리상매핑」</span><span class="line"></span><span class="act"><a class="pill-btn" href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="text-decoration:none">마스터파일 열기 ↗</a> <button class="pill-btn" onclick="evPull()">↻ 에비던스 시트 불러오기</button></span></div>`;
+  if(!EVSHIP.length)return h+`<div class="weeknote">아직 출고 데이터가 없습니다. 마스터 시트 「출고명세」 탭(열: 日期·代理商·区分·品名·型号·订货·出库·批号·出库合计·单价·金额·备注·单号)에 닝보 出库明细를 붙여넣고 [↻ 에비던스 시트 불러오기]를 누르세요.${evPullNote()}</div>`;
+  h+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(5,1fr);margin-bottom:12px">
+    <div class="om-tile"><div class="om-tl">유상 출고 누적</div><div class="om-tv">${t.paid.toLocaleString()}<small>개</small></div><div class="om-ts">매출 ${t.amt.toLocaleString()}元 · 평균 ${t.paid?Math.round(t.amt/t.paid):0}元/개</div></div>
+    <div class="om-tile"><div class="om-tl">증정(테스트) 출고</div><div class="om-tv">${t.free}<small>개</small></div><div class="om-ts">임상 테스트·시용 픽스쳐</div></div>
+    <div class="om-tile"><div class="om-tl">KIT 출고</div><div class="om-tv">${t.kit}<small>set</small></div><div class="om-ts">250개당 1set 증정 정책</div></div>
+    <div class="om-tile"><div class="om-tl">출고 건수</div><div class="om-tv">${t.orders.size}<small>건</small></div><div class="om-ts">${EVSHIP.length}행 · 최근 ${t.last}</div></div>
+    <div class="om-tile"><div class="om-tl">법인 재고</div><div class="om-tv">${stockT.toLocaleString()}<small>개</small></div><div class="om-ts">${EVSTOCK.rows.length}품목${EVSTOCK.asof?' · '+EVSTOCK.asof+' 기준':''}</div></div></div>`;
+  /* 대리상별 */
+  const agg=evShipAgg();
+  h+=`<div class="sec-h" style="margin-top:6px"><h2>대리상별 누적 출고</h2><span class="line"></span></div><div class="ov-wrap"><table class="ov-tbl ev-tbl ev-fit"><thead><tr><th>대리상 (진척표)</th><th>출고명세 表记</th><th>연결 DSO</th><th class="n">유상</th><th class="n">증정</th><th class="n">KIT</th><th class="n">매출(元)</th><th class="n">건수</th><th>최근 출고</th></tr></thead><tbody>`;
+  Object.keys(agg).sort((a,b)=>agg[b].paid-agg[a].paid).forEach(k=>{const a=agg[k];const mp=EVMAP.find(x=>x.dealer===k);const ships=[...new Set(EVSHIP.filter(x=>evDealerKey(x.dealer)===k).map(x=>x.dealer))];
+    h+=`<tr><td class="zh b">${esc(k)}</td><td class="zh"><small>${esc(ships.join(' / '))}</small></td><td class="zh"><small>${esc(mp?mp.dso:'')}</small></td><td class="n"><b>${a.paid.toLocaleString()}</b></td><td class="n">${a.free}</td><td class="n">${a.kit}</td><td class="n">${a.amt.toLocaleString()}</td><td class="n">${a.n.size}</td><td>${a.last}</td></tr>`;});
+  h+=`</tbody></table></div>`;
+  /* 출고 건별 */
+  const byNo={};EVSHIP.forEach(x=>{const k=x.no||(x.d+'|'+x.dealer);const o=byNo[k]=byNo[k]||{no:x.no,d:x.d,dealer:x.dealer,lines:0,qty:0,amt:0,free:0,kit:0,models:[],note:''};o.lines++;if(evIsKit(x))o.kit+=x.qty;else if(evIsFree(x))o.free+=x.qty;else o.qty+=x.qty;o.amt+=x.amt;o.models.push(x.model);if(x.note&&!o.note)o.note=x.note;});
+  h+=`<div class="sec-h" style="margin-top:14px"><h2>출고 건별 (单号)</h2><span class="hint">같은 单号 묶음 · 비고는 첫 줄</span><span class="line"></span></div><div class="ov-wrap"><table class="ov-tbl ev-tbl ev-fit"><thead><tr><th>일자</th><th>单号</th><th>代理商</th><th class="n">품목</th><th class="n">유상</th><th class="n">증정</th><th class="n">KIT</th><th class="n">금액(元)</th><th>비고</th></tr></thead><tbody>`;
+  Object.values(byNo).sort((a,b)=>b.d.localeCompare(a.d)).forEach(o=>{h+=`<tr><td>${o.d}</td><td><small>${esc(o.no||'–')}</small></td><td class="zh">${esc(o.dealer)}</td><td class="n">${o.lines}</td><td class="n"><b>${o.qty.toLocaleString()}</b></td><td class="n">${o.free}</td><td class="n">${o.kit}</td><td class="n">${o.amt.toLocaleString()}</td><td class="zh wrap"><small>${esc(o.note)}</small></td></tr>`;});
+  h+=`</tbody></table></div>`;
+  /* 재고 × 출고 */
+  if(EVSTOCK.rows.length){const outBy={};EVSHIP.forEach(x=>{outBy[x.model]=(outBy[x.model]||0)+x.qty;});
+    h+=`<div class="sec-h" style="margin-top:14px"><h2>재고 (型号별)</h2><span class="hint">재고 ÷ 누적 출고 = 회전 참고 · 10개 이하 주의</span><span class="line"></span></div><div class="ov-wrap"><table class="ov-tbl ev-tbl ev-fit"><thead><tr><th>型号</th><th>규격</th><th class="n">재고</th><th class="n">누적 출고</th><th class="n">재고/출고</th><th>상태</th></tr></thead><tbody>`;
+    EVSTOCK.rows.slice().sort((a,b)=>a.qty-b.qty).forEach(r=>{const o=outBy[r.model]||0;const spec=(()=>{const m=/OBLH[MR]S(\d{2})(\d{2})T/.exec(r.model);const D={33:'3.4',37:'3.8',41:'4.1',45:'4.5',48:'4.8',55:'5.5'};return m?`Ø${D[m[1]]||m[1]} × ${(+m[2])+0.2}`:(/ESKOSV/.test(r.model)?'KIT (ESKOSV2)':'');})();
+      h+=`<tr><td class="b">${esc(r.model)}</td><td>${spec}</td><td class="n"><b>${r.qty}</b></td><td class="n">${o}</td><td class="n">${o?(r.qty/o).toFixed(1):'–'}</td><td>${r.qty<=5?'<span class="evp-late">부족</span>':r.qty<=10?'<span class="evp-soon">주의</span>':''}</td></tr>`;});
+    h+=`<tr class="sum"><td colspan="2">합계</td><td class="n">${stockT.toLocaleString()}</td><td class="n">${Object.values(outBy).reduce((a,b)=>a+b,0)}</td><td colspan="2"></td></tr></tbody></table></div>`;}
+  return h;}
 function evDsoDates(){return Object.keys(EVDSO).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();}
 function evWkDate(){ /* 주간 탭에서 보여줄 표 날짜: 고른 날(EVDAYW) → 주 as-of 이하 최신 → 없으면 그 뒤 첫 표 */
   const ks=evDsoDates();if(!ks.length)return '';if(EVDAYW&&EVDSO[EVDAYW])return EVDAYW;
@@ -3772,19 +3854,45 @@ function evViewWeek(dateKey){
   const sum=k=>rows.reduce((s,r)=>s+(r[k]||0),0);const T=sum('tgt'),Q=sum('qty');
   const signed=rows.filter(r=>r.grp==='已签订'),g1=rows.filter(r=>r.grp==='第一目标'),g2=rows.filter(r=>r.grp==='第二目标');
   const sumG=a=>a.reduce((s,r)=>s+(r.tgt||0),0);
-  h+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(5,1fr);margin-bottom:10px">
+  const st=rows.map(r=>({r,s:evStage(r.prog)}));
+  const byS=k=>st.filter(x=>x.s===k).map(x=>x.r);
+  const negot=st.filter(x=>x.s>=3&&x.s<=4).map(x=>x.r), intro=st.filter(x=>x.s>=1&&x.s<=2).map(x=>x.r), none=byS(0);
+  const ship=evShipTotal(S.date);const stockT=EVSTOCK.rows.reduce((a,b)=>a+(b.qty||0),0);
+  /* 직전 표와 비교(변경 사항) */
+  const prevKey=evDsoDates().filter(k=>k<S.date).slice(-1)[0]||'';const prev=prevKey?EVDSO[prevKey]:null;
+  const diffs=[];if(prev){rows.forEach(r=>{const p=prev.find(x=>x.dso===r.dso);if(!p){diffs.push({dso:r.dso,t:'신규 등록'});return;}const ch=[];if((p.prog||'')!==(r.prog||''))ch.push(`진도 ${p.prog||'-'} → <b>${r.prog||'-'}</b>`);if((p.status||'')!==(r.status||''))ch.push(`현황 「${esc(String(r.status||'').slice(0,60))}${String(r.status||'').length>60?'…':''}」`);if((p.price||'')!==(r.price||''))ch.push(`报价 ${p.price||'-'} → <b>${r.price||'-'}</b>`);if((p.due||'')!==(r.due||''))ch.push(`목표일 ${p.due||'-'} → ${r.due||'-'}`);if(ch.length)diffs.push({dso:r.dso,t:ch.join(' · '),r});});}
+  h+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(6,1fr);margin-bottom:10px">
     <div class="om-tile"><div class="om-tl">DSO 목표 합계</div><div class="om-tv">${evWan(T)}</div><div class="om-ts">${rows.length}개소 · 식립량 ${evWan(Q)} · 점유 ${Q?Math.round(T/Q*100):0}%</div></div>
-    <div class="om-tile"><div class="om-tl">계약 완료</div><div class="om-tv">${signed.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(signed))}</div></div>
-    <div class="om-tile"><div class="om-tl">1차 목표</div><div class="om-tv">${g1.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(g1))} · 계약완료 포함 ${evWan(sumG(signed)+sumG(g1))}</div></div>
-    <div class="om-tile"><div class="om-tl">2차 목표</div><div class="om-tv">${g2.length}<small>개소</small></div><div class="om-ts">${evWan(sumG(g2))}</div></div>
-    <div class="om-tile"><div class="om-tl">진도 상태</div><div class="om-tv">${rows.filter(r=>/계약\s*완료|签/.test(r.prog)).length}<small>/ ${rows.length}</small></div><div class="om-ts">계약 ${rows.filter(r=>/계약\s*완료|签/.test(r.prog)).length} · 소개/협의 ${rows.filter(r=>/소개|협|미팅|test|테스트/i.test(r.prog)).length} · 미착수 ${rows.filter(r=>!r.prog||r.prog==='-'||r.prog==='–').length}</div></div></div>`;
+    <div class="om-tile"><div class="om-tl">계약 확보</div><div class="om-tv">${evWan(sumG(signed))}</div><div class="om-ts">${signed.length}개소 · 목표의 ${T?Math.round(sumG(signed)/T*100):0}%</div></div>
+    <div class="om-tile"><div class="om-tl">협상·테스트 중</div><div class="om-tv">${evWan(sumG(negot))}</div><div class="om-ts">${negot.length}개소 · 계약 전환 시 누적 ${T?Math.round((sumG(signed)+sumG(negot))/T*100):0}%</div></div>
+    <div class="om-tile"><div class="om-tl">소개·미착수</div><div class="om-tv">${evWan(sumG(intro)+sumG(none))}</div><div class="om-ts">소개/미팅 ${intro.length} · 미착수 ${none.length}개소</div></div>
+    <div class="om-tile"><div class="om-tl">누적 출고 (유상)</div><div class="om-tv">${ship.paid.toLocaleString()}<small>개</small></div><div class="om-ts">증정 ${ship.free}개 · KIT ${ship.kit} · 매출 ${ship.amt.toLocaleString()}元${ship.last?' · ~'+ship.last.slice(5).replace('-','/'):''}</div></div>
+    <div class="om-tile"><div class="om-tl">법인 재고</div><div class="om-tv">${stockT?stockT.toLocaleString():'–'}<small>${stockT?'개':''}</small></div><div class="om-ts">${EVSTOCK.rows.length?EVSTOCK.rows.length+'품목'+(EVSTOCK.asof?' · '+EVSTOCK.asof.slice(5).replace('-','/')+' 기준':''):'시트 「재고」 탭 없음'}</div></div></div>`;
+  /* 변경 사항 */
+  h+=`<div class="ev-sec evp-diff"><div class="ev-sh"><b>직전 표 대비 변경 (${diffs.length})</b><span class="hint" style="margin-left:6px">${prevKey?evFmtDate(prevKey)+' → '+evFmtDate(S.date):'비교할 직전 표 없음'}</span></div>${diffs.length?`<div class="ev-issl">${diffs.map(d=>`<div>▲ <b class="zh">${esc(d.dso)}</b> — ${d.t}</div>`).join('')}</div>`:'<div class="foot-note">직전 표와 같음 (진도·현황·报价·목표일 변경 없음)</div>'}</div>`;
   /* 이슈 · 결정 필요 — 표 위에(2026-11-28 요청): 계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건 */
   const iss=rows.filter(r=>!/계약\s*완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
   h+=`<div class="ev-sec ev-iss ev-iss-top"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건</span></div>${iss.length?`<div class="ev-issl">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> <small>(${esc(r.hq)} · ${esc(r.dealer)})</small> — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>'}</div>`;
+  /* 파이프라인 표(의사결정용): 단계·수량·가격격차·일정·출고를 한 줄에 */
+  const agg=evShipAgg(S.date);const maxQ=Math.max(1,...rows.map(r=>r.qty||0));
+  const sorted=st.slice().sort((a,b)=>b.s-a.s||(b.r.tgt||0)-(a.r.tgt||0));
+  h+=`<div class="sec-h" style="margin-top:14px"><h2>DSO 파이프라인 · ${evFmtDate(S.date)}</h2><span class="hint">단계순 정렬 · 목표/식립량 바 = 占比 · 가격 격차 = 报价 − 경쟁 최저가 · 출고는 대리상 합계 · 현황 더블클릭 → 전체 보기</span><span class="line"></span></div>`;
+  h+=`<div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit evp-tbl"><colgroup><col style="width:9%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:11%"><col style="width:27%"><col style="width:7%"><col style="width:8%"></colgroup><thead><tr><th>단계</th><th>DSO (门店)</th><th class="n">목표 / 식립량</th><th>가격 (报价 · 경쟁)</th><th>진도</th><th>현황</th><th>목표일</th><th class="n">출고</th></tr></thead><tbody>`;
+  sorted.forEach(({r,s})=>{const stg=EV_STAGE[s];const pc=evPriceOf(r.price),cm=evCompMin(r.comp);const gap=(pc!=null&&cm!=null)?pc-cm:null;const dd=evDueInfo(r.due,S.date,s);const sh=agg[r.dealer];const chg=diffs.find(d=>d.dso===r.dso);
+    h+=`<tr class="evp-s${s}"><td><span class="evp-stg" style="background:${stg.c}1a;color:${stg.c}">${s}·${stg.l}</span><br><small class="evp-grp">${esc(EV_GRP_KO[r.grp]||r.grp)}</small></td>
+      <td class="zh b">${esc(r.dso)}${chg?' <span class="evp-chg" title="직전 표 대비 변경">▲</span>':''}<br><small>${esc(r.hq)} · ${esc(r.dealer)}</small></td>
+      <td class="n"><b>${evWan(r.tgt)}</b> / ${evWan(r.qty)}<div class="evp-bar" title="占比 ${esc(r.share||'')}"><i style="width:${Math.min(100,Math.round((r.qty||0)/maxQ*100))}%"></i><b style="width:${Math.min(100,Math.round((r.tgt||0)/maxQ*100))}%"></b></div><small>占比 ${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':'–'))}</small></td>
+      <td><b>${esc(r.price||'–')}</b><br><small class="zh">${cm!=null?'경쟁 최저 '+cm+'元':'경쟁가 없음'}${gap!=null?` <span class="${gap>0?'evp-neg':'evp-pos'}">(${gap>0?'+':''}${gap})</span>`:''}</small></td>
+      <td><div class="evp-pb"><i style="width:${stg.p}%;background:${stg.c}"></i></div><small class="zh">${esc(r.prog||'–')}</small></td>
+      <td class="zh wrap"><div class="evp-st" ondblclick="this.classList.toggle('open')" title="더블클릭 → 전체/요약">${esc(r.status||'')}</div></td>
+      <td class="n"><span class="${dd.cls}">${esc(dd.t)}</span>${dd.sub?`<br><small>${esc(dd.sub)}</small>`:''}</td>
+      <td class="n">${sh?`<b>${sh.paid.toLocaleString()}</b>${sh.free?`<br><small>증정 ${sh.free}</small>`:''}${sh.kit?`<br><small>KIT ${sh.kit}</small>`:''}<br><small class="zh" style="color:var(--dim)">${esc(r.dealer)} 합계</small>`:'<small>–</small>'}</td></tr>`;});
+  h+=`<tr class="sum"><td colspan="2">합계 · ${rows.length}개소</td><td class="n">${evWan(T)} / ${evWan(Q)} · ${Q?Math.round(T/Q*100):0}%</td><td colspan="4">계약 ${signed.length} · 협상/테스트 ${negot.length} · 소개/미팅 ${intro.length} · 미착수 ${none.length}</td><td class="n"><b>${ship.paid.toLocaleString()}</b></td></tr></tbody></table></div>`;
+  /* 원본 표(편집용)는 접어둠 */
   const cell=(r,f,cls)=>`<td class="${cls||''} evc" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','${f}')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','${f}')" title="더블클릭 → 수정">${esc(r[f]==null?'':(f==='tgt'||f==='qty'?'':r[f]))}${(f==='tgt')?evWan(r.tgt):(f==='qty')?evWan(r.qty):''}</td>`;
-  h+=`<div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:5%"><col style="width:7%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:4.5%"><col style="width:15%"><col style="width:7%"><col style="width:8.5%"><col style="width:20%"><col style="width:5%"></colgroup><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
+  h+=`<details class="ev-dayt" style="margin-top:12px"><summary>원본 진척표 (시트 형식 · 셀 더블클릭 수정)</summary><div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:5%"><col style="width:7%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:4.5%"><col style="width:15%"><col style="width:7%"><col style="width:8.5%"><col style="width:20%"><col style="width:5%"></colgroup><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
   EV_GRP_ORDER.forEach(g=>{const gr=rows.filter(r=>r.grp===g);gr.forEach((r,i)=>{h+=`<tr class="ev-${g==='已签订'?'s':g==='第一目标'?'1':g==='第二目标'?'2':'x'}">${i===0?`<td rowspan="${gr.length}" class="ev-grp">${EV_GRP_KO[g]||g}<br><small>${g}</small></td>`:''}<td class="zh b">${esc(r.dso)}</td><td class="zh">${esc(r.hq)}</td>${cell(r,'dealer','zh')}${cell(r,'tgt','n')}${cell(r,'qty','n')}<td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':''))}</td>${cell(r,'comp','zh')}${cell(r,'price','n')}<td class="evc ${evProgCls(r.prog)}" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','prog')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','prog')">${esc(r.prog||'-')}</td>${cell(r,'status','zh wrap')}${cell(r,'due','n')}</tr>`;});});
-  h+=`<tr class="sum"><td colspan="4">합계</td><td class="n">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="5"></td></tr></tbody></table></div>`;
+  h+=`<tr class="sum"><td colspan="4">합계</td><td class="n">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="5"></td></tr></tbody></table></div></details>`;
   return h;}
 function evViewDaily(){
   const ds=evDates();const cur=EVDATE||evPickDate();const has=!!(cur&&EVDAILY[cur]);
@@ -3866,6 +3974,7 @@ function evKpiStrip(nd,rows){const signed=rows.filter(r=>r.grp==='已签订');co
     ['DSO 계약 완료','개소',rows.length,signed.length,pc(signed.length,rows.length)],
     ['계약 DSO 목표수량','万',evWan(T),evWan(ST),pc(ST,T)],
     ['1차 목표 진도(소개·협의 이상)','개소',rows.filter(r=>r.grp==='第一目标').length,rows.filter(r=>r.grp==='第一目标'&&r.prog&&!/^[-–]$/.test(r.prog)).length,pc(rows.filter(r=>r.grp==='第一目标'&&r.prog&&!/^[-–]$/.test(r.prog)).length,rows.filter(r=>r.grp==='第一目标').length)]];
+  const shp=evShipTotal(nd||'');if(EVSHIP.length)rowsH.push(['유상 출고 누적 (닝보 출고명세)','개',T?evWan(signed.reduce((s,r)=>s+(r.tgt||0),0)):'–',shp.paid.toLocaleString(),pc(shp.paid,signed.reduce((s,r)=>s+(r.tgt||0),0))]);
   if(kr){const mt=knum(kr.mt[mi]),ma=knum(kpiMa(kr,mi));rowsH.push([`Evidence 판매수량 (${MONTH}월 · 이유아 KPI)`,kr.unit||'대',mt!=null?kfmt(mt):'–',ma!=null?kfmt(ma):'–',kpiMonRate(kr,mi)]);rowsH.push(['Evidence 판매수량 (연간)',kr.unit||'대',ktgt(kr.yt),kpiAccDisp(kr),kpiRate(kr)]);}
   return `<div class="kstrip"><div class="kstrip-h"><i></i>내 KPI · 에비던스 <span>· ${nd?evFmtDate(nd)+' 진척표 기준':'진척표 없음'} · DSO ${rows.length}개소</span></div>
     <table class="kt"><tr><th style="text-align:left">KPI 항목</th><th>단위</th><th>목표</th><th>실적</th><th>달성율</th></tr>${rowsH.map(r=>`<tr><td class="l">${r[0]}</td><td>${esc(String(r[1]))}</td><td>${r[2]}</td><td class="au">${r[3]}</td><td>${fmt(r[4])}</td></tr>`).join('')}</table></div>`;}
@@ -3928,7 +4037,7 @@ function render(){
   document.getElementById('viewTitle').textContent=MENULB[TAB];
   {const mc=document.getElementById('mtCur');if(mc)mc.textContent=MENULB[TAB];}
   const extra=(TAB==='goals'||TAB==='perf'||TAB==='sales'||TAB==='overview'||TAB==='mreport'||TAB==='evid')?'':(TAB==='separate')?` · 별도 항목 ${cnt.separate}건`:` · 표시 과제 ${rows.length}건${HIDEDONE?' · 완료 숨김':''}`;
-  document.getElementById('asof').innerHTML=(TAB==='home'||(TAB==='goals'&&GOALSUB==='home'))?(`${YEAR}년 ${MONTH}월 · ${WEEKS[W]?WEEKS[W].name:''} · 실적·과제·지시·일정 한눈에 · 상세는 각 페이지에서`):(TAB==='mreport')?(`업무현황 · ${PERIOD==='week'?('주간 · '+(WEEKS[W]?WEEKS[W].name:'')):(MONTH+'월 월간')} · <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">마스터파일 열기 ↗</a> · [구글시트 불러오기] = 마스터 월간+주간 전체 반영(월말보고·주간업무·거래처실적·출장·행사·KPI)`):(TAB==='evid')?(`에비던스 · ${EVTAB==='daily'?'일일 업무보고':'주간 진척(DSO)'} · ${WEEKS[W]?WEEKS[W].name:''} · <a href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">에비던스 마스터파일 열기 ↗</a> · [에비던스 시트 불러오기] = 「일일보고」(날짜별 DSO 진척표)·「에비던스_일보」(일일 업무보고) 반영`):(TAB==='overview')?(`${periodLabel()} · 실적·팀 업무·역할·지시·루틴 한눈에`):(TAB==='sales')?(esc(SPERF.week||'')+' · 거래처별 수출·수금 KPI'):`${periodLabel()}${extra}`;
+  document.getElementById('asof').innerHTML=(TAB==='home'||(TAB==='goals'&&GOALSUB==='home'))?(`${YEAR}년 ${MONTH}월 · ${WEEKS[W]?WEEKS[W].name:''} · 실적·과제·지시·일정 한눈에 · 상세는 각 페이지에서`):(TAB==='mreport')?(`업무현황 · ${PERIOD==='week'?('주간 · '+(WEEKS[W]?WEEKS[W].name:'')):(MONTH+'월 월간')} · <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">마스터파일 열기 ↗</a> · [구글시트 불러오기] = 마스터 월간+주간 전체 반영(월말보고·주간업무·거래처실적·출장·행사·KPI)`):(TAB==='evid')?(`에비던스 · ${EVTAB==='daily'?'일일 업무보고':EVTAB==='ship'?'출고 · 재고':'주간 진척(DSO)'} · ${WEEKS[W]?WEEKS[W].name:''} · <a href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">에비던스 마스터파일 열기 ↗</a> · [에비던스 시트 불러오기] = 「일일보고」(날짜별 DSO 진척표)·「에비던스_일보」(일일 업무보고) 반영`):(TAB==='overview')?(`${periodLabel()} · 실적·팀 업무·역할·지시·루틴 한눈에`):(TAB==='sales')?(esc(SPERF.week||'')+' · 거래처별 수출·수금 KPI'):`${periodLabel()}${extra}`;
   // KPI / goalbar visibility
   const showKPI=(TAB!=='goals'&&TAB!=='perf'&&TAB!=='sales'&&TAB!=='overview'&&TAB!=='mreport'&&TAB!=='rr'&&TAB!=='home'&&TAB!=='meetrep'&&TAB!=='evid');
   document.getElementById('kpis').style.display=showKPI?'':'none';
@@ -12015,7 +12124,7 @@ function importG2Master(wb,scope){
     /* 셀 자체가 "담당자" 같은 짧은 열 제목인 경우만 인정 · 긴 안내문(예: "노란 칸만 입력·담당자/국가/구분은 드롭다운...")에 열 이름 단어가 우연히 포함돼 안내문 행을 헤더로 잘못 인식하는 것을 방지 */
     const hHas=(row,kw)=>row.some(x=>x.includes(kw)&&x.length<=kw.length+6);
     for(let i=0;i<Math.min(14,A.length);i++){const row=(A[i]||[]).map(x=>String(x).replace(/\s/g,''));
-      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||hHas(row,'26년목표')))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))){hi=i;break;}}
+      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||hHas(row,'26년목표')))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
     if(hi<0)return;
     const hdr=(A[hi]||[]).map(x=>String(x).replace(/\s/g,''));
     /* ★ 근본원인 수정(2026-09-05): 「출장일정」 등 헤더 위 안내문(배너)에 "담당자/국가/구분/상태는
@@ -12040,6 +12149,9 @@ function importG2Master(wb,scope){
     // ⓪-0 에비던스(2026-11-28): DSO 진척표 · 일일 업무보고
     if(has('DSO')&&(has('목표')||has('식립량'))){const n=evImportDso(hdr,body,ci,has);if(n)done.push('에비던스 DSO '+n+'건');return;}
     if((has('날짜')&&has('보고내용'))||(/에비던스/.test(sn)&&has('날짜')&&has('내용'))){const n=evImportDaily(hdr,body,ci,has);if(n)done.push('에비던스 일보 '+n+'건');return;}
+    if(has('代理商')&&has('型号')&&(has('出库')||has('订货'))){const n=evImportShip(hdr,body,ci,has);if(n)done.push('에비던스 출고 '+n+'건');return;}
+    if(/재고|现库量|库存/.test(sn)&&has('型号')&&has('数量')){const n=evImportStock(hdr,body,ci,has);if(n)done.push('에비던스 재고 '+n+'품목');return;}
+    if(/대리상매핑|매핑/.test(sn)){const n=evImportMap(hdr,body,ci,has);if(n)done.push('대리상 매핑 '+n+'건');return;}
     // ⓪-1 중화팀 행사(2026 중점시장활동): 월+일정명
     if(has('일정명')&&has('월')){
       const cNo=ci('No'),cM=ci('월'),cD=ci('일자'),cC=ci('국가'),cG=ci('구분'),cNm=ci('일정명'),
@@ -12793,7 +12905,7 @@ async function doEvidPull(silent){
       evPullMark(false,why);if(!silent)toast('에비던스 시트 불러오기 실패 · '+why);setSyncErr('에비던스 시트 '+why,res.status===401);if(TAB==='evid')render();return;}
     const buf=new Uint8Array(await res.arrayBuffer());
     const wb=XLSX.read(buf,{type:'array',cellDates:true});
-    const done=(importG2Master(wb,'month')||[]).filter(x=>/에비던스/.test(x));
+    const done=(importG2Master(wb,'month')||[]).filter(x=>/에비던스|매핑/.test(x));
     evPullMark(!!done.length,done.length?done.join(' / '):'탭 「일일보고」·「에비던스_일보」를 찾지 못함 (시트 탭 이름: '+wb.SheetNames.join(', ')+')');
     render();setSyncBadge('ok');
     if(!silent)toast(done.length?('에비던스 반영 · '+done.join(' / ')):'에비던스 탭(일일보고·에비던스_일보)을 찾지 못했습니다 · 탭: '+wb.SheetNames.join(', '));
@@ -12802,7 +12914,7 @@ async function doEvidPull(silent){
 /* 비로그인: 에비던스 시트가 "링크가 있는 모든 사용자"로 공개돼 있으면 gviz CSV 로 조용히 읽는다 */
 async function publicSyncEvid(){
   try{const wb={SheetNames:[],Sheets:{}};
-    for(const name of ['일일보고','에비던스_일보']){
+    for(const name of ['일일보고','에비던스_일보','출고명세','재고','대리상매핑']){
       try{const url=`https://docs.google.com/spreadsheets/d/${EVID_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_ts=${Date.now()}`;
         const res=await fetch(url,{credentials:'omit',cache:'no-store'});if(!res.ok)continue;const text=await res.text();if(/^\s*<(!DOCTYPE|html)/i.test(text))continue;
         const rows=csvParseG2(text);if(rows&&rows.length){wb.SheetNames.push(name);wb.Sheets[name]=XLSX.utils.aoa_to_sheet(rows);}}catch(e){}}
