@@ -2795,6 +2795,37 @@ body,input,select,textarea,button,table{font-size:inherit}
 .ev-tbl.ev-nw tr.evs-sub td{background:#fbfcfd;font-size:12.4px;padding:5px 8px}
 .ev-tbl.ev-nw tr.sum td{font-weight:800;background:#f6f8fb}
 @media(max-width:900px){.ev-page .sec-h{flex-wrap:wrap}.ev-page .sec-h h2,.ev-page .sec-h .hint{white-space:normal}.ev-tbl.ev-nw{table-layout:auto;min-width:860px}}
+
+.evp-dso{cursor:pointer}.evp-dso:hover{background:#f6f8fa}
+.evp-dso .wc-cx{font-size:11px;color:var(--dim)}
+.evp-dot{color:#1f6fb0;font-size:9px;vertical-align:middle}
+.evp-tbl tr.evp-det td{background:#fbfcfd;padding:8px 10px 10px;text-align:left}
+.evp-detg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;font-size:12.6px;line-height:1.45;color:#000}
+.evp-k{font-size:10.8px;font-weight:800;color:var(--dim);letter-spacing:.02em;margin-bottom:2px}
+@media(max-width:900px){.evp-detg{grid-template-columns:1fr}}
+
+.evp-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.evp-chipl{font-size:12px;font-weight:800;color:var(--dim);margin-right:2px}
+.evp-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:3px 9px 3px 7px;border-radius:99px;border:1.5px solid var(--c,#8a8f98);background:#fff;color:var(--c,#8a8f98);cursor:pointer;opacity:.45;white-space:nowrap;font-family:inherit}
+.evp-chip.on{opacity:1;background:color-mix(in srgb,var(--c,#8a8f98) 12%,#fff)}
+.evp-chip i{font-style:normal;font-size:13px;line-height:1}
+.evp-chip b{font-size:11px;background:var(--c,#8a8f98);color:#fff;border-radius:99px;padding:0 6px;line-height:16px}
+.evp-chip.all{--c:#334155}
+.evp-chipn{font-size:11.5px;color:var(--dim);margin-left:4px}
+
+/* 에비던스 섹션 접기 (처음엔 닫힘) */
+.evsec{margin:0 0 10px;min-width:0}
+.evsec-t{display:flex;align-items:center;gap:8px;padding:7px 12px;background:#f3f6f4;border:1px solid var(--ln);border-radius:6px;cursor:pointer;font-size:13px;user-select:none}
+.evsec-t b{color:var(--accentInk);font-weight:800}
+.evsec-cx{font-size:11px;color:var(--dim);width:10px}
+.evsec-a{margin-left:auto;font-size:11.5px;color:var(--dim);font-weight:700}
+.evsec.hid .evsec-t{background:#fff}
+.evsec-b{margin-top:8px}
+.evsec-b>.sec-h{margin-top:4px}
+.pcol.evt-col>.evsec{margin:0}
+.pcol.evt-col>.evsec>.evsec-t{border:0;border-bottom:1px solid var(--ln);border-radius:0}
+.pcol.evt-col>.evsec>.evsec-b{margin-top:0}
+.pcol.evt-col>.evsec>.evsec-b>.pcol-body{border-right:0}
 </style>
 </head>
 <body>
@@ -2811,7 +2842,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.02-M371</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.02-M374</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3713,6 +3744,21 @@ function evShipAgg(upto){const agg={};EVSHIP.forEach(x=>{if(upto&&x.d>upto)retur
 function evShipTotal(upto){const t={paid:0,free:0,kit:0,amt:0,orders:new Set(),last:''};EVSHIP.forEach(x=>{if(upto&&x.d>upto)return;if(evIsKit(x))t.kit+=x.qty;else if(evIsFree(x))t.free+=x.qty;else t.paid+=x.qty;t.amt+=x.amt;if(x.no)t.orders.add(x.no);if(x.d>t.last)t.last=x.d;});return t;}
 let EVTAB='week'; let EVSEL=''; let EVWLAST=0; let EVINIT=false; /* EVSEL: 세 탭이 공유하는 선택 날짜('' = 그 주 마감 기준) · EVWLAST: 사이드바 주차 변경 감지 */
 let EVSHOPEN={}; /* 출고 건별: 대리상 펼침 */
+let EVPOPEN={};  /* 파이프라인 표: DSO 펼침(경쟁브랜드·현황) */
+/* 섹션 숨김/보기 (2026-12-02 요청: 표마다 접고 펼치기 · 처음엔 닫힘) */
+let EVHIDE={};try{EVHIDE=JSON.parse(localStorage.getItem('wr_evhide')||'null')||{};}catch(e){EVHIDE={};}
+function evHidden(k){return EVHIDE[k]===undefined?true:!!EVHIDE[k];}
+function evHideSave(){try{localStorage.setItem('wr_evhide',JSON.stringify(EVHIDE));}catch(e){}}
+function evSecToggle(k){EVHIDE[k]=!evHidden(k);evHideSave();render();}
+function evSecAll(v){document.querySelectorAll('.evsec').forEach(el=>{EVHIDE[el.dataset.k]=!!v;});evHideSave();render();}
+function evSec(k,title,html,style){if(!html)return '';const hid=evHidden(k);
+  return `<div class="evsec${hid?' hid':''}" data-k="${k}"${style?` style="${style}"`:''}><div class="evsec-t" onclick="evSecToggle('${k}')"><span class="evsec-cx">${hid?'▸':'▾'}</span><b>${title}</b><span class="evsec-a">${hid?'보기':'숨기기'}</span></div>${hid?'':`<div class="evsec-b">${html}</div>`}</div>`;}
+let EVPSTG=[];   /* 파이프라인 단계 필터(중복 선택) · 비어 있으면 전체 */
+try{EVPSTG=JSON.parse(localStorage.getItem('wr_evpstg')||'[]')||[];}catch(e){EVPSTG=[];}
+function evPStgToggle(k){const i=EVPSTG.indexOf(k);if(i>=0)EVPSTG.splice(i,1);else EVPSTG.push(k);try{localStorage.setItem('wr_evpstg',JSON.stringify(EVPSTG));}catch(e){}render();}
+function evPStgAll(){EVPSTG=[];try{localStorage.setItem('wr_evpstg','[]');}catch(e){}render();}
+function evPToggle(d){EVPOPEN[d]=!EVPOPEN[d];render();}
+function evPOpenAll(v){EVPOPEN={};if(v)Object.values(EVDSO).flat().forEach(r=>{EVPOPEN[r.dso]=true;});render();}
 let EVOPEN={}; let EVOPENALL=null; /* 일일 업무보고 카드 펼침 상태 (날짜|번호) */
 /* 에비던스 담당자 (2026-11-28 요청: 윤동균 과장) — 일일 업무보고 카드 머리에 표시 */
 const EV_OWNER={id:'yoon',name:'윤동균',title:'과장',ini:'윤',color:'#2f6f9f',region:'에비던스 영업 · DSO 개발 · 딜러 관리',area:'중국'};
@@ -3844,7 +3890,7 @@ function evProgCls(p){p=String(p||'');if(/계약\s*완료|签|完成/.test(p))re
 function viewEvid(){
   evSyncState();
   const tabs=[['week','주간 현황 (DSO)'],['daily','일일 업무보고'],['ship','출고 · 재고']];
-  let h=`<div class="ev-page"><div class="pm-tabs gtabs-sm" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}</div>`;
+  let h=`<div class="ev-page"><div class="pm-tabs gtabs-sm" style="margin-bottom:14px;display:flex;align-items:center;gap:6px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}<span style="margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap">표 <a href="#" onclick="evSecAll(false);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 보기</a> · <a href="#" onclick="evSecAll(true);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 숨기기</a></span></div>`;
   return h+(EVTAB==='daily'?evViewDaily():EVTAB==='ship'?evViewShip():evViewWeek())+'</div>';}
 /* 출고 · 재고 — 마스터 시트 「출고명세」(닝보 出库明细) · 「재고」(现库量) */
 function evShipToggle(k){EVSHOPEN[k]=!EVSHOPEN[k];render();}
@@ -3855,32 +3901,40 @@ function evViewShip(){
   if(!EVSHIP.length)return h+`<div class="weeknote">아직 출고 데이터가 없습니다. 마스터 시트 「출고명세」 탭(열: 日期·代理商·区分·品名·型号·订货·出库·批号·出库合计·单价·金额·备注·单号)에 닝보 出库明细를 붙여넣고 [↻ 에비던스 시트 불러오기]를 누르세요.${evPullNote()}</div>`;
   h+=evDateNav('ship',cur,sdates);
   const dayShip=EVSHIP.filter(x=>x.d===cur);const dp=dayShip.filter(x=>!evIsKit(x)&&!evIsFree(x)).reduce((a,x)=>a+x.qty,0),df=dayShip.filter(x=>!evIsKit(x)&&evIsFree(x)).reduce((a,x)=>a+x.qty,0),da=dayShip.reduce((a,x)=>a+x.amt,0);
-  h+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(6,1fr);margin-bottom:12px">
+  {let hp='';
+  hp+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(6,1fr);margin-bottom:12px">
     <div class="om-tile"><div class="om-tl">${cur?cur.slice(5).replace('-','/'):''} 당일 출고</div><div class="om-tv">${dp.toLocaleString()}<small>개</small></div><div class="om-ts">증정 ${df} · ${da.toLocaleString()}元 · ${new Set(dayShip.map(x=>x.no)).size}건</div></div>
     <div class="om-tile"><div class="om-tl">유상 출고 누적 (~${upto.slice(5).replace('-','/')})</div><div class="om-tv">${t.paid.toLocaleString()}<small>개</small></div><div class="om-ts">매출 ${t.amt.toLocaleString()}元 · 평균 ${t.paid?Math.round(t.amt/t.paid):0}元/개</div></div>
     <div class="om-tile"><div class="om-tl">증정(테스트) 누적</div><div class="om-tv">${t.free}<small>개</small></div><div class="om-ts">임상 테스트·시용 픽스쳐</div></div>
     <div class="om-tile"><div class="om-tl">KIT 누적</div><div class="om-tv">${t.kit}<small>set</small></div><div class="om-ts">250개당 1set 증정 정책</div></div>
     <div class="om-tile"><div class="om-tl">출고 건수 누적</div><div class="om-tv">${t.orders.size}<small>건</small></div><div class="om-ts">최근 출고 ${t.last||'–'}</div></div>
     <div class="om-tile"><div class="om-tl">법인 재고</div><div class="om-tv">${stockT.toLocaleString()}<small>개</small></div><div class="om-ts">${EVSTOCK.rows.length}품목${EVSTOCK.asof?' · '+EVSTOCK.asof.slice(5).replace('-','/')+' 시트 기준':''}</div></div></div>`;
+  h+=evSec('stiles','요약 타일 · 당일/누적 출고 · 재고',hp);}
+  {let hp='';
   /* 대리상별 누적 (기준일 이하) — 한 줄 고정 */
   const agg=evShipAgg(upto);
-  h+=`<div class="sec-h" style="margin-top:6px"><h2>대리상별 누적 출고</h2><span class="hint">~${evFmtDate(upto)} · 대리상 행 클릭 → 单号별 내역·비고</span><span class="line"></span></div>`;
-  h+=`<div class="ov-wrap"><table class="ov-tbl ev-tbl ev-nw"><colgroup><col style="width:3.5%"><col style="width:27%"><col style="width:26.5%"><col style="width:6.5%"><col style="width:6%"><col style="width:5%"><col style="width:9%"><col style="width:7%"><col style="width:9.5%"></colgroup><thead><tr><th></th><th>대리상 · 출고명세 표기</th><th>연결 DSO</th><th class="n">유상</th><th class="n">증정</th><th class="n">KIT</th><th class="n">매출(元)</th><th class="n">건수</th><th>최근 출고</th></tr></thead><tbody>`;
+  hp+=`<div class="sec-h" style="margin-top:6px"><h2>대리상별 누적 출고</h2><span class="hint">~${evFmtDate(upto)} · 대리상 행 클릭 → 单号별 내역·비고</span><span class="line"></span></div>`;
+  hp+=`<div class="ov-wrap"><table class="ov-tbl ev-tbl ev-nw"><colgroup><col style="width:3.5%"><col style="width:27%"><col style="width:26.5%"><col style="width:6.5%"><col style="width:6%"><col style="width:5%"><col style="width:9%"><col style="width:7%"><col style="width:9.5%"></colgroup><thead><tr><th></th><th>대리상 · 출고명세 표기</th><th>연결 DSO</th><th class="n">유상</th><th class="n">증정</th><th class="n">KIT</th><th class="n">매출(元)</th><th class="n">건수</th><th>최근 출고</th></tr></thead><tbody>`;
   const byNo={};EVSHIP.filter(x=>x.d<=upto).forEach(x=>{const k=x.no||(x.d+'|'+x.dealer);const o=byNo[k]=byNo[k]||{no:x.no,d:x.d,dealer:x.dealer,key:evDealerKey(x.dealer),lines:0,qty:0,amt:0,free:0,kit:0,note:''};o.lines++;if(evIsKit(x))o.kit+=x.qty;else if(evIsFree(x))o.free+=x.qty;else o.qty+=x.qty;o.amt+=x.amt;if(x.note&&!o.note)o.note=x.note;});
   Object.keys(agg).sort((a,b)=>agg[b].paid-agg[a].paid).forEach(k=>{const a=agg[k];const mp=EVMAP.find(x=>x.dealer===k);const ships=[...new Set(EVSHIP.filter(x=>evDealerKey(x.dealer)===k).map(x=>x.dealer))];const op=!!EVSHOPEN[k];
-    h+=`<tr class="evs-row" onclick="evShipToggle('${esc(k)}')" style="cursor:pointer"><td class="n">${op?'▾':'▸'}</td><td class="zh"><b>${esc(k)}</b> <small title="${esc(ships.join(' / '))}">${esc(ships.join(' / '))}</small></td><td class="zh"><small title="${esc(mp?mp.dso:'')}">${esc(mp?mp.dso:'–')}</small></td><td class="n"><b>${a.paid.toLocaleString()}</b></td><td class="n">${a.free}</td><td class="n">${a.kit}</td><td class="n">${a.amt.toLocaleString()}</td><td class="n">${a.n.size}</td><td>${a.last}</td></tr>`;
-    if(op){Object.values(byNo).filter(o=>o.key===k).sort((x,y)=>y.d.localeCompare(x.d)).forEach(o=>{h+=`<tr class="evs-sub"><td></td><td class="zh"><small>${o.d} · ${esc(o.no||'单号 없음')}</small></td><td class="zh"><small title="${esc(o.note)}">${esc(o.note||'–')}</small></td><td class="n">${o.qty.toLocaleString()}</td><td class="n">${o.free}</td><td class="n">${o.kit}</td><td class="n">${o.amt.toLocaleString()}</td><td class="n">${o.lines}품목</td><td></td></tr>`;});}});
-  h+=`<tr class="sum"><td></td><td>합계</td><td></td><td class="n">${t.paid.toLocaleString()}</td><td class="n">${t.free}</td><td class="n">${t.kit}</td><td class="n">${t.amt.toLocaleString()}</td><td class="n">${t.orders.size}</td><td></td></tr></tbody></table></div>`;
+    hp+=`<tr class="evs-row" onclick="evShipToggle('${esc(k)}')" style="cursor:pointer"><td class="n">${op?'▾':'▸'}</td><td class="zh"><b>${esc(k)}</b> <small title="${esc(ships.join(' / '))}">${esc(ships.join(' / '))}</small></td><td class="zh"><small title="${esc(mp?mp.dso:'')}">${esc(mp?mp.dso:'–')}</small></td><td class="n"><b>${a.paid.toLocaleString()}</b></td><td class="n">${a.free}</td><td class="n">${a.kit}</td><td class="n">${a.amt.toLocaleString()}</td><td class="n">${a.n.size}</td><td>${a.last}</td></tr>`;
+    if(op){Object.values(byNo).filter(o=>o.key===k).sort((x,y)=>y.d.localeCompare(x.d)).forEach(o=>{hp+=`<tr class="evs-sub"><td></td><td class="zh"><small>${o.d} · ${esc(o.no||'单号 없음')}</small></td><td class="zh"><small title="${esc(o.note)}">${esc(o.note||'–')}</small></td><td class="n">${o.qty.toLocaleString()}</td><td class="n">${o.free}</td><td class="n">${o.kit}</td><td class="n">${o.amt.toLocaleString()}</td><td class="n">${o.lines}품목</td><td></td></tr>`;});}});
+  hp+=`<tr class="sum"><td></td><td>합계</td><td></td><td class="n">${t.paid.toLocaleString()}</td><td class="n">${t.free}</td><td class="n">${t.kit}</td><td class="n">${t.amt.toLocaleString()}</td><td class="n">${t.orders.size}</td><td></td></tr></tbody></table></div>`;
+  h+=evSec('sdealer','대리상별 누적 출고 (행 클릭 → 单号별 내역)',hp);}
+  {let hp='';
   /* 당일 출고 상세 */
-  if(dayShip.length){h+=`<div class="sec-h" style="margin-top:14px"><h2>${evFmtDate(cur)} 출고 상세</h2><span class="hint">型号별 · 批号</span><span class="line"></span></div><div class="ov-wrap"><table class="ov-tbl ev-tbl ev-nw"><colgroup><col style="width:14%"><col style="width:22%"><col style="width:10%"><col style="width:14%"><col style="width:8%"><col style="width:10%"><col style="width:8%"><col style="width:10%"><col style="width:4%"></colgroup><thead><tr><th>单号</th><th>代理商</th><th>品名</th><th>型号</th><th class="n">수량</th><th>批号</th><th class="n">单价</th><th class="n">金额</th><th></th></tr></thead><tbody>`;
-    dayShip.forEach(x=>{h+=`<tr><td><small>${esc(x.no||'–')}</small></td><td class="zh"><small title="${esc(x.dealer)}">${esc(x.dealer)}</small></td><td class="zh">${esc(x.name)}</td><td>${esc(x.model)}</td><td class="n"><b>${x.qty}</b></td><td>${esc(x.lot)}</td><td class="n">${x.price||'증정'}</td><td class="n">${x.amt.toLocaleString()}</td><td></td></tr>`;});
-    h+=`</tbody></table></div>`;}
+  if(dayShip.length){hp+=`<div class="sec-h" style="margin-top:14px"><h2>${evFmtDate(cur)} 출고 상세</h2><span class="hint">型号별 · 批号</span><span class="line"></span></div><div class="ov-wrap"><table class="ov-tbl ev-tbl ev-nw"><colgroup><col style="width:14%"><col style="width:22%"><col style="width:10%"><col style="width:14%"><col style="width:8%"><col style="width:10%"><col style="width:8%"><col style="width:10%"><col style="width:4%"></colgroup><thead><tr><th>单号</th><th>代理商</th><th>品名</th><th>型号</th><th class="n">수량</th><th>批号</th><th class="n">单价</th><th class="n">金额</th><th></th></tr></thead><tbody>`;
+    dayShip.forEach(x=>{hp+=`<tr><td><small>${esc(x.no||'–')}</small></td><td class="zh"><small title="${esc(x.dealer)}">${esc(x.dealer)}</small></td><td class="zh">${esc(x.name)}</td><td>${esc(x.model)}</td><td class="n"><b>${x.qty}</b></td><td>${esc(x.lot)}</td><td class="n">${x.price||'증정'}</td><td class="n">${x.amt.toLocaleString()}</td><td></td></tr>`;});
+    hp+=`</tbody></table></div>`;}
+  h+=evSec('sday','당일 출고 상세 (型号·批号)',hp);}
+  {let hp='';
   /* 재고 × 출고 */
   if(EVSTOCK.rows.length){const outBy={};EVSHIP.forEach(x=>{outBy[x.model]=(outBy[x.model]||0)+x.qty;});
-    h+=`<div class="sec-h" style="margin-top:14px"><h2>재고 (型号별)</h2><span class="hint">시트 「재고」 ${EVSTOCK.asof||''} 기준 · 선택일과 무관 · 10개 이하 주의 · 5개 이하 부족</span><span class="line"></span></div><div class="ov-wrap"><table class="ov-tbl ev-tbl ev-nw"><colgroup><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:20%"></colgroup><thead><tr><th>型号</th><th>규격</th><th class="n">재고</th><th class="n">누적 출고</th><th class="n">재고/출고</th><th>상태</th></tr></thead><tbody>`;
+    hp+=`<div class="sec-h" style="margin-top:14px"><h2>재고 (型号별)</h2><span class="hint">시트 「재고」 ${EVSTOCK.asof||''} 기준 · 선택일과 무관 · 10개 이하 주의 · 5개 이하 부족</span><span class="line"></span></div><div class="ov-wrap"><table class="ov-tbl ev-tbl ev-nw"><colgroup><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:20%"></colgroup><thead><tr><th>型号</th><th>규격</th><th class="n">재고</th><th class="n">누적 출고</th><th class="n">재고/출고</th><th>상태</th></tr></thead><tbody>`;
     EVSTOCK.rows.slice().sort((a,b)=>a.qty-b.qty).forEach(r=>{const o=outBy[r.model]||0;const spec=(()=>{const m=/OBLH[MR]S(\d{2})(\d{2})T/.exec(r.model);const D={33:'3.4',37:'3.8',41:'4.1',45:'4.5',48:'4.8',55:'5.5'};return m?`Ø${D[m[1]]||m[1]} × ${(+m[2])+0.2}`:(/ESKOSV/.test(r.model)?'KIT (ESKOSV2)':'');})();
-      h+=`<tr><td class="b">${esc(r.model)}</td><td>${spec}</td><td class="n"><b>${r.qty}</b></td><td class="n">${o}</td><td class="n">${o?(r.qty/o).toFixed(1):'–'}</td><td>${r.qty<=5?'<span class="evp-late">부족</span>':r.qty<=10?'<span class="evp-soon">주의</span>':''}</td></tr>`;});
-    h+=`<tr class="sum"><td colspan="2">합계</td><td class="n">${stockT.toLocaleString()}</td><td class="n">${Object.values(outBy).reduce((a,b)=>a+b,0)}</td><td colspan="2"></td></tr></tbody></table></div>`;}
+      hp+=`<tr><td class="b">${esc(r.model)}</td><td>${spec}</td><td class="n"><b>${r.qty}</b></td><td class="n">${o}</td><td class="n">${o?(r.qty/o).toFixed(1):'–'}</td><td>${r.qty<=5?'<span class="evp-late">부족</span>':r.qty<=10?'<span class="evp-soon">주의</span>':''}</td></tr>`;});
+    hp+=`<tr class="sum"><td colspan="2">합계</td><td class="n">${stockT.toLocaleString()}</td><td class="n">${Object.values(outBy).reduce((a,b)=>a+b,0)}</td><td colspan="2"></td></tr></tbody></table></div>`;}
+  h+=evSec('sstock','재고 (型号별)',hp);}
   return h;}
 /* ── 주차별 관리 (2026-12-02 요청) ──
    에비던스도 다른 페이지처럼 주차 단위로 본다: 주 마감 표(그 주 마지막 날 표) · 전주 마감 대비 변화 · 그 주 출고 · 그 주 일보·이슈 · 차주 계획 */
@@ -3943,39 +3997,56 @@ function evViewWeek(dateKey){
   /* 직전 표와 비교(변경 사항) */
   const prevKey=evDsoDates().filter(k=>k<S.date).slice(-1)[0]||'';const prev=prevKey?EVDSO[prevKey]:null;
   const diffs=[];if(prev){rows.forEach(r=>{const p=prev.find(x=>x.dso===r.dso);if(!p){diffs.push({dso:r.dso,t:'신규 등록'});return;}const ch=[];if((p.prog||'')!==(r.prog||''))ch.push(`진도 ${p.prog||'-'} → <b>${r.prog||'-'}</b>`);if((p.status||'')!==(r.status||''))ch.push(`현황 「${esc(String(r.status||'').slice(0,60))}${String(r.status||'').length>60?'…':''}」`);if((p.price||'')!==(r.price||''))ch.push(`报价 ${p.price||'-'} → <b>${r.price||'-'}</b>`);if((p.due||'')!==(r.due||''))ch.push(`목표일 ${p.due||'-'} → ${r.due||'-'}`);if(ch.length)diffs.push({dso:r.dso,t:ch.join(' · '),r});});}
-  if(isFinal)h+=evWeekSummary(wk.iso,S);
-  h+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(${isFinal?4:6},1fr);margin-bottom:10px">
+  if(isFinal)h+=evSec('wsum','주간 요약 · 전주 대비 변화 · 이번 주 일보 이슈 · 차주 일정',evWeekSummary(wk.iso,S));
+  {let hp='';
+  hp+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(${isFinal?4:6},1fr);margin-bottom:10px">
     <div class="om-tile"><div class="om-tl">DSO 목표 합계</div><div class="om-tv">${evWan(T)}</div><div class="om-ts">${rows.length}개소 · 식립량 ${evWan(Q)} · 점유 ${Q?Math.round(T/Q*100):0}%</div></div>
     ${isFinal?'':`<div class="om-tile"><div class="om-tl">계약 확보</div><div class="om-tv">${evWan(sumG(signed))}</div><div class="om-ts">${signed.length}개소 · 목표의 ${T?Math.round(sumG(signed)/T*100):0}%</div></div>
     <div class="om-tile"><div class="om-tl">협상·테스트 중</div><div class="om-tv">${evWan(sumG(negot))}</div><div class="om-ts">${negot.length}개소 · 계약 전환 시 누적 ${T?Math.round((sumG(signed)+sumG(negot))/T*100):0}%</div></div>`}
     <div class="om-tile"><div class="om-tl">소개·미착수</div><div class="om-tv">${evWan(sumG(intro)+sumG(none))}</div><div class="om-ts">소개/미팅 ${intro.length} · 미착수 ${none.length}개소</div></div>
     <div class="om-tile"><div class="om-tl">누적 출고 (유상)</div><div class="om-tv">${ship.paid.toLocaleString()}<small>개</small></div><div class="om-ts">증정 ${ship.free}개 · KIT ${ship.kit} · 매출 ${ship.amt.toLocaleString()}元${ship.last?' · ~'+ship.last.slice(5).replace('-','/'):''}</div></div>
     <div class="om-tile"><div class="om-tl">법인 재고</div><div class="om-tv">${stockT?stockT.toLocaleString():'–'}<small>${stockT?'개':''}</small></div><div class="om-ts">${EVSTOCK.rows.length?EVSTOCK.rows.length+'품목'+(EVSTOCK.asof?' · '+EVSTOCK.asof.slice(5).replace('-','/')+' 기준':''):'시트 「재고」 탭 없음'}</div></div></div>`;
+  h+=evSec('wtiles','요약 타일 · 목표·계약·협상·출고·재고',hp);}
   /* 변경 사항 */
-  if(!isFinal)h+=`<div class="ev-sec evp-diff"><div class="ev-sh"><b>직전 표 대비 변경 (${diffs.length})</b><span class="hint" style="margin-left:6px">${prevKey?evFmtDate(prevKey)+' → '+evFmtDate(S.date):'비교할 직전 표 없음'}</span></div>${diffs.length?`<div class="ev-issl">${diffs.map(d=>`<div>▲ <b class="zh">${esc(d.dso)}</b> — ${d.t}</div>`).join('')}</div>`:'<div class="foot-note">직전 표와 같음 (진도·현황·报价·목표일 변경 없음)</div>'}</div>`;
+  {let hp='';
+  if(!isFinal)hp+=`<div class="ev-sec evp-diff"><div class="ev-sh"><b>직전 표 대비 변경 (${diffs.length})</b><span class="hint" style="margin-left:6px">${prevKey?evFmtDate(prevKey)+' → '+evFmtDate(S.date):'비교할 직전 표 없음'}</span></div>${diffs.length?`<div class="ev-issl">${diffs.map(d=>`<div>▲ <b class="zh">${esc(d.dso)}</b> — ${d.t}</div>`).join('')}</div>`:'<div class="foot-note">직전 표와 같음 (진도·현황·报价·목표일 변경 없음)</div>'}</div>`;
+  h+=evSec('wdiff','직전 표 대비 변경',hp);}
   /* 이슈 · 결정 필요 — 표 위에(2026-11-28 요청): 계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건 */
+  {let hp='';
   const iss=rows.filter(r=>!/계약\s*완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
-  h+=`<div class="ev-sec ev-iss ev-iss-top"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건</span></div>${iss.length?`<div class="ev-issl">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> <small>(${esc(r.hq)} · ${esc(r.dealer)})</small> — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>'}</div>`;
+  hp+=`<div class="ev-sec ev-iss ev-iss-top"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건</span></div>${iss.length?`<div class="ev-issl">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> <small>(${esc(r.hq)} · ${esc(r.dealer)})</small> — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>'}</div>`;
+  h+=evSec('wiss','이슈 · 결정 필요',hp);}
   /* 파이프라인 표(의사결정용): 단계·수량·가격격차·일정·출고를 한 줄에 */
   const agg=evShipAgg(S.date);const maxQ=Math.max(1,...rows.map(r=>r.qty||0));
-  const sorted=st.slice().sort((a,b)=>b.s-a.s||(b.r.tgt||0)-(a.r.tgt||0));
-  h+=`<div class="sec-h" style="margin-top:14px"><h2>DSO 파이프라인 · ${evFmtDate(S.date)}</h2><span class="hint">단계순 정렬 · 목표/식립량 바 = 占比 · 가격 격차 = 报价 − 경쟁 최저가 · 출고는 대리상 합계 · 현황 더블클릭 → 전체 보기</span><span class="line"></span></div>`;
-  h+=`<div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit evp-tbl"><colgroup><col style="width:9%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:11%"><col style="width:27%"><col style="width:7%"><col style="width:8%"></colgroup><thead><tr><th>단계</th><th>DSO (门店)</th><th class="n">목표 / 식립량</th><th>가격 (报价 · 경쟁)</th><th>진도</th><th>현황</th><th>목표일</th><th class="n">출고</th></tr></thead><tbody>`;
+  const sortedAll=st.slice().sort((a,b)=>b.s-a.s||(b.r.tgt||0)-(a.r.tgt||0));
+  const sorted=EVPSTG.length?sortedAll.filter(x=>EVPSTG.includes(x.s)):sortedAll;
+  {let hp='';
+  hp+=`<div class="sec-h" style="margin-top:14px"><h2>DSO 파이프라인 · ${evFmtDate(S.date)}</h2><span class="hint">단계순 정렬 · DSO 클릭 → 경쟁브랜드 현황·현황 · 목표/식립량 바 = 占比 · 가격 격차 = 报价 − 경쟁 최저가 · 출고는 대리상 합계</span><span class="line"></span></div>`;
+  /* 단계 필터 칩(중복 선택) */
+  const EV_STG_ICON=['○','◔','◑','◕','●','★'];
+  hp+=`<div class="evp-chips"><span class="evp-chipl">단계</span>${EV_STAGE.map((g,k)=>{const n=st.filter(x=>x.s===k).length;const on=!EVPSTG.length||EVPSTG.includes(k);return `<button class="evp-chip${on?' on':''}" style="--c:${g.c}" onclick="evPStgToggle(${k})" title="${g.l} · ${n}개소 (클릭으로 중복 선택)"><i>${EV_STG_ICON[k]}</i>${k}·${g.l}<b>${n}</b></button>`;}).join('')}<button class="evp-chip all${EVPSTG.length?'':' on'}" onclick="evPStgAll()">전체</button><span class="evp-chipn">${EVPSTG.length?`${sorted.length}/${rows.length}개소 표시`:`${rows.length}개소`}</span></div>`;
+  hp+=`<div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit evp-tbl"><colgroup><col style="width:11%"><col style="width:20%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11%"></colgroup><thead><tr><th>단계</th><th>DSO (门店) <small style="font-weight:600;color:var(--dim)">클릭 → 경쟁브랜드·현황</small></th><th class="n">목표 / 식립량</th><th>가격 (报价 · 경쟁)</th><th>진도</th><th>목표일</th><th class="n">출고</th></tr></thead><tbody>`;
   sorted.forEach(({r,s})=>{const stg=EV_STAGE[s];const pc=evPriceOf(r.price),cm=evCompMin(r.comp);const gap=(pc!=null&&cm!=null)?pc-cm:null;const dd=evDueInfo(r.due,S.date,s);const sh=agg[r.dealer];const chg=diffs.find(d=>d.dso===r.dso);
-    h+=`<tr class="evp-s${s}"><td><span class="evp-stg" style="background:${stg.c}1a;color:${stg.c}">${s}·${stg.l}</span><br><small class="evp-grp">${esc(EV_GRP_KO[r.grp]||r.grp)}</small></td>
-      <td class="zh b">${esc(r.dso)}${chg?' <span class="evp-chg" title="직전 표 대비 변경">▲</span>':''}<br><small>${esc(r.hq)} · ${esc(r.dealer)}</small></td>
+    const op=!!EVPOPEN[r.dso];
+    hp+=`<tr class="evp-s${s}"><td><span class="evp-stg" style="background:${stg.c}1a;color:${stg.c}">${s}·${stg.l}</span><br><small class="evp-grp">${esc(EV_GRP_KO[r.grp]||r.grp)}</small></td>
+      <td class="zh b evp-dso" onclick="evPToggle('${esc(r.dso)}')" title="클릭 → 경쟁브랜드 현황·현황 펼치기"><span class="wc-cx">${op?'▾':'▸'}</span> ${esc(r.dso)}${chg?' <span class="evp-chg" title="직전 표 대비 변경">▲</span>':''}${r.status?' <span class="evp-dot" title="현황 있음">●</span>':''}<br><small>${esc(r.hq)} · ${esc(r.dealer)}</small></td>
       <td class="n"><b>${evWan(r.tgt)}</b> / ${evWan(r.qty)}<div class="evp-bar" title="占比 ${esc(r.share||'')}"><i style="width:${Math.min(100,Math.round((r.qty||0)/maxQ*100))}%"></i><b style="width:${Math.min(100,Math.round((r.tgt||0)/maxQ*100))}%"></b></div><small>占比 ${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':'–'))}</small></td>
       <td><b>${esc(r.price||'–')}</b><br><small class="zh">${cm!=null?'경쟁 최저 '+cm+'元':'경쟁가 없음'}${gap!=null?` <span class="${gap>0?'evp-neg':'evp-pos'}">(${gap>0?'+':''}${gap})</span>`:''}</small></td>
       <td><div class="evp-pb"><i style="width:${stg.p}%;background:${stg.c}"></i></div><small class="zh">${esc(r.prog||'–')}</small></td>
-      <td class="zh wrap"><div class="evp-st" ondblclick="this.classList.toggle('open')" title="더블클릭 → 전체/요약">${esc(r.status||'')}</div></td>
       <td class="n"><span class="${dd.cls}">${esc(dd.t)}</span>${dd.sub?`<br><small>${esc(dd.sub)}</small>`:''}</td>
-      <td class="n">${sh?`<b>${sh.paid.toLocaleString()}</b>${sh.free?`<br><small>증정 ${sh.free}</small>`:''}${sh.kit?`<br><small>KIT ${sh.kit}</small>`:''}<br><small class="zh" style="color:var(--dim)">${esc(r.dealer)} 합계</small>`:'<small>–</small>'}</td></tr>`;});
-  h+=`<tr class="sum"><td colspan="2">합계 · ${rows.length}개소</td><td class="n">${evWan(T)} / ${evWan(Q)} · ${Q?Math.round(T/Q*100):0}%</td><td colspan="4">계약 ${signed.length} · 협상/테스트 ${negot.length} · 소개/미팅 ${intro.length} · 미착수 ${none.length}</td><td class="n"><b>${ship.paid.toLocaleString()}</b></td></tr></tbody></table></div>`;
+      <td class="n">${sh?`<b>${sh.paid.toLocaleString()}</b>${sh.free?`<br><small>증정 ${sh.free}</small>`:''}${sh.kit?`<br><small>KIT ${sh.kit}</small>`:''}<br><small class="zh" style="color:var(--dim)">${esc(r.dealer)} 합계</small>`:'<small>–</small>'}</td></tr>`;
+    if(op){const pv=prev?prev.find(x=>x.dso===r.dso):null;
+      hp+=`<tr class="evp-det"><td></td><td colspan="6"><div class="evp-detg"><div><div class="evp-k">경쟁브랜드 현황</div><div class="zh">${esc(r.comp||'–')}</div><div class="evp-k" style="margin-top:6px">报价 · 목표일</div><div>${esc(r.price||'–')} · ${esc(r.due||'–')}${cm!=null?` · 경쟁 최저 ${cm}元`:''}${gap!=null?` · 격차 <span class="${gap>0?'evp-neg':'evp-pos'}">${gap>0?'+':''}${gap}元</span>`:''}</div></div><div><div class="evp-k">현황 (${evFmtDate(S.date)})</div><div class="zh" style="white-space:pre-wrap">${esc(r.status||'–')}</div>${pv&&(pv.status||'')!==(r.status||'')?`<div class="evp-k" style="margin-top:6px">직전 (${evFmtDate(prevKey)})</div><div class="zh" style="white-space:pre-wrap;color:var(--dim)">${esc(pv.status||'–')}</div>`:''}</div></div></td></tr>`;}});
+  if(!sorted.length)hp+=`<tr><td colspan="7" style="text-align:center;color:var(--dim);padding:14px">선택한 단계에 해당하는 DSO가 없습니다</td></tr>`;
+  hp+=`<tr class="sum"><td colspan="2">합계 · ${rows.length}개소 <small style="font-weight:600;color:var(--dim)">· <a href="#" onclick="evPOpenAll(true);return false">전체 펼치기</a> · <a href="#" onclick="evPOpenAll(false);return false">접기</a></small></td><td class="n">${evWan(T)} / ${evWan(Q)} · ${Q?Math.round(T/Q*100):0}%</td><td colspan="3">계약 ${signed.length} · 협상/테스트 ${negot.length} · 소개/미팅 ${intro.length} · 미착수 ${none.length}</td><td class="n"><b>${ship.paid.toLocaleString()}</b></td></tr></tbody></table></div>`;
+  h+=evSec('wpipe','DSO 파이프라인 (단계 필터 · DSO 클릭 → 경쟁브랜드·현황)',hp);}
+  {let hp='';
   /* 원본 표(편집용)는 접어둠 */
   const cell=(r,f,cls)=>`<td class="${cls||''} evc" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','${f}')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','${f}')" title="더블클릭 → 수정">${esc(r[f]==null?'':(f==='tgt'||f==='qty'?'':r[f]))}${(f==='tgt')?evWan(r.tgt):(f==='qty')?evWan(r.qty):''}</td>`;
-  h+=`<details class="ev-dayt" style="margin-top:12px"><summary>원본 진척표 (시트 형식 · 셀 더블클릭 수정)</summary><div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:5%"><col style="width:7%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:4.5%"><col style="width:15%"><col style="width:7%"><col style="width:8.5%"><col style="width:20%"><col style="width:5%"></colgroup><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
-  EV_GRP_ORDER.forEach(g=>{const gr=rows.filter(r=>r.grp===g);gr.forEach((r,i)=>{h+=`<tr class="ev-${g==='已签订'?'s':g==='第一目标'?'1':g==='第二目标'?'2':'x'}">${i===0?`<td rowspan="${gr.length}" class="ev-grp">${EV_GRP_KO[g]||g}<br><small>${g}</small></td>`:''}<td class="zh b">${esc(r.dso)}</td><td class="zh">${esc(r.hq)}</td>${cell(r,'dealer','zh')}${cell(r,'tgt','n')}${cell(r,'qty','n')}<td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':''))}</td>${cell(r,'comp','zh')}${cell(r,'price','n')}<td class="evc ${evProgCls(r.prog)}" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','prog')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','prog')">${esc(r.prog||'-')}</td>${cell(r,'status','zh wrap')}${cell(r,'due','n')}</tr>`;});});
-  h+=`<tr class="sum"><td colspan="4">합계</td><td class="n">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="5"></td></tr></tbody></table></div></details>`;
+  hp+=`<details class="ev-dayt" style="margin-top:12px"><summary>원본 진척표 (시트 형식 · 셀 더블클릭 수정)</summary><div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:5%"><col style="width:7%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:4.5%"><col style="width:15%"><col style="width:7%"><col style="width:8.5%"><col style="width:20%"><col style="width:5%"></colgroup><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
+  EV_GRP_ORDER.forEach(g=>{const gr=rows.filter(r=>r.grp===g);gr.forEach((r,i)=>{hp+=`<tr class="ev-${g==='已签订'?'s':g==='第一目标'?'1':g==='第二目标'?'2':'x'}">${i===0?`<td rowspan="${gr.length}" class="ev-grp">${EV_GRP_KO[g]||g}<br><small>${g}</small></td>`:''}<td class="zh b">${esc(r.dso)}</td><td class="zh">${esc(r.hq)}</td>${cell(r,'dealer','zh')}${cell(r,'tgt','n')}${cell(r,'qty','n')}<td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':''))}</td>${cell(r,'comp','zh')}${cell(r,'price','n')}<td class="evc ${evProgCls(r.prog)}" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','prog')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','prog')">${esc(r.prog||'-')}</td>${cell(r,'status','zh wrap')}${cell(r,'due','n')}</tr>`;});});
+  hp+=`<tr class="sum"><td colspan="4">합계</td><td class="n">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="5"></td></tr></tbody></table></div></details>`;
+  h+=evSec('worig','원본 진척표 (시트 형식 · 셀 더블클릭 수정)',hp);}
   return h;}
 function evViewDaily(){
   const ds=evDates();const cur=evPickDate();const has=!!(cur&&EVDAILY[cur]);
@@ -4038,13 +4109,13 @@ function evOwnerCard(cur){const E=EVDAILY[cur];const secs=evParse(E.text);const 
     <div class="pcol-h"><div class="av" style="background:${m.color}">${m.ini}</div>
       <div style="min-width:0"><div class="nm">${esc(m.name)}<span>${esc(m.title)}</span></div><div class="meta">${esc(m.region)} · <span class="area-chip" style="background:${AREACOLOR[m.area]||'#6b7280'}">${esc(m.area)}</span> · ${evFmtDate(cur)} 보고${E.who?' · '+esc(E.who):''}</div></div>
       <div class="pavg"><div class="n" style="color:${m.color}">${avg}%</div><div class="t">항목 ${tasks.length} · 완료 ${doneN}${riskN?` · 이슈 ${riskN}`:''}</div></div></div>
-    ${evKpiStrip(nd,rows)}
-    <div class="pcol-body"><div class="evt-tools"><span>${cats.map(c=>`<span class="wc-cat" style="background:${(EV_CAT_COLOR[c]||'#6b7280')}1a;color:${EV_CAT_COLOR[c]||'#6b7280'}">${esc(c)} ${tasks.filter(t=>t.cat===c).length}</span>`).join(' ')}</span><span style="margin-left:auto"><a href="#" onclick="evOpenAll(true);return false">전체 펼치기</a> · <a href="#" onclick="evOpenAll(false);return false">접기</a></span></div>
+    ${evSec('dkpi','내 KPI · 에비던스',evKpiStrip(nd,rows),'grid-area:k')}
+    ${evSec('dcards','업무 항목 카드 (보고 본문 → 과제)',`<div class="pcol-body"><div class="evt-tools"><span>${cats.map(c=>`<span class="wc-cat" style="background:${(EV_CAT_COLOR[c]||'#6b7280')}1a;color:${EV_CAT_COLOR[c]||'#6b7280'}">${esc(c)} ${tasks.filter(t=>t.cat===c).length}</span>`).join(' ')}</span><span style="margin-left:auto"><a href="#" onclick="evOpenAll(true);return false">전체 펼치기</a> · <a href="#" onclick="evOpenAll(false);return false">접기</a></span></div>
       ${tasks.length?tasks.map(t=>evCardFold(t,cur)).join(''):'<div class="weeknote">보고 본문에서 항목을 나누지 못했습니다. 1. / 1) / - 구조를 확인해 주세요.</div>'}
-      <div class="foot-note" style="padding:8px 14px">출처: ${E.src==='sheet'?'에비던스 마스터 시트 「에비던스_일보」':'화면에서 붙여넣기(이 기기 저장)'} · <a href="#" onclick="evDelDaily('${cur}');return false">삭제</a></div></div>
-    <div class="evt-side"><div class="ev-sec ev-iss"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">보고 본문에서 자동 추출</span></div>${iss.length?`<ul class="evt-ul">${iss.map(x=>`<li><span class="ev-tag zh">${esc(x.where)}</span>${esc(x.t)}</li>`).join('')}</ul>`:'<div class="foot-note">걸리는 항목 없음</div>'}</div>
+      <div class="foot-note" style="padding:8px 14px">출처: ${E.src==='sheet'?'에비던스 마스터 시트 「에비던스_일보」':'화면에서 붙여넣기(이 기기 저장)'} · <a href="#" onclick="evDelDaily('${cur}');return false">삭제</a></div></div>`,'grid-area:b')}
+    ${evSec('dside','이슈 · 결정 필요 / 차주 일정',`<div class="evt-side"><div class="ev-sec ev-iss"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">보고 본문에서 자동 추출</span></div>${iss.length?`<ul class="evt-ul">${iss.map(x=>`<li><span class="ev-tag zh">${esc(x.where)}</span>${esc(x.t)}</li>`).join('')}</ul>`:'<div class="foot-note">걸리는 항목 없음</div>'}</div>
       <div class="ev-sec"><div class="ev-sh"><b>차주 · 다음 일정</b></div>${schedItems.length?`<ul class="evt-ul">${schedItems.map(it=>`<li>${esc(it.t)}</li>`).join('')}</ul>`:'<div class="foot-note">일정 항목 없음</div>'}</div>
-      </div>
+      </div>`,'grid-area:p')}
   </div></div>`;
   return h;}
 /* 내 KPI · 에비던스 — 직전 DSO 진척표 + 이유아 KPI 「Evidence 판매수량」 */
