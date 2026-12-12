@@ -2896,6 +2896,26 @@ body,input,select,textarea,button,table{font-size:inherit}
 .act-mt{padding:6px 0;border-bottom:1px solid var(--ln);font-size:13.2px}
 .act-md{background:#fff;border:1px solid var(--ln);border-radius:10px;margin-bottom:8px;padding:0 12px}
 .act-md summary{cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 0;flex-wrap:wrap}.act-md summary b{font-size:14.3px}.act-md-d{font-size:12.1px;color:var(--dim);font-weight:700}
+/* 회의록 — 날짜 그룹 머리 · 배지 · 필터 토글 */
+.act-mg{display:flex;align-items:center;gap:8px;margin:14px 0 6px}
+.act-mg b{font-size:13.2px;font-weight:800;color:var(--ink)}
+.act-mg span{font-size:11.8px;font-weight:700;color:var(--faint)}
+.act-mg i{flex:1;height:1px;background:var(--ln)}
+.act-mg em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--dim)}
+.act-md.qu{background:#fbfcfd;border-color:#e6ebef}
+.act-md.qu summary b{font-weight:600;color:var(--dim)}
+.act-mbs{margin-left:auto;display:flex;gap:5px;flex:0 0 auto}
+.act-mb{font-size:11.3px;font-weight:800;border-radius:99px;padding:1px 8px;background:#eef2f5;color:#475569;white-space:nowrap}
+.act-mb.g{background:#e7f3ec;color:#1f7a4d}
+.act-mb.r{background:#fdeceb;color:#c0392b}
+.act-mb.n{background:transparent;color:#aab3bd;font-weight:600;padding:1px 2px}
+.act-mc{font-size:10.6px;font-weight:800;color:#b45309;background:#fdf3e3;border-radius:5px;padding:1px 5px;flex:0 0 auto}
+.act-mf input{flex:1 1 220px;min-width:0}
+.act-tg{font:inherit;font-size:12.4px;font-weight:700;color:var(--dim);background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:3px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.act-tg b{font-size:11px;background:#eef2f5;border-radius:9px;padding:0 5px}
+.act-tg:hover{border-color:var(--accent)}
+.act-tg.on{border-color:var(--accent);background:var(--accentSoft);color:var(--accentInk)}
+.act-tg.on b{background:#fff}
 .act-md-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:10px}.act-md-g h4{margin:0 0 4px;font-size:12.7px;color:var(--accentInk)}.act-md-g ul{margin:0;padding-left:18px;font-size:13.2px}
 
 /* ═ 2026-12-12 요청 ═
@@ -3001,7 +3021,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.12-M383</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.13-M384</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -8061,8 +8081,7 @@ function renderAction(){
   if(!ACTLOADED&&!ACTLOADING)setTimeout(()=>actLoad(true),0);
   const S=actStats(ACTD.acts),myS=actStats(ACTD.acts.filter(a=>a.mine==='Y'));
   const T=[['cal','달력'],['brief','경영 브리핑'],['list','액션 목록'],['owner','담당자별'],['min','회의록']];
-  let h=`<div class="sec-h"><h2>회의 액션트래커</h2><span class="hint">Plaud 회의 → 할 일 · 담당자 · 데드라인 · 완료까지 추적 · 이유아 전용</span><span class="line"></span></div>`;
-  h+=`<div class="act-bar"><button class="reset prim" onclick="actLoad(false)">🔄 Plaud 새 회의 불러오기</button><button class="reset" onclick="actAdd()">＋ 할 일</button><button class="reset" onclick="openActPaste()">수동 붙여넣기</button><a class="reset" href="${ACT_SHEET_URL}" target="_blank" rel="noopener">시트 열기 ↗</a><span class="act-at">${ACTLOADING?'불러오는 중…':ACTD.at?'동기화 '+actE(ACTD.at):'아직 불러오지 않음'} · 회의 ${ACTD.meets.length} · 액션 ${ACTD.acts.length}</span></div>`;
+  let h=`<div class="act-bar"><button class="reset prim" onclick="actLoad(false)">🔄 Plaud 새 회의 불러오기</button><button class="reset" onclick="actAdd()">＋ 할 일</button><button class="reset" onclick="openActPaste()">수동 붙여넣기</button><a class="reset" href="${ACT_SHEET_URL}" target="_blank" rel="noopener">시트 열기 ↗</a><span class="act-at">${ACTLOADING?'불러오는 중…':ACTD.at?'동기화 '+actE(ACTD.at):'아직 불러오지 않음'} · 회의 ${ACTD.meets.length} · 액션 ${ACTD.acts.length}</span></div>`;
   h+='<div class="opstabs">'+T.map(([k,l])=>`<button class="${ACTTAB===k?'on':''}" onclick="setActTab('${k}')">${l}${k==='list'&&S.late.length?` <span class="act-n">${S.late.length}</span>`:''}</button>`).join('')+'</div>';
   if(ACTTAB==='list')h+=actListView();
   else if(ACTTAB==='owner')h+=actOwnerView();
@@ -8195,14 +8214,38 @@ function actCalView(){
   h+=(A.length?actTable(actSorted(A),true):'<div class="act-empty">이 날 마감인 할 일이 없습니다.</div>')+'</div>';
   return h;
 }
+/* 2026-12-13: 회의록 — 날짜 그룹 + 필터(검색·액션있음·중화팀) 로 정리 */
+const ACT_CN_RE=/중국|중화|대만|홍콩|닝보|북경|베이징|상하이|상해|화동|화남|화중|화북|절강|台湾|台灣|香港|宁波|北京|上海|에비던스|Evidence|VBP|BDC|QVD|핑퐁|킨월드/i;
+function actMeetCN(m,A){return ACT_CN_RE.test([m.title,m.summary,m.decisions,m.issues].join(' '))||A.some(a=>['중국법인','대만법인'].includes(actOwNorm(a.owner)));}
+let ACTMF={q:'',act:false,cn:false};try{Object.assign(ACTMF,JSON.parse(localStorage.getItem('wr_actmf')||'{}'));}catch(e){}
+function setActMF(k,v){ACTMF[k]=v;try{localStorage.setItem('wr_actmf',JSON.stringify(ACTMF));}catch(e){}render();}
+const ACT_DW=['일','월','화','수','목','금','토'];
 function actMinView(){
-  const M=ACTD.meets.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  if(!M.length)return '<div class="act-empty">정리된 회의가 없습니다.</div>';
+  const all=ACTD.meets.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!all.length)return '<div class="act-empty">정리된 회의가 없습니다.</div>';
+  const q=String(ACTMF.q||'').trim().toLowerCase();
+  const rows=all.map(m=>{const A=ACTD.acts.filter(a=>a.mid===m.id);return {m,A,s:actStats(A),cn:actMeetCN(m,A)};});
+  let L=rows;
+  if(ACTMF.act)L=L.filter(r=>r.A.length);
+  if(ACTMF.cn)L=L.filter(r=>r.cn);
+  if(q)L=L.filter(r=>[r.m.title,r.m.summary,r.m.decisions,r.m.issues].join(' ').toLowerCase().includes(q));
+  const nAct=rows.filter(r=>r.A.length).length,nCN=rows.filter(r=>r.cn).length;
+  let h=`<div class="act-fil act-mf"><input value="${actE(ACTMF.q)}" placeholder="회의명 · 요약 · 결정사항 검색 (Enter)" onchange="setActMF('q',this.value)">
+    <button class="act-tg${ACTMF.act?' on':''}" onclick="setActMF('act',${!ACTMF.act})">✅ 액션 있는 회의 <b>${nAct}</b></button>
+    <button class="act-tg${ACTMF.cn?' on':''}" onclick="setActMF('cn',${!ACTMF.cn})">🇨🇳 중화팀 관련 <b>${nCN}</b></button>
+    <span class="act-at">전체 ${rows.length}건 중 ${L.length}건 표시</span></div>`;
+  if(!L.length)return h+'<div class="act-empty">조건에 맞는 회의가 없습니다.</div>';
   const li=t=>String(t||'').split('\n').filter(Boolean).map(s=>`<li>${actE(s)}</li>`).join('')||'<li style="color:var(--faint)">없음</li>';
-  return M.map(m=>{const A=ACTD.acts.filter(a=>a.mid===m.id);const s=actStats(A);
-    return `<details class="act-md"><summary><span class="act-md-d">${actE(m.date)}</span><b>${actE(m.title)}</b><span class="act-at">액션 ${A.length} · 완료 ${s.done.length} · 지연 ${s.late.length}</span></summary>
+  let cur='';
+  L.forEach(({m,A,s,cn})=>{
+    if(m.date!==cur){cur=m.date;const d=actPd(m.date);const n=L.filter(x=>x.m.date===cur).length;
+      h+=`<div class="act-mg"><b>${actE(cur)}</b>${d?`<span>${ACT_DW[d.getDay()]}요일</span>`:''}<i></i><em>${n}건</em></div>`;}
+    const bad=s.late.length?`<span class="act-mb r">지연 ${s.late.length}</span>`:'';
+    const ab=A.length?`<span class="act-mb${s.done.length===A.length?' g':''}">액션 ${A.length}${s.done.length?' · 완료 '+s.done.length:''}</span>`:'<span class="act-mb n">액션 없음</span>';
+    h+=`<details class="act-md${A.length?'':' qu'}"><summary>${cn?'<span class="act-mc">中华</span>':''}<b>${actE(m.title)}</b><span class="act-mbs">${ab}${bad}</span></summary>
     <div class="act-md-g"><div><h4>핵심 요약</h4><ul>${li(m.summary)}</ul></div><div><h4>결정사항</h4><ul>${li(m.decisions)}</ul></div><div><h4>이슈 · 미결</h4><ul>${li(m.issues)}</ul></div></div>
-    ${A.length?actTable(A,true):''}</details>`;}).join('');
+    ${A.length?actTable(A,true):''}</details>`;});
+  return h;
 }
 
 function renderDaily(){
