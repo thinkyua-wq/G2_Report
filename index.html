@@ -2905,15 +2905,16 @@ body,input,select,textarea,button,table{font-size:inherit}
 
 
 /* 담당자 중복 선택 칩 + 카드 안 담당자 변경 */
-.act-ows{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.act-ows{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;margin:0 0 10px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.act-ows>*{flex:0 0 auto}
 .act-ows-l{font-size:12px;font-weight:800;color:var(--dim);margin-right:2px}
 .act-ows-n{font-size:11.5px;color:var(--dim);margin-left:4px}
-.act-ow{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.4px;font-weight:700;padding:3px 10px 3px 3px;border-radius:99px;border:1.5px solid var(--c,#8a8f98);background:#fff;color:var(--c,#8a8f98);cursor:pointer;opacity:.42;white-space:nowrap}
+.act-ow{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.9px;font-weight:700;padding:2px 8px 2px 2px;border-radius:99px;border:1.5px solid var(--c,#8a8f98);background:#fff;color:var(--c,#8a8f98);cursor:pointer;opacity:.42;white-space:nowrap}
 .act-ow.on{opacity:1;background:color-mix(in srgb,var(--c,#8a8f98) 10%,#fff)}
-.act-ow i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--c,#8a8f98);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800}
-.act-ow b{font-size:10.8px;font-weight:800;background:#eef2f5;color:var(--dim);border-radius:9px;padding:0 5px}
+.act-ow i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--c,#8a8f98);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800}
+.act-ow b{font-size:10.4px;font-weight:800;background:#eef2f5;color:var(--dim);border-radius:9px;padding:0 4px}
 .act-ow.on b{background:color-mix(in srgb,var(--c,#8a8f98) 16%,#fff);color:var(--c,#8a8f98)}
-.act-ow.all{--c:#334155;padding:3px 12px}
+.act-ow.all{--c:#334155;padding:2px 10px}
 .act-li .act-li-ow{font:inherit;font-size:11.6px;font-weight:700;color:var(--dim);border:1px solid var(--ln);border-radius:6px;background:#fff;padding:1px 3px;max-width:86px;flex:none;cursor:pointer}
 .act-li .act-li-ow:hover{border-color:var(--accent);color:var(--accentInk)}
 .act-li span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2947,6 +2948,8 @@ body,input,select,textarea,button,table{font-size:inherit}
   .ptable.act-t td input,.ptable.act-t td select{flex:1 1 auto;width:auto;min-width:0}
   .ptable.act-t td.a-no,.ptable.act-t td.a-dn,.ptable.act-t td.a-pr,.ptable.act-t td.a-st{display:inline-flex;width:auto}
   .ptable.act-t td.a-no{font-weight:800;color:#64748b;padding-right:4px}
+  .ptable.act-t td.a-md{display:inline-flex;width:auto;font-size:11.8px;font-weight:700;color:#64748b}
+  .ptable.act-t td.a-md:before{flex:0 0 auto;margin-right:2px}
   .ptable.act-t td.a-dn{padding-right:10px}
   .ptable.act-t td.a-pr,.ptable.act-t td.a-st{padding-right:12px}
   .ptable.act-t td.a-pr:before,.ptable.act-t td.a-st:before{flex:0 0 auto}
@@ -2998,7 +3001,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.12-M382</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.12-M383</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -7873,14 +7876,12 @@ let ACTOWS=[];try{ACTOWS=JSON.parse(localStorage.getItem('wr_actows')||'[]')||[]
 function actOwToggle(n){const i=ACTOWS.indexOf(n);if(i>=0)ACTOWS.splice(i,1);else ACTOWS.push(n);try{localStorage.setItem('wr_actows',JSON.stringify(ACTOWS));}catch(e){}render();}
 function actOwAll(){ACTOWS=[];try{localStorage.setItem('wr_actows','[]');}catch(e){}render();}
 function actOwSel(n){return !ACTOWS.length||ACTOWS.includes(n);}
-/* 액션에 등장하는 담당자 + 중화팀 전원 */
-function actOwnerList(){const set=[];const push=n=>{n=String(n||'').trim();if(n&&!set.includes(n))set.push(n);};
-  try{activeMgrs().forEach(m=>push(m.name));}catch(e){}
-  ACTD.acts.forEach(a=>push(a.owner||'미정'));return set;}
-function actOwChips(){const cnt={};ACTD.acts.forEach(a=>{const o=a.owner||'미정';cnt[o]=(cnt[o]||0)+1;});
+/* 담당자 칩 = 고정 9종 (한 줄) */
+function actOwnerList(){return ACT_OWN_ALL.slice();}
+function actOwChips(){const cnt={};ACTD.acts.forEach(a=>{const o=actOwNorm(a.owner);cnt[o]=(cnt[o]||0)+1;});
   const list=actOwnerList();
-  return `<div class="act-ows"><span class="act-ows-l">담당자</span>${list.map(n=>{const g=actMgr(n);const on=actOwSel(n);const c=g?g.color:(n==='미정'?'#8a8f98':'#5b6b8a');const ini=g?g.ini:(n==='미정'?'?':n.slice(0,1));
-    return `<button class="act-ow${on?' on':''}" style="--c:${c}" onclick="actOwToggle('${actE(n)}')" title="${actE(n)}${g?' '+actE(g.title):''} · 액션 ${cnt[n]||0}건"><i>${actE(ini)}</i>${actE(n)}<b>${cnt[n]||0}</b></button>`;}).join('')}<button class="act-ow all${ACTOWS.length?'':' on'}" onclick="actOwAll()">전체</button>${ACTOWS.length?`<span class="act-ows-n">${ACTOWS.length}명 선택</span>`:''}</div>`;}
+  return `<div class="act-ows"><span class="act-ows-l">담당자</span>${list.map(n=>{const g=actMgr(n);const G=ACT_OWN_GRP[n];const on=actOwSel(n);const c=g?g.color:(G?G.c:'#5b6b8a');const ini=g?g.ini:(G?G.i:n.slice(0,1));
+    return `<button class="act-ow${on?' on':''}" style="--c:${c}" onclick="actOwToggle('${actE(n)}')" title="${actE(n)}${g?' '+actE(g.title):''} · 액션 ${cnt[n]||0}건"><i>${actE(ini)}</i>${actE(n)}<b>${cnt[n]||0}</b></button>`;}).join('')}<button class="act-ow all${ACTOWS.length?'':' on'}" onclick="actOwAll()">전체</button></div>`;}
 let ACTF={st:'open',who:'all',q:''},ACTSORT={k:'due',d:1},ACTCAL=null,ACTCALW='all',ACTLOADING=false,ACTLOADED=false;
 function actSaveLS(){try{localStorage.setItem('wr_act_v1',JSON.stringify(ACTD));}catch(e){}}
 function setActTab(k){ACTTAB=k;try{localStorage.setItem('wr_acttab2',k);}catch(e){}render();}
@@ -7895,9 +7896,21 @@ const actIsoW=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDa
 const actOpen=a=>a.st!=='완료';
 const actLate=a=>actOpen(a)&&actDiff(a.due)!==null&&actDiff(a.due)<0;
 const actIsMe=o=>{const s=String(o||'');return ACT_ME.some(m=>s.indexOf(m)>=0);};
-const actNoOwner=a=>!a.owner||a.owner==='미정'||/speaker|각\s?팀|팀장들|전원/i.test(a.owner);
+const actNoOwner=a=>actOwNorm(a.owner)==='기타';
 function actDD(a){if(!actOpen(a))return '<span class="act-dd ok">완료</span>';const n=actDiff(a.due);if(n===null)return '<span class="act-dd none">기한없음</span>';if(n<0)return `<span class="act-dd late">D+${-n}</span>`;if(n===0)return '<span class="act-dd late">오늘</span>';if(n<=3)return `<span class="act-dd soon">D-${n}</span>`;return `<span class="act-dd ok">D-${n}</span>`;}
-function actOwners(cur){const L=activeMgrs().map(m=>m.name);if(cur&&cur!=='미정'&&!L.includes(cur))L.unshift(cur);return L.concat(['미정']);}
+/* 2026-12-12 요청: 담당자 체계 고정 9종 — 중화팀 6명 + 중국법인·대만법인·기타 (그 외는 전부 기타) */
+const ACT_OWN_FIX=['이유아','서혜민','탁종민','유훈종','장민훈','정수진'];
+const ACT_OWN_GRP={'중국법인':{c:'#b45309',i:'中'},'대만법인':{c:'#0f766e',i:'台'},'기타':{c:'#8a8f98',i:'·'}};
+const ACT_OWN_ALL=ACT_OWN_FIX.concat(Object.keys(ACT_OWN_GRP));
+function actOwNorm(n){n=String(n||'').trim();
+  if(!n||n==='미정')return '기타';
+  if(ACT_OWN_ALL.includes(n))return n;
+  const m=ACT_OWN_FIX.find(x=>n.includes(x));if(m)return m;
+  if(/대만|台湾|台灣|타이완|홍콩|香港|킨월드/.test(n))return '대만법인';
+  if(/중국|중국법인|닝보|宁波|북경|北京|상해|上海|현지|법인|윤동균|에비던스|Evidence/i.test(n))return '중국법인';
+  return '기타';}
+function actOwRank(n){const i=ACT_OWN_ALL.indexOf(actOwNorm(n));return i<0?99:i;}
+function actOwners(cur){return ACT_OWN_ALL.slice();}
 function actMgr(name){return MGRS.find(m=>m.name===name)||null;}
 
 /* ── 구글시트 연동 ── */
@@ -7912,7 +7925,7 @@ function actLoad(silent){
     const q=['Meetings!A2:G','Actions!A2:L','Team!A2:F','Inbox!A2:F'].map(r=>'ranges='+encodeURIComponent(r)).join('&');
     const j=await actApi('/values:batchGet?'+q);const vr=j.valueRanges||[];const V=i=>(vr[i]&&vr[i].values)||[];
     ACTD.meets=V(0).filter(r=>r[0]).map(r=>{const o={};ACT_MCOL.forEach((c,k)=>o[c]=r[k]||'');return o;});
-    ACTD.acts=V(1).map((r,i)=>{const o={row:i+2};ACT_ACOL.forEach((c,k)=>o[c]=r[k]||'');return o;}).filter(o=>o.id);
+    ACTD.acts=V(1).map((r,i)=>{const o={row:i+2};ACT_ACOL.forEach((c,k)=>o[c]=r[k]||'');o.owner=actOwNorm(o.owner);return o;}).filter(o=>o.id);
     ACTD.team=V(2).filter(r=>r[0]).map(r=>({name:r[0],title:r[1]||'',role:r[2]||'',alias:r[3]||'',k3:r[4]||'',k1:r[5]||''}));
     /* Inbox(Zapier가 Plaud 요약을 자동으로 넣는 탭)의 새 회의를 자동 정리 */
     const nNew=await actProcessInbox(V(3));
@@ -7985,7 +7998,7 @@ function actResolve(owner,task){
   const tx=(String(task||'')+' '+o).toLowerCase();
   for(const t of team){if(sp(t.k3).some(k=>k[0]==='!'&&tx.includes(k.slice(1).toLowerCase())))return {owner:t.name,auto:true,orig:o};}
   let best=null,sc=0;team.forEach(t=>{let s=0;sp(t.k3).forEach(k=>{if(tx.includes(k.replace(/^!/,'').toLowerCase()))s+=3;});sp(t.k1).forEach(k=>{if(tx.includes(k.toLowerCase()))s+=1;});if(s>sc){sc=s;best=t;}});
-  return best?{owner:best.name,auto:true,orig:o}:{owner:o||'미정',auto:false};
+  return best?{owner:actOwNorm(best.name),auto:true,orig:o}:{owner:actOwNorm(o),auto:false};
 }
 async function actProcessInbox(rows){
   const done=new Set(ACTD.meets.map(m=>m.id));let n=0;
@@ -8061,17 +8074,10 @@ function renderAction(){
 function actBriefView(S,myS){
   if(!ACTD.acts.length)return `<div class="act-empty">아직 액션이 없습니다. Plaud 녹음이 요약되면 자동으로 들어옵니다 · 지금 확인하려면 「🔄 Plaud 새 회의 불러오기」</div>`;
   /* 1) 결론 먼저 (Pyramid) */
-  const byO={};ACTD.acts.forEach(a=>{const o=a.owner||'미정';(byO[o]=byO[o]||[]).push(a);});
-  const OS=Object.entries(byO).map(([o,L])=>({o,s:actStats(L)})).sort((x,y)=>y.s.late.length-x.s.late.length||y.s.open.length-x.s.open.length);
+  const byO={};ACTD.acts.forEach(a=>{const o=actOwNorm(a.owner);(byO[o]=byO[o]||[]).push(a);});
+  const OS=ACT_OWN_ALL.filter(o=>byO[o]&&byO[o].length).map(o=>({o,s:actStats(byO[o])}));
   const worst=OS.find(x=>x.s.late.length);
-  const concl=[];
-  concl.push(`실행률 ${S.rate}% · 지연 ${S.late.length}건 · 이번 주 마감 ${S.week.length}건`);
-  if(worst)concl.push(`지연은 ${worst.o}에 ${worst.s.late.length}건 집중 → 이번 주 원인·해결방안 점검 필요`);
-  if(S.noOwner.length||S.noDue.length)concl.push(`관리 공백: 담당자 미정 ${S.noOwner.length}건 · 기한 미정 ${S.noDue.length}건 → 담당자·완료기한 지정 전에는 추적 불가`);
-  if(S.lateNoFix.length)concl.push(`지연 ${S.lateNoFix.length}건은 사유·해결방안 미기재 → 「상황 설명」이 아니라 「해결 방안」을 메모에`);
-  if(!worst&&!S.noOwner.length&&!S.noDue.length)concl.push('지연·관리 공백 없음 → 현재 체계 유지, 결과(성과) 연결 여부만 확인');
-  let h=`<div class="act-concl"><div class="act-concl-h">핵심 결론</div><ol>${concl.map(c=>`<li>${actE(c)}</li>`).join('')}</ol>
-    <div class="act-lens">관점 · 정대영 부사장 기준 「계획이 아니라 실행·결과 / 담당자·완료기한 명확 / 완료될 때까지 주간 추적 / 문제는 원인 해결」 + 맥킨지 구조 「결론 먼저 · MECE · So-what」</div></div>`;
+  let h='';
   /* 2) KPI */
   const k=(lb,v,sub,cls)=>`<div class="act-kpi ${cls||''}"><span>${lb}</span><b>${v}</b><em>${sub}</em></div>`;
   h+='<div class="act-kpis">'
@@ -8090,9 +8096,9 @@ function actBriefView(S,myS){
   /* 3) 담당자별 신호등 (MECE · R&R 기준) */
   h+=`<div class="ptable-wrap" style="margin:14px 0"><div class="pm-head" style="margin-bottom:6px"><h3 style="font-size:15.4px">🚦 담당자별 실행 현황 <span style="font-size:12.1px;color:var(--dim);font-weight:600">· R&R 기준 MECE · 지연 비율 30%↑ 또는 3건↑ = 집중점검</span></h3></div>
   <div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="text-align:left;width:150px">담당자</th><th style="text-align:left">R&R</th><th style="width:60px">진행</th><th style="width:60px">완료</th><th style="width:60px">지연</th><th style="width:76px">이번 주</th><th style="width:80px">실행률</th><th style="width:90px">신호</th><th style="text-align:left">So-what</th></tr></thead><tbody>`;
-  OS.filter(x=>actOwSel(x.o)).forEach(({o,s})=>{const [c,l]=(o==='미정'&&s.open.length)?['y','지정필요']:actSignal(s);const g=actMgr(o);
-    const sw=(o==='미정'&&s.open.length)?`${s.open.length}건 담당자 지정 → 지정 전에는 추적 불가`:s.late.length?`지연 ${s.late.length}건 원인 확인 · 완료기한 재확정`:s.noDue.length?`기한 미정 ${s.noDue.length}건 → 완료기한 지정`:s.week.length?`이번 주 ${s.week.length}건 마감 확인`:s.open.length?'일정대로 진행':'모두 완료';
-    h+=`<tr><td class="a-hd" style="text-align:left;font-weight:700">${actE(o)}${g?` <span style="color:var(--faint);font-weight:500">${actE(g.title)}</span>`:''}</td><td class="a-rr" data-l="R&R" style="text-align:left;color:var(--dim)">${actE(g?g.region:(o==='미정'?'담당자 지정 필요':'팀 외부'))}</td><td class="a-n" data-l="진행">${s.open.length}</td><td class="a-n" data-l="완료">${s.done.length}</td><td class="a-n" data-l="지연" style="${s.late.length?'color:#c0392b;font-weight:800':''}">${s.late.length}</td><td class="a-n" data-l="주간">${s.week.length}</td><td class="a-rt" data-l="실행률"><div class="act-bar2"><i style="width:${s.rate}%"></i></div>${s.rate}%</td><td class="a-sg"><span class="act-sig ${c}">● ${l}</span></td><td class="a-sw" data-l="So-what" style="text-align:left">${actE(sw)}</td></tr>`;});
+  OS.filter(x=>actOwSel(x.o)).forEach(({o,s})=>{const [c,l]=(o==='기타'&&s.open.length)?['y','지정필요']:actSignal(s);const g=actMgr(o);
+    const sw=(o==='기타'&&s.open.length)?`${s.open.length}건 담당자 지정 → 지정 전에는 추적 불가`:s.late.length?`지연 ${s.late.length}건 원인 확인 · 완료기한 재확정`:s.noDue.length?`기한 미정 ${s.noDue.length}건 → 완료기한 지정`:s.week.length?`이번 주 ${s.week.length}건 마감 확인`:s.open.length?'일정대로 진행':'모두 완료';
+    h+=`<tr><td class="a-hd" style="text-align:left;font-weight:700">${actE(o)}${g?` <span style="color:var(--faint);font-weight:500">${actE(g.title)}</span>`:''}</td><td class="a-rr" data-l="R&R" style="text-align:left;color:var(--dim)">${actE(g?g.region:(o==='중국법인'?'중국 현지법인 (닝보·북경) · 에비던스':o==='대만법인'?'대만·홍콩 법인':'담당자 지정 필요'))}</td><td class="a-n" data-l="진행">${s.open.length}</td><td class="a-n" data-l="완료">${s.done.length}</td><td class="a-n" data-l="지연" style="${s.late.length?'color:#c0392b;font-weight:800':''}">${s.late.length}</td><td class="a-n" data-l="주간">${s.week.length}</td><td class="a-rt" data-l="실행률"><div class="act-bar2"><i style="width:${s.rate}%"></i></div>${s.rate}%</td><td class="a-sg"><span class="act-sig ${c}">● ${l}</span></td><td class="a-sw" data-l="So-what" style="text-align:left">${actE(sw)}</td></tr>`;});
   h+='</tbody></table></div></div>';
   }
   if(ACTBT==='chk'){
@@ -8111,7 +8117,7 @@ function actBriefView(S,myS){
 function actBriefText(S){
   const t0=actPd(actToday());const wk=new Date(t0);wk.setDate(wk.getDate()-7);
   const recent=S.done.filter(a=>{const u=actPd((a.upd||'').replace(/\.\s*/g,'-').replace(/-$/,''));return u&&u>=wk;});
-  const ln=a=>`- ${a.task} (${a.owner||'미정'}${a.due?' · '+a.due.slice(5):''})`;
+  const ln=a=>`- ${a.task} (${actOwNorm(a.owner)}${a.due?' · '+a.due.slice(5):''})`;
   const w=actIsoW(t0);
   let s=`[회의 액션 주간 브리핑 · W${w} · ${actToday()}]\n`;
   s+=`■ 결론: 실행률 ${S.rate}% · 지연 ${S.late.length}건 · 이번 주 마감 ${S.week.length}건 · 관리 공백 ${S.noOwner.length+S.noDue.length}건\n`;
@@ -8124,43 +8130,44 @@ function actBriefText(S){
 function actCopyBrief(){const t=(document.getElementById('actBriefTxt')||{}).textContent||'';try{navigator.clipboard.writeText(t).then(()=>toast('주간 브리핑 복사됨'),()=>toast('복사 실패 · 직접 선택해 복사하세요'));}catch(e){toast('복사 실패 · 직접 선택해 복사하세요');}}
 function setActSort(k){ACTSORT=ACTSORT.k===k?{k,d:-ACTSORT.d}:{k,d:1};render();}
 function setActF(f,v){ACTF[f]=v;render();}
-function actSorted(L){const {k,d}=ACTSORT,PR={상:0,중:1,하:2};return L.slice().sort((a,b)=>{let x,y;if(k==='due'){x=a.due||'9999';y=b.due||'9999';}else if(k==='pri'){x=PR[a.pri]??1;y=PR[b.pri]??1;}else{x=String(a[k]||'');y=String(b[k]||'');}return (x<y?-1:x>y?1:0)*d;});}
+function actSorted(L){const {k,d}=ACTSORT,PR={상:0,중:1,하:2};return L.slice().sort((a,b)=>{let x,y;if(k==='due'){x=a.due||'9999';y=b.due||'9999';}else if(k==='pri'){x=PR[a.pri]??1;y=PR[b.pri]??1;}else if(k==='owner'){x=actOwRank(a.owner);y=actOwRank(b.owner);}else{x=String(a[k]||'');y=String(b[k]||'');}return (x<y?-1:x>y?1:0)*d;});}
 function actTable(L,noSort){
   const th=(k,l,w,al)=>`<th ${noSort?'':`onclick="setActSort('${k}')"`} style="${w?'width:'+w+';':''}${al?'text-align:left;':''}cursor:pointer">${l}${!noSort&&ACTSORT.k===k?(ACTSORT.d>0?' ▲':' ▼'):''}</th>`;
-  const own=a=>actOwners(a.owner).map(n=>`<option ${n===(a.owner||'미정')?'selected':''}>${actE(n)}</option>`).join('');
+  const own=a=>actOwners(a.owner).map(n=>`<option ${n===actOwNorm(a.owner)?'selected':''}>${actE(n)}</option>`).join('');
   const pri=a=>['상','중','하'].map(o=>`<option ${o===(a.pri||'중')?'selected':''}>${o}</option>`).join('');
   const st=a=>['진행','보류','완료'].map(o=>`<option ${o===(a.st||'진행')?'selected':''}>${o}</option>`).join('');
-  let h='<div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="width:26px">#</th><th style="width:34px">완료</th>'+th('task','할 일','30%','l')+th('owner','담당자','80px')+th('due','데드라인','104px')+th('pri','우선','46px')+th('st','상태','58px')+th('mtitle','회의','','l')+th('memo','원인·해결방안 / 메모','14%','l')+'</tr></thead><tbody>';
+  let h='<div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="width:26px">#</th><th style="width:34px">완료</th>'+th('mdate','회의일자','72px')+th('task','할 일','30%','l')+th('owner','담당자','80px')+th('due','데드라인','104px')+th('pri','우선','46px')+th('st','상태','58px')+th('mtitle','회의','','l')+th('memo','메모','15%','l')+'</tr></thead><tbody>';
   L.forEach((a,n)=>{const i=ACTD.acts.indexOf(a);
     h+=`<tr class="${actOpen(a)?'':'adone'}${actLate(a)?' act-late':''}"><td class="a-no">${n+1}</td><td class="a-dn"><input type="checkbox" ${actOpen(a)?'':'checked'} onchange="editAct(${i},'done',this.checked)" style="width:auto"></td>
-    <td class="rl a-task"><input value="${actE(a.task)}" title="${actE(a.task)}" onchange="editAct(${i},'task',this.value)" style="text-align:left" placeholder="할 일 입력"></td>
+    <td class="a-md" data-l="회의일자">${actE((a.mdate||'').slice(5))}</td>
+    <td class="rl a-task"><input value="${actE(a.task)}" title="${actE(a.task)}" onchange="editAct(${i},'task',this.value)" style="text-align:left" placeholder=""></td>
     <td class="a-ow" data-l="담당자"><select onchange="editAct(${i},'owner',this.value)">${own(a)}</select></td>
     <td class="a-du" data-l="기한"><div style="display:flex;align-items:center;gap:4px"><input type="date" value="${actE(a.due)}" onchange="editAct(${i},'due',this.value)">${actDD(a)}</div></td>
     <td class="a-pr" data-l="우선"><select class="pri-sel p${actE(a.pri||'중')}" onchange="editAct(${i},'pri',this.value)">${pri(a)}</select></td>
     <td class="a-st" data-l="상태"><select onchange="editAct(${i},'st',this.value)">${st(a)}</select></td>
-    <td class="act-mt-c a-mt" data-l="회의" style="text-align:left" title="${actE(a.mtitle)}"><small>${actE((a.mdate||'').slice(5))}</small>${actE(a.mtitle||'직접 추가')}</td>
-    <td class="rl a-mm" data-l="메모"><input value="${actE(a.memo)}" onchange="editAct(${i},'memo',this.value)" style="text-align:left" placeholder="${actLate(a)?'지연 사유 · 해결방안':'원인 · 해결방안 메모'}"></td></tr>`;});
+    <td class="act-mt-c a-mt" data-l="회의" style="text-align:left" title="${actE(a.mtitle)}">${actE(a.mtitle||'직접 추가')}</td>
+    <td class="rl a-mm" data-l="메모"><input value="${actE(a.memo)}" onchange="editAct(${i},'memo',this.value)" style="text-align:left" placeholder=""></td></tr>`;});
   return h+'</tbody></table></div>';
 }
 function actListView(){
   let L=ACTD.acts.filter(a=>ACTF.st==='all'||(ACTF.st==='open'?actOpen(a):!actOpen(a)));
-  if(ACTF.who==='me')L=L.filter(a=>a.mine==='Y');else if(ACTF.who!=='all')L=L.filter(a=>(a.owner||'미정')===ACTF.who);
+  if(ACTF.who==='me')L=L.filter(a=>a.mine==='Y');else if(ACTF.who!=='all')L=L.filter(a=>actOwNorm(a.owner)===ACTF.who);
   const q=ACTF.q.trim().toLowerCase();if(q)L=L.filter(a=>[a.task,a.owner,a.mtitle,a.memo].join(' ').toLowerCase().includes(q));
-  const ow=[...new Set(ACTD.acts.map(a=>a.owner||'미정'))];
+  const ow=ACT_OWN_ALL.slice();
   let h=`<div class="act-fil"><select onchange="setActF('st',this.value)">${[['open','미완료'],['all','전체'],['done','완료']].map(([v,l])=>`<option value="${v}" ${ACTF.st===v?'selected':''}>${l}</option>`).join('')}</select>
   <select onchange="setActF('who',this.value)"><option value="all" ${ACTF.who==='all'?'selected':''}>전체 담당자</option><option value="me" ${ACTF.who==='me'?'selected':''}>내 할 일</option>${ow.map(o=>`<option ${ACTF.who===o?'selected':''}>${actE(o)}</option>`).join('')}</select>
   <input value="${actE(ACTF.q)}" placeholder="할 일 · 담당자 · 회의 검색 (Enter)" onchange="setActF('q',this.value)"><span class="act-at">${L.length}건 · 수정 즉시 구글시트 저장</span></div>`;
   return h+(L.length?actTable(actSorted(L)):'<div class="act-empty">조건에 맞는 할 일이 없습니다.</div>');
 }
 function actOwnerView(){
-  const byO={};ACTD.acts.forEach(a=>{const o=a.owner||'미정';(byO[o]=byO[o]||[]).push(a);});
-  const keys=Object.keys(byO).filter(o=>actOwSel(o)).sort((x,y)=>actStats(byO[y]).open.length-actStats(byO[x]).open.length);
+  const byO={};ACTD.acts.forEach(a=>{const o=actOwNorm(a.owner);(byO[o]=byO[o]||[]).push(a);});
+  const keys=ACT_OWN_ALL.filter(o=>byO[o]&&byO[o].length&&actOwSel(o));
   if(!Object.keys(byO).length)return '<div class="act-empty">아직 액션이 없습니다.</div>';
   if(!keys.length)return actOwChips()+'<div class="act-empty">선택한 담당자의 액션이 없습니다.</div>';
   return actOwChips()+'<div class="act-own">'+keys.map(o=>{const s=actStats(byO[o]);const [c,l]=actSignal(s);const g=actMgr(o);const op=s.open.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
-    return `<div class="act-oc"><div class="act-oc-h"><b>${actE(o)}</b>${g?`<span>${actE(g.title)}</span>`:''}<span class="act-sig ${c}">● ${l}</span><em>${s.open.length}</em></div><div class="act-oc-r">${actE(g?g.region:'')}</div>
+    return `<div class="act-oc"><div class="act-oc-h"><b>${actE(o)}</b>${g?`<span>${actE(g.title)}</span>`:''}<span class="act-sig ${c}">● ${l}</span><em>${s.open.length}</em></div><div class="act-oc-r">${actE(g?g.region:(o==='중국법인'?'중국 현지법인 (닝보·북경) · 에비던스':o==='대만법인'?'대만·홍콩 법인':'담당자 지정 필요'))}</div>
     <div class="act-bar2" style="width:100%"><i style="width:${s.rate}%"></i></div><div class="act-oc-r">실행률 ${s.rate}% · 완료 ${s.done.length}/${s.all} · 지연 ${s.late.length}</div>
-    ${op.map(a=>{const i=ACTD.acts.indexOf(a);return `<div class="act-li"><input type="checkbox" onchange="editAct(${i},'done',this.checked)" style="width:auto"><span title="${actE(a.task)}">${actE(a.task)}</span><select class="act-li-ow" title="담당자 변경" onchange="editAct(${i},'owner',this.value)">${actOwners(a.owner).map(n=>`<option ${n===(a.owner||'미정')?'selected':''}>${actE(n)}</option>`).join('')}</select>${actDD(a)}</div>`;}).join('')||'<div class="act-oc-r">모두 완료</div>'}</div>`;}).join('')+'</div>';
+    ${op.map(a=>{const i=ACTD.acts.indexOf(a);return `<div class="act-li"><input type="checkbox" onchange="editAct(${i},'done',this.checked)" style="width:auto"><span title="${actE(a.task)}">${actE(a.task)}</span><select class="act-li-ow" title="담당자 변경" onchange="editAct(${i},'owner',this.value)">${actOwners(a.owner).map(n=>`<option ${n===actOwNorm(a.owner)?'selected':''}>${actE(n)}</option>`).join('')}</select>${actDD(a)}</div>`;}).join('')||'<div class="act-oc-r">모두 완료</div>'}</div>`;}).join('')+'</div>';
 }
 function actCalMove(n){const c=ACTCAL;const d=new Date(c.y,c.m+n,1);c.y=d.getFullYear();c.m=d.getMonth();render();}
 function actCalSel(k){ACTCAL.sel=k;render();}
