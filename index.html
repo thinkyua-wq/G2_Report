@@ -2,6 +2,30 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 2026-12-06: Apps Script 웹앱(HtmlService)은 googleusercontent.com 샌드박스 iframe 안에서 돌아간다.
+     브라우저가 서드파티 저장소를 막으면 localStorage 접근 자체가 SecurityError 를 던져(읽기만 해도)
+     화면 그리기가 중간에 멈춘다. 가장 먼저 실행돼야 하므로 head 맨 위에 둔다.
+     · 저장소가 정상이면 아무 것도 바꾸지 않는다.
+     · 막혀 있으면 메모리 저장소로 대체해 앱이 정상 동작하게 하고, 새로고침 시 초기화됨을 알린다. -->
+<script>
+(function(){
+  var ok=false;
+  try{var k='__ls_probe__';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);ok=true;}catch(e){ok=false;}
+  if(ok){window.__LS_OK=true;return;}
+  window.__LS_OK=false;
+  var mem={};
+  var shim={
+    getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null;},
+    setItem:function(k,v){mem[String(k)]=String(v);},
+    removeItem:function(k){delete mem[String(k)];},
+    clear:function(){mem={};},
+    key:function(i){var a=Object.keys(mem);return i<a.length?a[i]:null;}
+  };
+  try{Object.defineProperty(shim,'length',{get:function(){return Object.keys(mem).length;}});}catch(e){}
+  try{Object.defineProperty(window,'localStorage',{configurable:true,get:function(){return shim;}});}catch(e){try{window.localStorage=shim;}catch(e2){}}
+  try{Object.defineProperty(window,'sessionStorage',{configurable:true,get:function(){return shim;}});}catch(e){}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>G2 중화지역보고 | Weekly Report</title>
@@ -2853,7 +2877,8 @@ body,input,select,textarea,button,table{font-size:inherit}
 .act-fil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .act-fil select,.act-fil input{border:1px solid var(--ln);border-radius:6px;padding:5px 8px;font:inherit;font-size:13.2px;background:#fff}
 .act-fil input{min-width:220px}.act-fil .reset{margin:0}
-.act-own{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.act-own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.act-own{grid-template-columns:1fr}}
 .act-oc{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px}
 .act-oc-h{display:flex;align-items:center;gap:6px}.act-oc-h b{font-size:15.4px}.act-oc-h span{font-size:12.1px;color:var(--dim)}.act-oc-h em{margin-left:auto;font-style:normal;font-size:22px;font-weight:800;color:var(--accent)}
 .act-oc-r{font-size:12.1px;color:var(--dim);margin:3px 0}
@@ -2872,6 +2897,90 @@ body,input,select,textarea,button,table{font-size:inherit}
 .act-md{background:#fff;border:1px solid var(--ln);border-radius:10px;margin-bottom:8px;padding:0 12px}
 .act-md summary{cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 0;flex-wrap:wrap}.act-md summary b{font-size:14.3px}.act-md-d{font-size:12.1px;color:var(--dim);font-weight:700}
 .act-md-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:10px}.act-md-g h4{margin:0 0 4px;font-size:12.7px;color:var(--accentInk)}.act-md-g ul{margin:0;padding-left:18px;font-size:13.2px}
+
+/* ═ 2026-12-12 요청 ═
+   · 회의/메모 칸 글자가 「할 일」 입력칸(13.2px)과 달라 보이던 것 → 표 전체를 할 일 기준으로 통일
+   · 데드라인·담당자·우선·상태 폭 축소, 「회의」 칸은 남는 폭을 모두 차지
+   · 회의록 요약 카드에 칸·구분선 추가 */
+
+
+/* 담당자 중복 선택 칩 + 카드 안 담당자 변경 */
+.act-ows{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.act-ows-l{font-size:12px;font-weight:800;color:var(--dim);margin-right:2px}
+.act-ows-n{font-size:11.5px;color:var(--dim);margin-left:4px}
+.act-ow{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.4px;font-weight:700;padding:3px 10px 3px 3px;border-radius:99px;border:1.5px solid var(--c,#8a8f98);background:#fff;color:var(--c,#8a8f98);cursor:pointer;opacity:.42;white-space:nowrap}
+.act-ow.on{opacity:1;background:color-mix(in srgb,var(--c,#8a8f98) 10%,#fff)}
+.act-ow i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--c,#8a8f98);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800}
+.act-ow b{font-size:10.8px;font-weight:800;background:#eef2f5;color:var(--dim);border-radius:9px;padding:0 5px}
+.act-ow.on b{background:color-mix(in srgb,var(--c,#8a8f98) 16%,#fff);color:var(--c,#8a8f98)}
+.act-ow.all{--c:#334155;padding:3px 12px}
+.act-li .act-li-ow{font:inherit;font-size:11.6px;font-weight:700;color:var(--dim);border:1px solid var(--ln);border-radius:6px;background:#fff;padding:1px 3px;max-width:86px;flex:none;cursor:pointer}
+.act-li .act-li-ow:hover{border-color:var(--accent);color:var(--accentInk)}
+.act-li span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act-bt{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px;border-bottom:1px solid var(--ln);padding-bottom:0}
+.act-bt button{font:inherit;font-size:13.2px;font-weight:700;color:var(--dim);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;padding:7px 14px;cursor:pointer;margin-bottom:-1px;display:inline-flex;align-items:center;gap:5px}
+.act-bt button:hover{background:#f3f6f8;color:var(--ink)}
+.act-bt button.on{background:#fff;border-color:var(--ln);color:var(--accentInk);font-weight:800}
+.act-bt button b{font-size:10.8px;font-weight:800;background:#eef2f5;color:var(--dim);border-radius:9px;padding:0 6px}
+.act-bt button.on b{background:var(--accentSoft);color:var(--accentInk)}
+.ptable.act-t{table-layout:fixed}
+.ptable.act-t th,.ptable.act-t td,.ptable.act-t td.rl,
+.ptable.act-t td input,.ptable.act-t td select,.ptable.act-t td textarea{
+  font-family:inherit;font-size:13.2px;line-height:1.45}
+.ptable.act-t th{font-weight:800;color:#000;background:#f3f6f8}
+.ptable.act-t td{padding:5px 7px}
+.ptable.act-t td.rl{padding-left:8px;white-space:normal;word-break:break-word}
+.ptable.act-t td input[type=date]{font-size:12.1px;padding:2px 1px;min-width:0}
+.ptable.act-t .act-dd{font-size:9.9px;padding:0 4px}
+.ptable.act-t td.act-mt-c{white-space:normal;word-break:break-word;line-height:1.4}
+.ptable.act-t td.act-mt-c small{display:block;color:var(--faint);font-size:11.2px;font-weight:700}
+/* 모바일(≤700px) — 액션 목록 표를 카드 1건=1블록으로 전환 (가로 깨짐 방지) */
+@media (max-width:700px){
+  .ptable.act-t{table-layout:auto;border:0;width:100%}
+  .ptable.act-t thead{display:none}
+  .ptable.act-t tbody,.ptable.act-t tr{display:block;width:auto}
+  .ptable.act-t tr{border:1px solid #cbd5e1;border-radius:9px;margin:0 0 9px;padding:7px 9px 8px;background:#fff}
+  .ptable.act-t tr.act-late{background:#fff7f6;border-color:#f2b8b5}
+  .ptable.act-t td,.ptable.act-t td.rl{display:flex;align-items:center;gap:7px;width:auto;
+    border:0!important;padding:3px 0;white-space:normal;word-break:break-word;text-align:left}
+  .ptable.act-t td[data-l]:before{content:attr(data-l);flex:0 0 52px;font-size:11.4px;font-weight:800;color:#64748b;white-space:nowrap}
+  .ptable.act-t td input,.ptable.act-t td select{flex:1 1 auto;width:auto;min-width:0}
+  .ptable.act-t td.a-no,.ptable.act-t td.a-dn,.ptable.act-t td.a-pr,.ptable.act-t td.a-st{display:inline-flex;width:auto}
+  .ptable.act-t td.a-no{font-weight:800;color:#64748b;padding-right:4px}
+  .ptable.act-t td.a-dn{padding-right:10px}
+  .ptable.act-t td.a-pr,.ptable.act-t td.a-st{padding-right:12px}
+  .ptable.act-t td.a-pr:before,.ptable.act-t td.a-st:before{flex:0 0 auto}
+  .ptable.act-t td.a-pr select,.ptable.act-t td.a-st select{flex:0 0 auto;width:62px}
+  .ptable.act-t td.a-task{margin:2px 0 4px}
+  .ptable.act-t td.a-task input{font-size:13.8px;font-weight:700}
+  .ptable.act-t td.a-du input[type=date]{font-size:12.6px;flex:0 0 auto;width:132px}
+  .ptable.act-t td.a-mt{display:block;position:relative;padding-left:52px;font-size:12.4px;color:#475569;line-height:1.5}
+  .ptable.act-t td.a-mt small{display:inline;margin-right:4px;font-size:11.6px}
+  .ptable.act-t td.a-mt:before{position:absolute;left:0;top:4px;width:48px}
+  /* 탭·버튼 줄은 접히지 말고 가로 스크롤 */
+  .opstabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .opstabs button{white-space:nowrap;flex:0 0 auto}
+  .act-bar,.act-fil,.act-bt{flex-wrap:wrap}
+  .act-fil input{min-width:0;flex:1 1 100%}
+  /* 담당자별 실행 현황 표도 같은 카드 방식 */
+  .ptable.act-t td.a-n,.ptable.act-t td.a-rt,.ptable.act-t td.a-sg{display:inline-flex;width:auto;padding-right:11px}
+  .ptable.act-t td.a-n:before,.ptable.act-t td.a-rt:before{flex:0 0 auto;margin-right:1px}
+  .ptable.act-t td.a-hd{font-size:14.2px;font-weight:800;margin-bottom:1px}
+  .ptable.act-t td.a-rt .act-bar2{flex:0 0 auto;width:56px}
+  .ptable.act-t td.a-sw{align-items:flex-start;color:#111;font-weight:600}
+}
+/* 회의록 요약 카드 — 3단 사이 세로 구분선, 항목마다 가로 줄 */
+.act-md{border-color:#cbd5e1}
+.act-md summary{border-bottom:1px solid var(--ln2,#eef1f4)}
+.act-md-g{gap:0;padding-bottom:0}
+.act-md-g>div{padding:10px 14px;border-left:1px solid var(--ln2,#eef1f4);min-width:0}
+.act-md-g>div:first-child{border-left:0;padding-left:0}
+.act-md-g h4{padding-bottom:5px;border-bottom:1px solid var(--ln2,#eef1f4)}
+.act-md-g ul{list-style:none;padding-left:0;margin:0}
+.act-md-g ul li{padding:5px 0 5px 12px;border-bottom:1px dashed var(--ln2,#eef1f4);position:relative;line-height:1.5}
+.act-md-g ul li:last-child{border-bottom:0}
+.act-md-g ul li:before{content:'';position:absolute;left:2px;top:12px;width:4px;height:4px;border-radius:50%;background:var(--accent2,#7a9c8a)}
+@media(max-width:900px){.act-md-g>div{border-left:0;border-top:1px solid var(--ln2,#eef1f4);padding-left:0}}
 @media(max-width:900px){.act-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.act-md-g{grid-template-columns:1fr}.act-cal{grid-template-columns:30px repeat(7,minmax(0,1fr))}.act-cal .d{min-height:56px}.act-cal .ev{font-size:0;height:5px;padding:0}.act-cal .ev.more{font-size:10px;height:auto}.act-cal .ev.m{display:none}}
 </style>
 </head>
@@ -2889,7 +2998,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.12-M376</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.12-M382</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -7757,6 +7866,21 @@ const ACT_ME=['이유아','유아','Yua','팀장'];
 let ACTD={meets:[],acts:[],team:[],at:''};
 try{const s=localStorage.getItem('wr_act_v1');if(s)ACTD=Object.assign(ACTD,JSON.parse(s));}catch(e){}
 let ACTTAB='cal';try{ACTTAB=localStorage.getItem('wr_acttab2')||'cal';}catch(e){}
+let ACTBT='own'; /* 경영 브리핑 하위 탭 */
+function setActBT(t){ACTBT=t;render();}
+/* 2026-12-12 요청: 담당자 중복 선택 필터(아이콘 칩) · 비어 있으면 전체 */
+let ACTOWS=[];try{ACTOWS=JSON.parse(localStorage.getItem('wr_actows')||'[]')||[];}catch(e){ACTOWS=[];}
+function actOwToggle(n){const i=ACTOWS.indexOf(n);if(i>=0)ACTOWS.splice(i,1);else ACTOWS.push(n);try{localStorage.setItem('wr_actows',JSON.stringify(ACTOWS));}catch(e){}render();}
+function actOwAll(){ACTOWS=[];try{localStorage.setItem('wr_actows','[]');}catch(e){}render();}
+function actOwSel(n){return !ACTOWS.length||ACTOWS.includes(n);}
+/* 액션에 등장하는 담당자 + 중화팀 전원 */
+function actOwnerList(){const set=[];const push=n=>{n=String(n||'').trim();if(n&&!set.includes(n))set.push(n);};
+  try{activeMgrs().forEach(m=>push(m.name));}catch(e){}
+  ACTD.acts.forEach(a=>push(a.owner||'미정'));return set;}
+function actOwChips(){const cnt={};ACTD.acts.forEach(a=>{const o=a.owner||'미정';cnt[o]=(cnt[o]||0)+1;});
+  const list=actOwnerList();
+  return `<div class="act-ows"><span class="act-ows-l">담당자</span>${list.map(n=>{const g=actMgr(n);const on=actOwSel(n);const c=g?g.color:(n==='미정'?'#8a8f98':'#5b6b8a');const ini=g?g.ini:(n==='미정'?'?':n.slice(0,1));
+    return `<button class="act-ow${on?' on':''}" style="--c:${c}" onclick="actOwToggle('${actE(n)}')" title="${actE(n)}${g?' '+actE(g.title):''} · 액션 ${cnt[n]||0}건"><i>${actE(ini)}</i>${actE(n)}<b>${cnt[n]||0}</b></button>`;}).join('')}<button class="act-ow all${ACTOWS.length?'':' on'}" onclick="actOwAll()">전체</button>${ACTOWS.length?`<span class="act-ows-n">${ACTOWS.length}명 선택</span>`:''}</div>`;}
 let ACTF={st:'open',who:'all',q:''},ACTSORT={k:'due',d:1},ACTCAL=null,ACTCALW='all',ACTLOADING=false,ACTLOADED=false;
 function actSaveLS(){try{localStorage.setItem('wr_act_v1',JSON.stringify(ACTD));}catch(e){}}
 function setActTab(k){ACTTAB=k;try{localStorage.setItem('wr_acttab2',k);}catch(e){}render();}
@@ -7957,20 +8081,31 @@ function actBriefView(S,myS){
     +k('관리 공백',(S.noOwner.length+S.noDue.length)+'건',`담당 미정 ${S.noOwner.length} · 기한 미정 ${S.noDue.length}`,(S.noOwner.length+S.noDue.length)?'y':'g')
     +k('내 미완료',myS.open.length+'건',`지연 ${myS.late.length} · 이번 주 ${myS.week.length}`,myS.late.length?'r':'')
     +'</div>';
+  /* 2026-12-12 요청: 아래 세 블록을 탭으로 — 담당자별 실행 현황 / 이번 주 점검 리스트 / 주간 브리핑(보고용) */
+  {const chkN=S.late.length+S.noOwner.filter(a=>!actLate(a)).length+S.noDue.filter(a=>!actLate(a)&&!actNoOwner(a)).length;
+   const BT=[['own','🚦 담당자별 실행 현황',OS.length],['chk','🔎 이번 주 점검 리스트',chkN],['rep','📝 주간 브리핑 (보고용)',0]];
+   h+='<div class="act-bt">'+BT.map(([k,l,n])=>`<button class="${ACTBT===k?'on':''}" onclick="setActBT('${k}')">${l}${n?`<b>${n}</b>`:''}</button>`).join('')+'</div>';}
+  if(ACTBT==='own'){
+  h+=actOwChips();
   /* 3) 담당자별 신호등 (MECE · R&R 기준) */
   h+=`<div class="ptable-wrap" style="margin:14px 0"><div class="pm-head" style="margin-bottom:6px"><h3 style="font-size:15.4px">🚦 담당자별 실행 현황 <span style="font-size:12.1px;color:var(--dim);font-weight:600">· R&R 기준 MECE · 지연 비율 30%↑ 또는 3건↑ = 집중점검</span></h3></div>
   <div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="text-align:left;width:150px">담당자</th><th style="text-align:left">R&R</th><th style="width:60px">진행</th><th style="width:60px">완료</th><th style="width:60px">지연</th><th style="width:76px">이번 주</th><th style="width:80px">실행률</th><th style="width:90px">신호</th><th style="text-align:left">So-what</th></tr></thead><tbody>`;
-  OS.forEach(({o,s})=>{const [c,l]=(o==='미정'&&s.open.length)?['y','지정필요']:actSignal(s);const g=actMgr(o);
+  OS.filter(x=>actOwSel(x.o)).forEach(({o,s})=>{const [c,l]=(o==='미정'&&s.open.length)?['y','지정필요']:actSignal(s);const g=actMgr(o);
     const sw=(o==='미정'&&s.open.length)?`${s.open.length}건 담당자 지정 → 지정 전에는 추적 불가`:s.late.length?`지연 ${s.late.length}건 원인 확인 · 완료기한 재확정`:s.noDue.length?`기한 미정 ${s.noDue.length}건 → 완료기한 지정`:s.week.length?`이번 주 ${s.week.length}건 마감 확인`:s.open.length?'일정대로 진행':'모두 완료';
-    h+=`<tr><td style="text-align:left;font-weight:700">${actE(o)}${g?` <span style="color:var(--faint);font-weight:500">${actE(g.title)}</span>`:''}</td><td style="text-align:left;color:var(--dim)">${actE(g?g.region:(o==='미정'?'담당자 지정 필요':'팀 외부'))}</td><td>${s.open.length}</td><td>${s.done.length}</td><td style="${s.late.length?'color:#c0392b;font-weight:800':''}">${s.late.length}</td><td>${s.week.length}</td><td><div class="act-bar2"><i style="width:${s.rate}%"></i></div>${s.rate}%</td><td><span class="act-sig ${c}">● ${l}</span></td><td style="text-align:left">${actE(sw)}</td></tr>`;});
+    h+=`<tr><td class="a-hd" style="text-align:left;font-weight:700">${actE(o)}${g?` <span style="color:var(--faint);font-weight:500">${actE(g.title)}</span>`:''}</td><td class="a-rr" data-l="R&R" style="text-align:left;color:var(--dim)">${actE(g?g.region:(o==='미정'?'담당자 지정 필요':'팀 외부'))}</td><td class="a-n" data-l="진행">${s.open.length}</td><td class="a-n" data-l="완료">${s.done.length}</td><td class="a-n" data-l="지연" style="${s.late.length?'color:#c0392b;font-weight:800':''}">${s.late.length}</td><td class="a-n" data-l="주간">${s.week.length}</td><td class="a-rt" data-l="실행률"><div class="act-bar2"><i style="width:${s.rate}%"></i></div>${s.rate}%</td><td class="a-sg"><span class="act-sig ${c}">● ${l}</span></td><td class="a-sw" data-l="So-what" style="text-align:left">${actE(sw)}</td></tr>`;});
   h+='</tbody></table></div></div>';
+  }
+  if(ACTBT==='chk'){
   /* 4) 지연·관리공백 = 이번 주 점검 리스트 */
   const chk=S.late.concat(S.noOwner.filter(a=>!actLate(a)),S.noDue.filter(a=>!actLate(a)&&!actNoOwner(a)));
   h+=`<div class="ptable-wrap" style="margin:14px 0"><div class="pm-head" style="margin-bottom:6px"><h3 style="font-size:15.4px">🔎 이번 주 점검 리스트 <span style="font-size:12.1px;color:var(--dim);font-weight:600">· 지연 → 담당자 미정 → 기한 미정 순 · 메모 = 원인·해결방안</span></h3></div>`;
   h+=chk.length?actTable(chk):'<div class="act-empty">점검할 항목이 없습니다.</div>';
   h+='</div>';
+  }
+  if(ACTBT==='rep'){
   /* 5) 주간 브리핑 (복사용) */
   h+=`<div class="ptable-wrap" style="margin:14px 0"><div class="pm-head" style="margin-bottom:6px"><h3 style="font-size:15.4px">📝 주간 브리핑 (보고용) <span style="font-size:12.1px;color:var(--dim);font-weight:600">· 활동 나열이 아니라 진척·결과·이슈 중심</span></h3><button class="reset" onclick="actCopyBrief()">복사</button></div><pre class="act-pre" id="actBriefTxt">${actE(actBriefText(S))}</pre></div>`;
+  }
   return h;
 }
 function actBriefText(S){
@@ -7995,16 +8130,16 @@ function actTable(L,noSort){
   const own=a=>actOwners(a.owner).map(n=>`<option ${n===(a.owner||'미정')?'selected':''}>${actE(n)}</option>`).join('');
   const pri=a=>['상','중','하'].map(o=>`<option ${o===(a.pri||'중')?'selected':''}>${o}</option>`).join('');
   const st=a=>['진행','보류','완료'].map(o=>`<option ${o===(a.st||'진행')?'selected':''}>${o}</option>`).join('');
-  let h='<div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="width:34px">#</th><th style="width:44px">완료</th>'+th('task','할 일','','l')+th('owner','담당자','112px')+th('due','데드라인','150px')+th('pri','우선','58px')+th('st','상태','70px')+th('mtitle','회의','170px','l')+th('memo','원인·해결방안 / 메모','210px','l')+'</tr></thead><tbody>';
+  let h='<div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="width:26px">#</th><th style="width:34px">완료</th>'+th('task','할 일','30%','l')+th('owner','담당자','80px')+th('due','데드라인','104px')+th('pri','우선','46px')+th('st','상태','58px')+th('mtitle','회의','','l')+th('memo','원인·해결방안 / 메모','14%','l')+'</tr></thead><tbody>';
   L.forEach((a,n)=>{const i=ACTD.acts.indexOf(a);
-    h+=`<tr class="${actOpen(a)?'':'adone'}${actLate(a)?' act-late':''}"><td>${n+1}</td><td><input type="checkbox" ${actOpen(a)?'':'checked'} onchange="editAct(${i},'done',this.checked)" style="width:auto"></td>
-    <td class="rl"><input value="${actE(a.task)}" onchange="editAct(${i},'task',this.value)" style="text-align:left" placeholder="할 일 입력"></td>
-    <td><select onchange="editAct(${i},'owner',this.value)">${own(a)}</select></td>
-    <td><div style="display:flex;align-items:center;gap:4px"><input type="date" value="${actE(a.due)}" onchange="editAct(${i},'due',this.value)">${actDD(a)}</div></td>
-    <td><select class="pri-sel p${actE(a.pri||'중')}" onchange="editAct(${i},'pri',this.value)">${pri(a)}</select></td>
-    <td><select onchange="editAct(${i},'st',this.value)">${st(a)}</select></td>
-    <td style="text-align:left;color:var(--dim)" title="${actE(a.mtitle)}">${actE((a.mdate||'').slice(5))} ${actE(a.mtitle||'직접 추가')}</td>
-    <td class="rl"><input value="${actE(a.memo)}" onchange="editAct(${i},'memo',this.value)" style="text-align:left" placeholder="${actLate(a)?'지연 사유 · 해결방안':''}"></td></tr>`;});
+    h+=`<tr class="${actOpen(a)?'':'adone'}${actLate(a)?' act-late':''}"><td class="a-no">${n+1}</td><td class="a-dn"><input type="checkbox" ${actOpen(a)?'':'checked'} onchange="editAct(${i},'done',this.checked)" style="width:auto"></td>
+    <td class="rl a-task"><input value="${actE(a.task)}" title="${actE(a.task)}" onchange="editAct(${i},'task',this.value)" style="text-align:left" placeholder="할 일 입력"></td>
+    <td class="a-ow" data-l="담당자"><select onchange="editAct(${i},'owner',this.value)">${own(a)}</select></td>
+    <td class="a-du" data-l="기한"><div style="display:flex;align-items:center;gap:4px"><input type="date" value="${actE(a.due)}" onchange="editAct(${i},'due',this.value)">${actDD(a)}</div></td>
+    <td class="a-pr" data-l="우선"><select class="pri-sel p${actE(a.pri||'중')}" onchange="editAct(${i},'pri',this.value)">${pri(a)}</select></td>
+    <td class="a-st" data-l="상태"><select onchange="editAct(${i},'st',this.value)">${st(a)}</select></td>
+    <td class="act-mt-c a-mt" data-l="회의" style="text-align:left" title="${actE(a.mtitle)}"><small>${actE((a.mdate||'').slice(5))}</small>${actE(a.mtitle||'직접 추가')}</td>
+    <td class="rl a-mm" data-l="메모"><input value="${actE(a.memo)}" onchange="editAct(${i},'memo',this.value)" style="text-align:left" placeholder="${actLate(a)?'지연 사유 · 해결방안':'원인 · 해결방안 메모'}"></td></tr>`;});
   return h+'</tbody></table></div>';
 }
 function actListView(){
@@ -8019,12 +8154,13 @@ function actListView(){
 }
 function actOwnerView(){
   const byO={};ACTD.acts.forEach(a=>{const o=a.owner||'미정';(byO[o]=byO[o]||[]).push(a);});
-  const keys=Object.keys(byO).sort((x,y)=>actStats(byO[y]).open.length-actStats(byO[x]).open.length);
-  if(!keys.length)return '<div class="act-empty">아직 액션이 없습니다.</div>';
-  return '<div class="act-own">'+keys.map(o=>{const s=actStats(byO[o]);const [c,l]=actSignal(s);const g=actMgr(o);const op=s.open.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  const keys=Object.keys(byO).filter(o=>actOwSel(o)).sort((x,y)=>actStats(byO[y]).open.length-actStats(byO[x]).open.length);
+  if(!Object.keys(byO).length)return '<div class="act-empty">아직 액션이 없습니다.</div>';
+  if(!keys.length)return actOwChips()+'<div class="act-empty">선택한 담당자의 액션이 없습니다.</div>';
+  return actOwChips()+'<div class="act-own">'+keys.map(o=>{const s=actStats(byO[o]);const [c,l]=actSignal(s);const g=actMgr(o);const op=s.open.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
     return `<div class="act-oc"><div class="act-oc-h"><b>${actE(o)}</b>${g?`<span>${actE(g.title)}</span>`:''}<span class="act-sig ${c}">● ${l}</span><em>${s.open.length}</em></div><div class="act-oc-r">${actE(g?g.region:'')}</div>
     <div class="act-bar2" style="width:100%"><i style="width:${s.rate}%"></i></div><div class="act-oc-r">실행률 ${s.rate}% · 완료 ${s.done.length}/${s.all} · 지연 ${s.late.length}</div>
-    ${op.map(a=>`<div class="act-li"><input type="checkbox" onchange="editAct(${ACTD.acts.indexOf(a)},'done',this.checked)" style="width:auto"><span>${actE(a.task)}</span>${actDD(a)}</div>`).join('')||'<div class="act-oc-r">모두 완료</div>'}</div>`;}).join('')+'</div>';
+    ${op.map(a=>{const i=ACTD.acts.indexOf(a);return `<div class="act-li"><input type="checkbox" onchange="editAct(${i},'done',this.checked)" style="width:auto"><span title="${actE(a.task)}">${actE(a.task)}</span><select class="act-li-ow" title="담당자 변경" onchange="editAct(${i},'owner',this.value)">${actOwners(a.owner).map(n=>`<option ${n===(a.owner||'미정')?'selected':''}>${actE(n)}</option>`).join('')}</select>${actDD(a)}</div>`;}).join('')||'<div class="act-oc-r">모두 완료</div>'}</div>`;}).join('')+'</div>';
 }
 function actCalMove(n){const c=ACTCAL;const d=new Date(c.y,c.m+n,1);c.y=d.getFullYear();c.m=d.getMonth();render();}
 function actCalSel(k){ACTCAL.sel=k;render();}
@@ -12266,9 +12402,38 @@ function downloadTemplate(){
 const CLOUD={clientId:'550669844310-47n3icgmav49iabg2jsklbd4sldrqu3t.apps.googleusercontent.com',fileName:'주간업무보고_현황판.json',token:null,tokenExp:0,autoWeekly:true};
 let SYNCON=false, SYNC_READY=false, _syncTimer=null, _syncing=false, _syncState='off';
 try{SYNCON=localStorage.getItem('wr_autosync')==='1';}catch(e){}
-function cloudAvailable(){return !!CLOUD.clientId && location.protocol!=='file:' && window.google && google.accounts && google.accounts.oauth2;}
-function cloudTokenValid(){return CLOUD.token && Date.now()<(CLOUD.tokenExp-60000);}
-const PAGES_URL='https://thinkyua-wq.github.io/G2_Report/';
+/* ═══ Apps Script 웹앱(HtmlService) 모드 — 2026-12-06 요청: GitHub Pages 폐지, 구글 Apps Script로 운영 ═══
+   · 이 페이지가 Apps Script 웹앱으로 서비스되면 google.script.run 이 존재한다.
+   · Apps Script 도메인(*.googleusercontent.com)은 OAuth 「승인된 JavaScript 원본」에 등록할 수 없어
+     기존 GIS 토큰 방식(구글 로그인 팝업)이 동작하지 않는다. 대신 서버(Code.gs)의 proxyFetch 로
+     구글 API를 대신 호출한다(웹앱을 배포한 계정 권한). 호출부는 그대로 두고 fetch 만 갈아끼운다. */
+const GASMODE = (typeof google!=='undefined' && google.script && google.script.run) ? true : false;
+if(GASMODE){(function(){
+  const _f=window.fetch?window.fetch.bind(window):null;
+  const PROXY=/^https:\/\/(www|sheets|content|docs)\.google(apis)?\.com\//;
+  window.fetch=function(url,opt){
+    const u=(typeof url==='string')?url:((url&&url.url)||'');
+    if(!PROXY.test(u)&&_f)return _f(url,opt);
+    opt=opt||{};
+    const hdr={};try{const h=opt.headers||{};if(h.forEach)h.forEach((v,k)=>{hdr[k]=v;});else Object.keys(h).forEach(k=>{hdr[k]=h[k];});}catch(e){}
+    const body=(opt.body==null)?null:(typeof opt.body==='string'?opt.body:String(opt.body));
+    return new Promise((res,rej)=>{
+      google.script.run.withSuccessHandler(r=>{
+        let bin=null;
+        if(r.b64){try{const bs=atob(r.b64);bin=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)bin[i]=bs.charCodeAt(i);}catch(e){bin=new Uint8Array(0);}}
+        const txt=()=>r.text!=null?r.text:(bin?new TextDecoder('utf-8').decode(bin):'');
+        res({ok:!!r.ok,status:r.status||0,headers:{get:()=>r.contentType||''},
+          text:async()=>txt(),json:async()=>JSON.parse(txt()||'{}'),
+          arrayBuffer:async()=>bin?bin.buffer:new ArrayBuffer(0)});
+      }).withFailureHandler(e=>rej(new Error((e&&e.message)||String(e))))
+        .proxyFetch(u,(opt.method||'GET'),body,hdr);
+    });};
+})();}
+/* 저장소가 막힌 환경(샌드박스 iframe 등)에서는 화면 설정·임시 편집이 새로고침 시 사라진다는 것을 한 번 알린다 */
+if(window.__LS_OK===false){try{window.addEventListener('load',function(){setTimeout(function(){try{toast('이 주소에서는 브라우저 저장이 차단되어 화면 설정·임시 편집이 새로고침 시 초기화됩니다 · 데이터는 [구글시트 불러오기]·[☁ 저장]으로 유지하세요');}catch(e){}},1200);});}catch(e){}}
+function cloudAvailable(){if(GASMODE)return true;return !!CLOUD.clientId && location.protocol!=='file:' && window.google && google.accounts && google.accounts.oauth2;}
+function cloudTokenValid(){if(GASMODE)return true;return CLOUD.token && Date.now()<(CLOUD.tokenExp-60000);}
+const PAGES_URL=GASMODE?location.href:'https://thinkyua-wq.github.io/G2_Report/';
 function cloudGuide(){
   const local=location.protocol==='file:';
   const noLib=!(window.google&&google.accounts&&google.accounts.oauth2);
@@ -12287,6 +12452,7 @@ function cloudGuide(){
   document.getElementById('ov').classList.add('on');dw.classList.add('on');
 }
 function cloudAuth(cb,silent,force){
+  if(GASMODE){cb();return;} /* Apps Script 웹앱: 서버가 이미 인증된 상태라 로그인 팝업 불필요 */
   if(!cloudAvailable()){ if(!silent) cloudGuide(); return; }
   if(cloudTokenValid()&&!force){cb();return;}
   try{const tc=google.accounts.oauth2.initTokenClient({client_id:CLOUD.clientId,scope:'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.events',
