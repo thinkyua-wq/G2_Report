@@ -3021,7 +3021,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.13-M384</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.13-M385</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4384,7 +4384,7 @@ function render(){
   else if(TAB==='home')v.innerHTML=renderHome();
   else if(TAB==='mreport')v.innerHTML=renderOverview();
   else if(TAB==='meetrep')v.innerHTML=renderMeetRep();
-  else if(TAB==='action'){document.getElementById('asof').textContent='Plaud 회의 → 할 일·담당자·데드라인 · 구글시트 「회의 액션트래커」 연동 · 정대영 부사장 기준 + 맥킨지 구조';v.innerHTML=renderAction();}
+  else if(TAB==='action'){document.getElementById('asof').textContent='Plaud 회의 → 할 일·담당자·데드라인 · 구글시트 「회의 액션트래커」 연동';v.innerHTML=renderAction();}
   else if(TAB==='rr')v.innerHTML=viewRR(rows);
   else if(TAB==='kanban')v.innerHTML=viewKanban(rows);
   else if(TAB==='calmonth'){CALVIEW='month';v.innerHTML=viewCalendar();}
@@ -5087,7 +5087,7 @@ const KPI_SEED=[
 let KPIDATA=[]; try{const s=localStorage.getItem('wr_kpi_v4');if(s){const o=JSON.parse(s);if(Array.isArray(o)&&o.length&&o[0].owner!==undefined)KPIDATA=o;}}catch(e){}
 if(!KPIDATA.length)KPIDATA=JSON.parse(JSON.stringify(KPI_SEED));
 KPIDATA=KPIDATA.filter(r=>!(r.item==='제품 경쟁력 강화'||r.item==='주간회의')); /* 회의체 항목=KPI 아님(2026-09-05 삭제 요청) */
-const KPI_HIDDEN=['부진상권 M/S 개선(↑) 광동','부진상권 M/S 개선(↑) 상하이','부진상권 M/S 개선(↑) 윈난']; /* 우선 안보이게(임시 숨김, 삭제 아님·2026-09-05) — 다시 보이려면 이 배열을 비우면 됨 */
+const KPI_HIDDEN=['부진상권 M/S 개선(↑) 광동','부진상권 M/S 개선(↑) 상하이','부진상권 M/S 개선(↑) 윈난','제품PM - BD 어벗 현지생산']; /* 우선 안보이게(임시 숨김, 삭제 아님·2026-09-05) — 다시 보이려면 이 배열을 비우면 됨 */
 KPIDATA=KPIDATA.filter(r=>!KPI_HIDDEN.includes(r.item));
 /* 일정형 KPI 목표일 표기를 "년/월/일"(YY/MM/DD)로 통일(2026-09-05) — 예전 캐시(localStorage)에도 소급 반영 */
 {const KPI_DATE_FIX={'신제품런칭 - ARi':'26/06/08','신제품런칭 - Evidence':'26/10/30','제품PM - AXA':'26/09/30'};
@@ -5103,6 +5103,11 @@ let KPIACC={}; try{KPIACC=JSON.parse(localStorage.getItem('wr_kpiacc')||'{}')||{
 (function(){const seed={'이유아|제품PM - BD 판매 수량(하부고객판매기준)':{v:30686,m:11},'이유아|제품PM - ARi 판매수량(하부고객판매기준)':{v:820,m:11}};
   let ch=false;Object.keys(seed).forEach(k=>{if(KPIACC[k]===undefined&&!(KPIACC.__seen||{})[k]){KPIACC[k]=seed[k];ch=true;}});
   if(ch){try{localStorage.setItem('wr_kpiacc',JSON.stringify(KPIACC));}catch(e){}}})();
+/* 2026-12-13 지시: 「BD 누적 32,610 · ARi 누적 911(12월까지) 기준으로, 이후 입력분을 더해서」 — 예전 기준값(11월)을 한 번만 덮어쓴다 */
+(function(){try{if(localStorage.getItem('wr_kpiacc_v2'))return;}catch(e){}
+  KPIACC['이유아|제품PM - BD 판매 수량(하부고객판매기준)']={v:32610,m:12};
+  KPIACC['이유아|제품PM - ARi 판매수량(하부고객판매기준)']={v:911,m:12};
+  try{localStorage.setItem('wr_kpiacc',JSON.stringify(KPIACC));localStorage.setItem('wr_kpiacc_v2','1');}catch(e){}})();
 function kpiAccKey(r){return String(r.owner||'')+'|'+String(r.item||'');}
 function kpiAccOf(r){const o=KPIACC[kpiAccKey(r)];if(o&&o.v!=null&&o.m>=1)return o;
   const ya=String(r.ya==null?'':r.ya).trim();const m=/^([\d,.\-]+)\s*@\s*(\d{1,2})$/.exec(ya);if(m){const v=+m[1].replace(/,/g,'');if(!isNaN(v))return {v,m:+m[2]};}return null;}
@@ -5227,8 +5232,22 @@ function kpiEffA(r){
   if(acc&&!kpiIsStock(r)){let s=acc.v;kpiMaArr(r).forEach((v,i)=>{if(i>=acc.m){const n=knum(v);if(n!=null)s+=n;}});return Math.round(s*100)/100;}
   const m=kpiAgg2(kpiMaArr(r),kpiIsLatest(r));return m!=null?m:knum(r.ya);}
 function kpiEffT(r){return knum(r.yt);}
+/* 2026-12-13 지시(AXA·COXO 현지생산): 목표일을 %로 적는 일정형 KPI는 「누적 실적」이 없는 항목이다.
+   → 누적 실적 칸은 비우고(–), 연간 달성율에는 가장 최근 달에 적은 진척 %를 그대로 보여준다. */
+function kpiSchedPct(r){
+  const u=String(r.unit||''),m=String(r.method||'');
+  if(!(u.includes('일정')||/목표\s*일정/.test(m)))return false;
+  return (r.ma||[]).concat(r.mt||[]).some(v=>typeof v==='string'&&/%\s*$/.test(v.trim()));
+}
+function kpiSchedPctVal(r){
+  const arr=kpiMaArr(r);
+  for(let i=arr.length-1;i>=0;i--){const n=knum(arr[i]);if(n!=null)return n;}
+  return null;
+}
 function kpiAutoA(r){return kpiAgg2(kpiMaArr(r),kpiIsLatest(r))!=null;}
-function kpiRate(r){const t=kpiEffT(r),a=kpiEffA(r);if(t==null||!t||a==null)return null;return Math.round(a/t*100);}
+function kpiRate(r){
+  if(kpiSchedPct(r)){const v=kpiSchedPctVal(r);return v==null?null:Math.round(v);}
+  const t=kpiEffT(r),a=kpiEffA(r);if(t==null||!t||a==null)return null;return Math.round(a/t*100);}
 /* 2026-11-08 요청(「정수진 대리 목표가 이상하게 잡힌다」): KPI지표 시트에 단위는 「건」(목표 1건)인데 실적 칸을 달성율(80%·50%)로
    적은 행이 있다(기입방법 「당월 목표 대비 성과」). 예전엔 80%를 80건으로 읽어 누적 80, 연간 달성율 80÷3=2,667%처럼 나왔다.
    이런 행은 「실적 % × 그 달 목표 건수」를 달성 건수로 본다 → 10월 80%×1건=0.8건 → 연간 0.8÷3건=27% */
@@ -5249,6 +5268,7 @@ function kpiMonRate(r,mi){
 }
 /* 누적 실적 칸 표시(단위 % 행은 % 붙임 · 소수 한 자리) */
 function kpiAccDisp(r){
+  if(kpiSchedPct(r))return '–';
   const a=kpiEffA(r); if(a==null)return '–';
   if(String(r.unit||'').includes('%'))return (Math.abs(a)<10?(Math.round(a*10)/10):Math.round(a))+'%';
   return (Math.abs(a-Math.round(a))>0.001&&Math.abs(a)<100)?String(Math.round(a*10)/10):Math.round(a).toLocaleString('en-US');
@@ -5291,9 +5311,15 @@ function kpiAll(){return KPIDATA.concat(kpiDealRows());}
 function kpiRowsFor(name){return kpiAll().filter(r=>String(r.owner||'').split(',').map(x=>x.trim()).includes(name));}
 /* ── 담당자 카드 「내 KPI」 스트립 ── */
 function kpiMatch(item,link){const n=x=>String(x||'').replace(/\s+/g,'').toLowerCase();const a=n(item),b=n(link);return !!a&&!!b&&(a===b||a.includes(b)||b.includes(a));}
+/* 2026-12-13 수정: 예전엔 중점추진과제와 글자가 맞는 KPI만 남겨서(정수진 8개 중 2개만 표시) 나머지가 사라졌다.
+   → 담당자의 KPI는 전부 보여주고, 연결된 항목만 앞으로 정렬한다. */
 function kpiRowsForLinked(name,links){
-  let rows=kpiRowsFor(name);
-  if(links&&links.length){const lk=rows.filter(r=>links.some(l=>kpiMatch(r.item,l)));if(lk.length)rows=lk;}
+  const rows=kpiRowsFor(name);
+  if(links&&links.length){
+    const lk=[],rest=[];
+    rows.forEach(r=>{(links.some(l=>kpiMatch(r.item,l))?lk:rest).push(r);});
+    if(lk.length)return lk.concat(rest);
+  }
   return rows;
 }
 let KSTRIP_OPEN=true; try{const _ks=localStorage.getItem('wr_kstrip');if(_ks!=null)KSTRIP_OPEN=(_ks==='1');}catch(e){} /* 내 KPI는 기본적으로 펼친 상태로 시작(2026-09-05) */
