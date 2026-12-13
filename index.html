@@ -3021,7 +3021,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.13-M385</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.13-M386</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -7063,6 +7063,8 @@ function mrDealTable0(){
   h+=liveMonths.length?`<div class="ov-foot">※ ${liveMonths.join('·')}월은 「거래처실적_월간」 미입력 → 「거래처실적_주간」(최근 W${uptoWeek?uptoWeek.iso:''})까지 누적 잠정 집계(당월 실적·누적실적 모두 포함) · ${MONTH}월 달성 = ${MONTH}월 실적 ÷ ${MONTH}월 목표 · 누적진도 = 누적실적 ÷ 26년목표 · 월간 탭 입력 시 정식 수치로 자동 교체</div>`:`<div class="ov-foot">※ 단위 천$ · 마스터 「수출실적」 탭 연동${mdealWeekLabel(MONTH)?' ('+esc(mdealWeekLabel(MONTH).replace('「거래처실적_주간(u)」 ',''))+')':''} · ${MONTH}월 달성 = ${MONTH}월 실적 ÷ ${MONTH}월 목표(막대 길이·농도 = 달성율) · 누적진도 = 누적실적 ÷ 26년목표 · 누적 = 1~${MONTH}월 합(데이터 입력된 달만)</div>`;
   return h;
 }
+/* 주간보고에서 「그 주차에 보고가 없으면 카드 자체를 만들지 않는」 팀원 (2026-12-13 지시) */
+const WK_HIDE_IF_EMPTY=['kim','jang'];
 function renderTeamWeekCards(wk){
   const iso=(WEEKS[W]&&WEEKS[W].iso)||'';
   const nIso=iso?iso+1:'';
@@ -7116,6 +7118,11 @@ function renderTeamWeekCards(wk){
     const planItems=items.filter(x=>String(x.r.nx||'').trim());
     const nextItems=nxRows.length?nxRows:planItems;
     const nextIsSheet=nxRows.length>0;
+    /* 2026-12-13 지시: 「주간보고에 일정 기간 이후부터는 김유진·장민훈이 없으니 없는 곳은 삭제」
+       → 김유진 대리(9/4 퇴사)·장민훈 이사는 그 주차에 이번주·차주 보고가 하나도 없으면 카드를 만들지 않는다.
+       (2026-09-12에 "미제출이어도 빈 카드를 항상 표시"로 바꿨던 규칙을 이 두 사람에 한해 되돌림 ·
+        다른 팀원은 종전대로 빈 카드가 그대로 남아 미제출이 눈에 보이게 둔다) */
+    if(WK_HIDE_IF_EMPTY.includes(m.id)&&!items.length&&!nextItems.length)return '';
     const planOf=t=>{const f=planItems.find(x=>nrm(x.r.t)===nrm(t));return f?String(f.r.nx||'').trim():'';};
     const li2=x=>{const body=nextIsSheet?(String(x.r.note||'').trim()||planOf(x.r.t)):String(x.r.nx||'').trim();
       return `<li class="mr-li${HIw(x)?' mr-hi':''}" onclick="mrToggle(this)" title="클릭 → 차주 계획">${esc(x.r.t)}${HIw(x)?' <span class="mr-star">★</span>':''}<div class="mr-x" onclick="event.stopPropagation()"><div class="mr-xr"><span>차주 계획 (W${nIso})</span><p>${esc(body||'—')}</p></div></div></li>`;};
