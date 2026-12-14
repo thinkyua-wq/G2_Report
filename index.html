@@ -3039,7 +3039,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.14-M395</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.14-M396</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3074,7 +3074,7 @@ body,input,select,textarea,button,table{font-size:inherit}
             <button onclick="closeDataMenu();cloudLoad()">☁ 클라우드 불러오기</button>
             <button onclick="closeDataMenu();genGooglePPT('week')">🖼 구글 PPT · 주간</button>
             <button onclick="closeDataMenu();genGooglePPT('month')">🖼 구글 PPT · 월간 <span id="pptMonLb" style="opacity:.6"></span></button>
-            <button onclick="closeDataMenu();genGooglePPT('evid')">🖼 구글 PPT · 에비던스 일일보고</button>
+            <button onclick="closeDataMenu();genGooglePPT('evid')">🖼 구글 PPT · 에비던스 주간보고</button>
             <button onclick="closeDataMenu();document.getElementById('impXlsx').click()">엑셀 불러오기</button>
             <button onclick="closeDataMenu();document.getElementById('impWeek').click()">주차별 불러오기</button>
             <button onclick="closeDataMenu();exportXlsx()">엑셀 다운로드</button>
@@ -7377,7 +7377,7 @@ function renderHome(){
     up.forEach(e=>{const f=x=>x?x.slice(5).replace('-','/'):'';h+=`<div class="hm-ev" onclick="railCalPick('${e.ds}')"><div class="d hm-date">${f(e.ds)}${e.de?' → '+f(e.de):''}</div>${esc(e.title)}<div class="tags">${hmTag(e.kind,e.cls)}${hmTag(e.country,hmCtryCls(e.country))}</div></div>`;});
     h+='</div>';
     h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🔗</span>INFORMATION</div><div class="hm-lk"><a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener">마스터파일 (구글시트)</a><span onclick="setTab('mreport');setOVtab('month')">월별보고</span><span onclick="setTab('mreport');setOVtab('week')">주간보고</span><span onclick="setTab('calmonth')">중화팀 일정·행사·출장</span></div></div>`;
-    h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🎬</span>REPORT DECK</div><button class="tb-b" onclick="genGooglePPT('week')" style="width:100%">🖼 구글 PPT · 주간</button><button class="tb-b" onclick="genGooglePPT('month')" style="width:100%;margin-top:5px">🖼 구글 PPT · 월간 (${MONTH}월)</button><button class="tb-b" onclick="genGooglePPT('evid')" style="width:100%;margin-top:5px">🖼 구글 PPT · 에비던스 일일보고</button></div>`;
+    h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🎬</span>REPORT DECK</div><button class="tb-b" onclick="genGooglePPT('week')" style="width:100%">🖼 구글 PPT · 주간</button><button class="tb-b" onclick="genGooglePPT('month')" style="width:100%;margin-top:5px">🖼 구글 PPT · 월간 (${MONTH}월)</button><button class="tb-b" onclick="genGooglePPT('evid')" style="width:100%;margin-top:5px">🖼 구글 PPT · 에비던스 주간보고</button></div>`;
     h+='</div>';
   }
   h+='</div>';
@@ -13881,10 +13881,14 @@ async function pptCaptureTab(mrtab,opts){
 }
 /* 2026-12-14 요청: 에비던스(일일보고) 전용 PPT — 에비던스 화면의 각 탭을 한 장씩 캡쳐한다.
    캡쳐 전에 접혀 있는 표(evsec)를 모두 펼치고, 끝나면 사용자가 보던 상태로 되돌린다. */
-async function pptCaptureEvid(evtab){
+async function pptCaptureEvid(evtab,opts){
+  opts=opts||{};
   const prevTAB=TAB, prevEV=(typeof EVTAB!=='undefined'?EVTAB:null), prevHide=JSON.stringify(EVHIDE||{});
+  const prevSEL=EVSEL, prevW=W, prevM=MONTH;
   try{
     TAB='evid'; EVTAB=evtab;
+    /* 보고서는 항상 「최종일자」 기준 — 화면에서 지난 날짜를 보고 있어도 PPT에는 최신 표가 들어간다 */
+    try{const ld=evLatestDate();if(ld){EVSEL=ld;evSyncWeek(ld);}}catch(e){}
     document.querySelectorAll('.evsec').forEach(el=>{if(el.dataset&&el.dataset.k)EVHIDE[el.dataset.k]=false;});
     render();
     document.querySelectorAll('.evsec').forEach(el=>{if(el.dataset&&el.dataset.k)EVHIDE[el.dataset.k]=false;});
@@ -13896,20 +13900,28 @@ async function pptCaptureEvid(evtab){
     const tabs=el.querySelector('.pm-tabs');
     const prevDisp=tabs?tabs.style.display:null;
     if(tabs)tabs.style.display='none';
+    /* opts.keep — 이 섹션만 남기고 나머지는 카피에서 제외 */
+    const secHid=[];
+    if(opts.keep&&opts.keep.length){
+      el.querySelectorAll('.evsec').forEach(n=>{const k=n.dataset&&n.dataset.k;
+        if(!opts.keep.includes(k)){secHid.push([n,n.style.display]);n.style.display='none';}});}
+    /* opts.width — 카피 폭을 줄여 세로비율을 높이면 슬라이드 한 장을 거의 다 채운다 */
+    const prevWid=[el.style.width,el.style.maxWidth];
+    if(opts.width){el.style.width=opts.width+'px';el.style.maxWidth=opts.width+'px';}
     /* 조작용 UI(시트 열기·불러오기 버튼, 일보 붙여넣기, 날짜 이동 버튼)는 보고서에 넣지 않는다 */
     const hid=[];
-    ['.ev-page .sec-h .act','.ev-page .ev-paste','.ev-page .evnav-btns'].forEach(q=>{
+    ['.ev-page .sec-h .act','.ev-page .ev-paste','.ev-page .evnav-btns'].concat(opts.keep&&opts.keep.length?['.ev-page .ev-nav']:[]).forEach(q=>{
       el.querySelectorAll(q).forEach(n=>{hid.push([n,n.style.display]);n.style.display='none';});});
     const undo=[]; try{capFlattenTA(el,undo);}catch(e){}
     let canvas=null;
     try{canvas=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,ignoreElements:x=>!!(x&&x.dataset&&x.dataset.noppt==='1')});}
-    finally{if(tabs)tabs.style.display=(prevDisp==null?'':prevDisp);hid.forEach(([n,d])=>{n.style.display=(d==null?'':d);});undo.forEach(f=>{try{f();}catch(e){}});}
+    finally{if(tabs)tabs.style.display=(prevDisp==null?'':prevDisp);hid.forEach(([n,d])=>{n.style.display=(d==null?'':d);});secHid.forEach(([n,d])=>{n.style.display=(d==null?'':d);});el.style.width=prevWid[0]||'';el.style.maxWidth=prevWid[1]||'';undo.forEach(f=>{try{f();}catch(e){}});}
     if(!canvas)return null;
     return {dataUrl:canvas.toDataURL('image/png'),w:canvas.width,h:canvas.height};
   }catch(e){return null;}
-  finally{TAB=prevTAB;if(prevEV!=null)EVTAB=prevEV;try{EVHIDE=JSON.parse(prevHide);}catch(e){}render();}
+  finally{TAB=prevTAB;if(prevEV!=null)EVTAB=prevEV;EVSEL=prevSEL;W=prevW;if(MONTH!==prevM){MONTH=prevM;WEEKS=buildWeeks(MONTH);}try{EVHIDE=JSON.parse(prevHide);}catch(e){}render();}
 }
-/* 에비던스 일일보고 덱 — 주간보고와 같은 양식(MEGAGEN 표지 + 브랜드 + 페이지번호) */
+/* 에비던스 주간보고 덱 — 주간보고와 같은 양식(MEGAGEN 표지 + 브랜드 + 페이지번호) */
 async function buildEvidDeckBase64(){
   const G='2D3194',DG='1B1D58',MUT='6B7280',F='맑은 고딕';
   const P=new PptxGenJS(); P.defineLayout({name:'WR',width:13.33,height:7.5}); P.layout='WR';
@@ -13923,9 +13935,22 @@ async function buildEvidDeckBase64(){
     s0.addText(pptCoverDate(),{x:7.30,y:5.68,w:2.34,h:0.36,fontFace:F,fontSize:18,bold:true,color:'000000',align:'center',valign:'middle'});
     s0.addImage({data:MG_LOGO_B64,x:10.365,y:6.62,w:2.618,h:0.528});
   }
-  const EVPAGES=[['daily','일일 업무보고 · 에비던스'],['week','Evidence 주간 현황 (DSO)'],['ship','Evidence 출고 · 재고']];
-  for(const [evtab,title] of EVPAGES){
-    const cap=await pptCaptureEvid(evtab);
+  /* 주간현황(DSO)·출고·재고는 요청된 두 섹션만 · 최종일자 기준 · 화면 전체로 크게 */
+  const EVPAGES=[['daily','일일 업무보고 · 에비던스',null],
+                 ['week','Evidence 주간 현황 (DSO)',{keep:['wtiles','wiss'],width:1460}],
+                 ['ship','Evidence 출고 · 재고',{keep:['stiles','sdealer'],width:1460}]];
+  const SLOTR=12.23/(BOTTOM-0.98);   /* 슬라이드 내용 영역 가로/세로 비율 */
+  for(const [evtab,title,opt] of EVPAGES){
+    let cap=await pptCaptureEvid(evtab,opt);
+    /* 한 장을 꽉 채우게 — 첫 카피 비율을 보고 폭을 한 번 조정해 다시 카피한다.
+       (카피 폭과 가로/세로 비율은 거의 비례 — 폭을 줄이면 글이 접혀 세로가 늘어난다) */
+    if(opt&&opt.width&&cap&&cap.h){
+      const r=cap.w/cap.h;
+      if(r>SLOTR*1.1||r<SLOTR*0.9){
+        const nw=Math.max(760,Math.min(1700,Math.round(opt.width*(SLOTR/r))));
+        if(Math.abs(nw-opt.width)>40){
+          const c2=await pptCaptureEvid(evtab,Object.assign({},opt,{width:nw}));
+          if(c2&&c2.h&&Math.abs(c2.w/c2.h-SLOTR)<Math.abs(r-SLOTR))cap=c2;}}}
     const sl=P.addSlide(); sl.background={color:'FFFFFF'};
     mgBrandChrome(sl); PAGES.push(sl);
     sl.addText(title,{x:0.55,y:0.30,w:12,h:0.5,fontFace:F,fontSize:26,bold:true,color:DG,valign:'middle'});
@@ -14042,7 +14067,7 @@ const MG_COVER_B64='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEA3ADcAAD/2wBDAAIBA
 /* 표지 제목 · 날짜 — 월/주차는 화면에서 선택한 값에 따라 자동으로 바뀐다(2026-09-12 요청) */
 function pptCoverTitle(kind){
   /* 2026-09-29: 월간 덱 추가 — 표지 제목도 주간/월간으로 나뉜다 */
-  if(kind==='evid')return `${YEAR}년 ${MONTH}월 에비던스 일일보고`;
+  if(kind==='evid')return `${YEAR}년 ${MONTH}월 에비던스 주간보고`;
   if(kind==='month')return `${YEAR}\ub144 ${pptRepMonth()}\uc6d4 \uc6d4\uac04\ubcf4\uace0`;
   return `${YEAR}\ub144 ${MONTH}\uc6d4 ${(W|0)+1}\uc8fc\ucc28 \uc8fc\uac04\ubcf4\uace0`;
 }
@@ -14461,7 +14486,7 @@ function genGooglePPT(kind){
   if(kind==='evid'&&typeof EVDSO!=='undefined'&&!Object.keys(EVDSO||{}).length&&!(typeof EVDAILY!=='undefined'&&(EVDAILY||[]).length)){toast('에비던스 자료가 없습니다. [에비던스] 메뉴에서 시트를 먼저 불러오세요.');return;}
   if(!cloudAvailable()){toast('먼저 구글 연동(설정)을 해주세요');openSettings('cloud');return;}
   cloudAuth(async()=>{
-    try{toast(`구글 PPT(${kind==='month'?'월간':kind==='evid'?'에비던스 일일보고':'주간'}) 생성 중...`); setSyncBadge('sync');
+    try{toast(`구글 PPT(${kind==='month'?'월간':kind==='evid'?'에비던스 주간보고':'주간'}) 생성 중...`); setSyncBadge('sync');
       const b64=await buildDeckBase64(kind);
       const name=(kind==='month')
         ? `중화팀_월간업무보고_${YEAR}_${MONTH}월`
