@@ -2897,6 +2897,16 @@ body,input,select,textarea,button,table{font-size:inherit}
 .act-md{background:#fff;border:1px solid var(--ln);border-radius:10px;margin-bottom:8px;padding:0 12px}
 .act-md summary{cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 0;flex-wrap:wrap}.act-md summary b{font-size:14.3px}.act-md-d{font-size:12.1px;color:var(--dim);font-weight:700}
 /* 회의록 — 날짜 그룹 머리 · 배지 · 필터 토글 */
+/* 주차 선택 바 (2026-12-14) */
+.act-wk{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.act-wk>*{flex:0 0 auto}
+.act-wk-l{font-size:12px;font-weight:800;color:var(--dim);margin-right:2px}
+.act-wk button{font:inherit;font-size:12.2px;font-weight:800;color:var(--dim);background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:3px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.act-wk button:hover{border-color:var(--accent)}
+.act-wk button.on{border-color:var(--accent);background:var(--accentSoft);color:var(--accentInk)}
+.act-wk button b{font-size:10.6px;font-weight:800;background:#eef2f5;color:var(--dim);border-radius:9px;padding:0 5px}
+.act-wk button.on b{background:#fff;color:var(--accentInk)}
+.act-wk-n{font-size:11.6px;font-weight:700;color:var(--accentInk);margin-left:4px}
 .act-mg{display:flex;align-items:center;gap:8px;margin:14px 0 6px}
 .act-mg b{font-size:13.2px;font-weight:800;color:var(--ink)}
 .act-mg span{font-size:11.8px;font-weight:700;color:var(--faint)}
@@ -3021,7 +3031,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.14-M387</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.14-M392</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3533,19 +3543,22 @@ let W=2, TAB='mreport', CALGRP='mgr', CALSUB='mile', PERFSUB='kpi', PERIOD='week
 let SUNIT='month', SMKT='', SY=2026, SI=7, SMATK='newc';  // 담당자별 실적: 집계단위·시장·연·기간index·매트릭스지표
 let YEAR=2026;  // 상단 기간: 연도
 let PMET='법인매출', PBUMON='전체', PMON=6;
+/* 2026-12-14 지시: 팀업무(팀장 전용)는 메뉴 맨 아래로 · 라벨도 「팀업무(팀장)」 */
 const MENU=[['home','팀 종합현황','홈'],
   ['mreport','업무현황','업무'],
   ['calmonth','중화팀 일정·행사','일정'],
-  ['goals','팀업무','목표'],
   ['evid','에비던스','EV'],
-  ['action','회의 액션','액션']   /* 2026-12-12 · 이유아 로그인 전용 (renderRail에서 필터) */
+  ['action','회의 액션','액션'],   /* 2026-12-14 · 팀원도 열람 (게스트 제외) */
+  ['goals','팀업무(팀장)','목표']   /* 이유아 로그인 전용 */
 ]; /* 'meetrep'(G2업무일정관리(이유아)) 메뉴 삭제 요청(2026-09-05)으로 제거 — setTab()에서도 항상 home으로 돌리도록 처리 */
-const MENULB={action:'회의 액션트래커 · 이유아 전용',evid:'에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'업무현황',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'중화팀 일정 · 행사 · 출장',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
+const MENULB={action:'회의 액션트래커',evid:'에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'업무현황',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'중화팀 일정 · 행사 · 출장',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
 /* ===== 화면 보기(팀장/팀원) · 팀원=본인 스코프 + 전체 보기 토글 ===== */
 let VROLE='lead'; try{VROLE=localStorage.getItem('wr_vrole')||'lead';}catch(e){}
 let MEMBERID=''; try{MEMBERID=localStorage.getItem('wr_memberid')||'';}catch(e){}
 let VALL=false;
-const MEMBER_TABS=['home','mreport','calmonth']; // 팀원 메뉴: 월간업무현황 · 주간업무현황 · 중화팀 일정·행사 // 열람 허용 메뉴 (이유아 외 전원 + 공용 「중화팀」 계정)
+/* 2026-12-14 지시: 「팀업무만 내가 로그인해서 보이게」 — 에비던스·회의 액션은 팀원도 열람,
+   팀업무(goals)만 이유아 로그인 전용으로 둔다. 게스트(비로그인)는 종전대로 홈·업무현황만. */
+const MEMBER_TABS=['home','mreport','calmonth','evid','action']; // 팀원 메뉴: 월간업무현황 · 주간업무현황 · 중화팀 일정·행사 // 열람 허용 메뉴 (이유아 외 전원 + 공용 「중화팀」 계정)
 const GUEST_TABS=['home','mreport']; // 로그인 없이(게스트) 볼 때: 팀종합현황 · 업무현황만 (중화팀일정행사 제외)
 const GUEST_OVTABS=['focus','month','week','trip']; // 게스트: 업무현황 안에서 중점추진과제·월별보고·주간보고·출장일정만
 const MEMBER_RRTABS=['wsales','kanban']; // 팀원: 본사실적 · 과제진행율만 // 주간업무현황 중 열람 허용 탭
@@ -4345,7 +4358,7 @@ function render(){
   renderRailRole();
   renderRailCal();
   applyMemberScope();
-  const menuItems=((VROLE==='member')?MENU.filter(([k])=>(GUEST?GUEST_TABS:MEMBER_TABS).includes(k)):MENU.filter(([k])=>k!=='home')/* 팀장: 팀종합현황은 팀업무 첫 탭으로 이동, 좌측메뉴에서 제거(2026-09-05) */).filter(([k])=>k!=='meetrep'||LOGINUID==='lee').filter(([k])=>k!=='action'||(LOGINUID==='lee'&&!GUEST));
+  const menuItems=((VROLE==='member')?MENU.filter(([k])=>(GUEST?GUEST_TABS:MEMBER_TABS).includes(k)):MENU.filter(([k])=>k!=='home')/* 팀장: 팀종합현황은 팀업무 첫 탭으로 이동, 좌측메뉴에서 제거(2026-09-05) */).filter(([k])=>k!=='meetrep'||LOGINUID==='lee').filter(([k])=>k!=='action'||!GUEST).filter(([k])=>k!=='goals'||(LOGINUID==='lee'&&!GUEST));
   document.getElementById('rnav').innerHTML=menuItems.map(([k,l,ic])=>
     `<button class="${TAB===k?'on':''}" onclick="setTab('${k}')" title="${esc(l)}"><span class="ic">${ic||'•'}</span><span class="mnu-lb">${l}</span>${cnt[k]!==''?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('');
   // period control: 연도 · 월 · 주
@@ -7934,13 +7947,38 @@ let ACTOWS=[];try{ACTOWS=JSON.parse(localStorage.getItem('wr_actows')||'[]')||[]
 function actOwToggle(n){const i=ACTOWS.indexOf(n);if(i>=0)ACTOWS.splice(i,1);else ACTOWS.push(n);try{localStorage.setItem('wr_actows',JSON.stringify(ACTOWS));}catch(e){}render();}
 function actOwAll(){ACTOWS=[];try{localStorage.setItem('wr_actows','[]');}catch(e){}render();}
 function actOwSel(n){return !ACTOWS.length||ACTOWS.includes(n);}
+/* 2026-12-14 지시: 「전체적으로 주차를 기준으로 선택」 — 회의일자(ISO 주차) 기준으로
+   경영 브리핑·액션 목록·담당자별·회의록을 한 번에 걸러 본다. 달력 탭은 월 단위라 제외. */
+let ACTWK='';try{ACTWK=localStorage.getItem('wr_actwk')||'';}catch(e){ACTWK='';}
+function setActWk(v){ACTWK=String(v==null?'':v);try{localStorage.setItem('wr_actwk',ACTWK);}catch(e){}render();}
+function actWkOf(d){const x=actPd(d);return x?actIsoW(x):0;}
+function actInWk(d){if(!ACTWK)return true;return String(actWkOf(d))===String(ACTWK);}
+/* 2026-12-14 지시 보완: 「회의액션은 모두 모일 수 있게」 —
+   할 일(액션)은 완료될 때까지 계속 추적해야 하므로 주차와 무관하게 항상 전부 모아서 본다.
+   주차 선택은 「회의록」 탭(회의 자체를 주차로 넘겨보는 화면)에만 적용한다. */
+function ACTV(){return ACTD.acts;}
+function ACTM(){return ACTWK?ACTD.meets.filter(m=>actInWk(m.date)):ACTD.meets;}
+function actWkBar(){
+  const info={};
+  ACTD.meets.forEach(m=>{const w=actWkOf(m.date);if(!w)return;(info[w]=info[w]||{w,d:[],n:0}).d.push(m.date);});
+  ACTD.acts.forEach(a=>{const w=actWkOf(a.mdate);if(!w)return;(info[w]=info[w]||{w,d:[],n:0});info[w].n++;if(a.mdate)info[w].d.push(a.mdate);});
+  const ws=Object.values(info).sort((x,y)=>y.w-x.w);
+  if(!ws.length)return '';
+  const md=d=>d?d.slice(5).replace('-','/'):'';
+  const mc={};ACTD.meets.forEach(m=>{const w=actWkOf(m.date);if(w)mc[w]=(mc[w]||0)+1;});
+  return `<div class="act-wk"><span class="act-wk-l">주차</span>`
+    +`<button class="${ACTWK?'':'on'}" onclick="setActWk('')">전체 <b>${ACTD.meets.length}</b></button>`
+    +ws.filter(x=>mc[x.w]).map(x=>{const ds=x.d.slice().sort();return `<button class="${String(ACTWK)===String(x.w)?'on':''}" onclick="setActWk('${x.w}')" title="${md(ds[0])} ~ ${md(ds[ds.length-1])} · 회의 ${mc[x.w]}건 · 액션 ${x.n}건">W${x.w} <b>${mc[x.w]}</b></button>`;}).join('')
+    +`<span class="act-wk-n">${ACTWK?`W${ACTWK} 회의만 · 할 일은 「액션 목록」에 전부 모여 있습니다`:'할 일(액션)은 주차와 무관하게 전부 모아서 추적합니다'}</span></div>`;
+}
 /* 담당자 칩 = 고정 9종 (한 줄) */
 function actOwnerList(){return ACT_OWN_ALL.slice();}
-function actOwChips(){const cnt={};ACTD.acts.forEach(a=>{const o=actOwNorm(a.owner);cnt[o]=(cnt[o]||0)+1;});
+function actOwChips(){const cnt={};ACTV().forEach(a=>{const o=actOwNorm(a.owner);cnt[o]=(cnt[o]||0)+1;});
   const list=actOwnerList();
   return `<div class="act-ows"><span class="act-ows-l">담당자</span>${list.map(n=>{const g=actMgr(n);const G=ACT_OWN_GRP[n];const on=actOwSel(n);const c=g?g.color:(G?G.c:'#5b6b8a');const ini=g?g.ini:(G?G.i:n.slice(0,1));
     return `<button class="act-ow${on?' on':''}" style="--c:${c}" onclick="actOwToggle('${actE(n)}')" title="${actE(n)}${g?' '+actE(g.title):''} · 액션 ${cnt[n]||0}건"><i>${actE(ini)}</i>${actE(n)}<b>${cnt[n]||0}</b></button>`;}).join('')}<button class="act-ow all${ACTOWS.length?'':' on'}" onclick="actOwAll()">전체</button></div>`;}
-let ACTF={st:'open',who:'all',q:''},ACTSORT={k:'due',d:1},ACTCAL=null,ACTCALW='all',ACTLOADING=false,ACTLOADED=false;
+/* 2026-12-14 지시: 「최신순으로 다」 — 액션 목록 기본 정렬을 회의일자 최신 → 과거 순으로 */
+let ACTF={st:'open',who:'all',q:''},ACTSORT={k:'mdate',d:-1},ACTCAL=null,ACTCALW='all',ACTLOADING=false,ACTLOADED=false;
 function actSaveLS(){try{localStorage.setItem('wr_act_v1',JSON.stringify(ACTD));}catch(e){}}
 function setActTab(k){ACTTAB=k;try{localStorage.setItem('wr_acttab2',k);}catch(e){}render();}
 const actE=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7957,12 +7995,15 @@ const actIsMe=o=>{const s=String(o||'');return ACT_ME.some(m=>s.indexOf(m)>=0);}
 const actNoOwner=a=>actOwNorm(a.owner)==='기타';
 function actDD(a){if(!actOpen(a))return '<span class="act-dd ok">완료</span>';const n=actDiff(a.due);if(n===null)return '<span class="act-dd none">기한없음</span>';if(n<0)return `<span class="act-dd late">D+${-n}</span>`;if(n===0)return '<span class="act-dd late">오늘</span>';if(n<=3)return `<span class="act-dd soon">D-${n}</span>`;return `<span class="act-dd ok">D-${n}</span>`;}
 /* 2026-12-12 요청: 담당자 체계 고정 9종 — 중화팀 6명 + 중국법인·대만법인·기타 (그 외는 전부 기타) */
-const ACT_OWN_FIX=['이유아','서혜민','탁종민','유훈종','장민훈','정수진'];
+const ACT_OWN_FIX=['이유아','서혜민','탁종민','유훈종','정수진'];
+/* 개인 이름으로 들어온 값을 그룹으로 흡수 (2026-12-14: 장민훈 → 대만법인 · 윤동균 → 중국법인) */
+const ACT_OWN_MAP={'장민훈':'대만법인','윤동균':'중국법인','김유진':'기타'};
 const ACT_OWN_GRP={'중국법인':{c:'#b45309',i:'中'},'대만법인':{c:'#0f766e',i:'台'},'기타':{c:'#8a8f98',i:'·'}};
 const ACT_OWN_ALL=ACT_OWN_FIX.concat(Object.keys(ACT_OWN_GRP));
 function actOwNorm(n){n=String(n||'').trim();
   if(!n||n==='미정')return '기타';
   if(ACT_OWN_ALL.includes(n))return n;
+  const mp=Object.keys(ACT_OWN_MAP).find(k=>n.includes(k));if(mp)return ACT_OWN_MAP[mp];
   const m=ACT_OWN_FIX.find(x=>n.includes(x));if(m)return m;
   if(/대만|台湾|台灣|타이완|홍콩|香港|킨월드/.test(n))return '대만법인';
   if(/중국|중국법인|닝보|宁波|북경|北京|상해|上海|현지|법인|윤동균|에비던스|Evidence/i.test(n))return '중국법인';
@@ -8052,7 +8093,7 @@ function actParse(text,base){
 function actResolve(owner,task){
   const team=ACTD.team.length?ACTD.team:activeMgrs().map(m=>({name:m.name,alias:'',k3:'',k1:''}));
   const sp=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);const o=String(owner||'').trim(),lo=o.toLowerCase();
-  for(const t of team){if(o&&(lo.includes(t.name.toLowerCase())||sp(t.alias).some(a=>lo.includes(a.toLowerCase()))))return {owner:t.name,auto:false};}
+  for(const t of team){if(o&&(lo.includes(t.name.toLowerCase())||sp(t.alias).some(a=>lo.includes(a.toLowerCase()))))return {owner:actOwNorm(t.name),auto:false};}
   const tx=(String(task||'')+' '+o).toLowerCase();
   for(const t of team){if(sp(t.k3).some(k=>k[0]==='!'&&tx.includes(k.slice(1).toLowerCase())))return {owner:t.name,auto:true,orig:o};}
   let best=null,sc=0;team.forEach(t=>{let s=0;sp(t.k3).forEach(k=>{if(tx.includes(k.replace(/^!/,'').toLowerCase()))s+=3;});sp(t.k1).forEach(k=>{if(tx.includes(k.toLowerCase()))s+=1;});if(s>sc){sc=s;best=t;}});
@@ -8115,12 +8156,13 @@ function actSignal(s){if(!s.open.length&&!s.late.length)return ['g','정상'];co
 
 /* ── 화면 ── */
 function renderAction(){
-  if(LOGINUID!=='lee'||GUEST)return '<div style="padding:30px;color:var(--faint)">권한이 없습니다.</div>';
+  if(GUEST)return '<div style="padding:30px;color:var(--faint)">로그인 후 볼 수 있습니다.</div>';
   if(!ACTLOADED&&!ACTLOADING)setTimeout(()=>actLoad(true),0);
-  const S=actStats(ACTD.acts),myS=actStats(ACTD.acts.filter(a=>a.mine==='Y'));
+  const S=actStats(ACTV()),myS=actStats(ACTV().filter(a=>a.mine==='Y'));
   const T=[['cal','달력'],['brief','경영 브리핑'],['list','액션 목록'],['owner','담당자별'],['min','회의록']];
   let h=`<div class="act-bar"><button class="reset prim" onclick="actLoad(false)">🔄 Plaud 새 회의 불러오기</button><button class="reset" onclick="actAdd()">＋ 할 일</button><button class="reset" onclick="openActPaste()">수동 붙여넣기</button><a class="reset" href="${ACT_SHEET_URL}" target="_blank" rel="noopener">시트 열기 ↗</a><span class="act-at">${ACTLOADING?'불러오는 중…':ACTD.at?'동기화 '+actE(ACTD.at):'아직 불러오지 않음'} · 회의 ${ACTD.meets.length} · 액션 ${ACTD.acts.length}</span></div>`;
   h+='<div class="opstabs">'+T.map(([k,l])=>`<button class="${ACTTAB===k?'on':''}" onclick="setActTab('${k}')">${l}${k==='list'&&S.late.length?` <span class="act-n">${S.late.length}</span>`:''}</button>`).join('')+'</div>';
+  if(ACTTAB==='min')h+=actWkBar();
   if(ACTTAB==='list')h+=actListView();
   else if(ACTTAB==='owner')h+=actOwnerView();
   else if(ACTTAB==='cal')h+=actCalView();
@@ -8129,9 +8171,9 @@ function renderAction(){
   return h;
 }
 function actBriefView(S,myS){
-  if(!ACTD.acts.length)return `<div class="act-empty">아직 액션이 없습니다. Plaud 녹음이 요약되면 자동으로 들어옵니다 · 지금 확인하려면 「🔄 Plaud 새 회의 불러오기」</div>`;
+  if(!ACTV().length)return `<div class="act-empty">아직 액션이 없습니다. Plaud 녹음이 요약되면 자동으로 들어옵니다 · 지금 확인하려면 「🔄 Plaud 새 회의 불러오기」</div>`;
   /* 1) 결론 먼저 (Pyramid) */
-  const byO={};ACTD.acts.forEach(a=>{const o=actOwNorm(a.owner);(byO[o]=byO[o]||[]).push(a);});
+  const byO={};ACTV().forEach(a=>{const o=actOwNorm(a.owner);(byO[o]=byO[o]||[]).push(a);});
   const OS=ACT_OWN_ALL.filter(o=>byO[o]&&byO[o].length).map(o=>({o,s:actStats(byO[o])}));
   const worst=OS.find(x=>x.s.late.length);
   let h='';
@@ -8187,7 +8229,11 @@ function actBriefText(S){
 function actCopyBrief(){const t=(document.getElementById('actBriefTxt')||{}).textContent||'';try{navigator.clipboard.writeText(t).then(()=>toast('주간 브리핑 복사됨'),()=>toast('복사 실패 · 직접 선택해 복사하세요'));}catch(e){toast('복사 실패 · 직접 선택해 복사하세요');}}
 function setActSort(k){ACTSORT=ACTSORT.k===k?{k,d:-ACTSORT.d}:{k,d:1};render();}
 function setActF(f,v){ACTF[f]=v;render();}
-function actSorted(L){const {k,d}=ACTSORT,PR={상:0,중:1,하:2};return L.slice().sort((a,b)=>{let x,y;if(k==='due'){x=a.due||'9999';y=b.due||'9999';}else if(k==='pri'){x=PR[a.pri]??1;y=PR[b.pri]??1;}else if(k==='owner'){x=actOwRank(a.owner);y=actOwRank(b.owner);}else{x=String(a[k]||'');y=String(b[k]||'');}return (x<y?-1:x>y?1:0)*d;});}
+function actSorted(L){const {k,d}=ACTSORT,PR={상:0,중:1,하:2};return L.slice().sort((a,b)=>{let x,y;if(k==='due'){x=a.due||'9999';y=b.due||'9999';}else if(k==='pri'){x=PR[a.pri]??1;y=PR[b.pri]??1;}else if(k==='owner'){x=actOwRank(a.owner);y=actOwRank(b.owner);}else{x=String(a[k]||'');y=String(b[k]||'');}
+    const r=(x<y?-1:x>y?1:0)*d; if(r)return r;
+    /* 같은 값이면 회의일자 최신 → 기한 빠른 순 */
+    const dm=String(b.mdate||'').localeCompare(String(a.mdate||'')); if(dm)return dm;
+    return String(a.due||'9999').localeCompare(String(b.due||'9999'));});}
 function actTable(L,noSort){
   const th=(k,l,w,al)=>`<th ${noSort?'':`onclick="setActSort('${k}')"`} style="${w?'width:'+w+';':''}${al?'text-align:left;':''}cursor:pointer">${l}${!noSort&&ACTSORT.k===k?(ACTSORT.d>0?' ▲':' ▼'):''}</th>`;
   const own=a=>actOwners(a.owner).map(n=>`<option ${n===actOwNorm(a.owner)?'selected':''}>${actE(n)}</option>`).join('');
@@ -8207,7 +8253,7 @@ function actTable(L,noSort){
   return h+'</tbody></table></div>';
 }
 function actListView(){
-  let L=ACTD.acts.filter(a=>ACTF.st==='all'||(ACTF.st==='open'?actOpen(a):!actOpen(a)));
+  let L=ACTV().filter(a=>ACTF.st==='all'||(ACTF.st==='open'?actOpen(a):!actOpen(a)));
   if(ACTF.who==='me')L=L.filter(a=>a.mine==='Y');else if(ACTF.who!=='all')L=L.filter(a=>actOwNorm(a.owner)===ACTF.who);
   const q=ACTF.q.trim().toLowerCase();if(q)L=L.filter(a=>[a.task,a.owner,a.mtitle,a.memo].join(' ').toLowerCase().includes(q));
   const ow=ACT_OWN_ALL.slice();
@@ -8217,11 +8263,11 @@ function actListView(){
   return h+(L.length?actTable(actSorted(L)):'<div class="act-empty">조건에 맞는 할 일이 없습니다.</div>');
 }
 function actOwnerView(){
-  const byO={};ACTD.acts.forEach(a=>{const o=actOwNorm(a.owner);(byO[o]=byO[o]||[]).push(a);});
+  const byO={};ACTV().forEach(a=>{const o=actOwNorm(a.owner);(byO[o]=byO[o]||[]).push(a);});
   const keys=ACT_OWN_ALL.filter(o=>byO[o]&&byO[o].length&&actOwSel(o));
   if(!Object.keys(byO).length)return '<div class="act-empty">아직 액션이 없습니다.</div>';
   if(!keys.length)return actOwChips()+'<div class="act-empty">선택한 담당자의 액션이 없습니다.</div>';
-  return actOwChips()+'<div class="act-own">'+keys.map(o=>{const s=actStats(byO[o]);const [c,l]=actSignal(s);const g=actMgr(o);const op=s.open.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  return actOwChips()+'<div class="act-own">'+keys.map(o=>{const s=actStats(byO[o]);const [c,l]=actSignal(s);const g=actMgr(o);const op=s.open.slice().sort((a,b)=>String(b.mdate||'').localeCompare(String(a.mdate||''))||String(a.due||'9999').localeCompare(String(b.due||'9999')));
     return `<div class="act-oc"><div class="act-oc-h"><b>${actE(o)}</b>${g?`<span>${actE(g.title)}</span>`:''}<span class="act-sig ${c}">● ${l}</span><em>${s.open.length}</em></div><div class="act-oc-r">${actE(g?g.region:(o==='중국법인'?'중국 현지법인 (닝보·북경) · 에비던스':o==='대만법인'?'대만·홍콩 법인':'담당자 지정 필요'))}</div>
     <div class="act-bar2" style="width:100%"><i style="width:${s.rate}%"></i></div><div class="act-oc-r">실행률 ${s.rate}% · 완료 ${s.done.length}/${s.all} · 지연 ${s.late.length}</div>
     ${op.map(a=>{const i=ACTD.acts.indexOf(a);return `<div class="act-li"><input type="checkbox" onchange="editAct(${i},'done',this.checked)" style="width:auto"><span title="${actE(a.task)}">${actE(a.task)}</span><select class="act-li-ow" title="담당자 변경" onchange="editAct(${i},'owner',this.value)">${actOwners(a.owner).map(n=>`<option ${n===actOwNorm(a.owner)?'selected':''}>${actE(n)}</option>`).join('')}</select>${actDD(a)}</div>`;}).join('')||'<div class="act-oc-r">모두 완료</div>'}</div>`;}).join('')+'</div>';
@@ -8259,7 +8305,7 @@ let ACTMF={q:'',act:false,cn:false};try{Object.assign(ACTMF,JSON.parse(localStor
 function setActMF(k,v){ACTMF[k]=v;try{localStorage.setItem('wr_actmf',JSON.stringify(ACTMF));}catch(e){}render();}
 const ACT_DW=['일','월','화','수','목','금','토'];
 function actMinView(){
-  const all=ACTD.meets.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const all=ACTM().slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   if(!all.length)return '<div class="act-empty">정리된 회의가 없습니다.</div>';
   const q=String(ACTMF.q||'').trim().toLowerCase();
   const rows=all.map(m=>{const A=ACTD.acts.filter(a=>a.mid===m.id);return {m,A,s:actStats(A),cn:actMeetCN(m,A)};});
@@ -8833,7 +8879,7 @@ function viewRR(rows){
     rrtabs=`<button class="${PRIOSEL.length?'':'on'}" onclick="togglePrioTab('')">전체</button>`+pk_present.map(pk=>`<button class="${PRIOSEL.includes(pk)?'on':''}" onclick="togglePrioTab('${pk}')">${pk} 중요도</button>`).join('');
   }else if(RRGROUP==='area'){const ar_present=AREA_ORDER.filter(a=>rows.some(r=>rowArea(r)===a));
     rrtabs=`<button class="${AREASEL.length?'':'on'}" onclick="toggleAreaTab('')">전체</button>`+ar_present.map(a=>`<button class="${AREASEL.includes(a)?'on':''}" onclick="toggleAreaTab('${esc(a)}')">${esc(a)}</button>`).join('');
-  }else{rrtabs=`<button class="${MGRSEL.length?'':'on'}" onclick="toggleMgrTab('')">전체</button>`+mgrsOrdered().map(m=>{const n=rows.filter(r=>r.mgr===m.id).length;return `<button class="${MGRSEL.includes(m.id)?'on':''}" onclick="toggleMgrTab('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('');}
+  }else{rrtabs=`<button class="${MGRSEL.length?'':'on'}" onclick="toggleMgrTab('')">전체</button>`+mgrsOrdered().map(m=>{const n=rows.filter(r=>r.mgr===m.id).length;if(mgrChipSkip(m,n,MGRSEL.includes(m.id)))return '';return `<button class="${MGRSEL.includes(m.id)?'on':''}" onclick="toggleMgrTab('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('');}
   html+=`<div class="rr-ctrlbar">${grpSel}<div class="nametabs inline">${rrtabs}</div></div>`;
   if(PERIOD==='week'&&!rows.length)return html+weekEmptyNote();
   if(RRGROUP==='cat'){
@@ -10807,7 +10853,10 @@ let MMSEL='',HMSEL=[],HMTASKS=true; try{HMSEL=JSON.parse(localStorage.getItem('w
 function setMMSel(id){MMSEL=(MMSEL===id)?'':id;render();}
 function setHMSel(id){if(id==='')HMSEL=[];else{const i=HMSEL.indexOf(id);if(i>=0)HMSEL.splice(i,1);else HMSEL.push(id);}try{localStorage.setItem('wr_hmsel',JSON.stringify(HMSEL));}catch(e){}render();}
 function toggleHMTasks(){HMTASKS=!HMTASKS;try{localStorage.setItem('wr_hmtasks',HMTASKS?'1':'0');}catch(e){}render();}
-function personTabs(sel,fn,counts){const isOn=id=>Array.isArray(sel)?sel.includes(id):sel===id;const any=Array.isArray(sel)?sel.length>0:!!sel;return `<div class="nametabs inline"><button class="${any?'':'on'}" onclick="${fn}('')">전체</button>`+mgrsOrdered().map(m=>{const n=counts?counts(m):0;return `<button class="${isOn(m.id)?'on':''}" onclick="${fn}('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('')+'</div>';}
+/* 2026-12-14 지시: 「50주차엔 김유진·장민훈이 없는데 왜 있나」 — 담당자 필터 칩도 그 기간에 과제가
+   0건이면 만들지 않는다(선택 중이면 남긴다). 과거 주차(김유진 ~W36 · 장민훈 ~W39)에는 그대로 나온다. */
+function mgrChipSkip(m,n,on){return !on&&!n&&WK_HIDE_IF_EMPTY.includes(m.id);}
+function personTabs(sel,fn,counts){const isOn=id=>Array.isArray(sel)?sel.includes(id):sel===id;const any=Array.isArray(sel)?sel.length>0:!!sel;return `<div class="nametabs inline"><button class="${any?'':'on'}" onclick="${fn}('')">전체</button>`+mgrsOrdered().map(m=>{const n=counts?counts(m):0;if(mgrChipSkip(m,n,isOn(m.id)))return '';return `<button class="${isOn(m.id)?'on':''}" onclick="${fn}('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('')+'</div>';}
 function toggleMgrTab(id){if(id===''){MGRSEL=[];}else{MGRSEL=(MGRSEL.length===1&&MGRSEL[0]===id)?[]:[id];}const el=document.getElementById('fMgr');if(el)el.value='';render();}
 function toggleCatTab(c){if(c===''){CATSEL=[];}else{const i=CATSEL.indexOf(c);if(i>=0)CATSEL.splice(i,1);else CATSEL.push(c);}render();}
 function togglePrioTab(p){if(p===''){PRIOSEL=[];}else{const i=PRIOSEL.indexOf(p);if(i>=0)PRIOSEL.splice(i,1);else PRIOSEL.push(p);}render();}
@@ -12179,7 +12228,7 @@ function toggleDataMenu(e){if(e)e.stopPropagation();const m=document.getElementB
 function closeDataMenu(){const m=document.getElementById('dataMenu');if(m)m.classList.add('hide');}
 document.addEventListener('click',e=>{const dd=e.target.closest&&e.target.closest('.tb-dd');if(!dd)closeDataMenu();});
 function toggleDone(v){HIDEDONE=v;render();}
-function setTab(t){try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}if(t==='calendar')t='calmonth';if(t==='rr')t='mreport';if(t==='meetrep')t='home';if(t==='action'&&(LOGINUID!=='lee'||GUEST))t='home';/* 메뉴 삭제됨 — 항상 홈으로 */TAB=(VROLE==='member'&&!MEMBER_TABS.includes(t))?'mreport':t;if(TAB==='mreport'||TAB==='home')gotoCurMonthDefault();else if(TAB==='rr'){if(RRTAB==='focus')RRTAB='tcards';gotoThisWeek();}else if(TAB==='calendar'||TAB==='calmonth'){gotoTodayDefault();MILEMGR='';MILECTRY='';CALKIND='';try{localStorage.setItem('wr_calkind','');}catch(e){}}render();}
+function setTab(t){try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}if(t==='calendar')t='calmonth';if(t==='rr')t='mreport';if(t==='meetrep')t='home';if(t==='action'&&GUEST)t='home';if(t==='goals'&&(LOGINUID!=='lee'||GUEST))t='home';/* 메뉴 삭제됨 — 항상 홈으로 */TAB=(VROLE==='member'&&!MEMBER_TABS.includes(t))?'mreport':t;if(TAB==='mreport'||TAB==='home')gotoCurMonthDefault();else if(TAB==='rr'){if(RRTAB==='focus')RRTAB='tcards';gotoThisWeek();}else if(TAB==='calendar'||TAB==='calmonth'){gotoTodayDefault();MILEMGR='';MILECTRY='';CALKIND='';try{localStorage.setItem('wr_calkind','');}catch(e){}}render();}
 function toggleRail(force){const open=(force===undefined)?!document.body.classList.contains('rail-open'):force;document.body.classList.toggle('rail-open',open);}
 function resetFilters(){document.getElementById('fCountry').value='';document.getElementById('fMgr').value='';document.getElementById('fQ').value='';render();}
 function exportXlsx(){
