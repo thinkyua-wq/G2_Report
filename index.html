@@ -1903,8 +1903,11 @@ body.rail-min .shell{grid-template-columns:58px minmax(0,1fr)}
 .calx-today+.calx-today{margin-left:6px}
 .calx-today.op{color:var(--tl);border-color:#cfe7de;background:#f4faf8}
 .calx-today:hover{border-color:var(--tl);color:var(--tl)}
-.calx-hd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #eef1f4}
-.calx-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(106px,auto)}
+.calx-hd{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr));border-top:1px solid #eef1f4}
+.calx-dw.wk{color:#b2bac6;font-size:11.2px}
+.calx-wk{border-right:1px solid #eef1f4;border-bottom:1px solid #f1f4f6;background:#fafbfc;display:grid;place-items:center;align-content:start;padding-top:9px}
+.calx-wk b{font-size:11.4px;font-weight:800;color:#8a9099;letter-spacing:-.01em}
+.calx-g{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr));grid-auto-rows:minmax(106px,auto)}
 .calx-dw{font-size:12.1px;font-weight:700;color:#98a2b3;text-align:center;padding:9px 0 8px;border-bottom:1px solid #eef1f4}
 .calx-dw.s0{color:#e0645b}.calx-dw.s6{color:#4a87c8}
 .calx-d{background:#fff;border-right:1px solid #f1f4f6;border-bottom:1px solid #f1f4f6;min-width:0;overflow:hidden;align-content:start;padding:6px 6px 7px;text-align:left;cursor:pointer;transition:.1s;display:flex;flex-direction:column;gap:3px;font:inherit;position:relative}
@@ -2093,11 +2096,14 @@ body.rail-min .shell{grid-template-columns:58px minmax(0,1fr)}
 .secbox{margin-top:14px}
 .rail-calsec{margin-top:auto}
 body.rail-min .rail-calsec{display:none!important}
+.rs-wk{font-size:9.6px;font-weight:800;color:#6fd0b6;background:rgba(111,208,182,.18);padding:1px 5px;border-radius:5px;letter-spacing:-.01em}
 .rcal-top{display:flex;align-items:center;gap:4px;margin-bottom:6px}
 .rcal-tt{flex:1;font-size:12.7px;font-weight:800;color:#fff;letter-spacing:.01em}
 .rcal-top button{width:20px;height:20px;border-radius:5px;background:var(--side2);color:var(--sideTx);font-size:11px;line-height:1;flex:none}
 .rcal-top button:hover{background:#3f444b;color:#fff}
-.rcal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.rcal-g{display:grid;grid-template-columns:20px repeat(7,minmax(0,1fr));gap:2px}
+.rcal-g .dw.wk{font-size:8.6px;color:#6b7280}
+.rcal-wk{font-size:8.8px;font-weight:800;color:#8a9099;display:grid;place-items:center;height:19px;letter-spacing:-.02em}
 .rcal-g .dw{font-size:9.4px;font-weight:700;color:var(--sideDim);text-align:center;padding-bottom:2px}
 .rcal-g .dw.s0{color:#e78a8a}.rcal-g .dw.s6{color:#8ab4e7}
 .rcal-d{position:relative;height:19px;border-radius:4px;font-size:10.5px;font-weight:600;color:var(--sideTx);background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -2895,7 +2901,7 @@ body,input,select,textarea,button,table{font-size:inherit}
 .act-cal .ev.t{background:var(--accentSoft);color:#000}.act-cal .ev.late{background:#fdecec;color:#c0392b;font-weight:700}.act-cal .ev.done{background:#f1f4f6;color:#98a2b3;text-decoration:line-through}.act-cal .ev.m{color:var(--accentInk);font-weight:700;padding-left:0}.act-cal .ev.more{color:var(--faint)}
 .act-mt{padding:6px 0;border-bottom:1px solid var(--ln);font-size:13.2px}
 .act-md{background:#fff;border:1px solid var(--ln);border-radius:10px;margin-bottom:8px;padding:0 12px}
-.act-md summary{cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 0;flex-wrap:wrap}.act-md summary b{font-size:14.3px}.act-md-d{font-size:12.1px;color:var(--dim);font-weight:700}
+.act-md summary{cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 0;flex-wrap:wrap}.act-md summary b{font-size:13.6px}.act-md-d{font-size:12.1px;color:var(--dim);font-weight:700}
 /* 회의록 — 날짜 그룹 머리 · 배지 · 필터 토글 */
 /* 주차 선택 바 (2026-12-14) */
 .act-wk{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
@@ -2960,6 +2966,8 @@ body,input,select,textarea,button,table{font-size:inherit}
   font-family:inherit;font-size:13.2px;line-height:1.45}
 .ptable.act-t th{font-weight:800;color:#000;background:#f3f6f8}
 .ptable.act-t td{padding:5px 7px}
+.ptable.act-t th.a-dn,.ptable.act-t td.a-dn{text-align:center;padding-left:0;padding-right:0;vertical-align:middle}
+.ptable.act-t td.a-dn input[type=checkbox]{display:inline-block;width:15px!important;min-width:0!important;height:15px;margin:0!important;padding:0;float:none;vertical-align:middle;accent-color:var(--accent)}
 .ptable.act-t td.rl{padding-left:8px;white-space:normal;word-break:break-word}
 .ptable.act-t td input[type=date]{font-size:12.1px;padding:2px 1px;min-width:0}
 .ptable.act-t .act-dd{font-size:9.9px;padding:0 4px}
@@ -3031,12 +3039,12 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.14-M392</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.14-M393</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
     <div class="rail-sec" id="railMenu"><h4 onclick="railSecToggle('menu')" title="누르면 접기/펼치기">페이지 <span class="rs-arr">▾</span></h4><nav class="rnav rs-body" id="rnav"></nav></div>
-    <div class="rail-sec rail-calsec" id="railCalSec"><h4 onclick="railSecToggle('cal')" title="누르면 접기/펼치기">달력 <span class="rs-arr">▾</span></h4><div class="rs-body" id="railCal"></div></div>
+    <div class="rail-sec rail-calsec" id="railCalSec"><h4 onclick="railSecToggle('cal')" title="누르면 접기/펼치기">달력 <span class="rs-wk" id="railWkBadge"></span> <span class="rs-arr">▾</span></h4><div class="rs-body" id="railCal"></div></div>
     <div style="display:none" aria-hidden="true">
       <select id="fCountry"><option value="">전체 국가</option><option>중국</option><option>홍콩</option><option>대만</option></select>
       <select id="fMgr"><option value="">전체 담당자</option></select>
@@ -3700,17 +3708,24 @@ function railDayMarks(date){
 }
 function renderRailCal(){
   const el=document.getElementById('railCal'); if(!el)return;
+  {const b=document.getElementById('railWkBadge');if(b){const t=`${TODAY.getFullYear()}-${String(TODAY.getMonth()+1).padStart(2,'0')}-${String(TODAY.getDate()).padStart(2,'0')}`;b.textContent='W'+isoWeekNum(t);b.title='오늘 기준 ISO 주차';}}
   const y=YEAR,m=MONTH,pad=n=>String(n).padStart(2,'0');
   const first=new Date(y,m-1,1).getDay(), dim=new Date(y,m,0).getDate();
   const td=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
   let h=`<div class="rcal-top"><button onclick="railCalStep(-1)" title="이전달">‹</button><div class="rcal-tt">${y}. ${m}월</div><button onclick="railCalToday()" title="오늘로">•</button><button onclick="railCalStep(1)" title="다음달">›</button></div>`;
-  h+='<div class="rcal-g">'+['일','월','화','수','목','금','토'].map((d,i)=>`<div class="dw s${i}">${d}</div>`).join('');
-  for(let i=0;i<first;i++)h+='<button class="rcal-d emp"></button>';
+  h+='<div class="rcal-g">'+'<div class="dw wk">주</div>'+['일','월','화','수','목','금','토'].map((d,i)=>`<div class="dw s${i}">${d}</div>`).join('');
+  {const rc=[];
+  for(let i=0;i<first;i++)rc.push({emp:1});
   for(let d=1;d<=dim;d++){
     const date=`${y}-${pad(m)}-${pad(d)}`, dw=new Date(y,m-1,d).getDay(), mk=railDayMarks(date);
     const dots=(mk.e||mk.c||mk.t)?`<span class="dot">${mk.e?'<i class="e"></i>':''}${mk.c?'<i class="c"></i>':''}${mk.t?'<i class="t"></i>':''}</span>`:'';
-    h+=`<button class="rcal-d s${dw}${date===td?' tod':''}" title="${date}" onclick="railCalPick('${date}')">${d}${dots}</button>`;
+    rc.push({date,html:`<button class="rcal-d s${dw}${date===td?' tod':''}" title="${date} · W${isoWeekNum(date)}" onclick="railCalPick('${date}')">${d}${dots}</button>`});
   }
+  while(rc.length%7)rc.push({emp:1});
+  for(let r=0;r<rc.length;r+=7){
+    const row=rc.slice(r,r+7);
+    h+=`<div class="rcal-wk">${cxRowWk(row)}</div>`+row.map(c=>c.emp?'<button class="rcal-d emp"></button>':c.html).join('');
+  }}
   h+='</div><div class="rcal-lg"><span><i style="background:#f0a500"></i>행사</span><span><i style="background:#6fd0b6"></i>일정</span><span><i style="background:#7fb3f0"></i>출장</span></div>';
   el.innerHTML=h;
 }
@@ -8239,9 +8254,9 @@ function actTable(L,noSort){
   const own=a=>actOwners(a.owner).map(n=>`<option ${n===actOwNorm(a.owner)?'selected':''}>${actE(n)}</option>`).join('');
   const pri=a=>['상','중','하'].map(o=>`<option ${o===(a.pri||'중')?'selected':''}>${o}</option>`).join('');
   const st=a=>['진행','보류','완료'].map(o=>`<option ${o===(a.st||'진행')?'selected':''}>${o}</option>`).join('');
-  let h='<div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="width:26px">#</th><th style="width:34px">완료</th>'+th('mdate','회의일자','72px')+th('task','할 일','30%','l')+th('owner','담당자','80px')+th('due','데드라인','104px')+th('pri','우선','46px')+th('st','상태','58px')+th('mtitle','회의','','l')+th('memo','메모','15%','l')+'</tr></thead><tbody>';
+  let h='<div style="overflow-x:auto"><table class="ptable act-t"><thead><tr><th style="width:26px">#</th><th class="a-dn" style="width:34px">완료</th>'+th('mdate','회의일자','72px')+th('task','할 일','30%','l')+th('owner','담당자','80px')+th('due','데드라인','104px')+th('pri','우선','46px')+th('st','상태','58px')+th('mtitle','회의','','l')+th('memo','메모','15%','l')+'</tr></thead><tbody>';
   L.forEach((a,n)=>{const i=ACTD.acts.indexOf(a);
-    h+=`<tr class="${actOpen(a)?'':'adone'}${actLate(a)?' act-late':''}"><td class="a-no">${n+1}</td><td class="a-dn"><input type="checkbox" ${actOpen(a)?'':'checked'} onchange="editAct(${i},'done',this.checked)" style="width:auto"></td>
+    h+=`<tr class="${actOpen(a)?'':'adone'}${actLate(a)?' act-late':''}"><td class="a-no">${n+1}</td><td class="a-dn"><input type="checkbox" ${actOpen(a)?'':'checked'} onchange="editAct(${i},'done',this.checked)" style="width:15px;min-width:0;margin:0"></td>
     <td class="a-md" data-l="회의일자">${actE((a.mdate||'').slice(5))}</td>
     <td class="rl a-task"><input value="${actE(a.task)}" title="${actE(a.task)}" onchange="editAct(${i},'task',this.value)" style="text-align:left" placeholder=""></td>
     <td class="a-ow" data-l="담당자"><select onchange="editAct(${i},'owner',this.value)">${own(a)}</select></td>
@@ -8270,7 +8285,7 @@ function actOwnerView(){
   return actOwChips()+'<div class="act-own">'+keys.map(o=>{const s=actStats(byO[o]);const [c,l]=actSignal(s);const g=actMgr(o);const op=s.open.slice().sort((a,b)=>String(b.mdate||'').localeCompare(String(a.mdate||''))||String(a.due||'9999').localeCompare(String(b.due||'9999')));
     return `<div class="act-oc"><div class="act-oc-h"><b>${actE(o)}</b>${g?`<span>${actE(g.title)}</span>`:''}<span class="act-sig ${c}">● ${l}</span><em>${s.open.length}</em></div><div class="act-oc-r">${actE(g?g.region:(o==='중국법인'?'중국 현지법인 (닝보·북경) · 에비던스':o==='대만법인'?'대만·홍콩 법인':'담당자 지정 필요'))}</div>
     <div class="act-bar2" style="width:100%"><i style="width:${s.rate}%"></i></div><div class="act-oc-r">실행률 ${s.rate}% · 완료 ${s.done.length}/${s.all} · 지연 ${s.late.length}</div>
-    ${op.map(a=>{const i=ACTD.acts.indexOf(a);return `<div class="act-li"><input type="checkbox" onchange="editAct(${i},'done',this.checked)" style="width:auto"><span title="${actE(a.task)}">${actE(a.task)}</span><select class="act-li-ow" title="담당자 변경" onchange="editAct(${i},'owner',this.value)">${actOwners(a.owner).map(n=>`<option ${n===actOwNorm(a.owner)?'selected':''}>${actE(n)}</option>`).join('')}</select>${actDD(a)}</div>`;}).join('')||'<div class="act-oc-r">모두 완료</div>'}</div>`;}).join('')+'</div>';
+    ${op.map(a=>{const i=ACTD.acts.indexOf(a);return `<div class="act-li"><input type="checkbox" onchange="editAct(${i},'done',this.checked)" style="width:15px;min-width:0;margin:0"><span title="${actE(a.task)}">${actE(a.task)}</span><select class="act-li-ow" title="담당자 변경" onchange="editAct(${i},'owner',this.value)">${actOwners(a.owner).map(n=>`<option ${n===actOwNorm(a.owner)?'selected':''}>${actE(n)}</option>`).join('')}</select>${actDD(a)}</div>`;}).join('')||'<div class="act-oc-r">모두 완료</div>'}</div>`;}).join('')+'</div>';
 }
 function actCalMove(n){const c=ACTCAL;const d=new Date(c.y,c.m+n,1);c.y=d.getFullYear();c.m=d.getMonth();render();}
 function actCalSel(k){ACTCAL.sel=k;render();}
@@ -9926,13 +9941,30 @@ function calDayPanel(mode){
   h+=`<textarea class="cxs-memo" placeholder="${esc(+date.slice(5,7))}월 ${esc(+date.slice(8,10))}일 메모 · 회의 내용, 확인할 것, 특이사항" oninput="editCalDMemo('${date}',this.value,this)">${esc(CALDMEMO[date]||'')}</textarea>`;
   return h+'</div></div></div>';
 }
+/* 달력 행(일~토)의 목요일 기준 ISO 주차 — 행마다 주차가 중복되지 않게 한다 */
+function cxRowWk(row){
+  const i=row.findIndex(c=>c&&c.date); if(i<0)return '';
+  const d=new Date(row[i].date+'T00:00:00'); if(isNaN(d))return '';
+  d.setDate(d.getDate()-i+4);                         /* 행의 일요일로 되돌린 뒤 +4 = 목요일 */
+  const pad=n=>String(n).padStart(2,'0');
+  return 'W'+isoWeekNum(`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`);
+}
+/* 달력 그리드를 7칸씩 줄로 묶고 줄마다 왼쪽에 ISO 주차(W##)를 붙인다 */
+function cxRows(CX){let o='';
+  for(let r=0;r<CX.length;r+=7){
+    const row=CX.slice(r,r+7);
+    const wl=cxRowWk(row);
+    o+=`<div class="calx-wk">${wl?'<b>'+wl+'</b>':''}</div>`+row.map(c=>c.emp?'<div class="calx-d emp"></div>':c.html).join('');
+  }
+  return o;}
 function monthCalendarBody(){
   const y=YEAR,m=MONTH,pad=n=>String(n).padStart(2,'0');
   const td=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
   const sel=calSelDate();
   const first=new Date(y,m-1,1).getDay(), dim=new Date(y,m,0).getDate();
   const isMe=(TAB==='meetrep');
-  let g='<div class="calx-hd">'+['일','월','화','수','목','금','토'].map((l,i)=>`<div class="calx-dw s${i}">${l}</div>`).join('')+'</div><div class="calx-g">';
+  let g='<div class="calx-hd">'+'<div class="calx-dw wk">주차</div>'+['일','월','화','수','목','금','토'].map((l,i)=>`<div class="calx-dw s${i}">${l}</div>`).join('')+'</div><div class="calx-g">';
+  const CX=[];
   const dayBtn=(d)=>{
     const date=`${y}-${pad(m)}-${pad(d)}`, dw=new Date(y,m-1,d).getDay();
     const evs=fMeet()?calEvsOn(date,isMe?LEECAL:CALLIST).filter(o=>isMe||fMeetEv(o.e)):[], ml=isMe?[]:calMilesFor(date).filter(fMile), tp=isMe?calTripsFor(date).filter(t=>String(t.mgr||'')==='이유아'):calTripsFor(date).filter(fTrip);
@@ -9954,20 +9986,22 @@ function monthCalendarBody(){
     return `<button class="calx-d s${dw}${date===td?' tod':''}${date===sel?' sel':''}" onclick="calPick('${date}')"><span class="calx-dn">${d}</span>${chips.join('')}</button>`;
   };
   const wkFilter=(isMe&&MEETWK.length)?calMonthWeeks().filter(w=>MEETWK.includes(w.idx)):null;
+  const cxDay=(d)=>CX.push({date:`${y}-${pad(m)}-${pad(d)}`,html:dayBtn(d)});
   if(wkFilter){
     /* 주차 드롭다운에서 고른 주(들)만 · 실제 달력 행(일~토) 기준으로 정렬 */
     wkFilter.forEach(w=>{
       const leadDow=new Date(y,m-1,w.s).getDay();
-      for(let i=0;i<leadDow;i++)g+='<div class="calx-d emp"></div>';
-      for(let d=w.s;d<=w.e;d++)g+=dayBtn(d);
+      for(let i=0;i<leadDow;i++)CX.push({emp:1});
+      for(let d=w.s;d<=w.e;d++)cxDay(d);
       const used=leadDow+(w.e-w.s+1);
-      for(let i=used;i<7;i++)g+='<div class="calx-d emp"></div>';
+      for(let i=used;i<7;i++)CX.push({emp:1});
     });
   } else {
-    for(let i=0;i<first;i++)g+='<div class="calx-d emp"></div>';
-    for(let d=1;d<=dim;d++)g+=dayBtn(d);
-    const tot=(dim+first); for(let i=0;i<(7-tot%7)%7;i++)g+='<div class="calx-d emp"></div>';
+    for(let i=0;i<first;i++)CX.push({emp:1});
+    for(let d=1;d<=dim;d++)cxDay(d);
+    const tot=(dim+first); for(let i=0;i<(7-tot%7)%7;i++)CX.push({emp:1});
   }
+  g+=cxRows(CX);
   g+='</div>';
   const cal='<div class="calx-cal"><div class="calx-top"><div class="calx-tt">'+y+'년 '+m+'월</div>'
     +'<div class="calx-nv"><button onclick="calMonthStep(-1)" title="이전달">‹</button><button onclick="calMonthStep(1)" title="다음달">›</button></div>'
@@ -10165,8 +10199,9 @@ function mileCalendarX(){
   const td=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
   const sel=calSelDate();
   const first=new Date(y,m-1,1).getDay(), dim=new Date(y,m,0).getDate();
-  let g='<div class="calx-hd">'+['일','월','화','수','목','금','토'].map((l,i)=>`<div class="calx-dw s${i}">${l}</div>`).join('')+'</div><div class="calx-g">';
-  for(let i=0;i<first;i++)g+='<div class="calx-d emp"></div>';
+  let g='<div class="calx-hd">'+'<div class="calx-dw wk">주차</div>'+['일','월','화','수','목','금','토'].map((l,i)=>`<div class="calx-dw s${i}">${l}</div>`).join('')+'</div><div class="calx-g">';
+  const CX=[];
+  for(let i=0;i<first;i++)CX.push({emp:1});
   for(let d=1;d<=dim;d++){
     const date=`${y}-${pad(m)}-${pad(d)}`, dw=new Date(y,m-1,d).getDay();
     const list=dayMap[d]||[];
@@ -10175,9 +10210,10 @@ function mileCalendarX(){
     const tp=calTripsFor(date);
     tp.forEach(t=>chips.push(`<span class="cx-ev t" title="출장 · ${esc(t.name||'')}">✈ ${esc(t.name||t.mgr||'출장')}</span>`));
     const more=chips.length>3?`<span class="cx-more">+${chips.length-3}건</span>`:'';
-    g+=`<button class="calx-d s${dw}${date===td?' tod':''}${date===sel?' sel':''}" onclick="calPick('${date}')"><span class="calx-dn">${d}</span>${chips.slice(0,3).join('')}${more}</button>`;
+    CX.push({date,html:`<button class="calx-d s${dw}${date===td?' tod':''}${date===sel?' sel':''}" onclick="calPick('${date}')"><span class="calx-dn">${d}</span>${chips.slice(0,3).join('')}${more}</button>`});
   }
-  const tot=(dim+first); for(let i=0;i<(7-tot%7)%7;i++)g+='<div class="calx-d emp"></div>';
+  const tot=(dim+first); for(let i=0;i<(7-tot%7)%7;i++)CX.push({emp:1});
+  g+=cxRows(CX);
   g+='</div>';
   const noday=miles.filter(o=>(+o.x.month)===m&&!mileParseDays(o.x,m).length);
   const nd=noday.length?`<div class="mile-noday" style="margin-top:10px"><span class="pl">월중·미정</span>${noday.map(o=>`<span class="md-ev mile" style="border-left-color:${MCAT[o.x.cat]||'#888'}" onclick="openMile(${o.i})">${esc(o.x.name)} <b>${esc(o.x.date)}</b></span>`).join('')}</div>`:'';
