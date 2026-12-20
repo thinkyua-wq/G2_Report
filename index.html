@@ -3214,7 +3214,7 @@ body,input,select,textarea,button,table{font-size:inherit}
 
 
 /* 금주 제목은 볼드 · 차주 실행내용은 줄 단위 (2026-12-20) */
-.wk2-c.now .wc-m.tt .wc-tt,.wk2-c.now .wk-g .wc-m.tt .wc-tt{font-weight:800;color:#0f172a}
+.wk2-c.now .wc-m.tt .wc-tt{font-weight:800;color:#0f172a}
 .wc-nx .d{display:block}
 .wc-nx .d+.d{margin-top:2px}
 
@@ -3276,6 +3276,11 @@ body,input,select,textarea,button,table{font-size:inherit}
 .evtp-sh{margin:8px 4px 3px;font-size:10.8px;font-weight:800;color:#98a2b3}
 .evtp-sh span{color:#c3cbd2}
 
+
+/* 2026-12-20 요청: 묶음(KPI 항목) 아래 하부 과제는 볼드 해제 — 굵은 건 묶음 제목과 단독 과제뿐 */
+.rr .pcol .pcol-body .wk2-c.now .wk-g .wc-m.tt .wc-tt,
+.rr .pcol .pcol-body .wk2-c.now .wk-g .wc-m.tt .wc-tt *{font-weight:600!important;color:#334155}
+
 </style>
 </head>
 <body>
@@ -3292,7 +3297,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M421</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M425</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3815,7 +3820,10 @@ function wkYearOff(){return !dataYearOK('week');}
 /* 2026-12-20: 시트 탭이 비어 있으면 importG2Master가 그 데이터를 건드리지 않아
    지난해 값이 그대로 남는다 → 묶음마다 "어느 해 시트에서 온 값인지"를 따로 기억한다. */
 let DATAYR={}; try{DATAYR=JSON.parse(localStorage.getItem('wr_datayr')||'{}')||{};}catch(e){DATAYR={};}
-function setDataYear(k){try{DATAYR[k]=mSheetYear();localStorage.setItem('wr_datayr',JSON.stringify(DATAYR));}catch(e){}}
+/* 2026-12-20: 불러오기 도중에 연도를 바꾸면 mSheetYear()가 이미 새 연도를 가리켜
+   지난해 데이터가 새 연도 것으로 잘못 기록됐다 → 읽기 시작할 때 고정한 연도(IMPYR)를 쓴다 */
+let IMPYR=0;
+function setDataYear(k){try{DATAYR[k]=IMPYR||mSheetYear();localStorage.setItem('wr_datayr',JSON.stringify(DATAYR));}catch(e){}}
 function dataYearOK(k){return (+DATAYR[k]||2026)===YEAR;}
 function noYearNote(what,key,tab){
   const had=+DATAYR[key]||2026;
@@ -4724,7 +4732,7 @@ function render(){
   if(fmSel.options.length<=1){MGRS.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name+' '+m.title;fmSel.appendChild(o);});}
   const rows=activeRows();
   // rail menu
-  const cnt={action:(ACTD.acts.filter(a=>a.st!=='완료'&&a.due&&a.due<actToday()).length||''),evid:'',home:'',meetrep:'',overview:'',mreport:'',rr:rows.length,kanban:rows.length,calendar:MILESTONES.length,calmonth:MILESTONES.length,goals:'',perf:rows.length,sales:'',separate:MGRS.filter(m=>m.empty&&!TASKS.some(t=>t.mgr===m.id)).length+PROJECTS.length};
+  const cnt={action:(ACTD.acts.filter(a=>a.st!=='완료'&&a.due&&a.due<actToday()).length||''),evid:'',home:'',meetrep:'',overview:'',mreport:'',rr:rows.length,kanban:rows.length,calendar:mileAll().length,calmonth:mileAll().length,goals:'',perf:rows.length,sales:'',separate:MGRS.filter(m=>m.empty&&!TASKS.some(t=>t.mgr===m.id)).length+PROJECTS.length};
   renderRailRole();
   renderRailCal();
   applyMemberScope();
@@ -5456,13 +5464,13 @@ function ovDealAgg(kind){
   return {exA,exT,rate:exT?exA/exT:null};
 }
 function ovWeekEvents(){
-  if(PERIOD!=='week')return MILESTONES.filter(x=>+x.month===+MONTH);
+  if(PERIOD!=='week')return mileAll().filter(x=>+x.month===+MONTH);
   const startD=W*7+1,endD=startD+6;
-  return MILESTONES.filter(x=>{if(+x.month!==+MONTH)return false;const days=String(x.date||'').match(/\d{1,2}/g)||[];return days.some(d=>+d>=startD&&+d<=endD);});
+  return mileAll().filter(x=>{if(+x.month!==+MONTH)return false;const days=String(x.date||'').match(/\d{1,2}/g)||[];return days.some(d=>+d>=startD&&+d<=endD);});
 }
 /* 당월 주요 행사 타일 — 중화팀 행사(MILESTONES)에서만 · 컴팩트(D-day·행사명) · 담당자 자동배정 안 함 */
 function ovMonthEventsCard(){
-  const list=MILESTONES.map((x,i)=>({x,i}))
+  const list=mileAll().map((x,i)=>({x,i}))
     .filter(o=>+o.x.month===+MONTH&&(!MILECTRY||(o.x.country||'중국')===MILECTRY))
     .map(o=>{const days=mileParseDays(o.x,MONTH);const day=days.length?Math.min(...days):null;return {x:o.x,i:o.i,day};})
     .sort((a,b)=>(a.day||99)-(b.day||99));
@@ -9368,7 +9376,7 @@ function viewRR(rows){
 /* 주요일정 KPI — 마일스톤(중점시장활동) 기준 · 국가·담당자·검색 필터에 연동 */
 function calMiles(){
   const q=(document.getElementById('fQ').value||'').trim().toLowerCase();
-  return MILESTONES.filter(x=>(!q||x.name.toLowerCase().includes(q)||(x.info||'').toLowerCase().includes(q))
+  return mileAll().filter(x=>(!q||x.name.toLowerCase().includes(q)||(x.info||'').toLowerCase().includes(q))
     &&(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR));
 }
 function renderCalKPI(){
@@ -9395,7 +9403,7 @@ function renderCalKPI(){
 function renderCalMergedKPI(){
   const ym=`${YEAR}-${String(MONTH).padStart(2,'0')}`;
   const md=x=>{const ds=String(x.date||'').replace(/\s/g,'');return ds?`${MONTH}/${ds.replace(new RegExp('^'+MONTH+'/'),'')}`:`${MONTH}월`;};
-  const mm=MILESTONES.filter(x=>+x.month===MONTH&&(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR))
+  const mm=mileAll().filter(x=>+x.month===MONTH&&(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR))
     .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const tp=tripsOfMonth(MONTH).filter(t=>(!MILECTRY||(t.country||'')===MILECTRY)&&(!MILEMGR||(MGRS.find(m=>m.name===t.mgr)||{}).id===MILEMGR))
     .sort((a,b)=>String(a.start).localeCompare(String(b.start)));
@@ -9413,7 +9421,7 @@ function renderCalMergedKPI(){
   const fstat=`${MILECTRY||'전체 국가'} · ${MILEMGR?((mgrById(MILEMGR)||{}).name||'')+' 담당':'전체 담당자'}`;
   document.getElementById('kpis').innerHTML=`
     <div class="kpi">
-      <div class="lb"><span class="dot" style="background:#c9821a"></span>${MONTH}월 행사 <span style="font-size:9.9px;color:var(--faint)">전체 ${MILESTONES.length}건 중</span></div><div class="val">${mm.length}<small>건</small></div>
+      <div class="lb"><span class="dot" style="background:#c9821a"></span>${MONTH}월 행사 <span style="font-size:9.9px;color:var(--faint)">전체 ${mileAll().length}건 중</span></div><div class="val">${mm.length}<small>건</small></div>
       <div class="foot">${esc(fstat)}</div>
       ${mkList(mm,x=>[md(x),(x.name||'')+(x.attn?` · ${x.attn}명`:'')],false)}</div>
     <div class="kpi"><div class="lb"><span class="dot" style="background:#4a90d9"></span>${MONTH}월 출장</div>
@@ -10279,8 +10287,12 @@ function calGrid(y,m,cellFn){
   return g+'</tbody></table>';
 }
 function calTripsFor(date){return (TRIPS||[]).filter(t=>{const a=String(t.start||'').slice(0,10);if(!a)return false;const b=String(t.end||a).slice(0,10);return a<=date&&date<=b;});}
-function calMilesFor(date){const D=+date.slice(8,10),mo=+date.slice(5,7);
+function calMilesFor(date){
+  if(!dataYearOK('mile'))return [];          /* 다른 해 시트의 행사는 섞지 않는다 */
+  const D=+date.slice(8,10),mo=+date.slice(5,7);
   return (MILESTONES||[]).filter(x=>{if(+x.month!==mo)return false;const ds=String(x.date||'').match(/\d+/g)||[];return ds.map(Number).includes(D);});}
+/* 행사 목록 전반에 같은 규칙을 적용 (사이드 배지·KPI 타일·목록) */
+function mileAll(){return dataYearOK('mile')?(MILESTONES||[]):[];}
 let CALSEL='';
 let CALSIDE=true; try{CALSIDE=localStorage.getItem('wr_calside')!=='0';}catch(e){}
 function toggleCalSide(){CALSIDE=!CALSIDE;try{localStorage.setItem('wr_calside',CALSIDE?'1':'0');}catch(e){}render();}
@@ -10480,7 +10492,10 @@ function monthCalendarBody(){
       chips.push(`<span class="cx-ev d" onclick="event.stopPropagation();setMeetTab('daily')" title="일일보고 · ${esc(dr.region||'')}${dr.title?' · '+esc(dr.title):''}"><i class="cxk" style="background:#7c3aed">${esc((dr.region||'일보').slice(0,2))}</i>${esc(dr.title||dr.region||'일일보고')}</span>`);
     });
     if(CALDMEMO[date])chips.push(`<span class="cx-ev m" title="메모">📝 ${esc(String(CALDMEMO[date]).slice(0,18))}</span>`);
-    return `<button class="calx-d s${dw}${date===td?' tod':''}${date===sel?' sel':''}" onclick="calPick('${date}')"><span class="calx-dn">${d}</span>${chips.join('')}</button>`;
+    /* 2026-12-20 요청: 한 칸에 최대 5개까지만 — 나머지는 「+N건」으로 접는다(날짜를 누르면 상세에 전부 나옴) */
+    const CXMAX=5;
+    const more=chips.length>CXMAX?`<span class="cx-more">+${chips.length-CXMAX}건</span>`:'';
+    return `<button class="calx-d s${dw}${date===td?' tod':''}${date===sel?' sel':''}" onclick="calPick('${date}')"><span class="calx-dn">${d}</span>${chips.slice(0,CXMAX).join('')}${more}</button>`;
   };
   const wkFilter=(isMe&&MEETWK.length)?calMonthWeeks().filter(w=>MEETWK.includes(w.idx)):null;
   const cxDay=(d)=>CX.push({date:`${y}-${pad(m)}-${pad(d)}`,html:dayBtn(d)});
@@ -10513,7 +10528,10 @@ function monthCalendarBody(){
   const dups=calMileDups();
   const dupBanner=dups.length?`<div class="weeknote" style="border-color:#e6b800;background:#fff8e1;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>⚠ 행사와 중복된 일정 ${dups.length}건</b> — 같은 항목이 「중화팀 행사」와 이 「일정」에 모두 있습니다. 행사(중점시장활동·세미나)는 <b>「중화팀 행사」</b>, 팀 내부 회의·루틴은 이 <b>「일정」</b>으로 나눠 관리하세요. <span style="color:#8a6d1a">중복: ${dups.slice(0,6).map(d=>esc(d.title)).join(' · ')}${dups.length>6?' 외':''}</span></div><button class="mile-add" onclick="dedupCalFromMile()">이 일정에서 중복 정리</button></div>`:'';
   const panel=(TAB==='meetrep')?'':evtPanel();   /* 2026-12-20 요청: 달력 옆 자료 미리보기 */
-  return dupBanner+`<div class="calx${CALSIDE?'':' nosd'}${panel?(EVTPANEL?' wp':' wpc'):''}">`+cal+calDayPanel()+panel+'</div>'+(TAB==='meetrep'?meetWeekTableHTML():'');
+  /* 2026-12-20: 연도를 바꿨는데 지난해 행사가 보이던 문제 — 안내로 대신한다 */
+  const yrWarn=(TAB==='meetrep'||dataYearOK('mile'))?'':
+    `<div class="weeknote" style="margin-bottom:12px"><b>${YEAR}년 행사 일정이 없습니다.</b> 지금 화면의 행사 데이터는 <b>${+DATAYR['mile']||2026}년</b> 것이라 표시하지 않습니다. <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accentInk);font-weight:800;text-decoration:none">${mSheetYear()}년 마스터 시트 ↗</a>의 「중화팀일정」 탭을 채운 뒤 <b>[구글시트 불러오기]</b>를 눌러 주세요. <span style="color:var(--faint)">※ 출장은 날짜에 연도가 있어 그대로 보입니다.</span></div>`;
+  return yrWarn+dupBanner+`<div class="calx${CALSIDE?'':' nosd'}${panel?(EVTPANEL?' wp':' wpc'):''}">`+cal+calDayPanel()+panel+'</div>'+(TAB==='meetrep'?meetWeekTableHTML():'');
 }
 /* 달력 옆 색상 범례 · 회의일정보고 전용 */
 function calLegendHTML(){
@@ -10683,7 +10701,7 @@ function mileFilterBar(count){
 function mileCalendar(){
   const y=YEAR,m=MONTH;
   const q=(document.getElementById('fQ').value||'').trim().toLowerCase();
-  const miles=MILESTONES.map((x,i)=>({x,i})).filter(o=>(!q||o.x.name.toLowerCase().includes(q)||(o.x.info||'').toLowerCase().includes(q))&&(!MILECTRY||(o.x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(o.x)===MILEMGR));
+  const miles=mileAll().map((x,i)=>({x,i})).filter(o=>(!q||o.x.name.toLowerCase().includes(q)||(o.x.info||'').toLowerCase().includes(q))&&(!MILECTRY||(o.x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(o.x)===MILEMGR));
   const dayMap={};miles.forEach(o=>mileParseDays(o.x,m).forEach(d=>{(dayMap[d]=dayMap[d]||[]).push(o);}));
   const grid=calGrid(y,m,(d,date,i)=>{
     const chips=(dayMap[d]||[]).map(o=>{const col=MCAT[o.x.cat]||'#666';return `<div class="md-ev mile" style="background:${col};border-color:${col}" onclick="openMile(${o.i})" title="${esc(o.x.name)}${o.x.info?' · '+esc(o.x.info):''}">${esc(o.x.name)}${o.x.info?`<span class="me-info">${esc(o.x.info)}</span>`:''}${o.x.date?`<span class="me-d">${esc(o.x.date)}</span>`:''}</div>`;}).join('');
@@ -10698,7 +10716,7 @@ function mileCalendar(){
 function mileCalendarX(){
   const y=YEAR,m=MONTH,pad=n=>String(n).padStart(2,'0');
   const q=((document.getElementById('fQ')||{}).value||'').trim().toLowerCase();
-  const miles=MILESTONES.map((x,i)=>({x,i})).filter(o=>(!q||String(o.x.name||'').toLowerCase().includes(q)||String(o.x.info||'').toLowerCase().includes(q))&&(!MILECTRY||(o.x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(o.x)===MILEMGR));
+  const miles=mileAll().map((x,i)=>({x,i})).filter(o=>(!q||String(o.x.name||'').toLowerCase().includes(q)||String(o.x.info||'').toLowerCase().includes(q))&&(!MILECTRY||(o.x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(o.x)===MILEMGR));
   const dayMap={};miles.forEach(o=>mileParseDays(o.x,m).forEach(d=>{(dayMap[d]=dayMap[d]||[]).push(o);}));
   const td=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
   const sel=calSelDate();
@@ -10713,8 +10731,8 @@ function mileCalendarX(){
       return `<span class="cx-ev" style="background:${col}1a;color:${col}" title="${esc(o.x.name||'')}${o.x.info?' · '+esc(o.x.info):''}">${esc(o.x.name||'')}</span>`;});
     const tp=calTripsFor(date);
     tp.forEach(t=>chips.push(`<span class="cx-ev t" title="출장 · ${esc(t.name||'')}">✈ ${esc(t.name||t.mgr||'출장')}</span>`));
-    const more=chips.length>3?`<span class="cx-more">+${chips.length-3}건</span>`:'';
-    CX.push({date,html:`<button class="calx-d s${dw}${date===td?' tod':''}${date===sel?' sel':''}" onclick="calPick('${date}')"><span class="calx-dn">${d}</span>${chips.slice(0,3).join('')}${more}</button>`});
+    const more=chips.length>5?`<span class="cx-more">+${chips.length-5}건</span>`:'';
+    CX.push({date,html:`<button class="calx-d s${dw}${date===td?' tod':''}${date===sel?' sel':''}" onclick="calPick('${date}')"><span class="calx-dn">${d}</span>${chips.slice(0,5).join('')}${more}</button>`});
   }
   const tot=(dim+first); for(let i=0;i<(7-tot%7)%7;i++)CX.push({emp:1});
   g+=cxRows(CX);
@@ -11040,7 +11058,7 @@ function tripMonBarY(){
 }
 function calListTabs(){
   if(CALLTAB==='proj')CALLTAB='mile'; /* 프로젝트별 출장·결과 탭 삭제됨 */
-  const mm=MILESTONES.filter(x=>(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR)&&(MILEMONS.includes(+x.month))).length;
+  const mm=mileAll().filter(x=>(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR)&&(MILEMONS.includes(+x.month))).length;
   const tp=TRIPS.filter(t=>(!MILECTRY||(t.country||'')===MILECTRY)&&(!MILEMGR||(MGRS.find(m=>m.name===t.mgr)||{}).id===MILEMGR)).length;
   const TABS=[['mile','중화팀 행사',mm],['trip',YEAR+'년 출장일정(전체)',tp]];
   let h='<div class="seccard" style="padding-top:10px"><div class="cltabs">'
@@ -11080,7 +11098,7 @@ function editMileDate(i,f,v){const x=MILESTONES[i];if(!x)return;x[f]=v;if(f==='d
 function mileMD(s,e){const md=d=>{if(!d||d.length<10)return '';return (+d.slice(5,7))+'/'+(+d.slice(8,10));};const a=md(s),b=md(e);if(a&&b)return a===b?a:a+'~'+b;return a||b||'–';}
 function mileTableHead(){
   const q=((document.getElementById('fQ')||{}).value||'').trim().toLowerCase();
-  const n=MILESTONES.filter(x=>(!q||String(x.name||'').toLowerCase().includes(q)||String(x.info||'').toLowerCase().includes(q))
+  const n=mileAll().filter(x=>(!q||String(x.name||'').toLowerCase().includes(q)||String(x.info||'').toLowerCase().includes(q))
     &&(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR)&&(MILEMONS.includes(+x.month))).length;
   return `<div class="pm-head" style="margin:0"><h3 style="font-size:16.5px">📋 중화팀 행사 <span style="font-size:13.2px;color:#64748b;font-weight:600">· 2026 중점시장활동</span></h3><span class="unit">${n}건</span><button class="mile-add mini" onclick="event.stopPropagation();exportMileXlsx()" style="margin-left:5px">⬇ 엑셀 내보내기</button>${RO()?'':`<button class="mile-add mini" onclick="event.stopPropagation();addMile()" style="margin-left:5px">＋ 행사 추가</button>`}</div>`;
 }
@@ -11129,7 +11147,7 @@ function editMileTblDate(i,which,v){
 }
 function mileTable(){
   const q=(document.getElementById('fQ').value||'').trim().toLowerCase();
-  let list=MILESTONES.map((x,i)=>({x,i})).filter(o=>(!q||o.x.name.toLowerCase().includes(q)||(o.x.info||'').toLowerCase().includes(q))
+  let list=mileAll().map((x,i)=>({x,i})).filter(o=>(!q||o.x.name.toLowerCase().includes(q)||(o.x.info||'').toLowerCase().includes(q))
     &&(!MILECTRY||(o.x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(o.x)===MILEMGR)&&(MILEMONS.includes(+o.x.month)));
   const sc=MILESORT.col, dir=MILESORT.dir;
   if(sc){list.sort((a,b)=>{let va,vb;if(sc==='month'){va=+a.x.month||0;vb=+b.x.month||0;}else if(sc==='cat'){va=MCATLB[a.x.cat]||'';vb=MCATLB[b.x.cat]||'';}else{va=String(a.x[sc]||'');vb=String(b.x[sc]||'');}return (va<vb?-1:va>vb?1:0)*dir;});}
@@ -11270,7 +11288,7 @@ function exportKpiXlsx(){
 }
 function exportMileXlsx(){
   const q=((document.getElementById('fQ')||{}).value||'').trim().toLowerCase();
-  let list=MILESTONES.map((x,i)=>({x,i})).filter(o=>(!q||o.x.name.toLowerCase().includes(q)||(o.x.info||'').toLowerCase().includes(q))
+  let list=mileAll().map((x,i)=>({x,i})).filter(o=>(!q||o.x.name.toLowerCase().includes(q)||(o.x.info||'').toLowerCase().includes(q))
     &&(!MILECTRY||(o.x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(o.x)===MILEMGR)&&(MILEMONS.includes(+o.x.month)));
   const sc=MILESORT.col, dir=MILESORT.dir;
   if(sc){list.sort((a,b)=>{let va,vb;if(sc==='month'){va=+a.x.month||0;vb=+b.x.month||0;}else if(sc==='cat'){va=MCATLB[a.x.cat]||'';vb=MCATLB[b.x.cat]||'';}else{va=String(a.x[sc]||'');vb=String(b.x[sc]||'');}return (va<vb?-1:va>vb?1:0)*dir;});}
@@ -11351,7 +11369,7 @@ function setMeetMine(v){MEETMINE=!!v;try{localStorage.setItem('wr_meetmine',MEET
 function calMileMatrix(){
   const nowM=7, months=Array.from({length:12},(_,i)=>i+1);
   const q=(document.getElementById('fQ').value||'').trim().toLowerCase();
-  const miles=MILESTONES.filter(x=>(!q||x.name.toLowerCase().includes(q)||(x.info||'').toLowerCase().includes(q))
+  const miles=mileAll().filter(x=>(!q||x.name.toLowerCase().includes(q)||(x.info||'').toLowerCase().includes(q))
     &&(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR));
   const cats=Object.keys(MCAT);
   const CTRYS=['중국','대만','홍콩'];
@@ -13713,7 +13731,8 @@ function g2fulldate(v){
   if(/^\d{5}(\.\d+)?$/.test(s)){const n=+s;if(n>40000&&n<60000){const d=new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000);const p=x=>String(x).padStart(2,'0');return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate());}}
   return s;
 }
-function importG2Master(wb,scope){
+function importG2Master(wb,scope,yr){
+  IMPYR=+yr||mSheetYear();
   const done=[];
   /* 2026-10-02: 시트 탭이 「(주간)」·「(월간)」으로 갈라지면서 같은 (월·거래처)·(월·법인·항목)이
      두 탭에 동시에 나온다. 종전엔 탭별로 끝내고 덮어써서 "나중에 읽은 탭"이 이겼다 — 월말 확정(월간 탭)이
@@ -14253,15 +14272,16 @@ function importG2Master(wb,scope){
 }
 async function doMasterPull(scope,silent){
   setSyncBadge('sync');
+  const PY=mSheetYear();   /* 읽기 시작 시점의 시트 연도 고정 */
   try{const url=`https://www.googleapis.com/drive/v3/files/${MREPORT_SHEET_ID}/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`;
     const res=await fetch(url,{headers:{Authorization:'Bearer '+CLOUD.token}});
     if(!res.ok){if(!silent)toast('마스터 시트 내보내기 실패 ('+res.status+') · 공유권한 확인');setSyncErr('마스터 시트 내보내기 실패 HTTP '+res.status);return;}
     const buf=new Uint8Array(await res.arrayBuffer());
     const wb=XLSX.read(buf,{type:'array',cellDates:true});
     let done=[];
-    if(scope==='all'){done=(importG2Master(wb,'month')||[]).concat(importG2Master(wb,'week')||[]);}
-    else done=importG2Master(wb,scope)||[];
-    try{setLoadYear(mSheetYear());}catch(e){}   /* 2026-12-20: 지금 반영된 데이터의 연도 */
+    if(scope==='all'){done=(importG2Master(wb,'month',PY)||[]).concat(importG2Master(wb,'week',PY)||[]);}
+    else done=importG2Master(wb,scope,PY)||[];
+    try{setLoadYear(PY);}catch(e){}   /* 2026-12-20: 지금 반영된 데이터의 연도 */
     try{if(scope!=='month'&&Object.keys(WKREPORT||{}).length&&TAB==='mreport'&&PERIOD==='week'){gotoLastUpWeek();}}catch(e){}
     render();setSyncBadge('ok');
     if(!silent)toast((scope==='month'?'[월간만] ':scope==='week'?'[주간만] ':'[월간+주간] ')+'마스터 반영 · '+(done.length?done.join(' / '):'해당 데이터 없음'));
@@ -14457,6 +14477,7 @@ function setPubSync(state,err){
   el.onclick=state==='err'?()=>publicSyncMaster(false):null;
 }
 async function publicSyncMaster(silent){
+  const PY=mSheetYear();   /* 2026-12-20: 읽기 시작 시점의 시트 연도 고정 */
   try{
     setPubSync('sync');
     const wb={SheetNames:[],Sheets:{}};
@@ -14489,7 +14510,8 @@ async function publicSyncMaster(silent){
     }
     got.forEach(g=>{if(g){wb.SheetNames.push(g.name);wb.Sheets[g.name]=XLSX.utils.aoa_to_sheet(g.rows);}});
     if(!wb.SheetNames.length){setPubSync('err','모든 탭 수신 실패 (공유설정 또는 네트워크)');if(!silent)toast('공개 동기화 실패 · 마스터 구글시트 공유설정을 "링크가 있는 모든 사용자·뷰어"로 확인하세요');return false;}
-    const done=(importG2Master(wb,'month')||[]).concat(importG2Master(wb,'week')||[]);
+    const done=(importG2Master(wb,'month',PY)||[]).concat(importG2Master(wb,'week',PY)||[]);
+    try{setLoadYear(PY);}catch(e){}
     try{if(Object.keys(WKREPORT||{}).length&&TAB==='mreport'&&PERIOD==='week')gotoLastUpWeek();}catch(e){}
     setPubSync('ok');
     render();
