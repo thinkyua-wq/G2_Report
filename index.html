@@ -3246,7 +3246,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M417</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M418</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3765,7 +3765,18 @@ let YEAR=2026;  // 상단 기간: 연도
    화면 연도가 그와 다르면 남의 해 데이터를 보여주지 않고 안내만 띄운다. */
 let LOADYEAR=2026; try{LOADYEAR=+(localStorage.getItem('wr_loadyear')||2026)||2026;}catch(e){}
 function setLoadYear(y){LOADYEAR=+y||2026;try{localStorage.setItem('wr_loadyear',String(LOADYEAR));}catch(e){}}
-function wkYearOff(){return YEAR!==LOADYEAR;}
+function wkYearOff(){return !dataYearOK('week');}
+/* 2026-12-20: 시트 탭이 비어 있으면 importG2Master가 그 데이터를 건드리지 않아
+   지난해 값이 그대로 남는다 → 묶음마다 "어느 해 시트에서 온 값인지"를 따로 기억한다. */
+let DATAYR={}; try{DATAYR=JSON.parse(localStorage.getItem('wr_datayr')||'{}')||{};}catch(e){DATAYR={};}
+function setDataYear(k){try{DATAYR[k]=mSheetYear();localStorage.setItem('wr_datayr',JSON.stringify(DATAYR));}catch(e){}}
+function dataYearOK(k){return (+DATAYR[k]||2026)===YEAR;}
+function noYearNote(what,key,tab){
+  const had=+DATAYR[key]||2026;
+  return `<div class="weeknote"><b>${YEAR}년 ${esc(what)} 데이터가 없습니다.</b><br>
+    마지막으로 반영된 값은 <b>${had}년</b> 것이라, 다른 해 숫자를 섞지 않으려고 표시하지 않습니다.
+    <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accentInk);font-weight:800;text-decoration:none">${mSheetYear()}년 마스터 시트 ↗</a>의
+    ${tab?'「'+esc(tab)+'」 탭':'해당 탭'}을 채운 뒤 <b>[구글시트 불러오기]</b>를 눌러 주세요.</div>`;}
 let PMET='법인매출', PBUMON='전체', PMON=6;
 /* 2026-12-14 · 12-20 지시: 팀업무(팀장 전용)는 메뉴 맨 아래 · 라벨은 「팀업무 ★」 */
 const MENU=[['home','팀 종합현황','홈'],
@@ -5125,7 +5136,7 @@ function renderFocus(){
   const rc={'중국':'#c0392b','대만':'#0d9488','홍콩':'#b3781c','대만·홍콩':'#0d9488'};
   const flags={'중국':'🇨🇳','대만':'🇹🇼','홍콩':'🇭🇰','대만·홍콩':'🇹🇼🇭🇰'};
   const yHas=(MFOCUS['Y']||[]).length;
-  let h=`<div class="mf-months"><button class="mf-mbtn mf-year${MFMON==='Y'?' on':''}${yHas?' has':''}" onclick="setMFMon('Y')">2026년${yHas?`<span class="mf-cnt">${yHas}</span>`:''}</button>`+Array.from({length:12},(_,k)=>k+1).map(m=>{const has=(MFOCUS[String(m)]||[]).length;return `<button class="mf-mbtn${String(m)===MFMON?' on':''}${has?' has':''}" onclick="setMFMon(${m})">${m}월${has?`<span class="mf-cnt">${has}</span>`:''}</button>`;}).join('')+`</div>`;
+  let h=`<div class="mf-months"><button class="mf-mbtn mf-year${MFMON==='Y'?' on':''}${yHas?' has':''}" onclick="setMFMon('Y')">${YEAR}년${yHas?`<span class="mf-cnt">${yHas}</span>`:''}</button>`+Array.from({length:12},(_,k)=>k+1).map(m=>{const has=(MFOCUS[String(m)]||[]).length;return `<button class="mf-mbtn${String(m)===MFMON?' on':''}${has?' has':''}" onclick="setMFMon(${m})">${m}월${has?`<span class="mf-cnt">${has}</span>`:''}</button>`;}).join('')+`</div>`;
   const mlabel=MFMON==='Y'?'2026년':MFMON+'월';
   let rows=mfRows();
   if(MFSTAT){const pl=mfPlanPct(MFMON);rows=rows.filter(t=>mfStatOf(t,pl,MFMON)===MFSTAT);}
@@ -6933,9 +6944,9 @@ function localPerfTiles(){
       const sc=d.sale.c||[], sy=d.sale.y||[], cc=d.cash?(d.cash.c||[]):null, cy=d.cash?(d.cash.y||[]):null;
       const sa=sc[2], ca=cc?cc[2]:null;
       h+='<div class="om-tile om-combo">'
-        + sec(`${d.label} 누적 매출 (1~${DM}월)`, sa, rt(sa,sy[1]), `26년 연간목표 ${n(sy[1])} · 잔여 ${n(Math.max(0,(sy[1]||0)-(sa||0)))}`, lpCurOf(d.cur,d.id), sa==null)
+        + sec(`${d.label} 누적 매출 (1~${DM}월)`, sa, rt(sa,sy[1]), `${YEAR}년 연간목표 ${n(sy[1])} · 잔여 ${n(Math.max(0,(sy[1]||0)-(sa||0)))}`, lpCurOf(d.cur,d.id), sa==null)
         + '<div class="om-combo-div"></div>'
-        + (cc ? sec(`${d.label} 누적 수금 (1~${DM}월)`, ca, rt(ca,cy&&cy[1]), `26년 연간목표 ${n(cy&&cy[1])} · 잔여 ${n(Math.max(0,((cy&&cy[1])||0)-(ca||0)))}`, lpCurOf(d.curCash,d.id), ca==null)
+        + (cc ? sec(`${d.label} 누적 수금 (1~${DM}월)`, ca, rt(ca,cy&&cy[1]), `${YEAR}년 연간목표 ${n(cy&&cy[1])} · 잔여 ${n(Math.max(0,((cy&&cy[1])||0)-(ca||0)))}`, lpCurOf(d.curCash,d.id), ca==null)
               : sec(`${d.label} 누적 수금 (1~${DM}월)`, null, null, '수금 집계 항목 없음', '', true))
         + '</div>';
       return;
@@ -6987,7 +6998,7 @@ function lpBasisLabel(){
 }
 function localPerfTilesSub(){
   const DM=(LOCALPERF&&LOCALPERF.mon)||MONTH;
-  return `중국 소계 = 1~${DM}월 누적 ÷ 26년 연간목표 · 닝보·북경·대만 = ${DM}월 당월 누적 ÷ ${DM}월 목표 · ${lpBasisLabel()}`;
+  return `중국 소계 = 1~${DM}월 누적 ÷ ${YEAR}년 연간목표 · 닝보·북경·대만 = ${DM}월 당월 누적 ÷ ${DM}월 목표 · ${lpBasisLabel()}`;
 }
 function renderLocalPerf(){
   const n=v=>(v==null||v==='')?'—':Number(v).toLocaleString('en-US');
@@ -7139,7 +7150,7 @@ function mrMainTiles(){
   /* 2026-09-25 요청: 「목표」 앞에 연간 전체목표를 같이 적는다. 이 화면의 목표(T·S)는 원래부터
      26년 연간 목표라, 이름만 「전체목표」→「26년 연간목표」로 바로잡아 오해가 없게 한다.
      또한 중국의 「수금」은 실제로는 법인→본사 송금이라 라벨에 병기한다(홍콩·대만은 본사 수금). */
-  const gl=v=>`26년 연간목표 ${n(v)}`;
+  const gl=v=>`${YEAR}년 연간목표 ${n(v)}`;
   h+=combo(
     sec('전체 누적 수출 (1~'+MONTH+'월)',A.cumA,A.T?A.cumA/A.T:null,`${gl(A.T)} · 잔여 ${n(Math.max(0,A.T-A.cumA))}`),
     sec('전체 누적 수금 (1~'+MONTH+'월)',A.cumSu,A.S?A.cumSu/A.S:null,`${gl(A.S)} · 잔여 ${n(Math.max(0,A.S-A.cumSu))}`)
@@ -7577,7 +7588,11 @@ function renderTeamMonthCards(isMR){
   const m1=mrEffMonth2(), m2=(m1<12?m1+1:12);
   const rowsAll=MREPORTS[String(m1)]||[];
   let h=`<div class="ov-sec">월별보고 <span class="ov-sub">${m1!==MONTH?`<b style="color:var(--risk)">${MONTH}월 월말보고 미입력 → 최종 입력월(${m1}월) 표시</b> · `:''}담당자별 1인 1행 · ${m1}월 과제 · ${m2}월 과제 · ${m2}월 중점추진과제 · 시트 기재 순서 · KPI 항목별 묶음 · 마스터 「월말보고」 연동</span></div>`;
-  let mgs=mgrsOrdered().filter(g=>rowsAll.some(r=>r.m===g.id));
+  /* 2026-12-20 요청: 월별보고에서 김유진 삭제 — 퇴사월이 지난 담당자는 그 뒤 달의 보고에서 제외.
+     (시트에 옛 행이 남아 있어도 화면에는 안 나온다. 퇴사 전 달은 그대로 보인다) */
+  const retOut=g=>{const d=String(g.retiredAt||'');if(!g.retired||!d)return false;
+    const mm=+(d.slice(5,7))||0; return mm>0 && m1>mm;};
+  let mgs=mgrsOrdered().filter(g=>rowsAll.some(r=>r.m===g.id)&&!retOut(g));
   if(!mgs.length)return h+`<div class="om-tile"><div class="om-ts">${m1}월 보고 데이터가 없습니다. 「구글시트 불러오기」로 반영하세요.</div></div>`;
   h+=`<div class="rr-ctrlbar" style="margin-bottom:12px"><span class="pl">담당자</span>${personTabs(MMSEL,'setMMSel',m=>rowsAll.filter(r=>r.m===m.id).length)}</div>`;
   if(MMSEL)mgs=mgs.filter(g=>g.id===MMSEL);
@@ -7751,7 +7766,7 @@ function renderOverview(){
        실적상세표는 전부 천$인데 그 위 카드만 M RMB·K TWD라 같은 화면에서 단위가 충돌했다.
        카드 디자인(om-combo·om-pill)은 현지실적과 동일하게 유지하고 숫자만 본사 USD로 되돌린다.
        현지 매출·수금(RMB·TWD)은 바로 옆 「현지실적」 탭에 그대로 있다. */
-    const secSub=(isMR&&CT==='main')?`본사 수출·수금(천\$) · 전체 = 1~${MONTH}월 누적 ÷ 26년 연간목표 · 중국·대만·홍콩 = ${MONTH}월 당월 누적 ÷ ${MONTH}월 목표`:(isMR&&CT==='focus')?`${mfMonLabel(String(MFMON||MONTH))} 중점추진과제(연간목표) KPI · 연간 기준 대비 진척·상태·지원필요`:(isMR&&CT==='month')?`${mrEffMonth2()}월 월별보고 KPI · 담당자별 주요내용·행사`:(PERIOD==='week'?`주간 수출·수금(천\$) · 기준 주차 ${esc(ovWeekKey())}`:`누적 수출·수금(천\$)·KPI 달성율 · ${periodWord()} 행사`);
+    const secSub=(isMR&&CT==='main')?`본사 수출·수금(천\$) · 전체 = 1~${MONTH}월 누적 ÷ ${YEAR}년 연간목표 · 중국·대만·홍콩 = ${MONTH}월 당월 누적 ÷ ${MONTH}월 목표`:(isMR&&CT==='focus')?`${mfMonLabel(String(MFMON||MONTH))} 중점추진과제(연간목표) KPI · 연간 기준 대비 진척·상태·지원필요`:(isMR&&CT==='month')?`${mrEffMonth2()}월 월별보고 KPI · 담당자별 주요내용·행사`:(PERIOD==='week'?`주간 수출·수금(천\$) · 기준 주차 ${esc(ovWeekKey())}`:`누적 수출·수금(천\$)·KPI 달성율 · ${periodWord()} 행사`);
     /* 2026-09-09 요청: 본사실적 탭의 핵심지표 헤더 앞에 "몇월 몇주차" 표기 추가 */
     const kpiHead=(isMR&&CT==='main')?`${MONTH}월 ${W+1}주차 핵심 지표`:'핵심 지표';
     h+=`<div class="ov-sec">${esc(kpiHead)} <span class="ov-sub">${secSub}</span></div>`;
@@ -7759,14 +7774,20 @@ function renderOverview(){
     if(isMR){
       /* 2026-09-15 요청("내용까지 똑같이"): 본사실적·주간보고 상단 카드를 현지실적 카드와 동일하게 통일.
          기존 mrMainTiles()/mrWeekTiles()는 되돌리기 쉽게 그대로 남겨둔다. */
-      if(CT==='main')h+=mrMainTiles(); /* 2026-09-18: 현지실적 값(RMB) → 본사 수출·수금(천$)으로 환원 */
+      if(CT==='main')h+=(dataYearOK('ex')?mrMainTiles():''); /* 2026-09-18: 현지실적 값(RMB) → 본사 수출·수금(천$)으로 환원 */
       else if(CT==='focus')h+=mrFocusTiles(evTile);
-      else if(CT==='month')h+=mrTeamTiles(evTile);
+      else if(CT==='month')h+=(dataYearOK('month')?mrTeamTiles(evTile):'');
       else h+=mrMainTiles();
     } else h+=ovMainTiles(evTile);
   }
   h+='<div class="ov-tabc">';
-  if(CT==='org'){
+  /* 2026-12-20 요청: 연도를 바꿨는데 지난해 수치·출장이 그대로 나오던 문제 — 묶음별 연도로 막는다 */
+  if(isMR&&CT==='main'&&!dataYearOK('ex')){h+=noYearNote('본사실적','ex','수출실적'+String(YEAR).slice(2)+'(월간)');}
+  else if(isMR&&CT==='local'&&!dataYearOK('lp')){h+=noYearNote('현지실적','lp','현지실적'+String(YEAR).slice(2)+'(월간)');}
+  else if(isMR&&CT==='month'&&!dataYearOK('month')){h+=noYearNote('월별보고','month','월말보고');}
+  else if(isMR&&CT==='trip'&&!dataYearOK('trip')){h+=noYearNote('출장일정','trip','출장일정');}
+  else if(isMR&&CT==='focus'&&!dataYearOK('mf')){h+=noYearNote('중점추진과제','mf','중점과제');}
+  else if(CT==='org'){
     /* 2026-12-20 요청: 「조직도」 전용 탭 (본사실적 앞) · PPT 캡처 대상 아님 */
     h+='<div style="margin-top:2px">'+secBox('org_chart','중화팀 조직도','조직 · R&R · 2027년 기준 · PPT에는 포함되지 않음',()=>orgChartHTML())+'</div>';
   } else if(CT==='prod'){
@@ -13647,7 +13668,7 @@ function importG2Master(wb,scope){
     if(has('代理商')&&has('型号')&&(has('出库')||has('订货'))){const n=evImportShip(hdr,body,ci,has);if(n)done.push('에비던스 출고 '+n+'건');return;}
     if(/재고|现库量|库存/.test(sn)&&has('型号')&&has('数量')){const n=evImportStock(hdr,body,ci,has);if(n)done.push('에비던스 재고 '+n+'품목');return;}
     if(/행사보고서/.test(sn)&&has('일자')&&has('요약')){const n=evtSumImport(hdr,body,ci,has);if(n)done.push('행사보고서 요약 '+n+'건');return;}
-    if(/중점과제/.test(sn)&&has('과제')&&has('지역')){const n=mfImport(hdr,body,ci,has);if(n)done.push('중점과제 '+n+'건');return;}
+    if(/중점과제/.test(sn)&&has('과제')&&has('지역')){const n=mfImport(hdr,body,ci,has);if(n){setDataYear('mf');done.push('중점과제 '+n+'건');}return;}
     if(has('型号')&&has('누적주문')){const n=evImportPsi(hdr,body,ci,has);if(n)done.push('에비던스 PSI '+n+'품목');return;}
     if(/대리상매핑|매핑/.test(sn)){const n=evImportMap(hdr,body,ci,has);if(n)done.push('대리상 매핑 '+n+'건');return;}
     // ⓪-1 중화팀 행사(2026 중점시장활동): 월+일정명
@@ -13671,7 +13692,7 @@ function importG2Master(wb,scope){
       if(out.length){
         const prev={}; MILESTONES.forEach(x=>{prev[(x.name||'').trim()+'|'+x.month]=x;});
         out.forEach(x=>{const p=prev[x.name+'|'+x.month]; if(p){ if(p.link)x.link=p.link; if(p.owners&&p.owners.length)x.owners=p.owners; if(p.date&&!x.date)x.date=p.date; }});
-        MILESTONES=out; saveMile(); done.push('중화팀 행사 '+out.length+'건');
+        MILESTONES=out; saveMile(); done.push('중화팀 행사 '+out.length+'건');setDataYear('mile');
       }
       return;
     }
@@ -13717,7 +13738,7 @@ function importG2Master(wb,scope){
         out.push({cat:sv(cG>=0?r[cG]:''),owner:sv(cO>=0?r[cO]:''),item,country:sv(cC>=0?r[cC]:''),
           unit:sv(cU>=0?r[cU]:''),y25:sv(cP>=0?r[cP]:''),yt:sv(cY>=0?r[cY]:''),method:sv(cM>=0?r[cM]:''),
           ya:nz(cYa>=0?r[cYa]:null),mt:mtc.map(c=>nz(c>=0?r[c]:null)),ma:mac.map(c=>nz(c>=0?r[c]:null))});});
-      if(out.length){KPIDATA=out;saveKPI();done.push('KPI 지표 '+out.length+'건');}
+      if(out.length){KPIDATA=out;saveKPI();setDataYear('kpi');done.push('KPI 지표 '+out.length+'건');}
       return;
     }
     if(has('출발일')&&has('담당자')){
@@ -13777,7 +13798,7 @@ function importG2Master(wb,scope){
           else if(t.report&&o.report&&o.report.nid){t.report.nid=o.report.nid;t.report.nblocks=o.report.nblocks||[];t.report.nsync=o.report.nsync||'';t.report.dirty=1;}
         });
         out.forEach(t=>{if(!String(t.name||'').trim())t.name=[t.city||t.country,t.visit].filter(Boolean).join(' ')||(t.cat||'출장');});
-        TRIPS=out;saveTrips();done.push('출장일정 '+out.length+'건');}
+        TRIPS=out;saveTrips();setDataYear('trip');done.push('출장일정 '+out.length+'건');}
       return;
     }
     // ⓪ 지시 탭: 지시사항+담당자 (+착수일/상태/진행율) → 기존 지시와 매칭해 상태 갱신, 없으면 추가
@@ -13821,7 +13842,7 @@ function importG2Master(wb,scope){
         if(!mo||!nm||!t)return;
         (byM[mo]=byM[mo]||[]).push({m:nm,gb:String(r[cG]||'').trim(),g:String(r[cR]||'').trim(),big:String(r[cB]||'').trim(),t,k:String(r[cK]||'').trim(),r:g2pctTxt(r[cRt]),j:String(r[cJ]||'').trim(),a:String(r[cA]||'').trim(),kl:(cKL2>=0?String(r[cKL2]||'').trim():'')});});
       Object.keys(byM).forEach(mo=>{MREPORTS[String(mo)]=byM[mo];try{mfSyncFromMReports(mo);}catch(e){}});
-      if(Object.keys(byM).length){saveMReport();done.push('월말보고 '+Object.keys(byM).map(m=>m+'월('+byM[m].length+')').join('·'));}
+      if(Object.keys(byM).length){saveMReport();setDataYear('month');done.push('월말보고 '+Object.keys(byM).map(m=>m+'월('+byM[m].length+')').join('·'));}
       return;
     }
     // ② 주간업무: 주차+담당자 (거래처실적_주간 탭에 담당자 열이 추가되며 이 조건과 겹치므로 !has('거래처')로 배타 처리)
@@ -13893,6 +13914,7 @@ function importG2Master(wb,scope){
           try{localStorage.removeItem('wr_lastpullwarn_v1');}catch(e){}
         }
         try{updatePullWarnBadge();}catch(e){}
+        setDataYear('week');
         done.push(msg);
       }
       return;
@@ -14100,7 +14122,8 @@ function importG2Master(wb,scope){
       {const mx=Math.max(...months.map(Number));Object.keys(MDEAL).forEach(k=>{if(+k>mx&&!EXB[k])delete MDEAL[k];});}
       saveMDEAL();
       MDNX=NXB; saveMDNX();
-      done.push('거래처실적 '+months.map(m=>m+'월').join('·')+' (「수출실적26」 주간+월간 탭 · 월·거래처별 월말>최신주차 채택, 합산 아님)');
+      setDataYear('ex');
+      done.push('거래처실적 '+months.map(m=>m+'월').join('·')+' (「수출실적」 주간+월간 탭 · 월·거래처별 월말>최신주차 채택, 합산 아님)');
     }
   }
   if(LPN>0){
@@ -14137,6 +14160,7 @@ function importG2Master(wb,scope){
         LPWK[wk]=o;
       });
       saveLPMON(); saveLPWK(); lpSync();
+      setDataYear('lp');
       done.push('현지실적 '+lpMons.map(m=>m+'월'+(LPMON[m]&&LPMON[m].eom?'(월말 확정)':(LPMON[m]&&LPMON[m].wk?'(W'+LPMON[m].wk+')':''))).join(' · ')+' · '+LPN+'행');
   }
   return done;
