@@ -3182,6 +3182,36 @@ body,input,select,textarea,button,table{font-size:inherit}
 .wc-m.tt .wc-tt{font-weight:600;color:#334155}
 .wc-m.tt .wc-kl{font-weight:800;color:#0f172a}
 
+
+/* 차주 칸 — 제목 아래 실행내용 (2026-12-20) */
+.wc-nx{padding:1px 6px 8px 28px;font-size:12px;line-height:1.55;color:#3d6c96;word-break:keep-all;white-space:normal}
+.wc-nx.em{color:var(--faint,#98a2b3);font-weight:600}
+
+
+/* 차주 카드 — 다음주 업무를 맨 위에 (2026-12-20) */
+.card .nxw.top{margin:6px 0 2px;padding:0;border-top:0}
+.card .nxw.top .nxw-k{color:#3d6c96}
+
+
+/* 일정·행사 화면 상단 자료 폴더 버튼 (2026-12-20) */
+.evtr-top{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font:inherit;font-size:11.9px;font-weight:700;
+  color:var(--accentInk,#1e6f5c);text-decoration:none;background:#eef5f2;border:1px solid #cfe3db;border-radius:7px;padding:4px 10px;cursor:pointer}
+.evtr-top:hover{background:#e3efe9}
+.evtr-top.n{background:none;border:0;color:var(--faint,#98a2b3);font-weight:700;padding:4px 0;margin-left:7px;cursor:default}
+
+
+/* 같은 KPI 항목 묶음 (2026-12-20) */
+.wk-g{margin:2px 0 6px;border-left:2px solid #e3e8ee;padding-left:9px}
+.wk2-c.nxt .wk-g{border-left-color:#dbe7f2}
+.wk-gh{display:flex;align-items:center;gap:6px;padding:3px 2px 2px;font-size:12.3px;color:#0f172a}
+.wk-gh b{font-weight:800;min-width:0;word-break:keep-all}
+.wk-gh .n{flex:none;font-size:10.6px;font-weight:800;color:#fff;background:#b6bdc7;border-radius:9px;padding:1px 6px}
+.wk2-c.now .wk-gh .n{background:#2f9e79}
+.wk2-c.nxt .wk-gh .n{background:#4a90d9}
+.wk-g .wc-m.tt{padding-left:2px}
+.wk-g .wc-m.tt .wc-tt{font-weight:600;color:#334155}
+.wk-g .wc-nx{padding-left:22px}
+
 </style>
 </head>
 <body>
@@ -3198,7 +3228,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M411</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M416</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3280,19 +3310,23 @@ function isoWeekMonday(year,wk){
   const d=new Date(w1); d.setUTCDate(w1.getUTCDate()+(wk-1)*7);
   return d;
 }
-function buildWeeks(m){
+/* 2026-12-20: 2026년은 W29부터 운영을 시작해 그 이전 주차를 뺐지만, 다른 해(2027~)는
+   1월 1주차부터 전부 나와야 한다 — 그러지 않으면 연도를 바꾼 순간 주차가 「-」로 비어 버렸다. */
+function buildWeeks(m,yr){
+  /* 초기화 순서상 YEAR(let)보다 먼저 불릴 수 있어 TDZ를 try로 막는다 */
+  let Y=+yr||0; if(!Y){try{Y=+YEAR||2026;}catch(e){Y=2026;}}
   const out=[]; let idx=0; const p2=n=>String(n).padStart(2,'0');
   for(let wk=1;wk<=53;wk++){
-    if(wk<29)continue; // W29 이전 제외
-    const mon=isoWeekMonday(2026,wk); const fri=new Date(mon); fri.setUTCDate(mon.getUTCDate()+4);
-    if(fri.getUTCFullYear()===2026 && fri.getUTCMonth()+1===m){
+    if(Y===2026&&wk<29)continue; // 2026년은 W29 이전 제외(운영 시작 주차)
+    const mon=isoWeekMonday(Y,wk); const fri=new Date(mon); fri.setUTCDate(mon.getUTCDate()+4);
+    if(fri.getUTCFullYear()===Y && fri.getUTCMonth()+1===m){
       out.push({id:idx, iso:wk, name:'W'+wk,
         range:`${mon.getUTCMonth()+1}.${p2(mon.getUTCDate())}~${fri.getUTCMonth()+1}.${p2(fri.getUTCDate())}`,
         asof:`${fri.getUTCFullYear()}-${p2(fri.getUTCMonth()+1)}-${p2(fri.getUTCDate())}`});
       idx++;
     }
   }
-  if(!out.length)out.push({id:0,iso:0,name:'-',range:'—',asof:`2026-${p2(m)}-01`});
+  if(!out.length)out.push({id:0,iso:0,name:'-',range:'—',asof:`${Y}-${p2(m)}-01`});
   return out;
 }
 /* 오늘이 속한 ISO 주차의 WEEKS 인덱스 (없으면 가장 근접한 이전 주) */
@@ -3709,6 +3743,11 @@ function perfSeries(metKey,bumon){
 let W=2, TAB='mreport', CALGRP='mgr', CALSUB='mile', PERFSUB='kpi', PERIOD='week', MONTH=7, HIDEDONE=true, MGRSEL=[], KANSUB='sched', RRGROUP='mgr', CATSEL=[], PRIOSEL=[], AREASEL=[], KANMGRSEL=[], KANMONTHS=[], KANWEEK=false;
 let SUNIT='month', SMKT='', SY=2026, SI=7, SMATK='newc';  // 담당자별 실적: 집계단위·시장·연·기간index·매트릭스지표
 let YEAR=2026;  // 상단 기간: 연도
+/* 2026-12-20: 주간보고·월별보고·실적은 "마지막으로 불러온 시트의 연도" 것이다.
+   화면 연도가 그와 다르면 남의 해 데이터를 보여주지 않고 안내만 띄운다. */
+let LOADYEAR=2026; try{LOADYEAR=+(localStorage.getItem('wr_loadyear')||2026)||2026;}catch(e){}
+function setLoadYear(y){LOADYEAR=+y||2026;try{localStorage.setItem('wr_loadyear',String(LOADYEAR));}catch(e){}}
+function wkYearOff(){return YEAR!==LOADYEAR;}
 let PMET='법인매출', PBUMON='전체', PMON=6;
 /* 2026-12-14 · 12-20 지시: 팀업무(팀장 전용)는 메뉴 맨 아래 · 라벨은 「팀업무 ★」 */
 const MENU=[['home','팀 종합현황','홈'],
@@ -3942,7 +3981,8 @@ function latestUpWeekIso(){
 function gotoLastUpWeek(){
   try{const mx=latestUpWeekIso();
     if(mx){
-      for(let m=7;m<=12;m++){const ws=buildWeeks(m);const i=ws.findIndex(x=>x.iso===mx);if(i>=0){MONTH=m;YEAR=2026;WEEKS=ws;W=i;break;}}
+      if(yearOff())return gotoPickedYear();
+      for(let m=7;m<=12;m++){const ws=buildWeeks(m);const i=ws.findIndex(x=>x.iso===mx);if(i>=0){MONTH=m;YEAR=TODAY.getFullYear();WEEKS=ws;W=i;break;}}
       PERIOD='week';EOMSEL=false;MEND='';return;}}catch(e){}
   gotoThisWeek();
 }
@@ -3957,11 +3997,17 @@ function curWeekMonth(){
   }catch(e){}
   return TODAY.getMonth()+1;
 }
-function gotoCurMonthDefault(){MONTH=curWeekMonth();YEAR=TODAY.getFullYear();WEEKS=buildWeeks(MONTH);PERIOD='month';MEND='';EOMSEL=false;
+/* 2026-12-20: 사용자가 2027년을 고른 상태에서 메뉴를 옮기면 여기서 YEAR가 올해로 되돌려져
+   계속 26년 12월로 튀었다. 올해가 아닌 연도를 고른 동안에는 그 연도의 1월을 유지한다. */
+function yearOff(){return YEAR!==TODAY.getFullYear();}
+function gotoPickedYear(){MONTH=1;WEEKS=buildWeeks(1);W=0;PERIOD='month';MEND='';EOMSEL=false;try{MFMON='1';}catch(e){}}
+function gotoCurMonthDefault(){if(yearOff())return gotoPickedYear();
+  MONTH=curWeekMonth();YEAR=TODAY.getFullYear();WEEKS=buildWeeks(MONTH);PERIOD='month';MEND='';EOMSEL=false;
   try{const mx=latestUpWeekIso();const i=WEEKS.findIndex(x=>x.iso===mx);W=(i>=0)?i:todayWeekIdx();}catch(e){W=Math.max(0,WEEKS.length-1);}
   try{MFMON=String(MONTH);}catch(e){}}
-function gotoPrevMonthDefault(){let pm=(TODAY.getMonth()+1)-1;MONTH=Math.max(7,Math.min(12,pm<1?1:pm));YEAR=TODAY.getFullYear();WEEKS=buildWeeks(MONTH);PERIOD='month';MEND='';EOMSEL=false;W=Math.max(0,WEEKS.length-1);try{MFMON=String(MONTH);}catch(e){}}
+function gotoPrevMonthDefault(){if(yearOff())return gotoPickedYear();let pm=(TODAY.getMonth()+1)-1;MONTH=Math.max(7,Math.min(12,pm<1?1:pm));YEAR=TODAY.getFullYear();WEEKS=buildWeeks(MONTH);PERIOD='month';MEND='';EOMSEL=false;W=Math.max(0,WEEKS.length-1);try{MFMON=String(MONTH);}catch(e){}}
 function gotoTodayDefault(){ // 중화팀 행사·일정: 당일이 속한 달·주로
+  if(yearOff())return gotoPickedYear();
   MONTH=TODAY.getMonth()+1;YEAR=TODAY.getFullYear();WEEKS=buildWeeks(MONTH);PERIOD='month';MEND='';EOMSEL=false;
   W=Math.max(0,todayWeekIdx());try{MFMON=String(MONTH);}catch(e){}
 }
@@ -4026,6 +4072,7 @@ function pickAt(t){
 }
 /* rows: 기간 + 필터 통과 */
 function activeRows(){
+  if(wkYearOff())return [];                 /* 다른 해 시트를 보고 있으면 과제 목록을 섞지 않는다 */
   const fc=document.getElementById('fCountry').value;
   const fm=document.getElementById('fMgr').value;
   const q=(document.getElementById('fQ').value||'').trim().toLowerCase();
@@ -9178,6 +9225,7 @@ function viewRR(rows){
     rrtabs=`<button class="${AREASEL.length?'':'on'}" onclick="toggleAreaTab('')">전체</button>`+ar_present.map(a=>`<button class="${AREASEL.includes(a)?'on':''}" onclick="toggleAreaTab('${esc(a)}')">${esc(a)}</button>`).join('');
   }else{rrtabs=`<button class="${MGRSEL.length?'':'on'}" onclick="toggleMgrTab('')">전체</button>`+mgrsOrdered().map(m=>{const n=rows.filter(r=>r.mgr===m.id).length;if(mgrChipSkip(m,n,MGRSEL.includes(m.id)))return '';return `<button class="${MGRSEL.includes(m.id)?'on':''}" onclick="toggleMgrTab('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('');}
   html+=`<div class="rr-ctrlbar">${grpSel}<div class="nametabs inline">${rrtabs}</div></div>`;
+  if(wkYearOff())return html+yearNoDataNote();
   if(PERIOD==='week'&&!rows.length)return html+weekEmptyNote();
   if(RRGROUP==='cat'){
     const order=[...new Set([].concat(...Object.values(MGRCATS)))];
@@ -9212,7 +9260,7 @@ function viewRR(rows){
     const shown=sortByKpiOrder(m.name,all);
     /* 2026-12-20 요청: 표 아래 과제를 「금주 실적 / 차주 계획」 두 묶음으로 나눈다.
        둘 다 적힌 과제는 주간보고 양식 그대로 양쪽에 각각 나온다. */
-    const body=shown.length?wkSplitBody(shown):'';
+    const body=shown.length?(PERIOD==='year'?shown.map(r=>cardFold(r)).join(''):wkSplitBody(shown)):'';
     /* 2026-09-08 발견된 버그 수정: 예전엔 이번 주에 「KPI연결(kl)」이 채워진 과제가 하나라도 있으면
        kpiRowsForLinked()가 "매칭된 KPI만" 남기고 그 담당자의 나머지 KPI 항목을 전부 숨겼다 —
        실제 라이브 데이터로 재현: 이유아 팀장의 "영업 Infra 구축 · KPI 목표달성 (화남)" 등 여러 항목이
@@ -9542,8 +9590,10 @@ function rowTitle(r){
 }
 /* 2026-12-20 요청: 제목 앞의 KPI 항목만 두껍게 — esc() 뒤에 쓰는 전용 함수(HTML 주입 없음) */
 function rowTitleHTML(r){
-  const label=String(r.label||'').trim(), kl=rowKpiLabel(r);
-  const full=rowTitle(r);
+  /* 시트 칸에 줄바꿈이 섞여 들어오면 한 줄 제목에서 공백으로 뭉쳐 보이므로 ' · '로 잇는다 */
+  const nl=x=>String(x||'').split(/\n+/).map(y=>y.trim()).filter(Boolean).join(' · ');
+  const label=nl(r.label), kl=nl(rowKpiLabel(r));
+  const full=nl(rowTitle(r));
   if(!kl||full===label)return esc(full);
   return `<b class="wc-kl">${esc(kl)}</b><span class="wc-sep"> - </span>${esc(label)}`;
 }
@@ -9585,6 +9635,20 @@ function kpiPctFor(kr){
    · 라벨을 "KPI"로 시작해 위 업무일정 바와 구분되게 함(2026-09-06 요청)
    · 2026-09-09 요청: 접힌 줄의 순서를 "완료예정일 → 바 → KPI숫자"에서 "KPI숫자 → 바 → 완료예정일"로
    좌우 위치를 맞바꿈(모바일에서 KPI 실적/목표 숫자가 화면 밖으로 밀려 잘리던 문제 개선) */
+/* 같은 KPI 항목인 과제는 한 덩어리로 모아 보여준다 (2026-12-20 요청) ·
+   항목이 하나뿐이면 종전처럼 「KPI항목 - 과제명」 한 줄 그대로 */
+function wkNl(x){return String(x||'').split(/\n+/).map(y=>y.trim()).filter(Boolean).join(' · ');}
+function wkColList(list,mode){
+  const groups=[], idx={};
+  list.forEach(r=>{const lb=wkNl(rowKpiLabel(r)); const k=lb||('__none'+r.ti);
+    if(idx[k]==null){idx[k]=groups.length;groups.push({lb,rows:[]});}
+    groups[idx[k]].rows.push(r);});
+  return groups.map(g=>{
+    if(!g.lb||g.rows.length<2)return g.rows.map(r=>cardFold(r,false,mode)).join('');
+    return `<div class="wk-g"><div class="wk-gh"><b>${esc(g.lb)}</b><span class="n">${g.rows.length}</span></div>`
+      +g.rows.map(r=>cardFold(r,false,mode,true)).join('')+'</div>';
+  }).join('');
+}
 /* 금주 실적 / 차주 계획 2단 — 주간보고 전용 (2026-12-20) */
 function wkHasNow(r){return String(r.note||'').trim()!=='';}
 function wkHasNext(r){try{return String(nextOf(r)||'').trim()!=='';}catch(e){return false;}}
@@ -9595,17 +9659,17 @@ function wkSplitBody(rows){
   const rest=rows.filter(r=>!wkHasNow(r)&&!wkHasNext(r));
   const col=(k,lb,sub,list,mode)=>`<div class="wk2-c ${k}">`
     +`<div class="wk2-h"><span class="bar"></span>${lb}<span class="n">${list.length}</span><span class="sb">${esc(sub)}</span></div>`
-    +(list.length?list.map(r=>cardFold(r,false,mode)).join(''):'<div class="wk2-e">기입된 내용이 없습니다.</div>')
+    +(list.length?wkColList(list,mode):'<div class="wk2-e">기입된 내용이 없습니다.</div>')
     +'</div>';
   let h=`<div class="wk2">`
     +col('now','금주',`${WEEKS[W]?WEEKS[W].name:''} 실적`,now,'now')
     +col('nxt','차주','다음주 계획',nxt,'nxt')
     +`</div>`;
   if(rest.length)h+=`<div class="wk2-rest"><div class="wk2-h etc"><span class="bar"></span>그 밖의 과제<span class="n">${rest.length}</span><span class="sb">금주·차주 미기입</span></div>`
-    +rest.map(r=>cardFold(r,false,'etc')).join('')+'</div>';
+    +wkColList(rest,'etc')+'</div>';
   return h;
 }
-function cardFold(r,showMgr,mode){
+function cardFold(r,showMgr,mode,inGrp){
   const op=wcOpen(r.ti,mode);
   const g=showMgr?(mgrById(r.mgr)||null):null;
   /* 2026-09-08 요청: KPI연결된 과제는 접힌 카드 줄(일정 옆 %)도 과제진행율 대신
@@ -9618,10 +9682,12 @@ function cardFold(r,showMgr,mode){
       ${g?`<span class="wc-mgr" title="${esc(g.name+' '+g.title)}"><i style="background:${g.color}">${esc(g.ini)}</i>${esc(g.name)}</span>`:''}
       ${(mode||!r.cat)?'':`<span class="wc-cat" style="background:${(CATCOLOR[r.cat]||'#6b7280')}1a;color:${CATCOLOR[r.cat]||'#6b7280'}">${esc(r.cat)}</span>`}
       ${mode?'':`<span class="pri-b p${prioKo(r.prio)}" title="중요도">${prioKo(r.prio)}</span>`}
-      <span class="wc-tt">${rowTitleHTML(r)}${prioKo(r.prio)==='상'?' <span class="wc-star">★</span>':''}</span>
+      <span class="wc-tt">${inGrp?esc(wkNl(r.label)):rowTitleHTML(r)}${prioKo(r.prio)==='상'?' <span class="wc-star">★</span>':''}</span>
       ${mode?'':`<span class="wc-pn">${kp?(MONTH>=9?esc(kp.disp):('📊 '+kp.label)):(r.p+'%')}</span>`}
     </div>
-    <div class="wc-b">${op?cardHTML(r):''}</div>
+    ${(mode==='nxt'&&!op)?(function(){const nx=String(nextOf(r)||'').trim();
+        return nx?`<div class="wc-nx">${esc(nx).replace(/\n/g,'<br>')}</div>`:'<div class="wc-nx em">다음주 계획 미기입</div>';})():''}
+    <div class="wc-b">${op?cardHTML(r,mode):''}</div>
   </div>`;
 }
 function setTaskPrio(ti,v){ if(roBlock())return; const t=TASKS[ti]; if(!t)return;
@@ -9662,7 +9728,7 @@ function autoStatusBadge(r){
    → 이 경우는 주간보고에 진행율(r.p)을 더 입력할 필요가 없다(자동 계산으로 대체).
    KPI 미연결이거나 연간목표가 일정(날짜)형 KPI(kpiEffT가 null)인 과제는 자동계산할
    근거가 없으므로 기존처럼 완료예정일 + 수기 진행율(r.p) 표시를 그대로 유지한다. */
-function cardHTML(r){
+function cardHTML(r,mode){
   const delta=(r.prev!=null&&r.p>r.prev)?`<span class="deltaup">▲${r.p-r.prev}</span>`:'';
   const kr=kpiForRow(r);
   const kt=kr?kpiEffT(kr):null;
@@ -9683,17 +9749,26 @@ function cardHTML(r){
       ${autoStatusBadge(r)}
       ${(()=>{const pk=prioKo(r.prio);return `<select class="pri-sel p${pk}" onclick="event.stopPropagation()" onchange="event.stopPropagation();setTaskPrio(${r.ti},this.value)" title="중요도">`+['상','중','하'].map(o=>`<option value="${o}" ${pk===o?'selected':''}>중요도-${o}</option>`).join('')+`</select>`;})()}
     </div>
-    <div class="ttl">${esc(rowTitle(r))}</div>
-    <div class="note">${esc(r.note||'')}</div>
+    <div class="ttl">${rowTitleHTML(r)}</div>
+    ${mode==='nxt'
+      ? `<div class="nxw top" onclick="event.stopPropagation()"><span class="nxw-k">다음주 업무</span><textarea class="nxw-t" placeholder="다음주 계획을 적어주세요" oninput="autogrow(this)" onchange="setTaskNext(${r.ti},this.value,this)">${esc(nextOf(r)||'')}</textarea></div>`
+      : `<div class="note">${esc(r.note||'')}</div>`}
     <div class="foot">
       ${footHTML}
     </div>
-    <div class="nxw" onclick="event.stopPropagation()"><span class="nxw-k">다음주 업무</span><textarea class="nxw-t" placeholder="다음주 계획을 적어주세요" oninput="autogrow(this)" onchange="setTaskNext(${r.ti},this.value,this)">${esc(nextOf(r)||'')}</textarea></div>
+    ${mode?'':`<div class="nxw" onclick="event.stopPropagation()"><span class="nxw-k">다음주 업무</span><textarea class="nxw-t" placeholder="다음주 계획을 적어주세요" oninput="autogrow(this)" onchange="setTaskNext(${r.ti},this.value,this)">${esc(nextOf(r)||'')}</textarea></div>`}
     </div>`;
 }
 function dueIcon(risk){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;}
 
 /* ---- Kanban by progress ---- */
+/* 2026-12-20: 화면 연도와 마지막으로 불러온 시트의 연도가 다를 때 — 남의 해 과제를 섞어 보여주지 않는다 */
+function yearNoDataNote(){
+  return `<div class="weeknote"><b>${YEAR}년 주간보고 데이터가 없습니다.</b><br>
+    지금 화면에 반영된 업무 데이터는 <b>${LOADYEAR}년</b> 마스터 시트 것입니다. ${YEAR}년 주간보고를 보려면
+    <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accentInk);font-weight:800;text-decoration:none">${mSheetYear()}년 마스터 시트 ↗</a>의
+    「주간보고」 탭을 채운 뒤 <b>[구글시트 불러오기]</b>를 눌러 주세요.
+    <br><span style="color:var(--faint)">※ ${YEAR}년은 「중점추진과제」·「KPI지표」만 준비돼 있습니다.</span></div>`;}
 function weekEmptyNote(){return `<div class="weeknote"><b>${WEEKS[W].name} (${WEEKS[W].range})</b> — 아직 진행률이 입력되지 않은 주차입니다. 과제 카드를 클릭해 해당 주차 값을 입력하면 여기에 표시됩니다. (기본 데이터는 1~3주차에 입력되어 있습니다)</div>`;}
 function toggleKanMonth(m){if(m===''){KANMONTHS=[];}else{const i=KANMONTHS.indexOf(m);if(i>=0)KANMONTHS.splice(i,1);else KANMONTHS.push(m);}render();}
 function toggleKanWeek(){KANWEEK=!KANWEEK;render();}
@@ -10339,6 +10414,10 @@ function monthCalendarBody(){
         ? '<button class="calx-today mini" onclick="seedLeeRoutine()" title="팀업무 → 루틴업무에 「이유아」로 등록해둔 정례회의를 이 달 달력에 자동으로 넣습니다">＋ 내 루틴 회의</button>'
         : '<button class="calx-today mini" onclick="seedRoutineInto(\'\')" title="팀업무 → 루틴업무 표의 정례회의(담당자 전원)를 이 달 달력에 회의별 1건으로 넣습니다">＋ 루틴 회의</button>'))
     +(CALSIDE?'':'<button class="calx-today op" onclick="toggleCalSide()" title="상세 보기">‹ 상세</button>')
+    /* 2026-12-20 요청: 중화팀 일정·행사 화면에서 구글드라이브 「일정행사보고서」 폴더를 바로 열고 목록을 갱신 */
+    +(TAB==='meetrep'?'':`<a class="evtr-top" href="${EVTREP_FOLDER_URL}" target="_blank" rel="noopener" title="구글드라이브 「일정행사보고서」 폴더">📁 일정·행사 자료 ↗</a>`
+       +`<button class="evtr-top btn" onclick="evtRepPull()" title="폴더 목록을 다시 읽어 날짜별로 붙입니다">${EVTREP_BUSY?'읽는 중…':'↻ 자료 불러오기'}</button>`
+       +`<span class="evtr-top n">${(EVTREP.files||[]).length}건${EVTREP.at?' · '+esc(EVTREP.at):''}</span>`)
     +'</div>'+(TAB==='meetrep'?calLegendHTML():'')+g+'</div>';
   const dups=calMileDups();
   const dupBanner=dups.length?`<div class="weeknote" style="border-color:#e6b800;background:#fff8e1;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>⚠ 행사와 중복된 일정 ${dups.length}건</b> — 같은 항목이 「중화팀 행사」와 이 「일정」에 모두 있습니다. 행사(중점시장활동·세미나)는 <b>「중화팀 행사」</b>, 팀 내부 회의·루틴은 이 <b>「일정」</b>으로 나눠 관리하세요. <span style="color:#8a6d1a">중복: ${dups.slice(0,6).map(d=>esc(d.title)).join(' · ')}${dups.length>6?' 외':''}</span></div><button class="mile-add" onclick="dedupCalFromMile()">이 일정에서 중복 정리</button></div>`:'';
@@ -10501,7 +10580,12 @@ function mileFilterBar(count){
     +'<span class="fl">담당자</span>'
     +`<select class="per-dd" onchange="setMileMgr(this.value)"><option value="" ${MILEMGR===''?'selected':''}>전체</option>`
     +MGRS.filter(m=>ownerIds.includes(m.id)).map(m=>`<option value="${m.id}" ${MILEMGR===m.id?'selected':''}>${esc(m.name)}</option>`).join('')+'</select>'
-    +`<span style="margin-left:auto;color:var(--dim);font-size:13.2px;font-weight:600">총 ${count}건</span></div>`;
+    +`<span style="margin-left:auto;color:var(--dim);font-size:13.2px;font-weight:600">총 ${count}건</span>`
+    /* 2026-12-20 요청: 일정·행사 자료 폴더를 이 화면에서 바로 열 수 있게 */
+    +`<a class="evtr-top" href="${EVTREP_FOLDER_URL}" target="_blank" rel="noopener" title="구글드라이브 「일정행사보고서」 폴더">📁 일정·행사 자료 ↗</a>`
+    +`<button class="evtr-top btn" onclick="evtRepPull()" title="폴더 목록을 다시 읽어 날짜별로 붙입니다">${EVTREP_BUSY?'읽는 중…':'↻ 자료 불러오기'}</button>`
+    +`<span class="evtr-top n">${(EVTREP.files||[]).length}건${EVTREP.at?' · '+esc(EVTREP.at):''}</span>`
+    +'</div>';
 }
 function mileCalendar(){
   const y=YEAR,m=MONTH;
@@ -12760,7 +12844,9 @@ function stepWeek(d){let nw=W+d;
   W=nw;PERIOD='week';kanSyncWeekMonth();render();
 }
 function setYear(y){const prev=mSheetId();YEAR=+y;
-  if(mSheetId()!==prev){try{toast(mSheetYear()+'년 마스터파일로 바뀎습니다 · [구글시트 불러오기]를 한 번 눌러 주세요');}catch(e){}}
+  /* 2026-12-20 요청: 올해가 아닌 연도를 고르면 그 해 1월부터 보여준다 */
+  if(yearOff())gotoPickedYear(); else gotoCurMonthDefault();
+  if(mSheetId()!==prev){try{toast(mSheetYear()+'년 마스터파일로 바뀝니다 · [구글시트 불러오기]를 한 번 눌러 주세요');}catch(e){}}
   render();}
 function setMonthSel(v){
   EOMSEL=false;MEND='';
@@ -14040,6 +14126,7 @@ async function doMasterPull(scope,silent){
     let done=[];
     if(scope==='all'){done=(importG2Master(wb,'month')||[]).concat(importG2Master(wb,'week')||[]);}
     else done=importG2Master(wb,scope)||[];
+    try{setLoadYear(mSheetYear());}catch(e){}   /* 2026-12-20: 지금 반영된 데이터의 연도 */
     try{if(scope!=='month'&&Object.keys(WKREPORT||{}).length&&TAB==='mreport'&&PERIOD==='week'){gotoLastUpWeek();}}catch(e){}
     render();setSyncBadge('ok');
     if(!silent)toast((scope==='month'?'[월간만] ':scope==='week'?'[주간만] ':'[월간+주간] ')+'마스터 반영 · '+(done.length?done.join(' / '):'해당 데이터 없음'));
