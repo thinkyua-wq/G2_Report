@@ -3230,6 +3230,12 @@ body,input,select,textarea,button,table{font-size:inherit}
 .rr .pcol .pcol-body .wk2-h .n{font-weight:800!important}
 .rr .pcol .pcol-body .wk2-c.nxt .wc-m.tt .wc-tt{font-weight:600!important;color:#334155}
 
+
+/* 펼친 카드 본문은 비볼드 — 제목은 접힌 줄에만 (2026-12-20) */
+.rr .pcol .pcol-body .wk2 .card .note,
+.rr .pcol .pcol-body .wk2 .card .note *,
+.rr .pcol .pcol-body .wk2 .card .nxw-t{font-weight:400!important;color:#334155}
+
 </style>
 </head>
 <body>
@@ -3246,7 +3252,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M418</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M419</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -9795,7 +9801,7 @@ function cardHTML(r,mode){
       ${autoStatusBadge(r)}
       ${(()=>{const pk=prioKo(r.prio);return `<select class="pri-sel p${pk}" onclick="event.stopPropagation()" onchange="event.stopPropagation();setTaskPrio(${r.ti},this.value)" title="중요도">`+['상','중','하'].map(o=>`<option value="${o}" ${pk===o?'selected':''}>중요도-${o}</option>`).join('')+`</select>`;})()}
     </div>
-    <div class="ttl">${rowTitleHTML(r)}</div>
+    ${mode?'':`<div class="ttl">${rowTitleHTML(r)}</div>`}
     ${mode==='nxt'
       ? `<div class="nxw top" onclick="event.stopPropagation()"><span class="nxw-k">다음주 업무</span><textarea class="nxw-t" placeholder="다음주 계획을 적어주세요" oninput="autogrow(this)" onchange="setTaskNext(${r.ti},this.value,this)">${esc(nextOf(r)||'')}</textarea></div>`
       : `<div class="note">${esc(r.note||'')}</div>`}
