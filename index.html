@@ -3096,6 +3096,37 @@ body,input,select,textarea,button,table{font-size:inherit}
 .evtr-sl{display:inline-block;font-size:10.4px;font-weight:800;color:#fff;background:#2f9e79;border-radius:4px;
   padding:1px 5px;margin-right:6px;vertical-align:1px}
 
+
+/* 행사 카드 — 출장 카드와 같은 2~3줄 요약 (2026-12-20) */
+.cxs-nm{flex:1;min-width:0;font-size:13.4px;font-weight:800;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxs-tag.e{flex:none;font-size:10.8px;font-weight:800;padding:2px 7px;border-radius:5px}
+.cxs-inf{margin-top:5px;font-size:12.4px;line-height:1.5;color:#1f2933;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+
+/* 일정·행사 보고서 — 자료실 목록 양식 (2026-12-20) */
+.evtr-row{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 9px;margin:0 0 5px;
+  border:1px solid var(--ln,#e3e8ee);border-radius:8px;background:#fff}
+.evtr-row.on{border-color:#2f9e79;background:#f7fbfa}
+.evtr-row .evtr-ic{flex:none;width:38px;text-align:center;font-size:9.8px;font-weight:800;color:#fff;
+  background:#64748b;border-radius:4px;padding:3px 0;letter-spacing:.02em}
+.evtr-ic.tPDF{background:#c0392b}.evtr-ic.tDOC{background:#2563eb}.evtr-ic.tXLS{background:#15803d}
+.evtr-ic.tPPT{background:#d97706}.evtr-ic.tIMG{background:#7c3aed}.evtr-ic.tVID{background:#0e7490}
+.evtr-nm{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;
+  font-size:12.8px;font-weight:700;color:#0f172a;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evtr-nm.nb{cursor:default}
+.evtr-nm:hover{color:var(--accentInk,#1e6f5c)}
+.evtr-cx{display:inline-block;margin-right:5px;color:#94a3b8;font-size:10.5px}
+.evtr-sz{flex:none;font-size:11.2px;font-weight:700;color:var(--faint,#98a2b3);min-width:46px;text-align:right}
+.evtr-btn.ic{padding:4px 8px;font-size:12.5px;line-height:1}
+.evtr-row .evtr-btn{flex:none;padding:3px 9px;font-size:11.6px}
+/* PSI 기준일자 배너 */
+.evp-asof{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 9px;padding:7px 11px;border-radius:8px;
+  background:#eef5f2;border:1px solid #cfe3db;font-size:12.6px;font-weight:800;color:#1f2933}
+.evp-asof b{font-size:13.6px;color:#1e6f5c}
+.evp-asof span{font-weight:700;color:#5b6b78;font-size:11.8px}
+
 </style>
 </head>
 <body>
@@ -3112,7 +3143,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M404</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M405</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4021,7 +4052,15 @@ function evImportStock(hdr,body,ci,has){const cM=ci('型号'),cQ=ci('数量'),cA
 /* 시트 「PSI_입출고」 → 型号별 누적 주문·입고·출고·재고 (PSI 대시보드 기준) */
 function evImportPsi(hdr,body,ci,has){
   const cM=ci('型号'),cK=ci('구분'),cO=ci('누적주문'),cA=ci('누적입고'),cS=ci('누적출고'),cQ=ci('재고');
-  const n=v=>{const x=+String(v==null?'':v).replace(/,/g,'');return isNaN(x)?0:x;};
+  /* 2026-12-20: 「누적 주문」 칸이 구글시트에서 날짜 서식으로 바뀌면 API가 '1901-12-10'
+     같은 날짜 문자열을 내려보내 수량이 통째로 0으로 떨어졌다(실제 원인). 숫자로 못 읽으면
+     시트 날짜 일련번호(기준 1899-12-30)로 되돌려 원래 수량을 복원한다. */
+  const EPO=Date.UTC(1899,11,30);
+  const n=v=>{const t=String(v==null?'':v).trim();const x=+t.replace(/,/g,'');
+    if(!isNaN(x)&&t!=='')return x;
+    const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(m){const d=Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-EPO)/86400000);if(d>=0&&d<100000)return d;}
+    return 0;};
   const rows=[];
   body.forEach(r=>{const m=String(cM>=0?r[cM]||'':'').trim();
     if(!m||/^합계|^合计|^总数/.test(m))return;
@@ -4033,6 +4072,8 @@ function evImportPsi(hdr,body,ci,has){
 function evPsiSum(kind){const z={ord:0,arr:0,ship:0,stock:0,n:0};
   (EVPSI.rows||[]).forEach(r=>{if(kind&&r.kind!==kind)return;z.ord+=r.ord;z.arr+=r.arr;z.ship+=r.ship;z.stock+=r.stock;z.n++;});
   return z;}
+/* '2026-12-17' → '2026년 12월 17일' (2026-12-20 요청) */
+function evFmtKo(d){const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일`:String(d||'');}
 function evPsiAsof(){return (EVPSI&&EVPSI.asof)||(EVSTOCK&&EVSTOCK.asof)||'';}
 function evImportMap(hdr,body,ci,has){const c0=0,c1=1,c2=2;const out=[];body.forEach(r=>{const a=String(r[c0]||'').trim(),b=String(r[c1]||'').trim();if(a&&b)out.push({ship:a,dealer:b,dso:String(r[c2]||'').trim()});});if(out.length){EVMAP=out;evSave2();}return out.length;}
 /* 출고명세 代理商 → 진척표 대리상 키 */
@@ -4042,7 +4083,7 @@ function evIsKit(x){return /工具盒|KIT/i.test(x.name+' '+x.model);}
 /* 대리상별 누적 출고(기준일 이하) */
 function evShipAgg(upto){const agg={};EVSHIP.forEach(x=>{if(upto&&x.d>upto)return;const k=evDealerKey(x.dealer);const a=agg[k]=agg[k]||{paid:0,free:0,kit:0,amt:0,last:'',n:new Set()};if(evIsKit(x))a.kit+=x.qty;else if(evIsFree(x))a.free+=x.qty;else a.paid+=x.qty;a.amt+=x.amt;if(x.d>a.last)a.last=x.d;if(x.no)a.n.add(x.no);});return agg;}
 function evShipTotal(upto){const t={paid:0,free:0,kit:0,amt:0,orders:new Set(),last:''};EVSHIP.forEach(x=>{if(upto&&x.d>upto)return;if(evIsKit(x))t.kit+=x.qty;else if(evIsFree(x))t.free+=x.qty;else t.paid+=x.qty;t.amt+=x.amt;if(x.no)t.orders.add(x.no);if(x.d>t.last)t.last=x.d;});return t;}
-let EVTAB='week'; let EVSEL=''; let EVWLAST=0; let EVINIT=false; /* EVSEL: 세 탭이 공유하는 선택 날짜('' = 그 주 마감 기준) · EVWLAST: 사이드바 주차 변경 감지 */
+let EVTAB='daily'; let EVSEL=''; let EVWLAST=0; let EVINIT=false; /* EVSEL: 세 탭이 공유하는 선택 날짜('' = 그 주 마감 기준) · EVWLAST: 사이드바 주차 변경 감지 */
 let EVSHOPEN={}; /* 출고 건별: 대리상 펼침 */
 let EVPOPEN={};  /* 파이프라인 표: DSO 펼침(경쟁브랜드·현황) */
 /* 섹션 숨김/보기 (2026-12-02 요청: 표마다 접고 펼치기 · 처음엔 닫힘) */
@@ -4067,7 +4108,9 @@ const EV_OWNER={id:'yoon',name:'윤동균',title:'과장',ini:'윤',color:'#2f6f
 try{EVDSO=JSON.parse(localStorage.getItem('wr_evdso')||'{}')||{};}catch(e){EVDSO={};}
 try{EVDAILY=JSON.parse(localStorage.getItem('wr_evdaily')||'{}')||{};}catch(e){EVDAILY={};}
 try{EVEDIT=JSON.parse(localStorage.getItem('wr_evedit')||'{}')||{};}catch(e){EVEDIT={};}
-try{EVTAB=localStorage.getItem('wr_evtab')||'week';}catch(e){}
+try{EVTAB=localStorage.getItem('wr_evtab')||'daily';}catch(e){}
+/* 2026-12-20: 기본 탭을 일일 업무보고로 바꾸면서, 종전 기본값('week')이 저장돼 있던 사용자도 한 번만 이동 */
+try{if(!localStorage.getItem('wr_evtab_d1')){EVTAB='daily';localStorage.setItem('wr_evtab','daily');localStorage.setItem('wr_evtab_d1','1');}}catch(e){}
 function evSave(){evSave2();try{localStorage.setItem('wr_evdso',JSON.stringify(EVDSO));localStorage.setItem('wr_evdaily',JSON.stringify(EVDAILY));localStorage.setItem('wr_evedit',JSON.stringify(EVEDIT));}catch(e){}}
 function setEvTab(t){EVTAB=t;try{localStorage.setItem('wr_evtab',t);}catch(e){}render();}
 const EV_GRP_ORDER=['已签订','第一目标','第二目标','기타'];
@@ -4197,7 +4240,8 @@ function evProgCls(p){p=String(p||'');if(/계약\s*완료|签|完成/.test(p))re
 /* ───── 페이지 ───── */
 function viewEvid(){
   evSyncState();
-  const tabs=[['week','주간 현황 (DSO)'],['daily','일일 업무보고'],['ship','출고 · 재고']];
+  /* 2026-12-20 요청: 일일 업무보고를 맨 앞으로 */
+  const tabs=[['daily','일일 업무보고'],['week','주간 현황 (DSO)'],['ship','출고 · 재고']];
   let h=`<div class="ev-page"><div class="pm-tabs gtabs-sm" style="margin-bottom:14px;display:flex;align-items:center;gap:6px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}<span style="margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap">표 <a href="#" onclick="evSecAll(false);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 보기</a> · <a href="#" onclick="evSecAll(true);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 숨기기</a></span></div>`;
   return h+(EVTAB==='daily'?evViewDaily():EVTAB==='ship'?evViewShip():evViewWeek())+'</div>';}
 /* 출고 · 재고 — 마스터 시트 「출고명세」(닝보 出库明细) · 「재고」(现库量) */
@@ -4211,6 +4255,8 @@ function evViewShip(){
     const PI=evPsiSum('Implant'),PK=evPsiSum('KIT'),as=evPsiAsof();
     let hp='';
     if(PI.n||PK.n){
+      /* 2026-12-20 요청: 기준일자를 반드시 눈에 보이게 */
+      hp+=`<div class="evp-asof">기준일자 <b>${as?evFmtKo(as)+'자':'미지정'}</b><span>累计下单·入货·出货·库存 모두 이 일자 기준 누적</span></div>`;
       const tl=(l,sub,v,u)=>`<div class="om-tile"><div class="om-tl">${l} <small style="opacity:.6">${sub}</small></div><div class="om-tv">${(v||0).toLocaleString()}<small>${u}</small></div></div>`;
       hp+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px">
         ${tl('임플란트 누적 주문','累计下单',PI.ord,'개')}
@@ -4232,14 +4278,14 @@ function evViewShip(){
       const by={};EVSHIP.forEach(x=>{const k=evDealerKey(x.dealer);const o=by[k]=by[k]||{imp:0,kit:0,ship:x.dealer};if(evIsKit(x))o.kit+=x.qty;else o.imp+=x.qty;});
       const ks=Object.keys(by).sort((a,b)=>by[b].imp-by[a].imp);
       if(ks.length){
-        hp+=`<div class="sec-h" style="margin-top:4px"><h2>거래선별 누적 출고 수량</h2><span class="hint">出货单位明细 · 전체 기간 누적</span><span class="line"></span></div>`;
+        hp+=`<div class="sec-h" style="margin-top:4px"><h2>거래선별 누적 출고 수량</h2><span class="hint">出货单位明细 · 전체 기간 누적${as?' · '+evFmtKo(as)+'자 기준':''}</span><span class="line"></span></div>`;
         hp+=`<div class="ov-wrap"><table class="ov-tbl ev-tbl ev-nw"><colgroup><col style="width:30%"><col style="width:34%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th>거래선 (单位名称)</th><th>출고명세 표기</th><th class="n">임플란트 출고 (种植体出货)</th><th class="n">KIT 출고 (工具盒出货)</th></tr></thead><tbody>`;
         ks.forEach(k=>{const ships=[...new Set(EVSHIP.filter(x=>evDealerKey(x.dealer)===k).map(x=>x.dealer))];
           hp+=`<tr><td class="zh"><b>${esc(k)}</b></td><td class="zh"><small title="${esc(ships.join(' / '))}">${esc(ships.join(' / '))}</small></td><td class="n"><b>${by[k].imp.toLocaleString()}</b></td><td class="n">${by[k].kit}</td></tr>`;});
         hp+=`<tr class="sum"><td colspan="2">합계 (合计)</td><td class="n">${PI.ship.toLocaleString()}</td><td class="n">${PK.ship}</td></tr></tbody></table></div>`;}
     }else{
       hp+=`<div class="weeknote">PSI 데이터가 아직 없습니다. 마스터 시트 「PSI_입출고」 탭(열: 型号·구분·누적 주문·누적 입고·누적 출고·재고)을 채우고 [↻ 에비던스 시트 불러오기]를 누르세요.</div>`;}
-    h+=evSec('spsi','PSI 현황 · 누적 주문·입고·출고·재고'+(as?' ('+as+' 기준)':''),hp);}
+    h+=evSec('spsi','PSI 현황 · 누적 주문·입고·출고·재고'+(as?' · '+evFmtKo(as)+'자 기준':''),hp);}
   h+=evDateNav('ship',cur,sdates);
   const dayShip=EVSHIP.filter(x=>x.d===cur);const dp=dayShip.filter(x=>!evIsKit(x)&&!evIsFree(x)).reduce((a,x)=>a+x.qty,0),df=dayShip.filter(x=>!evIsKit(x)&&evIsFree(x)).reduce((a,x)=>a+x.qty,0),da=dayShip.reduce((a,x)=>a+x.amt,0);
   if(!t.orders.size&&EVSHIP.length){
@@ -7556,11 +7602,12 @@ function renderOverview(){
   const isMR=(TAB==='mreport');
   /* 2026-09-09 요청: 본사실적 다음은 주간보고 순으로, 중점추진과제는 맨 뒤로 이동
      2026-09-09 요청(2차): 「팀 종합현황」에 있던 출장일정을 업무현황 안, 중점추진과제 바로 뒤로 이동 */
-  let OVTABS=isMR?[['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['focus','중점추진과제'],['trip','출장일정'],['ops','지시사항F/U']] /* 2026-09-12 요청: 지시사항F/U 탭을 맨 끝으로 이동 */
+  /* 2026-12-20 요청: 조직도를 본사실적 앞 별도 탭으로 분리 */
+  let OVTABS=isMR?[['org','조직도'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['focus','중점추진과제'],['trip','출장일정'],['ops','지시사항F/U']] /* 2026-09-12 요청: 지시사항F/U 탭을 맨 끝으로 이동 */
                  :[['main','본사실적'],['month','월별보고'],['focus','중점추진과제'],['trip','출장일정']];
   if(isMR&&RO()){
     if(GUEST)OVTABS=OVTABS.filter(([k])=>GUEST_OVTABS.includes(k)); /* 게스트(비로그인): 중점추진과제·월별보고·주간보고·출장일정만 */
-    else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['main','focus','month','kanban','ops','trip'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
+    else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['org','main','focus','month','kanban','ops','trip'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
     /* 중화팀공용 로그인(GUEST=false)은 업무현황 전체 탭 열람 허용 */
   }
   if(isMR&&!RO())OVTABS=OVTABS.filter(([k])=>k!=='kanban'&&k!=='sched'&&k!=='ops'); /* 2026-11-08 요청: BD/ARi 탭 삭제 · 지시사항F/U는 팀업무 메뉴로 이동(팀원 계정은 팀업무 접근이 없어 여기 유지) */ /* 팀장 화면: 과제진행율·업무일정은 팀업무 메뉴(통합 옆)로 이동 (팀원·공용계정은 팀업무 접근이 없어 여기 유지) */
@@ -7569,7 +7616,7 @@ function renderOverview(){
   if(!OVTABS.some(([k])=>k===CT))CT=(OVTABS[0]||['main'])[0];
   if(isMR)MRTAB=CT; else OVTAB=CT;
   h+='<div class="pm-tabs" style="margin-bottom:14px">'+OVTABS.map(([k,l])=>`<button class="${CT===k?'on':''}" onclick="setOVtab('${k}')">${esc(l)}</button>`).join('')+'</div>';
-  const showTiles=!isMR||['main','local','focus','month'].includes(CT); /* 2026-09-15 요청: 주간보고 KPI 카드는 삭제 */
+  const showTiles=!isMR||['main','local','focus','month'].includes(CT); /* 조직도 탭은 KPI 카드 없이 조직도만 */ /* 2026-09-15 요청: 주간보고 KPI 카드는 삭제 */
   if(showTiles&&CT!=='local'&&CT!=='prod'){
     /* 2026-09-18 요청("본사실적은 USD인데 왜 RMB가 잡히니"): 본사실적 탭 상단 카드를 다시
        본사 기준(수출·수금 천$)으로 되돌린다. 9/15에 "카드 모양을 현지실적과 똑같이"라는 요청을
@@ -7592,7 +7639,10 @@ function renderOverview(){
     } else h+=ovMainTiles(evTile);
   }
   h+='<div class="ov-tabc">';
-  if(CT==='prod'){
+  if(CT==='org'){
+    /* 2026-12-20 요청: 「조직도」 전용 탭 (본사실적 앞) · PPT 캡처 대상 아님 */
+    h+='<div style="margin-top:2px">'+secBox('org_chart','중화팀 조직도','조직 · R&R · 2027년 기준 · PPT에는 포함되지 않음',()=>orgChartHTML())+'</div>';
+  } else if(CT==='prod'){
     /* 2026-09-15 요청: mgg_pm(ARi·BD 성과현황) 화면을 같은 데이터로 끌어온 탭 */
     h+='<div style="margin-top:2px">'+secSafe('BD/ARi',()=>renderProductPerf())+'</div>';
   } else if(CT==='local'){
@@ -7625,8 +7675,7 @@ function renderOverview(){
       /* 2026-09-20 요청: 그래프를 표 아래로. 숫자를 먼저 확인하고 추세는 그 뒤에 보는 순서 */
       /* 2026-12-14 요청: PPT에서 「KPI카드+상세표」 한 장, 「실적그래프」 한 장으로 나눠 담기 위해
          두 구역을 data-pptsec 으로 표시해 둔다(웹 화면 표시는 그대로) */
-      /* 2026-12-20 요청: 본사실적 앞에 중화팀 조직도(2027 R&R) */
-      h+=secBox('org_chart','중화팀 조직도','조직 · R&R · 2027년 기준 · PPT에는 포함되지 않음',()=>orgChartHTML());
+      /* 2026-12-20 요청(2차): 조직도는 본사실적 안이 아니라 앞의 「조직도」 전용 탭으로 분리 */
       h+='<div class="seccard" style="padding-top:10px" id="pptMainCapture">'
         +'<div data-pptsec="table">'
         +`<div class="ov-sec">${MONTH}월 실적상세표 <span class="ov-sub">${esc(dealSub)}</span><button class="tb-b col-tg" onclick="toggleCum()" data-noppt="1">${SHOWCUM?'누적실적·누적진도 숨기기':'누적실적·누적진도 보기'}</button></div>`
@@ -10044,17 +10093,14 @@ function calDelIdxL(i){if(LEECAL[i]){LEECALDEL.push({id:LEECAL[i].id,ts:Date.now
 function milePanelSec(date,miles){
   let h=`<div class="cxs-sec"><span class="bar" style="background:#f0a500"></span>중화팀 행사 <span style="color:#c3cbd2">${miles.length}</span>${RO()?'':`<button class="add" onclick="mileAddOn('${date}')">＋ 추가</button>`}</div>`;
   if(!miles.length)h+='<div class="cxs-emp">해당 행사가 없습니다.</div>';
+  /* 2026-12-20 요청: 행사 카드를 출장 카드처럼 2~3줄로 — 읽기 전용이라 입력칸 없이 한 줄로 요약한다 */
   miles.forEach(x=>{const i=MILESTONES.indexOf(x);const col=MCAT[x.cat]||'#f0a500';
+    const meta=[esc(x.country||'중국'),esc(x.date||''),esc(mileOwners(x).join(', '))].filter(Boolean).join(' · ');
+    const num=[x.attn?`참가 ${esc(x.attn)}`:'',x.newc?`신규 ${esc(x.newc)}`:'',x.cost?`비용 ${esc(x.cost)}`:''].filter(Boolean).join(' · ');
     h+=`<div class="cxs-card e${focCls('mile',i)}" style="border-left-color:${col}">
-      <div class="cxs-r"><input class="cxs-in" value="${esc(x.name||'')}" placeholder="행사명" oninput="editMileTbl(${i},'name',this.value,0,this)"><button class="cxs-x" title="삭제" onclick="delMile(${i})">×</button></div>
-      <div class="cxs-r"><select class="cxs-in sm" style="width:auto;flex:1" onchange="editMileTbl(${i},'cat',this.value,1)">${Object.keys(MCATLB).map(c=>`<option value="${c}" ${x.cat===c?'selected':''}>${MCATLB[c]}</option>`).join('')}</select>
-        <select class="cxs-in sm" style="width:auto;flex:none" onchange="editMileTbl(${i},'country',this.value,1)">${['중국','대만','홍콩'].map(c=>`<option ${(x.country||'중국')===c?'selected':''}>${c}</option>`).join('')}</select>
-        <input class="cxs-in sm" style="width:60px" value="${esc(x.date||'')}" placeholder="일자" oninput="editMileTbl(${i},'date',this.value,0,this)"></div>
-      <textarea class="cxs-tx" placeholder="내용개요" oninput="autogrow(this);editMileTbl(${i},'info',this.value,0,this)">${esc(x.info||'')}</textarea>
-      <div class="cxs-r" style="margin-top:3px"><span class="cxs-lb" style="padding:0">참가</span><input class="cxs-in sm" style="width:52px" value="${esc(x.attn||'')}" placeholder="-" oninput="editMileTbl(${i},'attn',this.value,0,this)">
-        <span class="cxs-lb" style="padding:0">신규</span><input class="cxs-in sm" style="width:52px" value="${esc(x.newc||'')}" placeholder="-" oninput="editMileTbl(${i},'newc',this.value,0,this)">
-        <span class="cxs-lb" style="padding:0">비용</span><input class="cxs-in sm" style="width:auto;flex:1;min-width:0" value="${esc(x.cost||'')}" placeholder="-" oninput="editMileTbl(${i},'cost',this.value,0,this)"></div>
-      <div class="cxs-lb">담당 ${esc(mileOwners(x).join(', ')||'-')}</div>
+      <div class="cxs-r"><span class="cxs-nm">${esc(x.name||'(행사명 없음)')}</span><span class="cxs-tag e" style="background:${col}1a;color:${col}">${esc(MCATLB[x.cat]||x.cat||'행사')}</span></div>
+      <div class="cxs-lb">${meta}${num?' · '+num:''}</div>
+      ${x.info?`<div class="cxs-inf">${esc(x.info)}</div>`:''}
     </div>`;});
   return h;
 }
@@ -10514,6 +10560,14 @@ let EVTREP_OPEN='';   /* 미리보기 열려 있는 파일 id */
 let EVTREP_BUSY=false;
 function evtRepSave(){try{localStorage.setItem('wr_evtrep',JSON.stringify(EVTREP));}catch(e){}}
 function evtRepOpen(id){EVTREP_OPEN=(EVTREP_OPEN===id?'':id);render();}
+let EVTREP_SUM='';   /* 요약 펼친 파일 id */
+function evtRepSumT(id){EVTREP_SUM=(EVTREP_SUM===id?'':id);render();}
+/* 목록 표시용 제목 — 확장자와 「2026년_12월_」 접두는 떼고 보여준다 */
+function evtRepTitle(nm){return String(nm||'').replace(/\.[^.]+$/,'').replace(/^20\d{2}년[_\s-]*\d{1,2}월[_\s-]*/,'').replace(/_/g,' ').trim()||String(nm||'');}
+function evtRepSize(b){b=+b||0;if(!b)return '';
+  if(b<1024)return b+' B';
+  if(b<1048576)return Math.round(b/1024)+' KB';
+  return (b/1048576).toFixed(b<10485760?1:0).replace(/\.0$/,'')+' MB';}
 /* 파일명에 이 날짜가 들어 있는지 — 1212 / 12-12 / 12.12 / 2026-12-12 / 20261212 / 12월12일 */
 function evtRepMatch(name,date){
   const y=date.slice(0,4),m=date.slice(5,7),d=date.slice(8,10);
@@ -10541,7 +10595,7 @@ async function doEvtRepPull(){
     if(!res.ok){toast('보고서 폴더를 읽지 못했습니다 · HTTP '+res.status);EVTREP_BUSY=false;render();return;}
     const j=await res.json();
     EVTREP={at:new Date().toISOString().slice(0,16).replace('T',' '),files:(j.files||[]).map(f=>({
-      id:f.id,name:f.name,mime:f.mimeType,mt:(f.modifiedTime||'').slice(0,10),link:f.webViewLink||''}))};
+      id:f.id,name:f.name,mime:f.mimeType,mt:(f.modifiedTime||'').slice(0,10),link:f.webViewLink||'',size:+f.size||0}))};
     evtRepSave();toast('일정·행사 보고서 '+EVTREP.files.length+'건을 읽었습니다');
   }catch(e){toast('보고서 폴더 오류: '+((e&&e.message)||e));}
   EVTREP_BUSY=false;render();
@@ -10564,15 +10618,19 @@ function evtRepSec(date){
       +`${EVTREP.at?`<br><span style="color:var(--faint);font-size:11.4px">폴더 전체 ${EVTREP.files.length}건 · ${esc(EVTREP.at)} 기준</span>`:''}</div>`;
     return h;
   }
-  fs.forEach(f=>{const op=EVTREP_OPEN===f.id;
-    h+=`<div class="evtr-card">`
-      +`<div class="evtr-h"><span class="evtr-ic">${evtRepIcon(f.mime)}</span><b title="${esc(f.name)}">${esc(f.name)}</b>`
-      +`<span class="evtr-d">${esc(f.mt||'')}</span></div>`
-      +(function(){const sm=evtSumFor(date,f.name);return sm?`<div class="evtr-sum"><span class="evtr-sl">요약</span>${esc(sm.sum).replace(/\n/g,'<br>')}</div>`:'';})()
-      +`<div class="evtr-b"><button class="evtr-btn${op?' on':''}" onclick="evtRepOpen('${f.id}')">${op?'미리보기 닫기':'미리보기'}</button>`
-      +`<a class="evtr-btn" href="${esc(f.link||('https://drive.google.com/file/d/'+f.id+'/view'))}" target="_blank" rel="noopener">열어보기 ↗</a></div>`
-      +(op?`<iframe class="evtr-fr" src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay"></iframe>`:'')
-      +`</div>`;});
+  /* 2026-12-20 요청: 자료실 목록과 같은 한 줄 양식 — [유형] 제목 … 크기 · 미리보기 · ↗ */
+  fs.forEach(f=>{const op=EVTREP_OPEN===f.id;const sm=evtSumFor(date,f.name);
+    const so=(EVTREP_SUM===f.id);const ty=evtRepIcon(f.mime);
+    h+=`<div class="evtr-row${op||so?' on':''}">`
+      +`<span class="evtr-ic t${ty}">${ty}</span>`
+      +(sm?`<button class="evtr-nm" onclick="evtRepSumT('${f.id}')" title="${esc(f.name)}"><span class="evtr-cx">${so?'\u25be':'\u25b8'}</span>${esc(evtRepTitle(f.name))}</button>`
+          :`<span class="evtr-nm nb" title="${esc(f.name)}">${esc(evtRepTitle(f.name))}</span>`)
+      +`<span class="evtr-sz">${evtRepSize(f.size)}</span>`
+      +`<button class="evtr-btn${op?' on':''}" onclick="evtRepOpen('${f.id}')">${op?'닫기':'미리보기'}</button>`
+      +`<a class="evtr-btn ic" href="${esc(f.link||('https://drive.google.com/file/d/'+f.id+'/view'))}" target="_blank" rel="noopener" title="새 창에서 열기">\u2197</a>`
+      +`</div>`
+      +(so&&sm?`<div class="evtr-sum"><span class="evtr-sl">요약</span>${esc(sm.sum).replace(/\n/g,'<br>')}</div>`:'')
+      +(op?`<iframe class="evtr-fr" src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay"></iframe>`:'');});
   return h;
 }
 
