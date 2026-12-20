@@ -3153,6 +3153,28 @@ body,input,select,textarea,button,table{font-size:inherit}
 .wc-ln.nx{color:#3d6c96}
 .wc-rk{flex:none;font-size:10.2px;font-weight:800;color:#fff;background:var(--risk,#c0392b);border-radius:4px;padding:1px 6px}
 
+
+/* 주간보고 · 왼쪽 금주 / 오른쪽 차주 2단 (2026-12-20) */
+.wk2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start;margin-top:4px}
+.wk2-c{min-width:0}
+.wk2-c.nxt{border-left:1px dashed var(--ln,#e3e8ee);padding-left:16px}
+.wk2-h{display:flex;align-items:center;gap:7px;margin:4px 0 6px;font-size:12.4px;font-weight:800;color:#1f2933}
+.wk2-h .bar{width:3px;height:13px;border-radius:2px;background:#2f9e79;flex:none}
+.wk2-c.nxt .wk2-h .bar{background:#4a90d9}
+.wk2-h.etc .bar{background:#b6bdc7}
+.wk2-h .n{font-size:11.4px;font-weight:800;color:#2f9e79}
+.wk2-c.nxt .wk2-h .n{color:#4a90d9}
+.wk2-h.etc .n{color:#98a2b3}
+.wk2-h .sb{margin-left:auto;font-size:10.8px;font-weight:700;color:var(--faint,#98a2b3)}
+.wk2-e{padding:8px 4px 10px;font-size:11.8px;font-weight:600;color:var(--faint,#98a2b3)}
+.wk2-rest{margin-top:12px;padding-top:10px;border-top:1px dashed var(--ln,#e3e8ee)}
+/* 제목만 보이는 줄 */
+.wc-m.tt{padding:5px 4px;gap:6px}
+.wc-m.tt .wc-tt{font-size:12.6px;font-weight:700;color:#0f172a;white-space:normal;word-break:keep-all;line-height:1.45}
+.wc-m.tt:hover .wc-tt{color:var(--accentInk,#1e6f5c)}
+@media(max-width:860px){.wk2{grid-template-columns:1fr;gap:0}
+  .wk2-c.nxt{border-left:0;padding-left:0;border-top:1px dashed var(--ln,#e3e8ee);margin-top:10px;padding-top:8px}}
+
 </style>
 </head>
 <body>
@@ -3169,7 +3191,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M409</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M410</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -9362,8 +9384,8 @@ function mgrDrop(e,id){
 }
 function resetMgrOrder(){MGRORDER=[];try{localStorage.removeItem('wr_mgrorder_v2');}catch(e){}render();}
 let WCOPEN={}; /* 값이 없으면(undefined) 기본값 = 접힘(collapsed) · true로 명시된 것만 펼침(주간보고 카드는 기본적으로 한 줄 요약만 보이고, 클릭해야 상세가 펼쳐짐) */
-function wcOpen(ti){return WCOPEN[ti]===true;}
-function wcToggle(ti){WCOPEN[ti]=!wcOpen(ti);render();}
+function wcOpen(ti,mode){return WCOPEN[mode?mode+':'+ti:ti]===true;}
+function wcToggle(ti,mode){const k=mode?mode+':'+ti:ti;WCOPEN[k]=!(WCOPEN[k]===true);render();}
 function isoRange(iso){
   try{const mon=isoWeekMonday(2026,iso);const sun=new Date(mon);sun.setUTCDate(mon.getUTCDate()+6);
     const p2=n=>String(n).padStart(2,'0');
@@ -9545,37 +9567,40 @@ function kpiPctFor(kr){
 /* 금주 실적 / 차주 계획 2단 — 주간보고 전용 (2026-12-20) */
 function wkHasNow(r){return String(r.note||'').trim()!=='';}
 function wkHasNext(r){try{return String(nextOf(r)||'').trim()!=='';}catch(e){return false;}}
+/* 2026-12-20 요청(2차): 왼쪽 금주 · 오른쪽 차주 2단으로 두고, 각 줄은 제목만.
+   제목을 누르면 종전처럼 그 자리에서 상세가 펼쳐진다. */
 function wkSplitBody(rows){
   const now=rows.filter(wkHasNow), nxt=rows.filter(wkHasNext);
   const rest=rows.filter(r=>!wkHasNow(r)&&!wkHasNext(r));
-  const sec=(k,lb,sub,list,mode)=>list.length
-    ?`<div class="wk-sec ${k}"><span class="bar"></span>${lb}<span class="n">${list.length}</span><span class="sb">${sub}</span></div>`
-     +list.map(r=>cardFold(r,false,mode)).join('')
-    :'';
-  let h=sec('now','금주 실적',`${WEEKS[W]?WEEKS[W].name:''} 보고된 내용`,now,'now')
-       +sec('nxt','차주 계획','다음주 업무로 적힌 내용',nxt,'nxt');
-  if(rest.length)h+=sec('etc','그 밖의 과제','금주 실적·차주 계획 미기입',rest,'etc');
-  return h||rows.map(r=>cardFold(r)).join('');
+  const col=(k,lb,sub,list,mode)=>`<div class="wk2-c ${k}">`
+    +`<div class="wk2-h"><span class="bar"></span>${lb}<span class="n">${list.length}</span><span class="sb">${esc(sub)}</span></div>`
+    +(list.length?list.map(r=>cardFold(r,false,mode)).join(''):'<div class="wk2-e">기입된 내용이 없습니다.</div>')
+    +'</div>';
+  let h=`<div class="wk2">`
+    +col('now','금주',`${WEEKS[W]?WEEKS[W].name:''} 실적`,now,'now')
+    +col('nxt','차주','다음주 계획',nxt,'nxt')
+    +`</div>`;
+  if(rest.length)h+=`<div class="wk2-rest"><div class="wk2-h etc"><span class="bar"></span>그 밖의 과제<span class="n">${rest.length}</span><span class="sb">금주·차주 미기입</span></div>`
+    +rest.map(r=>cardFold(r,false,'etc')).join('')+'</div>';
+  return h;
 }
 function cardFold(r,showMgr,mode){
-  const op=wcOpen(r.ti);
+  const op=wcOpen(r.ti,mode);
   const g=showMgr?(mgrById(r.mgr)||null):null;
   /* 2026-09-08 요청: KPI연결된 과제는 접힌 카드 줄(일정 옆 %)도 과제진행율 대신
      그 달 KPI 달성률로 표시 · KPI연결 없는 과제는 지금까지처럼 과제진행율(r.p) 그대로 */
   const kr=kpiForRow(r);
   const kp=kr?kpiPctFor(kr):null;
   return `<div class="wcard${op?' open':''}">
-    <div class="wc-m" onclick="wcToggle(${r.ti})">
+    <div class="wc-m${mode?' tt':''}" onclick="wcToggle(${r.ti},${mode?("'"+mode+"'"):'null'})">
       <span class="wc-cx">${op?'▾':'▸'}</span>
       ${g?`<span class="wc-mgr" title="${esc(g.name+' '+g.title)}"><i style="background:${g.color}">${esc(g.ini)}</i>${esc(g.name)}</span>`:''}
-      ${r.cat?`<span class="wc-cat" style="background:${(CATCOLOR[r.cat]||'#6b7280')}1a;color:${CATCOLOR[r.cat]||'#6b7280'}">${esc(r.cat)}</span>`:''}
-      <span class="pri-b p${prioKo(r.prio)}" title="중요도">${prioKo(r.prio)}</span>
+      ${(mode||!r.cat)?'':`<span class="wc-cat" style="background:${(CATCOLOR[r.cat]||'#6b7280')}1a;color:${CATCOLOR[r.cat]||'#6b7280'}">${esc(r.cat)}</span>`}
+      ${mode?'':`<span class="pri-b p${prioKo(r.prio)}" title="중요도">${prioKo(r.prio)}</span>`}
       <span class="wc-tt">${esc(rowTitle(r))}${prioKo(r.prio)==='상'?' <span class="wc-star">★</span>':''}</span>
-      <span class="wc-pn">${kp?(MONTH>=9?esc(kp.disp):('📊 '+kp.label)):(r.p+'%')}</span>
+      ${mode?'':`<span class="wc-pn">${kp?(MONTH>=9?esc(kp.disp):('📊 '+kp.label)):(r.p+'%')}</span>`}
       ${r.risk?'<span class="wc-rk" title="완료예정일 경과">지연</span>':''}
     </div>
-    ${(!op&&mode==='now'&&r.note)?`<div class="wc-ln">${esc(r.note)}</div>`:''}
-    ${(!op&&mode==='nxt')?(function(){const nx=nextOf(r);return nx?`<div class="wc-ln nx">${esc(nx)}</div>`:'';})():''}
     <div class="wc-b">${op?cardHTML(r):''}</div>
   </div>`;
 }
