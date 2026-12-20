@@ -3023,6 +3023,79 @@ body,input,select,textarea,button,table{font-size:inherit}
 .act-md-g ul li:before{content:'';position:absolute;left:2px;top:12px;width:4px;height:4px;border-radius:50%;background:var(--accent2,#7a9c8a)}
 @media(max-width:900px){.act-md-g>div{border-left:0;border-top:1px solid var(--ln2,#eef1f4);padding-left:0}}
 @media(max-width:900px){.act-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.act-md-g{grid-template-columns:1fr}.act-cal{grid-template-columns:30px repeat(7,minmax(0,1fr))}.act-cal .d{min-height:56px}.act-cal .ev{font-size:0;height:5px;padding:0}.act-cal .ev.more{font-size:10px;height:auto}.act-cal .ev.m{display:none}}
+
+/* ===== 중화팀 조직도 (2026-12-20) ===== */
+.orgc{padding:4px 2px 10px}
+.orgc-top{display:flex;justify-content:center;margin-bottom:0}
+.orgc-root{background:#17304a;color:#fff;border-radius:11px;padding:11px 30px;text-align:center;min-width:210px}
+.orgc-root b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.orgc-root span{display:block;font-size:12.4px;opacity:.82;margin-top:3px}
+.orgc-stem{height:16px;border-left:1.6px solid #c3ccd6;width:0;margin:0 auto}
+.orgc-bands{display:grid;grid-template-columns:2.03fr 2.03fr 1fr;gap:12px;margin-bottom:10px}
+.orgc-band{border:1.4px solid #bcdcd6;background:#e7f3f0;border-radius:9px;text-align:center;
+  font-size:13.2px;font-weight:800;color:#1b4b45;padding:7px 8px}
+.orgc-band.tw{border-color:#f0d6ae;background:#fdf3e4;color:#8a5a12}
+.orgc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.orgc-card{border:1px solid var(--ln,#e3e8ee);border-radius:10px;background:#fff;display:flex;flex-direction:column;
+  overflow:hidden;min-width:0}
+.orgc-card .bar{height:5px;background:#2f9e79}
+.orgc-card.lead .bar{background:#17304a}
+.orgc-card.tw .bar{background:#d98324}
+.orgc-card.lead{background:#f4f6f9}
+.orgc-in{padding:11px 12px 13px;flex:1;display:flex;flex-direction:column;min-width:0}
+.orgc-tag{display:inline-block;align-self:flex-start;font-size:11.2px;font-weight:800;padding:2px 8px;border-radius:5px;
+  background:#dff0ec;color:#1b4b45;margin-bottom:7px}
+.orgc-card.lead .orgc-tag{background:#17304a;color:#fff}
+.orgc-card.tw .orgc-tag{background:#fbe6c8;color:#8a5a12}
+.orgc-nm{font-size:16px;font-weight:800;color:#000;letter-spacing:-.01em}
+.orgc-ro{font-size:12.6px;font-weight:700;color:#1f2933;margin-top:3px;line-height:1.38}
+.orgc-ul{margin:9px 0 0;padding-left:15px;list-style:disc}
+.orgc-ul li{font-size:12.4px;color:#1f2933;line-height:1.52;margin-bottom:2px;word-break:keep-all}
+.orgc-foot{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.orgc-fb{background:#eef1f5;border-radius:7px;padding:7px 10px;font-size:12.4px;color:#1f2933;text-align:center}
+.orgc-fb b{font-weight:800}
+.orgc-note{margin-top:8px;text-align:right;font-size:12.2px;font-weight:700;color:#4b5563}
+@media (max-width:980px){
+  .orgc-bands{grid-template-columns:1fr}
+  .orgc-grid,.orgc-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){ .orgc-grid,.orgc-foot{grid-template-columns:1fr} }
+
+
+/* ===== 일정·행사 보고서 (달력 상세) ===== */
+.cxs-sec .evtr-act{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700}
+.cxs-sec .evtr-act a{color:var(--accentInk,#1e6f5c);text-decoration:none;font-size:11.8px}
+.cxs-sec .evtr-act button{background:#eef2f7;border:1px solid var(--ln,#e3e8ee);border-radius:6px;padding:2px 8px;font:inherit;font-size:11.4px;font-weight:700;color:#334;cursor:pointer}
+.cxs-sec .evtr-act button:hover{background:#e3e9f1}
+.evtr-card{border:1px solid var(--ln,#e3e8ee);border-radius:9px;padding:9px 10px;margin:0 0 8px;background:#fff}
+.evtr-h{display:flex;align-items:center;gap:7px;min-width:0}
+.evtr-h b{font-size:13px;font-weight:700;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.evtr-ic{flex:none;font-size:10.2px;font-weight:800;color:#fff;background:#2f9e79;border-radius:4px;padding:2px 5px;letter-spacing:.02em}
+.evtr-d{flex:none;font-size:11.2px;color:var(--faint,#98a2b3);font-weight:700}
+.evtr-b{display:flex;gap:6px;margin-top:8px}
+.evtr-btn{display:inline-block;background:#eef2f7;border:1px solid var(--ln,#e3e8ee);border-radius:6px;padding:4px 10px;
+  font:inherit;font-size:12px;font-weight:700;color:#334;cursor:pointer;text-decoration:none}
+.evtr-btn:hover{background:#e3e9f1}
+.evtr-btn.on{background:#2f9e79;border-color:#2f9e79;color:#fff}
+.evtr-fr{width:100%;height:420px;border:1px solid var(--ln,#e3e8ee);border-radius:8px;margin-top:8px;background:#fafbfc}
+
+
+/* ===== 2026-12-20: 달력 상세는 읽기 전용 — 일정·행사·출장 수정은 마스터 시트에서만 ===== */
+.calx-side input,.calx-side select,.calx-side textarea{
+  pointer-events:none!important;background:transparent!important;border-color:transparent!important;
+  box-shadow:none!important;resize:none;color:#1f2933;padding-left:0!important}
+.calx-side select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:none!important}
+.calx-side .cxs-x,.calx-side .cxs-sec .add,.calx-side .mile-add,.calx-side .cxs-memo{display:none!important}
+.cxs-ro{display:flex;align-items:center;gap:6px;margin:2px 0 10px;padding:6px 9px;border-radius:7px;
+  background:#f4f6f9;border:1px solid var(--ln,#e3e8ee);font-size:11.8px;font-weight:700;color:#64748b}
+.cxs-ro a{color:var(--accentInk,#1e6f5c);text-decoration:none}
+
+
+.evtr-sum{margin-top:8px;padding:8px 10px;border-radius:7px;background:#f4f7f6;border:1px solid #dfe9e6;
+  font-size:12.4px;line-height:1.55;color:#1f2933;word-break:keep-all}
+.evtr-sl{display:inline-block;font-size:10.4px;font-weight:800;color:#fff;background:#2f9e79;border-radius:4px;
+  padding:1px 5px;margin-right:6px;vertical-align:1px}
+
 </style>
 </head>
 <body>
@@ -3039,7 +3112,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.18-M397</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M404</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3551,13 +3624,13 @@ let W=2, TAB='mreport', CALGRP='mgr', CALSUB='mile', PERFSUB='kpi', PERIOD='week
 let SUNIT='month', SMKT='', SY=2026, SI=7, SMATK='newc';  // 담당자별 실적: 집계단위·시장·연·기간index·매트릭스지표
 let YEAR=2026;  // 상단 기간: 연도
 let PMET='법인매출', PBUMON='전체', PMON=6;
-/* 2026-12-14 지시: 팀업무(팀장 전용)는 메뉴 맨 아래로 · 라벨도 「팀업무(팀장)」 */
+/* 2026-12-14 · 12-20 지시: 팀업무(팀장 전용)는 메뉴 맨 아래 · 라벨은 「팀업무 ★」 */
 const MENU=[['home','팀 종합현황','홈'],
   ['mreport','업무현황','업무'],
   ['calmonth','중화팀 일정·행사','일정'],
   ['evid','에비던스','EV'],
   ['action','회의 액션','액션'],   /* 2026-12-14 · 팀원도 열람 (게스트 제외) */
-  ['goals','팀업무(팀장)','목표']   /* 이유아 로그인 전용 */
+  ['goals','팀업무 ★','목표']   /* 이유아 로그인 전용 */
 ]; /* 'meetrep'(G2업무일정관리(이유아)) 메뉴 삭제 요청(2026-09-05)으로 제거 — setTab()에서도 항상 home으로 돌리도록 처리 */
 const MENULB={action:'회의 액션트래커',evid:'에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'업무현황',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'중화팀 일정 · 행사 · 출장',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
 /* ===== 화면 보기(팀장/팀원) · 팀원=본인 스코프 + 전체 보기 토글 ===== */
@@ -4573,6 +4646,14 @@ let MFMON='8';
 let MFOCUS={};
 try{const s=localStorage.getItem('wr_mfocus_v1');if(s){const o=JSON.parse(s);if(o&&typeof o==='object')MFOCUS=o;}}catch(e){}
 function saveMFocus(){try{localStorage.setItem('wr_mfocus_v1',JSON.stringify(MFOCUS));}catch(e){}}
+/* 2026-12-20: 「26년 12월 중점 추진과제 — 중화영업본부」 보고자료를 12월 표에 1회 시드.
+   사용자가 지우거나 고쳐도 다시 들어오지 않도록 버전키로 막는다. */
+(function(){try{
+  if(localStorage.getItem('wr_mfocus_dec26'))return;
+  if((MFOCUS['12']||[]).length){localStorage.setItem('wr_mfocus_dec26','1');return;}
+  MFOCUS['12']=[{"region": "중국", "w": "핵심", "grp": "", "task": "2차 VBP 입찰 대응", "goal": "수요량 증대 · 목표 10만대 / 1,000점", "plan": "- 수요량 조사 : 11/23~12/4 대리상 협력 영업 진행\n- 가격 비딩 정책 대응 : 12월 정책 발표 예상 → 甲급 진입 목표 입찰가 선정", "owner": [], "due": "~12월", "prog": ""}, {"region": "중국", "w": "핵심", "grp": "", "task": "27년 영업정책 수립 및 대리상 계약 추진 협의", "goal": "27년 영업정책 확정 · 대리상 계약 체결", "plan": "", "owner": [], "due": "~12월", "prog": ""}, {"region": "중국", "w": "핵심", "grp": "", "task": "법인/본부별 26년 리뷰 및 27년 사업계획 수립", "goal": "법인·본부별 27년 사업계획 확정", "plan": "- 실적 부진 & 역량 미흡 지역 : 개선 방안 도출 및 실행 계획 수립", "owner": [], "due": "~12월", "prog": ""}, {"region": "중국", "w": "핵심", "grp": "", "task": "BDC 런칭 준비 (27년 1월)", "goal": "27년 1월 런칭 · 초도물량 공급", "plan": "", "owner": [], "due": "~27.1월", "prog": ""}, {"region": "중국", "w": "주요", "grp": "", "task": "마케팅 활동", "goal": "12월 행사 정상 운영", "plan": "- 서울대교육 (12/2-3)\n- 중국연회 (12/13-18)\n- DSO 보허보스 방한 (12/21-23)", "owner": [], "due": "12월", "prog": ""}, {"region": "중국", "w": "핵심", "grp": "", "task": "에비던스 고객 발굴 (염가형 대형 DSO) : 에비던스 전담팀 운영", "goal": "타겟 DSO 2곳 진입", "plan": "- 대리상 계약 및 타겟 DSO 2곳 진입 추진", "owner": [], "due": "~12월", "prog": ""}, {"region": "대만", "w": "주요", "grp": "", "task": "대만 — KOL 육성 및 B/L Trade-in 확대", "goal": "시장 경쟁 우위 유지 · B/L 10대 추가 / 총 30대", "plan": "- '27년 KOL 육성 및 Co-mkt'g 추진 협의\n- B/L Trade-in 프로모션 확대를 통한 시장 경쟁 우위 유지", "owner": [], "due": "12월", "prog": ""}, {"region": "홍콩", "w": "주요", "grp": "", "task": "홍콩 — 신규 거래처 확대 방안 수립", "goal": "신규 거래처 확대", "plan": "- 디지털, 소장비 연계 신규 거래처 확대 방안 수립", "owner": [], "due": "12월", "prog": ""}];
+  saveMFocus();localStorage.setItem('wr_mfocus_dec26','1');
+}catch(e){}})();
 function setMFMon(m){MFMON=String(m);MFOWN=null;render();}
 let MFOWN=null;
 function mfOwners(t){return Array.isArray(t.owner)?t.owner:(t.owner?String(t.owner).split(',').map(s=>s.trim()).filter(Boolean):[]);}
@@ -4585,6 +4666,29 @@ function ownerCellMF(t,i){const own=mfOwners(t);
   const chips=own.length?`<div class="mf-ownchips">${own.map(n=>`<span class="mf-ownchip">${esc(n)}</span>`).join('')}</div>`:'<span class="mf-ownph">담당자</span>';
   const menu=MFOWN===i?`<div class="mf-ownmenu">${MGRS.filter(m=>!m.retired||own.includes(m.name)).map(m=>{const on=own.includes(m.name);return `<div class="mf-ownopt${on?' on':''}" onclick="toggleMFOwner(${i},'${esc(m.name)}')"><span class="mf-ck">${on?'✓':''}</span><span class="mf-nm">${esc(m.name)}</span></div>`;}).join('')}</div>`:'';
   return `<div class="mf-owntrig" onclick="toggleMFOwnMenu(${i})">${chips}<span class="mf-cx">▾</span></div>${menu}`;}
+/* 시트 「중점과제」 탭 → 월별 중점추진과제.
+   열: 월 | 지역 | 중요도 | 과제 | 과제목표 | 대응방안 | 담당자 | 일정 | 진행율 | 비고
+   시트에 나온 「그 월」만 통째로 교체한다(시트에 없는 달은 화면에 그대로 남음). */
+function mfImport(hdr,body,ci,has){
+  const cM=ci('월'),cR=ci('지역'),cW=(has('중요도')?ci('중요도'):-1),cT=ci('과제'),
+        cG=(has('과제목표')?ci('과제목표'):-1),cP=(has('대응방안')?ci('대응방안'):-1),
+        cO=(has('담당자')?ci('담당자'):-1),cD=(has('일정')?ci('일정'):-1),
+        cPr=(has('진행율')?ci('진행율'):-1),cN=(has('비고')?ci('비고'):-1);
+  const S=(r,i)=>String(i>=0?(r[i]==null?'':r[i]):'').trim();
+  const by={};
+  body.forEach(r=>{
+    const task=S(r,cT); if(!task||/^\(예시\)/.test(task))return;          /* 입력예시 행은 건너뜀다 */
+    let mk=S(r,cM).replace(/월/g,'').trim();
+    if(/^(Y|연간|2026|2027)$/i.test(mk))mk='Y';
+    if(!/^(Y|[1-9]|1[0-2])$/.test(mk))return;
+    const own=S(r,cO).split(/[,·\/]/).map(x=>x.trim()).filter(Boolean);
+    (by[mk]=by[mk]||[]).push({region:S(r,cR)||'중국',w:S(r,cW)||'주요',grp:'',
+      task,goal:S(r,cG),plan:S(r,cP),owner:own,due:S(r,cD),prog:S(r,cPr),note:S(r,cN)});});
+  const ks=Object.keys(by); if(!ks.length)return 0;
+  ks.forEach(k=>{MFOCUS[k]=by[k];});
+  saveMFocus();
+  try{localStorage.setItem('wr_mfocus_src',JSON.stringify({at:new Date().toISOString().slice(0,16).replace('T',' '),months:ks}));}catch(e){}
+  return ks.reduce((a,k)=>a+by[k].length,0);}
 function mfRows(){return MFOCUS[MFMON]||[];}
 function editMF(i,f,v){const l=MFOCUS[MFMON];if(l&&l[i]){l[i][f]=v;saveMFocus();}}
 function addMFRow(){(MFOCUS[MFMON]=MFOCUS[MFMON]||[]).push({region:'중국',task:'',goal:'',plan:'',owner:'',due:'',prog:''});saveMFocus();render();}
@@ -5196,6 +5300,12 @@ let KPIACC={}; try{KPIACC=JSON.parse(localStorage.getItem('wr_kpiacc')||'{}')||{
   KPIACC['이유아|제품PM - BD 판매 수량(하부고객판매기준)']={v:32610,m:12};
   KPIACC['이유아|제품PM - ARi 판매수량(하부고객판매기준)']={v:911,m:12};
   try{localStorage.setItem('wr_kpiacc',JSON.stringify(KPIACC));localStorage.setItem('wr_kpiacc_v2','1');}catch(e){}})();
+/* 2026-12-20 요청(W51): 주간보고 기준 누적실적을 BD 32,991 / ARi 946으로 맞춤.
+   이 값은 12월까지의 누적 기준이고, 27년 1월부터 입력하는 월 실적은 여기에 더해진다. */
+(function(){try{if(localStorage.getItem('wr_kpiacc_v3'))return;}catch(e){}
+  KPIACC['이유아|제품PM - BD 판매 수량(하부고객판매기준)']={v:32991,m:12};
+  KPIACC['이유아|제품PM - ARi 판매수량(하부고객판매기준)']={v:946,m:12};
+  try{localStorage.setItem('wr_kpiacc',JSON.stringify(KPIACC));localStorage.setItem('wr_kpiacc_v3','1');}catch(e){}})();
 function kpiAccKey(r){return String(r.owner||'')+'|'+String(r.item||'');}
 function kpiAccOf(r){const o=KPIACC[kpiAccKey(r)];if(o&&o.v!=null&&o.m>=1)return o;
   const ya=String(r.ya==null?'':r.ya).trim();const m=/^([\d,.\-]+)\s*@\s*(\d{1,2})$/.exec(ya);if(m){const v=+m[1].replace(/,/g,'');if(!isNaN(v))return {v,m:+m[2]};}return null;}
@@ -7515,6 +7625,8 @@ function renderOverview(){
       /* 2026-09-20 요청: 그래프를 표 아래로. 숫자를 먼저 확인하고 추세는 그 뒤에 보는 순서 */
       /* 2026-12-14 요청: PPT에서 「KPI카드+상세표」 한 장, 「실적그래프」 한 장으로 나눠 담기 위해
          두 구역을 data-pptsec 으로 표시해 둔다(웹 화면 표시는 그대로) */
+      /* 2026-12-20 요청: 본사실적 앞에 중화팀 조직도(2027 R&R) */
+      h+=secBox('org_chart','중화팀 조직도','조직 · R&R · 2027년 기준 · PPT에는 포함되지 않음',()=>orgChartHTML());
       h+='<div class="seccard" style="padding-top:10px" id="pptMainCapture">'
         +'<div data-pptsec="table">'
         +`<div class="ov-sec">${MONTH}월 실적상세표 <span class="ov-sub">${esc(dealSub)}</span><button class="tb-b col-tg" onclick="toggleCum()" data-noppt="1">${SHOWCUM?'누적실적·누적진도 숨기기':'누적실적·누적진도 보기'}</button></div>`
@@ -9949,6 +10061,23 @@ function milePanelSec(date,miles){
 function mileAddOn(date){if(roBlock())return;const m=+date.slice(5,7),d=+date.slice(8,10);
   MILESTONES.push({month:m,date:String(d),country:'중국',cat:'교육',name:'',info:'',attn:'',newc:'',cost:'',pkg:'',owners:[],big:''});
   saveMile();CALSEL=date;render();}
+
+/* 달력 상세를 읽기 전용으로 만든다(입력 핸들러·추가/삭제 버튼 제거).
+   2026-12-20 요청: 일정·행사·출장 수정은 구글 마스터시트에서만 한다. */
+function calROize(h){
+  return String(h)
+    .replace(/\splaceholder="[^"]*"/g,'')
+    .replace(/\soninput="[^"]*"/g,'')
+    .replace(/\sonchange="[^"]*"/g,'')
+    .replace(/\sondblclick="[^"]*"/g,'')
+    .replace(/\scontenteditable="[^"]*"/g,'')
+    .replace(/<button class="cxs-x"[\s\S]*?<\/button>/g,'')
+    .replace(/<button class="add"[\s\S]*?<\/button>/g,'');
+}
+function calRONote(){
+  return `<div class="cxs-ro">읽기 전용 · 일정·행사·출장 수정은 <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener">마스터 시트 ↗</a>에서 하세요</div>`;
+}
+
 function calDayPanel(mode){
   const M=mode||'cal';
   const date=calSelDate();
@@ -9958,6 +10087,7 @@ function calDayPanel(mode){
   const n=evs.length+miles.length+trips.length;
   if(!CALSIDE)return '';
   let h=`<div class="calx-sw"><div class="calx-side"><div class="cxs-h"><span class="d">${+date.slice(5,7)}월 ${+date.slice(8,10)}일</span><span class="w">${calDow(date)}요일</span><span class="n">${n}건</span><button class="cxs-fold" onclick="toggleCalSide()" title="상세 숨기기">›</button></div><div class="cxs-b">`;
+  h+=calRONote();
   if(M==='mile')h+=milePanelSec(date,miles);
   /* 팀 일정 (meetrep=G2업무일정관리(이유아)는 LEECAL, 그 외에는 CALLIST) */
   h+=`<div class="cxs-sec"><span class="bar" style="background:#2f9e79"></span>${isMe?'내 일정':'팀 일정'} <span style="color:#c3cbd2">${evs.length}</span>${RO()?'':`<button class="add" onclick="${isMe?'calAddOnL':'calAddOn'}('${date}')">＋ 추가</button>`}</div>`;
@@ -9988,17 +10118,11 @@ function calDayPanel(mode){
       <div class="cxs-r"><input class="cxs-in" value="${esc(t.name||'')}" placeholder="출장명" oninput="editTrip(${i},'name',this.value,0,this)"><span class="cxs-tag t">${esc(t.cat||'출장')}</span></div>
       <div class="cxs-lb">${esc(t.mgr||'')} · ${esc(tripFmt(t.start,t.end))} · ${esc(t.country||'')} ${esc(t.city||'')} · ${esc(t.visit||'')}</div>
       <textarea class="cxs-tx" placeholder="출장 목적" oninput="autogrow(this);editTrip(${i},'purpose',this.value,0,this)">${esc(t.purpose||'')}</textarea>
-      <div class="cxs-lb">연계 프로젝트</div>
-      <textarea class="cxs-tx" placeholder="연계 프로젝트" oninput="autogrow(this);editTrip(${i},'big',this.value,0,this)">${esc(t.big||'')}</textarea>
-      <div class="cxs-lb">프로젝트 결과</div>
-      <textarea class="cxs-tx" style="color:#186b56;font-weight:600" placeholder="결과·성과" oninput="autogrow(this);editTrip(${i},'note',this.value,0,this)">${esc(t.note||'')}</textarea>
       ${!isMe?'':(function(){const has=hasTripRep(t);const lb=TRIPREP_OPEN[i]?'접기':(has?'보기':'작성');
         return `<button class="cxs-rep-tg${TRIPREP_OPEN[i]?' open':''}" onclick="toggleTripRep(${i})"><span class="ar">▸</span> 출장리포트 ${lb}</button>${TRIPREP_OPEN[i]?'<div class="cxs-rep">'+tripReportHTML(t,i)+'</div>':''}`;})()}
     </div>`;});
-  /* 메모 */
-  h+=`<div class="cxs-sec"><span class="bar" style="background:#98a2b3"></span>메모</div>`;
-  h+=`<textarea class="cxs-memo" placeholder="${esc(+date.slice(5,7))}월 ${esc(+date.slice(8,10))}일 메모 · 회의 내용, 확인할 것, 특이사항" oninput="editCalDMemo('${date}',this.value,this)">${esc(CALDMEMO[date]||'')}</textarea>`;
-  return h+'</div></div></div>';
+  /* 2026-12-20 요청: 메모·연계 프로젝트·프로젝트 결과 삭제 → 그 자리에 「일정·행사 보고서」(구글드라이브) */
+  return calROize(h)+evtRepSec(date)+'</div></div></div>';
 }
 /* 달력 행(일~토)의 목요일 기준 ISO 주차 — 행마다 주차가 중복되지 않게 한다 */
 function cxRowWk(row){
@@ -10306,6 +10430,152 @@ function secCard(k,head,bodyFn){
   const on=secIsOpen(k);
   return `<div class="seccard"><div class="sc-h">${head}<button class="sc-tg" onclick="toggleSec('${k}')" title="${on?'접기':'펼치기'}">${on?'\u25be':'\u25b8'}</button></div>${on?`<div class="sc-b">${bodyFn()}</div>`:''}</div>`;
 }
+
+/* ===== 중화팀 조직도 — 2027 R&R 보고자료(2026-12-17R) 기준 ===== */
+const ORGC={
+  root:{t:'G2 중화팀',s:'중국 · 대만 · 홍콩'},
+  bands:[['중국 · 교육 · 마케팅 · PM 공동 수행',''],
+         ['중국 · 전략 · 영업 · 수출 · 법인관리 공동 수행',''],
+         ['대만 · 홍콩 지역','tw']],
+  cards:[
+    {cls:'lead',tag:'팀장',nm:'이유아 부장',ro:'교육 · 마케팅 · 임플란트/B.L PM',
+     li:['주간회의 · 팀장회의','프리미엄 판매','신제품/디지털풀마우스','전문 KOL 육성','영업사원 제품 전문성 강화'],
+     foot:'법인 <b>박재구 부장</b>'},
+    {cls:'',tag:'중국',nm:'탁종민 차장',ro:'교육 · 마케팅 · 디지털 PM',
+     li:['교육 · KOL','마케팅 행사','교육/마케팅 비용 성과 관리','제품 경쟁력'],
+     foot:'법인 <b>박재구 부장</b>'},
+    {cls:'',tag:'중국',nm:'서혜민 차장',ro:'전략 · 영업',
+     li:['전략 · 시장분석','영업 확대','정책 · 수익'],
+     foot:'법인 <b>총경리 · 본부장</b>'},
+    {cls:'',tag:'중화권',nm:'정수진 대리',ro:'수출 · 법인관리',
+     li:['수출 수금','수익 · 성과','비용관리'],
+     foot:'법인 <b>중국 · 대만 총경리</b>'},
+    {cls:'tw',tag:'대만 · 홍콩',nm:'유훈종 차장',ro:'대만 · 홍콩 영업',
+     li:['전략 · 시장분석','영업 확대','정책 · 수익','마케팅 교육세미나'],
+     foot:'법인 <b>대만법인 · TBMS</b>'}
+  ],
+  note:'※ 신규 충원: 마케팅 · 교육세미나'
+};
+function orgChartHTML(){
+  const O=ORGC;
+  let h='<div class="orgc">';
+  h+=`<div class="orgc-top"><div class="orgc-root"><b>${esc(O.root.t)}</b><span>${esc(O.root.s)}</span></div></div><div class="orgc-stem"></div>`;
+  h+='<div class="orgc-bands">'+O.bands.map(([t,c])=>`<div class="orgc-band ${c}">${esc(t)}</div>`).join('')+'</div>';
+  h+='<div class="orgc-grid">'+O.cards.map(c=>
+      `<div class="orgc-card ${c.cls}"><div class="bar"></div><div class="orgc-in">`
+      +`<span class="orgc-tag">${esc(c.tag)}</span>`
+      +`<div class="orgc-nm">${esc(c.nm)}</div><div class="orgc-ro">${esc(c.ro)}</div>`
+      +`<ul class="orgc-ul">${c.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
+      +`</div></div>`).join('')+'</div>';
+  h+='<div class="orgc-foot">'+O.cards.map(c=>`<div class="orgc-fb">${c.foot}</div>`).join('')+'</div>';
+  h+=`<div class="orgc-note">${esc(O.note)}</div></div>`;
+  return h;
+}
+
+
+/* ===== 일정·행사 보고서 (구글드라이브 「일정행사보고서」 폴더) =====
+   사용자가 폴더에 「1212 중국연회.pdf」처럼 날짜+행사명으로 파일을 올리면
+   그 날짜 달력 상세에서 미리보기·열기를 할 수 있다. 2026-12-20 요청. */
+
+/* ===== 행사보고서 요약 — 마스터시트 「행사보고서」 탭 =====
+   열: 일자 | 행사명 | 파일명 | 요약 | 작성일
+   자료를 올리면 요약을 이 탭에 적어두고, 달력 상세에서 파일과 같이 보여준다. (2026-12-20 요청) */
+let EVTSUM=[];
+try{EVTSUM=JSON.parse(localStorage.getItem('wr_evtsum')||'[]')||[];}catch(e){EVTSUM=[];}
+function evtSumImport(hdr,body,ci,has){
+  const cD=ci('\uc77c\uc790'),cE=(has('\ud589\uc0ac\uba85')?ci('\ud589\uc0ac\uba85'):-1),
+        cF=(has('\ud30c\uc77c\uba85')?ci('\ud30c\uc77c\uba85'):-1),cS=ci('\uc694\uc57d'),
+        cW=(has('\uc791\uc131\uc77c')?ci('\uc791\uc131\uc77c'):-1);
+  const S=(r,i)=>String(i>=0?(r[i]==null?'':r[i]):'').trim();
+  const out=[];
+  body.forEach(r=>{const d=evDateOf(S(r,cD));const sum=S(r,cS);
+    if(!d||!sum)return;
+    out.push({d,ev:S(r,cE),file:S(r,cF),sum,at:S(r,cW)});});
+  if(out.length){EVTSUM=out;try{localStorage.setItem('wr_evtsum',JSON.stringify(EVTSUM));}catch(e){}}
+  return out.length;}
+/* 날짜 + (파일명 일부) 로 요약 찾기 */
+function evtSumFor(date,fname){
+  const ls=(EVTSUM||[]).filter(x=>x.d===date);
+  if(!ls.length)return null;
+  if(fname){
+    const base=String(fname).replace(/\.[^.]+$/,'').replace(/\s/g,'');
+    const hit=ls.find(x=>x.file&&(base.includes(String(x.file).replace(/\.[^.]+$/,'').replace(/\s/g,''))||String(x.file).replace(/\s/g,'').includes(base)));
+    if(hit)return hit;
+    const hit2=ls.find(x=>x.ev&&base.includes(String(x.ev).replace(/\s/g,'')));
+    if(hit2)return hit2;
+  }
+  return ls.find(x=>!x.file)||null;}
+
+const EVTREP_FOLDER='1WFfvH_usS0jFjXMD2lGP8Eps--ixy2Wx';
+const EVTREP_FOLDER_URL='https://drive.google.com/drive/folders/'+EVTREP_FOLDER;
+let EVTREP={at:'',files:[]};
+try{EVTREP=JSON.parse(localStorage.getItem('wr_evtrep')||'null')||{at:'',files:[]};}catch(e){EVTREP={at:'',files:[]};}
+let EVTREP_OPEN='';   /* 미리보기 열려 있는 파일 id */
+let EVTREP_BUSY=false;
+function evtRepSave(){try{localStorage.setItem('wr_evtrep',JSON.stringify(EVTREP));}catch(e){}}
+function evtRepOpen(id){EVTREP_OPEN=(EVTREP_OPEN===id?'':id);render();}
+/* 파일명에 이 날짜가 들어 있는지 — 1212 / 12-12 / 12.12 / 2026-12-12 / 20261212 / 12월12일 */
+function evtRepMatch(name,date){
+  const y=date.slice(0,4),m=date.slice(5,7),d=date.slice(8,10);
+  const mi=String(+m),di=String(+d);
+  const n=String(name||'').replace(/\s/g,'');
+  const pats=[y+'-'+m+'-'+d, y+'.'+m+'.'+d, y+m+d, m+'-'+d, m+'.'+d, m+'/'+d, m+d, mi+'월'+di+'일'];
+  return pats.some(p=>n.includes(p));
+}
+/* 파일명에 날짜가 없어도, 시트 「행사보고서」 탭에 파일명이 적혀 있으면 그 날짜에 붙인다.
+   (드라이브 파일명을 바꾸지 않고도 날짜 매칭이 되게 한 장치 · 2026-12-20) */
+function evtRepMapped(name,date){
+  const base=String(name||'').replace(/\.[^.]+$/,'').replace(/\s/g,'');
+  return (EVTSUM||[]).some(x=>{if(x.d!==date||!x.file)return false;
+    const b=String(x.file).replace(/\.[^.]+$/,'').replace(/\s/g,'');
+    return b&&(base===b||base.includes(b)||b.includes(base));});}
+function evtRepFor(date){return (EVTREP.files||[]).filter(f=>evtRepMatch(f.name,date)||evtRepMapped(f.name,date));}
+/* 드라이브 폴더 목록 읽기 */
+function evtRepPull(){ if(EVTREP_BUSY)return; cloudAuth(()=>doEvtRepPull()); }
+async function doEvtRepPull(){
+  EVTREP_BUSY=true;
+  try{
+    const q=encodeURIComponent(`'${EVTREP_FOLDER}' in parents and trashed = false`);
+    const url=`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,mimeType,modifiedTime,webViewLink,size)&orderBy=name&pageSize=200`;
+    const res=await fetch(url,{headers:{Authorization:'Bearer '+CLOUD.token}});
+    if(!res.ok){toast('보고서 폴더를 읽지 못했습니다 · HTTP '+res.status);EVTREP_BUSY=false;render();return;}
+    const j=await res.json();
+    EVTREP={at:new Date().toISOString().slice(0,16).replace('T',' '),files:(j.files||[]).map(f=>({
+      id:f.id,name:f.name,mime:f.mimeType,mt:(f.modifiedTime||'').slice(0,10),link:f.webViewLink||''}))};
+    evtRepSave();toast('일정·행사 보고서 '+EVTREP.files.length+'건을 읽었습니다');
+  }catch(e){toast('보고서 폴더 오류: '+((e&&e.message)||e));}
+  EVTREP_BUSY=false;render();
+}
+function evtRepIcon(m){m=String(m||'');
+  if(/pdf/.test(m))return 'PDF'; if(/image/.test(m))return 'IMG';
+  if(/presentation|powerpoint/.test(m))return 'PPT'; if(/spreadsheet|excel/.test(m))return 'XLS';
+  if(/document|word/.test(m))return 'DOC'; if(/video/.test(m))return 'VID'; return '파일';}
+function evtRepSec(date){
+  const fs=evtRepFor(date);
+  let h=`<div class="cxs-sec"><span class="bar" style="background:#2f9e79"></span>일정·행사 보고서 <span style="color:#c3cbd2">${fs.length}</span>`
+    +`<span class="evtr-act"><a href="${EVTREP_FOLDER_URL}" target="_blank" rel="noopener">폴더 열기 ↗</a>`
+    +`<button onclick="evtRepPull()">${EVTREP_BUSY?'읽는 중…':'↻ 불러오기'}</button></span></div>`;
+  const onlySum=(EVTSUM||[]).filter(x=>x.d===date&&!fs.some(f=>evtSumFor(date,f.name)===x));
+  onlySum.forEach(x=>{h+=`<div class="evtr-card"><div class="evtr-h"><span class="evtr-ic" style="background:#6b7280">요약</span><b>${esc(x.ev||x.file||'보고 요약')}</b><span class="evtr-d">${esc(x.at||'')}</span></div>`
+    +`<div class="evtr-sum" style="margin-top:7px">${esc(x.sum).replace(/\n/g,'<br>')}</div></div>`;});
+  if(!fs.length&&!onlySum.length){
+    h+=`<div class="cxs-emp">이 날짜의 보고서가 없습니다. 드라이브 「일정행사보고서」 폴더에 <b>날짜 + 행사명</b>으로 올려 주세요.<br>`
+      +`<span style="color:var(--faint)">예) <b>${date.slice(5,7)}${date.slice(8,10)} 중국연회.pdf</b> · ${date} 중국연회.pptx · ${+date.slice(5,7)}월${+date.slice(8,10)}일 중국연회.pdf</span>`
+      +`${EVTREP.at?`<br><span style="color:var(--faint);font-size:11.4px">폴더 전체 ${EVTREP.files.length}건 · ${esc(EVTREP.at)} 기준</span>`:''}</div>`;
+    return h;
+  }
+  fs.forEach(f=>{const op=EVTREP_OPEN===f.id;
+    h+=`<div class="evtr-card">`
+      +`<div class="evtr-h"><span class="evtr-ic">${evtRepIcon(f.mime)}</span><b title="${esc(f.name)}">${esc(f.name)}</b>`
+      +`<span class="evtr-d">${esc(f.mt||'')}</span></div>`
+      +(function(){const sm=evtSumFor(date,f.name);return sm?`<div class="evtr-sum"><span class="evtr-sl">요약</span>${esc(sm.sum).replace(/\n/g,'<br>')}</div>`:'';})()
+      +`<div class="evtr-b"><button class="evtr-btn${op?' on':''}" onclick="evtRepOpen('${f.id}')">${op?'미리보기 닫기':'미리보기'}</button>`
+      +`<a class="evtr-btn" href="${esc(f.link||('https://drive.google.com/file/d/'+f.id+'/view'))}" target="_blank" rel="noopener">열어보기 ↗</a></div>`
+      +(op?`<iframe class="evtr-fr" src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay"></iframe>`:'')
+      +`</div>`;});
+  return h;
+}
+
 function secBox(k,title,sub,bodyFn){
   const on=secIsOpen(k);
   return `<div class="secbox${on?'':' closed'}"><div class="secbox-h" onclick="toggleSec('${k}')"><span class="secbox-cx">${on?'\u25be':'\u25b8'}</span><b>${esc(title)}</b>${sub?`<span class="secbox-sub">${esc(sub)}</span>`:''}<span class="secbox-act">${on?'숨기기':'펼치기'}</span></div>${on?`<div class="secbox-b">${bodyFn()}</div>`:''}</div>`;
@@ -12305,7 +12575,9 @@ function stepWeek(d){let nw=W+d;
   else if(nw<0){ if(MONTH>1){MONTH--;WEEKS=buildWeeks(MONTH);nw=WEEKS.length-1;} else nw=0; }
   W=nw;PERIOD='week';kanSyncWeekMonth();render();
 }
-function setYear(y){YEAR=+y;render();}
+function setYear(y){const prev=mSheetId();YEAR=+y;
+  if(mSheetId()!==prev){try{toast(mSheetYear()+'년 마스터파일로 바뀎습니다 · [구글시트 불러오기]를 한 번 눌러 주세요');}catch(e){}}
+  render();}
 function setMonthSel(v){
   EOMSEL=false;MEND='';
   if(v==='year'){PERIOD='year';render();return;}
@@ -12781,8 +13053,18 @@ async function doSheetPull(silent){
 }
 /* ===== 중화팀 월보고 전용 구글시트 (해당월 월보고 연동) ===== */
 const KPI_SHEET_ID='1q3QY5DA4_kQ3zDuGMywIrvQ9bJIfeJuFII85S6Qk0wA'; // 마스터파일 「KPI지표」 탭
-const MREPORT_SHEET_ID='1q3QY5DA4_kQ3zDuGMywIrvQ9bJIfeJuFII85S6Qk0wA'; // 2026년도_G2중화팀_업무보고_마스터파일
-const MREPORT_SHEET_URL='https://docs.google.com/spreadsheets/d/'+MREPORT_SHEET_ID+'/edit';
+/* 2026-12-20: 연도별 마스터파일 분리. 상단 「연도」 드롭다운(YEAR)을 따라 읽는 시트가 바뀜다.
+   탭 이름·열 구성이 같으면 나머지 코드는 그대로 동작한다(시트 ID만 교체). */
+const MSHEETS={
+  2026:'1q3QY5DA4_kQ3zDuGMywIrvQ9bJIfeJuFII85S6Qk0wA', // 2026년도_G2중화팀_업무보고_마스터파일
+  2027:'1rYM9ELbxvKtH04HFM2E9lThmK2I55R4EWnMmjsHhiD8'  // 2027년도_G2중화팀_업무보고_마스터파일
+};
+function mSheetId(){try{return MSHEETS[YEAR]||MSHEETS[2026];}catch(e){return MSHEETS[2026];}}
+function mSheetYear(){return MSHEETS[YEAR]?YEAR:2026;}
+try{
+  Object.defineProperty(window,'MREPORT_SHEET_ID',{get:mSheetId,configurable:true});
+  Object.defineProperty(window,'MREPORT_SHEET_URL',{get:()=>'https://docs.google.com/spreadsheets/d/'+mSheetId()+'/edit',configurable:true});
+}catch(e){}
 /* ===== 회의일정보고 전용 비공개 개인 시트 (이유아 계정 소유 · 팀 공유 마스터파일과 별개 · 팀원 접근 불가) ===== */
 const TRIPREP_SHEET_ID='1oOkUfvHAs97DW-Kschg_H9fZEmN_0ZlY3eUuKwqWY2I'; // G2중화팀_출장리포트_개인용(비공개)
 const MINUTES_SHEET_ID='126uC-Fv8ZnoHaJzNMf-tsGkAV_aGEXCGrdeVMgDprmA'; // G2중화팀_회의록_개인용(비공개)
@@ -13042,7 +13324,7 @@ function importG2Master(wb,scope){
     /* 셀 자체가 "담당자" 같은 짧은 열 제목인 경우만 인정 · 긴 안내문(예: "노란 칸만 입력·담당자/국가/구분은 드롭다운...")에 열 이름 단어가 우연히 포함돼 안내문 행을 헤더로 잘못 인식하는 것을 방지 */
     const hHas=(row,kw)=>row.some(x=>x.includes(kw)&&x.length<=kw.length+6);
     for(let i=0;i<Math.min(14,A.length);i++){const row=(A[i]||[]).map(x=>String(x).replace(/\s/g,''));
-      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||hHas(row,'26년목표')))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
+      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||hHas(row,'26년목표')))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/중점과제/.test(sn)&&hHas(row,'과제')&&hHas(row,'지역'))||(/행사보고서/.test(sn)&&hHas(row,'일자')&&hHas(row,'요약'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
     if(hi<0)return;
     const hdr=(A[hi]||[]).map(x=>String(x).replace(/\s/g,''));
     /* ★ 근본원인 수정(2026-09-05): 「출장일정」 등 헤더 위 안내문(배너)에 "담당자/국가/구분/상태는
@@ -13069,6 +13351,8 @@ function importG2Master(wb,scope){
     if((has('날짜')&&has('보고내용'))||(/에비던스/.test(sn)&&has('날짜')&&has('내용'))){const n=evImportDaily(hdr,body,ci,has);if(n)done.push('에비던스 일보 '+n+'건');return;}
     if(has('代理商')&&has('型号')&&(has('出库')||has('订货'))){const n=evImportShip(hdr,body,ci,has);if(n)done.push('에비던스 출고 '+n+'건');return;}
     if(/재고|现库量|库存/.test(sn)&&has('型号')&&has('数量')){const n=evImportStock(hdr,body,ci,has);if(n)done.push('에비던스 재고 '+n+'품목');return;}
+    if(/행사보고서/.test(sn)&&has('일자')&&has('요약')){const n=evtSumImport(hdr,body,ci,has);if(n)done.push('행사보고서 요약 '+n+'건');return;}
+    if(/중점과제/.test(sn)&&has('과제')&&has('지역')){const n=mfImport(hdr,body,ci,has);if(n)done.push('중점과제 '+n+'건');return;}
     if(has('型号')&&has('누적주문')){const n=evImportPsi(hdr,body,ci,has);if(n)done.push('에비던스 PSI '+n+'품목');return;}
     if(/대리상매핑|매핑/.test(sn)){const n=evImportMap(hdr,body,ci,has);if(n)done.push('대리상 매핑 '+n+'건');return;}
     // ⓪-1 중화팀 행사(2026 중점시장활동): 월+일정명
