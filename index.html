@@ -3127,6 +3127,32 @@ body,input,select,textarea,button,table{font-size:inherit}
 .evp-asof b{font-size:13.6px;color:#1e6f5c}
 .evp-asof span{font-weight:700;color:#5b6b78;font-size:11.8px}
 
+
+/* 항목(일정·행사·출장) 카드 안의 첨부자료 (2026-12-20) */
+.evtr-att{margin-top:7px;padding-top:7px;border-top:1px dashed var(--ln,#e3e8ee)}
+.evtr-al{font-size:10.8px;font-weight:800;color:#2f9e79;margin-bottom:4px;letter-spacing:.02em}
+.evtr-att .evtr-row{padding:5px 8px;margin-bottom:4px;background:#fbfcfd}
+.evtr-att .evtr-row:last-child{margin-bottom:0}
+.evtr-att .evtr-sz{display:none}
+/* 팀 일정 카드 — 행사·출장과 같은 2~3줄 (2026-12-20) */
+.cxs-tag.c{flex:none;font-size:10.8px;font-weight:800;padding:2px 7px;border-radius:5px;background:#eaf5f1;color:#1e6f5c}
+
+
+/* 주간보고 · 금주 실적 / 차주 계획 2단 (2026-12-20) */
+.wk-sec{display:flex;align-items:center;gap:7px;margin:14px 0 4px;font-size:12.4px;font-weight:800;color:#1f2933}
+.wk-sec:first-child{margin-top:4px}
+.wk-sec .bar{width:3px;height:13px;border-radius:2px;background:#2f9e79;flex:none}
+.wk-sec.nxt .bar{background:#4a90d9}
+.wk-sec.etc .bar{background:#b6bdc7}
+.wk-sec .n{font-size:11.4px;font-weight:800;color:#2f9e79}
+.wk-sec.nxt .n{color:#4a90d9}
+.wk-sec.etc .n{color:#98a2b3}
+.wk-sec .sb{margin-left:auto;font-size:10.9px;font-weight:700;color:var(--faint,#98a2b3)}
+.wc-ln{padding:0 6px 7px 28px;font-size:11.9px;line-height:1.5;color:#5b6b78;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wc-ln.nx{color:#3d6c96}
+.wc-rk{flex:none;font-size:10.2px;font-weight:800;color:#fff;background:var(--risk,#c0392b);border-radius:4px;padding:1px 6px}
+
 </style>
 </head>
 <body>
@@ -3143,7 +3169,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M405</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M409</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4241,7 +4267,7 @@ function evProgCls(p){p=String(p||'');if(/계약\s*완료|签|完成/.test(p))re
 function viewEvid(){
   evSyncState();
   /* 2026-12-20 요청: 일일 업무보고를 맨 앞으로 */
-  const tabs=[['daily','일일 업무보고'],['week','주간 현황 (DSO)'],['ship','출고 · 재고']];
+  const tabs=[['daily','일일 업무보고'],['week','주간 현황 (DSO)'],['ship','PSI']];
   let h=`<div class="ev-page"><div class="pm-tabs gtabs-sm" style="margin-bottom:14px;display:flex;align-items:center;gap:6px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}<span style="margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap">표 <a href="#" onclick="evSecAll(false);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 보기</a> · <a href="#" onclick="evSecAll(true);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 숨기기</a></span></div>`;
   return h+(EVTAB==='daily'?evViewDaily():EVTAB==='ship'?evViewShip():evViewWeek())+'</div>';}
 /* 출고 · 재고 — 마스터 시트 「출고명세」(닝보 出库明细) · 「재고」(现库量) */
@@ -4249,7 +4275,7 @@ function evShipToggle(k){EVSHOPEN[k]=!EVSHOPEN[k];render();}
 function evViewShip(){
   const sdates=evShipDates();const cut=evCutoff();const cur=evNearest(sdates,cut)||'';const upto=cut;
   const t=evShipTotal(upto);const stockT=EVSTOCK.rows.reduce((a,b)=>a+(b.qty||0),0);
-  let h=`<div class="sec-h"><h2>Evidence 출고 · 재고${cur?' · '+evFmtDate(cur)+' 기준':''}</h2><span class="hint">원본: 마스터 시트 「출고명세」·「재고」(닝보 出库明细·现库量) · 대리상 연결 「대리상매핑」</span><span class="line"></span><span class="act"><a class="pill-btn" href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="text-decoration:none">마스터파일 열기 ↗</a> <button class="pill-btn" onclick="evPull()">↻ 에비던스 시트 불러오기</button></span></div>`;
+  let h=`<div class="sec-h"><h2>Evidence PSI · 출고 · 재고${cur?' · '+evFmtDate(cur)+' 기준':''}</h2><span class="hint">원본: 마스터 시트 「출고명세」·「재고」(닝보 出库明细·现库量) · 대리상 연결 「대리상매핑」</span><span class="line"></span><span class="act"><a class="pill-btn" href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="text-decoration:none">마스터파일 열기 ↗</a> <button class="pill-btn" onclick="evPull()">↻ 에비던스 시트 불러오기</button></span></div>`;
   if(!EVSHIP.length)return h+`<div class="weeknote">아직 출고 데이터가 없습니다. 마스터 시트 「출고명세」 탭(열: 日期·代理商·区分·品名·型号·订货·出库·批号·出库合计·单价·金额·备注·单号)에 닝보 出库明细를 붙여넣고 [↻ 에비던스 시트 불러오기]를 누르세요.${evPullNote()}</div>`;
   { /* ── PSI 기준 현황 (기간 선택과 무관 · 원본 PSI 대시보드와 동일) ── */
     const PI=evPsiSum('Implant'),PK=evPsiSum('KIT'),as=evPsiAsof();
@@ -4578,7 +4604,7 @@ function render(){
   document.getElementById('viewTitle').textContent=MENULB[TAB];
   {const mc=document.getElementById('mtCur');if(mc)mc.textContent=MENULB[TAB];}
   const extra=(TAB==='goals'||TAB==='perf'||TAB==='sales'||TAB==='overview'||TAB==='mreport'||TAB==='evid')?'':(TAB==='separate')?` · 별도 항목 ${cnt.separate}건`:` · 표시 과제 ${rows.length}건${HIDEDONE?' · 완료 숨김':''}`;
-  document.getElementById('asof').innerHTML=(TAB==='home'||(TAB==='goals'&&GOALSUB==='home'))?(`${YEAR}년 ${MONTH}월 · ${WEEKS[W]?WEEKS[W].name:''} · 실적·과제·지시·일정 한눈에 · 상세는 각 페이지에서`):(TAB==='mreport')?(`업무현황 · ${PERIOD==='week'?('주간 · '+(WEEKS[W]?WEEKS[W].name:'')):(MONTH+'월 월간')} · <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">마스터파일 열기 ↗</a> · [구글시트 불러오기] = 마스터 월간+주간 전체 반영(월말보고·주간업무·거래처실적·출장·행사·KPI)`):(TAB==='evid')?(`에비던스 · ${EVTAB==='daily'?'일일 업무보고':EVTAB==='ship'?'출고 · 재고':'주간 현황(DSO)'} · ${WEEKS[W]?WEEKS[W].name:''} · <a href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">에비던스 마스터파일 열기 ↗</a> · [에비던스 시트 불러오기] = 「일일보고」(날짜별 DSO 진척표)·「에비던스_일보」(일일 업무보고) 반영`):(TAB==='overview')?(`${periodLabel()} · 실적·팀 업무·역할·지시·루틴 한눈에`):(TAB==='sales')?(esc(SPERF.week||'')+' · 거래처별 수출·수금 KPI'):`${periodLabel()}${extra}`;
+  document.getElementById('asof').innerHTML=(TAB==='home'||(TAB==='goals'&&GOALSUB==='home'))?(`${YEAR}년 ${MONTH}월 · ${WEEKS[W]?WEEKS[W].name:''} · 실적·과제·지시·일정 한눈에 · 상세는 각 페이지에서`):(TAB==='mreport')?(`업무현황 · ${PERIOD==='week'?('주간 · '+(WEEKS[W]?WEEKS[W].name:'')):(MONTH+'월 월간')} · <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">마스터파일 열기 ↗</a> · [구글시트 불러오기] = 마스터 월간+주간 전체 반영(월말보고·주간업무·거래처실적·출장·행사·KPI)`):(TAB==='evid')?(`에비던스 · ${EVTAB==='daily'?'일일 업무보고':EVTAB==='ship'?'PSI':'주간 현황(DSO)'} · ${WEEKS[W]?WEEKS[W].name:''} · <a href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">에비던스 마스터파일 열기 ↗</a> · [에비던스 시트 불러오기] = 「일일보고」(날짜별 DSO 진척표)·「에비던스_일보」(일일 업무보고) 반영`):(TAB==='overview')?(`${periodLabel()} · 실적·팀 업무·역할·지시·루틴 한눈에`):(TAB==='sales')?(esc(SPERF.week||'')+' · 거래처별 수출·수금 KPI'):`${periodLabel()}${extra}`;
   // KPI / goalbar visibility
   const showKPI=(TAB!=='goals'&&TAB!=='perf'&&TAB!=='sales'&&TAB!=='overview'&&TAB!=='mreport'&&TAB!=='rr'&&TAB!=='home'&&TAB!=='meetrep'&&TAB!=='evid'&&TAB!=='action');
   document.getElementById('kpis').style.display=showKPI?'':'none';
@@ -9148,7 +9174,9 @@ function viewRR(rows){
     const avg=Math.round(all.reduce((s,r)=>s+r.p,0)/all.length);
     /* 2026-10-16: 이번 주에 보고된 과제는 100% 완료여도 표시(팀업무 등 루틴 과제가 완료로 적혀 사라지던 문제) */
     const shown=sortByKpiOrder(m.name,all);
-    const body=shown.length?shown.map(r=>cardFold(r)).join(''):'';
+    /* 2026-12-20 요청: 표 아래 과제를 「금주 실적 / 차주 계획」 두 묶음으로 나눈다.
+       둘 다 적힌 과제는 주간보고 양식 그대로 양쪽에 각각 나온다. */
+    const body=shown.length?wkSplitBody(shown):'';
     /* 2026-09-08 발견된 버그 수정: 예전엔 이번 주에 「KPI연결(kl)」이 채워진 과제가 하나라도 있으면
        kpiRowsForLinked()가 "매칭된 KPI만" 남기고 그 담당자의 나머지 KPI 항목을 전부 숨겼다 —
        실제 라이브 데이터로 재현: 이유아 팀장의 "영업 Infra 구축 · KPI 목표달성 (화남)" 등 여러 항목이
@@ -9514,7 +9542,22 @@ function kpiPctFor(kr){
    · 라벨을 "KPI"로 시작해 위 업무일정 바와 구분되게 함(2026-09-06 요청)
    · 2026-09-09 요청: 접힌 줄의 순서를 "완료예정일 → 바 → KPI숫자"에서 "KPI숫자 → 바 → 완료예정일"로
    좌우 위치를 맞바꿈(모바일에서 KPI 실적/목표 숫자가 화면 밖으로 밀려 잘리던 문제 개선) */
-function cardFold(r,showMgr){
+/* 금주 실적 / 차주 계획 2단 — 주간보고 전용 (2026-12-20) */
+function wkHasNow(r){return String(r.note||'').trim()!=='';}
+function wkHasNext(r){try{return String(nextOf(r)||'').trim()!=='';}catch(e){return false;}}
+function wkSplitBody(rows){
+  const now=rows.filter(wkHasNow), nxt=rows.filter(wkHasNext);
+  const rest=rows.filter(r=>!wkHasNow(r)&&!wkHasNext(r));
+  const sec=(k,lb,sub,list,mode)=>list.length
+    ?`<div class="wk-sec ${k}"><span class="bar"></span>${lb}<span class="n">${list.length}</span><span class="sb">${sub}</span></div>`
+     +list.map(r=>cardFold(r,false,mode)).join('')
+    :'';
+  let h=sec('now','금주 실적',`${WEEKS[W]?WEEKS[W].name:''} 보고된 내용`,now,'now')
+       +sec('nxt','차주 계획','다음주 업무로 적힌 내용',nxt,'nxt');
+  if(rest.length)h+=sec('etc','그 밖의 과제','금주 실적·차주 계획 미기입',rest,'etc');
+  return h||rows.map(r=>cardFold(r)).join('');
+}
+function cardFold(r,showMgr,mode){
   const op=wcOpen(r.ti);
   const g=showMgr?(mgrById(r.mgr)||null):null;
   /* 2026-09-08 요청: KPI연결된 과제는 접힌 카드 줄(일정 옆 %)도 과제진행율 대신
@@ -9529,9 +9572,10 @@ function cardFold(r,showMgr){
       <span class="pri-b p${prioKo(r.prio)}" title="중요도">${prioKo(r.prio)}</span>
       <span class="wc-tt">${esc(rowTitle(r))}${prioKo(r.prio)==='상'?' <span class="wc-star">★</span>':''}</span>
       <span class="wc-pn">${kp?(MONTH>=9?esc(kp.disp):('📊 '+kp.label)):(r.p+'%')}</span>
-      <span class="wc-pb" title="${kp?('연결 KPI · '+esc(kr.item)+' · '+MONTH+'월 실적'):''}"><i style="width:${kp?kp.pct:r.p}%;background:${kp?kp.color:barGrad[r.st]}"></i></span>
-      <span class="wc-due ${r.risk?'risk':''}">${esc(dueLabel(r.due))}</span>
+      ${r.risk?'<span class="wc-rk" title="완료예정일 경과">지연</span>':''}
     </div>
+    ${(!op&&mode==='now'&&r.note)?`<div class="wc-ln">${esc(r.note)}</div>`:''}
+    ${(!op&&mode==='nxt')?(function(){const nx=nextOf(r);return nx?`<div class="wc-ln nx">${esc(nx)}</div>`:'';})():''}
     <div class="wc-b">${op?cardHTML(r):''}</div>
   </div>`;
 }
@@ -10101,6 +10145,7 @@ function milePanelSec(date,miles){
       <div class="cxs-r"><span class="cxs-nm">${esc(x.name||'(행사명 없음)')}</span><span class="cxs-tag e" style="background:${col}1a;color:${col}">${esc(MCATLB[x.cat]||x.cat||'행사')}</span></div>
       <div class="cxs-lb">${meta}${num?' · '+num:''}</div>
       ${x.info?`<div class="cxs-inf">${esc(x.info)}</div>`:''}
+      ${evtRepAttach(date,x.name)}
     </div>`;});
   return h;
 }
@@ -10132,6 +10177,7 @@ function calDayPanel(mode){
   const evs=fMeet()?calEvsOn(date,isMe?LEECAL:CALLIST).filter(o=>isMe||fMeetEv(o.e)):[], miles=isMe?[]:calMilesFor(date).filter(fMile), trips=isMe?calTripsFor(date).filter(t=>String(t.mgr||'')==='이유아'):calTripsFor(date).filter(fTrip);
   const n=evs.length+miles.length+trips.length;
   if(!CALSIDE)return '';
+  evtRepReset();                      /* 항목별 첨부 중복 방지 (2026-12-20) */
   let h=`<div class="calx-sw"><div class="calx-side"><div class="cxs-h"><span class="d">${+date.slice(5,7)}월 ${+date.slice(8,10)}일</span><span class="w">${calDow(date)}요일</span><span class="n">${n}건</span><button class="cxs-fold" onclick="toggleCalSide()" title="상세 숨기기">›</button></div><div class="cxs-b">`;
   h+=calRONote();
   if(M==='mile')h+=milePanelSec(date,miles);
@@ -10145,14 +10191,20 @@ function calDayPanel(mode){
         <div class="cxs-r"><b style="flex:1;min-width:0;font-size:13.8px;color:#344054">${esc(e.title||'(제목 없음)')}</b><span class="cxs-tag t" style="background:#eef1f4;color:#667085">팀</span><button class="cxs-x" title="내 달력에서만 숨기기 (팀 일정은 그대로)" onclick="${df}(${i})">×</button></div>
         <div class="cxs-lb">${g?esc(g.name)+' · ':''}${e.start?esc(e.start)+(e.end?'~'+esc(e.end):''):'종일'} · 중화팀 일정·행사에서 등록됨 (여기서는 수정 불가)</div>
         <div class="cxs-lb">기준사항 (안건·체크리스트)</div>
-        <textarea class="cxs-tx" placeholder="이 회의에서 확인·논의할 기준사항을 적어두세요" oninput="autogrow(this);${ef}(${i},'agenda',this.value,this)">${esc(e.agenda||'')}</textarea>
+        ${e.agenda?`<div class="cxs-inf">${esc(e.agenda)}</div>`:'<div class="cxs-emp" style="padding:4px 0">기준사항 없음</div>'}
+        ${evtRepAttach(date,e.title)}
       </div>`;return;}
+    /* 2026-12-20 요청: 읽기 전용이라 빈 입력칸(담당·미지정·국가·구분 없음)이 그대로 남아
+       카드가 어수선했다 → 행사·출장 카드와 같은 2~3줄 텍스트로 통일하고, 항목마다 첨부자료를 붙인다 */
+    const gm=e.mgr?(mgrById(e.mgr)||null):null;
+    const tm=e.start?(esc(e.start)+(e.end?' ~ '+esc(e.end):'')):'종일';
+    const meta=[gm?esc(gm.name):'',tm,esc(e.sdate||date)].filter(Boolean).join(' · ');
     h+=`<div class="cxs-card c${focCls('meet',i)}">
-      <div class="cxs-r"><input id="cev_title_${e.id}" class="cxs-in" value="${esc(e.title||'')}" placeholder="일정 제목부터 입력하세요" oninput="${ef}(${i},'title',this.value,this)"><button class="cxs-x" title="삭제" onclick="${df}(${i})">×</button></div>
-      <div class="cxs-r">${isMe?'':`<span class="cxs-lb" style="padding:0">담당</span><select class="cxs-in sm" style="width:auto;flex:1;min-width:0" onchange="${ef}(${i},'mgr',this.value,this)"><option value="">미지정</option>${MGRS.map(g=>`<option value="${g.id}" ${e.mgr===g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>`}<span class="cxs-lb" style="padding:0">국가</span><select class="cxs-in sm" style="width:auto;flex:1;min-width:0" onchange="${ef}(${i},'ctry',this.value,this)"><option value="">구분 없음</option>${['중국','대만','홍콩','본사'].map(c=>`<option value="${c}" ${e.ctry===c?'selected':''}>${c}</option>`).join('')}</select></div>
-      <div class="cxs-r"><input class="cxs-in sm" type="time" value="${esc(e.start||'')}" oninput="${ef}(${i},'start',this.value,this)"><span style="color:#c3cbd2;font-size:12.1px">~</span><input class="cxs-in sm" type="time" value="${esc(e.end||'')}" oninput="${ef}(${i},'end',this.value,this)"><input class="cxs-in sm" style="width:auto;flex:1;min-width:0" type="date" value="${esc(e.sdate||date)}" oninput="${ef}(${i},'sdate',this.value,this)"></div>
-      ${!isMe?'':`<div class="cxs-lb">기준사항 (안건·체크리스트)</div><textarea class="cxs-tx" placeholder="이 회의에서 확인·논의할 기준사항을 적어두세요" oninput="autogrow(this);${ef}(${i},'agenda',this.value,this)">${esc(e.agenda||'')}</textarea>`}
-      <textarea class="cxs-tx" placeholder="설명·메모" oninput="autogrow(this);${ef}(${i},'desc',this.value,this)">${esc(e.desc||'')}</textarea>
+      <div class="cxs-r"><span class="cxs-nm" id="cev_title_${e.id}">${esc(e.title||'(제목 없음)')}</span>${e.ctry?`<span class="cxs-tag c">${esc(e.ctry)}</span>`:''}</div>
+      <div class="cxs-lb">${meta}</div>
+      ${e.desc?`<div class="cxs-inf">${esc(e.desc)}</div>`:''}
+      ${(isMe&&e.agenda)?`<div class="cxs-lb" style="margin-top:4px">기준사항</div><div class="cxs-inf">${esc(e.agenda)}</div>`:''}
+      ${evtRepAttach(date,e.title)}
     </div>`;});
   /* 행사 (G2업무일정관리에서는 표시 안 함) */
   if(M!=='mile'&&!isMe)h+=milePanelSec(date,miles);
@@ -10161,9 +10213,10 @@ function calDayPanel(mode){
   if(!trips.length)h+='<div class="cxs-emp">해당 출장이 없습니다.</div>';
   trips.forEach(t=>{const i=TRIPS.indexOf(t);
     h+=`<div class="cxs-card t${focCls('trip',i)}">
-      <div class="cxs-r"><input class="cxs-in" value="${esc(t.name||'')}" placeholder="출장명" oninput="editTrip(${i},'name',this.value,0,this)"><span class="cxs-tag t">${esc(t.cat||'출장')}</span></div>
+      <div class="cxs-r"><span class="cxs-nm">${esc(t.name||'(출장명 없음)')}</span><span class="cxs-tag t">${esc(t.cat||'출장')}</span></div>
       <div class="cxs-lb">${esc(t.mgr||'')} · ${esc(tripFmt(t.start,t.end))} · ${esc(t.country||'')} ${esc(t.city||'')} · ${esc(t.visit||'')}</div>
-      <textarea class="cxs-tx" placeholder="출장 목적" oninput="autogrow(this);editTrip(${i},'purpose',this.value,0,this)">${esc(t.purpose||'')}</textarea>
+      ${t.purpose?`<div class="cxs-inf">${esc(t.purpose)}</div>`:''}
+      ${evtRepAttach(date,t.name)}
       ${!isMe?'':(function(){const has=hasTripRep(t);const lb=TRIPREP_OPEN[i]?'접기':(has?'보기':'작성');
         return `<button class="cxs-rep-tg${TRIPREP_OPEN[i]?' open':''}" onclick="toggleTripRep(${i})"><span class="ar">▸</span> 출장리포트 ${lb}</button>${TRIPREP_OPEN[i]?'<div class="cxs-rep">'+tripReportHTML(t,i)+'</div>':''}`;})()}
     </div>`;});
@@ -10584,6 +10637,26 @@ function evtRepMapped(name,date){
     const b=String(x.file).replace(/\.[^.]+$/,'').replace(/\s/g,'');
     return b&&(base===b||base.includes(b)||b.includes(base));});}
 function evtRepFor(date){return (EVTREP.files||[]).filter(f=>evtRepMatch(f.name,date)||evtRepMapped(f.name,date));}
+/* ── 2026-12-20 요청: 자료를 날짜 아래 한 덩어리가 아니라 「항목(일정·행사·출장)마다」 붙인다 ──
+   파일명(날짜·접두 제외) 또는 시트 「행사보고서」의 행사명이 항목 이름과 겹치면 그 항목에 붙는다.
+   어느 항목에도 안 붙은 파일만 맨 아래 「그 밖의 자료」로 남는다. */
+let EVTREP_USED={};
+function evtRepReset(){EVTREP_USED={};}
+function evtNorm(x){return String(x||'').replace(/[\s_\-·.,()\[\]/]/g,'').toLowerCase();}
+function evtHit(a,b){a=evtNorm(a);b=evtNorm(b);
+  if(a.length<2||b.length<2)return false;
+  return a===b||a.includes(b)||b.includes(a);}
+function evtRepForItem(date,name){
+  const nm=String(name||'').trim(); if(evtNorm(nm).length<2)return [];
+  return evtRepFor(date).filter(f=>{
+    if(evtHit(evtRepTitle(f.name),nm))return true;
+    const sm=evtSumFor(date,f.name);
+    return !!(sm&&sm.ev&&evtHit(sm.ev,nm));});}
+/* 카드 안에 붙는 첨부 줄 */
+function evtRepAttach(date,name){
+  const fs=evtRepForItem(date,name); if(!fs.length)return '';
+  fs.forEach(f=>{EVTREP_USED[f.id]=1;});
+  return `<div class="evtr-att"><div class="evtr-al">첨부자료 ${fs.length}</div>${evtRepRows(date,fs)}</div>`;}
 /* 드라이브 폴더 목록 읽기 */
 function evtRepPull(){ if(EVTREP_BUSY)return; cloudAuth(()=>doEvtRepPull()); }
 async function doEvtRepPull(){
@@ -10605,20 +10678,28 @@ function evtRepIcon(m){m=String(m||'');
   if(/presentation|powerpoint/.test(m))return 'PPT'; if(/spreadsheet|excel/.test(m))return 'XLS';
   if(/document|word/.test(m))return 'DOC'; if(/video/.test(m))return 'VID'; return '파일';}
 function evtRepSec(date){
-  const fs=evtRepFor(date);
-  let h=`<div class="cxs-sec"><span class="bar" style="background:#2f9e79"></span>일정·행사 보고서 <span style="color:#c3cbd2">${fs.length}</span>`
+  const all=evtRepFor(date);
+  const fs=all.filter(f=>!EVTREP_USED[f.id]);           /* 항목에 이미 붙은 자료는 빼고 */
+  const nUsed=all.length-fs.length;
+  let h=`<div class="cxs-sec"><span class="bar" style="background:#2f9e79"></span>${nUsed?'그 밖의 자료':'일정·행사 보고서'} <span style="color:#c3cbd2">${fs.length}</span>`
     +`<span class="evtr-act"><a href="${EVTREP_FOLDER_URL}" target="_blank" rel="noopener">폴더 열기 ↗</a>`
     +`<button onclick="evtRepPull()">${EVTREP_BUSY?'읽는 중…':'↻ 불러오기'}</button></span></div>`;
-  const onlySum=(EVTSUM||[]).filter(x=>x.d===date&&!fs.some(f=>evtSumFor(date,f.name)===x));
+  const onlySum=(EVTSUM||[]).filter(x=>x.d===date&&!all.some(f=>evtSumFor(date,f.name)===x));
   onlySum.forEach(x=>{h+=`<div class="evtr-card"><div class="evtr-h"><span class="evtr-ic" style="background:#6b7280">요약</span><b>${esc(x.ev||x.file||'보고 요약')}</b><span class="evtr-d">${esc(x.at||'')}</span></div>`
     +`<div class="evtr-sum" style="margin-top:7px">${esc(x.sum).replace(/\n/g,'<br>')}</div></div>`;});
   if(!fs.length&&!onlySum.length){
+    if(nUsed)return h+`<div class="cxs-emp">이 날짜 자료 ${nUsed}건은 모두 위 항목에 붙어 있습니다.</div>`;
     h+=`<div class="cxs-emp">이 날짜의 보고서가 없습니다. 드라이브 「일정행사보고서」 폴더에 <b>날짜 + 행사명</b>으로 올려 주세요.<br>`
       +`<span style="color:var(--faint)">예) <b>${date.slice(5,7)}${date.slice(8,10)} 중국연회.pdf</b> · ${date} 중국연회.pptx · ${+date.slice(5,7)}월${+date.slice(8,10)}일 중국연회.pdf</span>`
       +`${EVTREP.at?`<br><span style="color:var(--faint);font-size:11.4px">폴더 전체 ${EVTREP.files.length}건 · ${esc(EVTREP.at)} 기준</span>`:''}</div>`;
     return h;
   }
-  /* 2026-12-20 요청: 자료실 목록과 같은 한 줄 양식 — [유형] 제목 … 크기 · 미리보기 · ↗ */
+  h+=evtRepRows(date,fs);
+  return h;
+}
+/* 자료실 목록과 같은 한 줄 양식 — [유형] 제목 … 크기 · 미리보기 · ↗ (2026-12-20) */
+function evtRepRows(date,fs){
+  let h='';
   fs.forEach(f=>{const op=EVTREP_OPEN===f.id;const sm=evtSumFor(date,f.name);
     const so=(EVTREP_SUM===f.id);const ty=evtRepIcon(f.mime);
     h+=`<div class="evtr-row${op||so?' on':''}">`
@@ -13382,7 +13463,7 @@ function importG2Master(wb,scope){
     /* 셀 자체가 "담당자" 같은 짧은 열 제목인 경우만 인정 · 긴 안내문(예: "노란 칸만 입력·담당자/국가/구분은 드롭다운...")에 열 이름 단어가 우연히 포함돼 안내문 행을 헤더로 잘못 인식하는 것을 방지 */
     const hHas=(row,kw)=>row.some(x=>x.includes(kw)&&x.length<=kw.length+6);
     for(let i=0;i<Math.min(14,A.length);i++){const row=(A[i]||[]).map(x=>String(x).replace(/\s/g,''));
-      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||hHas(row,'26년목표')))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/중점과제/.test(sn)&&hHas(row,'과제')&&hHas(row,'지역'))||(/행사보고서/.test(sn)&&hHas(row,'일자')&&hHas(row,'요약'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
+      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||row.some(x=>/^\d{2}년목표$/.test(x))))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/중점과제/.test(sn)&&hHas(row,'과제')&&hHas(row,'지역'))||(/행사보고서/.test(sn)&&hHas(row,'일자')&&hHas(row,'요약'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
     if(hi<0)return;
     const hdr=(A[hi]||[]).map(x=>String(x).replace(/\s/g,''));
     /* ★ 근본원인 수정(2026-09-05): 「출장일정」 등 헤더 위 안내문(배너)에 "담당자/국가/구분/상태는
@@ -13463,10 +13544,12 @@ function importG2Master(wb,scope){
     }
     // ⓪ 출장일정: 출발일+담당자
     // ⓪-2 KPI 지표: KPI항목 + 담당자 + 26년목표 (마스터 「KPI지표」 탭)
-    if((has('KPI 항목')||has('KPI항목'))&&(has('26년목표')||has('연간목표'))){
+    if((has('KPI 항목')||has('KPI항목'))&&(has('연간목표')||hdr.some(h=>/^\d{2}년목표$/.test(h)))){
       const ex=lbl=>hdr.findIndex(h=>h===lbl.replace(/\s/g,''));
+      /* 연도 고정('26년목표')이 아니라 「NN년목표 / NN년실적」을 연도와 무관하게 찾는다 (2027 시트 대응) */
+      const exYr=sfx=>hdr.findIndex(h=>new RegExp('^\\d{2}년'+sfx+'$').test(h));
       const cG=ci('구분'),cO=ci('담당자'),cI=ci('KPI항목'),cC=ci('국가'),cU=ci('단위'),
-            cP=ex('25년실적'),cY=(ex('26년목표')>=0?ex('26년목표'):ci('연간목표')),cM=ci('기입방법'),cYa=ex('실적');
+            cP=exYr('실적'),cY=(exYr('목표')>=0?exYr('목표'):ci('연간목표')),cM=ci('기입방법'),cYa=ex('실적');
       const MONn=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
       const mtc=MONn.map(m=>ex(m+'목표')), mac=MONn.map(m=>ex(m+'실적'));
       /* 2026-09-29: 날짜 칸(목표일형 KPI)이 Date 객체로 들어와 그대로 문자열화되던 문제 원천 차단 */
@@ -14337,7 +14420,7 @@ async function buildEvidDeckBase64(){
   /* 주간현황(DSO)·출고·재고는 요청된 두 섹션만 · 최종일자 기준 · 화면 전체로 크게 */
   const EVPAGES=[['daily','일일 업무보고 · 에비던스',null],
                  ['week','Evidence 주간 현황 (DSO)',{keep:['wtiles','wiss'],width:1460}],
-                 ['ship','Evidence 출고 · 재고',{keep:['stiles','sdealer'],width:1460}]];
+                 ['ship','Evidence PSI · 출고 · 재고',{keep:['stiles','sdealer'],width:1460}]];
   const SLOTR=12.23/(BOTTOM-0.98);   /* 슬라이드 내용 영역 가로/세로 비율 */
   for(const [evtab,title,opt] of EVPAGES){
     let cap=await pptCaptureEvid(evtab,opt);
