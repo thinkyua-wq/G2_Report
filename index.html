@@ -3236,6 +3236,46 @@ body,input,select,textarea,button,table{font-size:inherit}
 .rr .pcol .pcol-body .wk2 .card .note *,
 .rr .pcol .pcol-body .wk2 .card .nxw-t{font-weight:400!important;color:#334155}
 
+
+/* 달력 옆 「일정·행사 자료」 미리보기 패널 (2026-12-20) */
+.calx.wp{grid-template-columns:minmax(0,1fr) 330px 330px}
+.calx.wpc{grid-template-columns:minmax(0,1fr) 348px 34px}
+.calx.nosd.wp{grid-template-columns:minmax(0,1fr) 330px}
+.calx.nosd.wpc{grid-template-columns:minmax(0,1fr) 34px}
+@media(max-width:1480px){.calx.wp{grid-template-columns:minmax(0,1fr) 330px}.calx.wp .evtp{display:none}}
+@media(max-width:1180px){.calx.wp,.calx.wpc{grid-template-columns:minmax(0,1fr)}}
+.evtp{background:#fff;border:1px solid #e6ebef;display:flex;flex-direction:column;min-width:0;min-height:0;
+  box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.evtp.closed{align-items:center;justify-content:flex-start;padding:8px 0;background:#f7f9fb}
+.evtp-tg{writing-mode:vertical-rl;border:0;background:none;font:inherit;font-size:11.6px;font-weight:800;
+  color:var(--accentInk,#1e6f5c);cursor:pointer;padding:6px 2px}
+.evtp-h{display:flex;align-items:center;gap:7px;padding:9px 11px 7px;border-bottom:1px solid #eef1f4}
+.evtp-h b{font-size:13.4px;font-weight:800;color:#101828}
+.evtp-h .n{font-size:11.2px;font-weight:700;color:var(--faint,#98a2b3)}
+.evtp-x{margin-left:auto;border:1px solid #e6ebef;background:#fff;border-radius:6px;font:inherit;font-size:12px;
+  font-weight:800;color:#667085;cursor:pointer;padding:2px 8px}
+.evtp-act{display:flex;align-items:center;gap:7px;padding:7px 11px;border-bottom:1px solid #eef1f4}
+.evtp-act a,.evtp-act button{font:inherit;font-size:11.4px;font-weight:700;color:var(--accentInk,#1e6f5c);
+  text-decoration:none;background:#eef5f2;border:1px solid #cfe3db;border-radius:6px;padding:3px 9px;cursor:pointer}
+.evtp-act .at{margin-left:auto;font-size:10.8px;font-weight:700;color:var(--faint,#98a2b3);background:none;border:0}
+.evtp-fr{height:320px;background:#fafbfc;border-bottom:1px solid #eef1f4}
+.evtp-fr iframe{width:100%;height:100%;border:0;display:block}
+.evtp-ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  font-size:12.2px;font-weight:700;color:#98a2b3;text-align:center;padding:0 16px;line-height:1.6}
+.evtp-ph span{font-size:11.2px;font-weight:600;color:#c3cbd2}
+.evtp-on{display:flex;align-items:center;gap:6px;padding:7px 11px;border-bottom:1px solid #eef1f4;background:#f7fbfa}
+.evtp-on b{flex:1;min-width:0;font-size:12.2px;font-weight:800;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evtp-l{flex:1;min-height:0;overflow:auto;padding:6px}
+.evtp-r{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:1px solid transparent;
+  border-radius:7px;padding:5px 7px;font:inherit;cursor:pointer}
+.evtp-r:hover{background:#f4f7f9}
+.evtp-r.on{background:#eef5f2;border-color:#cfe3db}
+.evtp-r .nm{flex:1;min-width:0;font-size:12.1px;font-weight:700;color:#1f2933;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evtp-r .d{flex:none;font-size:10.8px;font-weight:800;color:var(--faint,#98a2b3);font-variant-numeric:tabular-nums}
+.evtp-e{padding:12px 8px;font-size:11.8px;font-weight:600;color:var(--faint,#98a2b3);text-align:center}
+.evtp-sh{margin:8px 4px 3px;font-size:10.8px;font-weight:800;color:#98a2b3}
+.evtp-sh span{color:#c3cbd2}
+
 </style>
 </head>
 <body>
@@ -3252,7 +3292,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M419</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M421</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3959,7 +3999,7 @@ function renderRailCal(){
     const row=rc.slice(r,r+7);
     h+=`<div class="rcal-wk">${cxRowWk(row)}</div>`+row.map(c=>c.emp?'<button class="rcal-d emp"></button>':c.html).join('');
   }}
-  h+='</div><div class="rcal-lg"><span><i style="background:#f0a500"></i>행사</span><span><i style="background:#6fd0b6"></i>일정</span><span><i style="background:#7fb3f0"></i>출장</span></div>';
+  h+='</div><div class="rcal-lg"><span><i style="background:#f0a500"></i>행사</span><span><i style="background:#7fb3f0"></i>출장</span></div>';
   el.innerHTML=h;
 }
 function renderRailRole(){
@@ -10346,14 +10386,16 @@ function calDayPanel(mode){
   const date=calSelDate();
   const isMe=(TAB==='meetrep');
   /* G2업무일정관리: 중화팀 행사 없음 · 출장은 내(이유아) 것만 (내 일정이므로) */
-  const evs=fMeet()?calEvsOn(date,isMe?LEECAL:CALLIST).filter(o=>isMe||fMeetEv(o.e)):[], miles=isMe?[]:calMilesFor(date).filter(fMile), trips=isMe?calTripsFor(date).filter(t=>String(t.mgr||'')==='이유아'):calTripsFor(date).filter(fTrip);
+  const evs=(isMe&&fMeet())?calEvsOn(date,LEECAL):[], miles=isMe?[]:calMilesFor(date).filter(fMile), trips=isMe?calTripsFor(date).filter(t=>String(t.mgr||'')==='이유아'):calTripsFor(date).filter(fTrip);
   const n=evs.length+miles.length+trips.length;
   if(!CALSIDE)return '';
   evtRepReset();                      /* 항목별 첨부 중복 방지 (2026-12-20) */
   let h=`<div class="calx-sw"><div class="calx-side"><div class="cxs-h"><span class="d">${+date.slice(5,7)}월 ${+date.slice(8,10)}일</span><span class="w">${calDow(date)}요일</span><span class="n">${n}건</span><button class="cxs-fold" onclick="toggleCalSide()" title="상세 숨기기">›</button></div><div class="cxs-b">`;
   h+=calRONote();
   if(M==='mile')h+=milePanelSec(date,miles);
-  /* 팀 일정 (meetrep=G2업무일정관리(이유아)는 LEECAL, 그 외에는 CALLIST) */
+  /* 팀 일정 (meetrep=G2업무일정관리(이유아)는 LEECAL, 그 외에는 CALLIST)
+     2026-12-20 요청: 중화팀 일정·행사 달력에서는 회의·팀 일정을 보여주지 않는다 */
+  if(!isMe){h+='';} else {
   h+=`<div class="cxs-sec"><span class="bar" style="background:#2f9e79"></span>${isMe?'내 일정':'팀 일정'} <span style="color:#c3cbd2">${evs.length}</span>${RO()?'':`<button class="add" onclick="${isMe?'calAddOnL':'calAddOn'}('${date}')">＋ 추가</button>`}</div>`;
   if(!evs.length)h+='<div class="cxs-emp">등록된 일정이 없습니다.</div>';
   evs.forEach(o=>{const e=o.e,i=o.idx;const ef=isMe?'calEditFieldL':'calEditField',df=isMe?'calDelIdxL':'calDelIdx';
@@ -10378,6 +10420,7 @@ function calDayPanel(mode){
       ${(isMe&&e.agenda)?`<div class="cxs-lb" style="margin-top:4px">기준사항</div><div class="cxs-inf">${esc(e.agenda)}</div>`:''}
       ${evtRepAttach(date,e.title)}
     </div>`;});
+  }
   /* 행사 (G2업무일정관리에서는 표시 안 함) */
   if(M!=='mile'&&!isMe)h+=milePanelSec(date,miles);
   /* 출장 · G2업무일정관리에서는 내(이유아) 출장만 + 출장리포트 편집 */
@@ -10393,7 +10436,7 @@ function calDayPanel(mode){
         return `<button class="cxs-rep-tg${TRIPREP_OPEN[i]?' open':''}" onclick="toggleTripRep(${i})"><span class="ar">▸</span> 출장리포트 ${lb}</button>${TRIPREP_OPEN[i]?'<div class="cxs-rep">'+tripReportHTML(t,i)+'</div>':''}`;})()}
     </div>`;});
   /* 2026-12-20 요청: 메모·연계 프로젝트·프로젝트 결과 삭제 → 그 자리에 「일정·행사 보고서」(구글드라이브) */
-  return calROize(h)+evtRepSec(date)+'</div></div></div>';
+  return calROize(h)+'</div></div></div>';
 }
 /* 달력 행(일~토)의 목요일 기준 ISO 주차 — 행마다 주차가 중복되지 않게 한다 */
 function cxRowWk(row){
@@ -10421,7 +10464,7 @@ function monthCalendarBody(){
   const CX=[];
   const dayBtn=(d)=>{
     const date=`${y}-${pad(m)}-${pad(d)}`, dw=new Date(y,m-1,d).getDay();
-    const evs=fMeet()?calEvsOn(date,isMe?LEECAL:CALLIST).filter(o=>isMe||fMeetEv(o.e)):[], ml=isMe?[]:calMilesFor(date).filter(fMile), tp=isMe?calTripsFor(date).filter(t=>String(t.mgr||'')==='이유아'):calTripsFor(date).filter(fTrip);
+    const evs=(isMe&&fMeet())?calEvsOn(date,LEECAL):[], ml=isMe?[]:calMilesFor(date).filter(fMile), tp=isMe?calTripsFor(date).filter(t=>String(t.mgr||'')==='이유아'):calTripsFor(date).filter(fTrip);
     /* 칸 안 표시 순서: ① 출장 → ② 루틴 회의 → ③ 그 외 회의·일정 → ④ 행사 → ⑤ 메모 */
     let chips=[];
     tp.forEach(t=>{const ti=TRIPS.indexOf(t);
@@ -10462,18 +10505,15 @@ function monthCalendarBody(){
     +'<button class="calx-today" onclick="railCalToday()">오늘</button>'
     +(TAB==='meetrep'?'':calFilterBarX())  /* G2업무일정관리: 행사·출장이 없으니 구분·국가·담당자 필터도 숨김 */
     +(TAB==='meetrep'?meetWeekDDHTML():'')
-    +(RO()?'':(TAB==='meetrep'
-        ? '<button class="calx-today mini" onclick="seedLeeRoutine()" title="팀업무 → 루틴업무에 「이유아」로 등록해둔 정례회의를 이 달 달력에 자동으로 넣습니다">＋ 내 루틴 회의</button>'
-        : '<button class="calx-today mini" onclick="seedRoutineInto(\'\')" title="팀업무 → 루틴업무 표의 정례회의(담당자 전원)를 이 달 달력에 회의별 1건으로 넣습니다">＋ 루틴 회의</button>'))
+    +((RO()||TAB!=='meetrep')?''
+        : '<button class="calx-today mini" onclick="seedLeeRoutine()" title="팀업무 → 루틴업무에 「이유아」로 등록해둔 정례회의를 이 달 달력에 자동으로 넣습니다">＋ 내 루틴 회의</button>')
     +(CALSIDE?'':'<button class="calx-today op" onclick="toggleCalSide()" title="상세 보기">‹ 상세</button>')
-    /* 2026-12-20 요청: 중화팀 일정·행사 화면에서 구글드라이브 「일정행사보고서」 폴더를 바로 열고 목록을 갱신 */
-    +(TAB==='meetrep'?'':`<a class="evtr-top" href="${EVTREP_FOLDER_URL}" target="_blank" rel="noopener" title="구글드라이브 「일정행사보고서」 폴더">📁 일정·행사 자료 ↗</a>`
-       +`<button class="evtr-top btn" onclick="evtRepPull()" title="폴더 목록을 다시 읽어 날짜별로 붙입니다">${EVTREP_BUSY?'읽는 중…':'↻ 자료 불러오기'}</button>`
-       +`<span class="evtr-top n">${(EVTREP.files||[]).length}건${EVTREP.at?' · '+esc(EVTREP.at):''}</span>`)
+    /* 2026-12-20: 자료 폴더·불러오기는 오른쪽 「일정·행사 자료」 패널로 일원화 */
     +'</div>'+(TAB==='meetrep'?calLegendHTML():'')+g+'</div>';
   const dups=calMileDups();
   const dupBanner=dups.length?`<div class="weeknote" style="border-color:#e6b800;background:#fff8e1;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>⚠ 행사와 중복된 일정 ${dups.length}건</b> — 같은 항목이 「중화팀 행사」와 이 「일정」에 모두 있습니다. 행사(중점시장활동·세미나)는 <b>「중화팀 행사」</b>, 팀 내부 회의·루틴은 이 <b>「일정」</b>으로 나눠 관리하세요. <span style="color:#8a6d1a">중복: ${dups.slice(0,6).map(d=>esc(d.title)).join(' · ')}${dups.length>6?' 외':''}</span></div><button class="mile-add" onclick="dedupCalFromMile()">이 일정에서 중복 정리</button></div>`:'';
-  return dupBanner+`<div class="calx${CALSIDE?'':' nosd'}">`+cal+calDayPanel()+'</div>'+(TAB==='meetrep'?meetWeekTableHTML():'');
+  const panel=(TAB==='meetrep')?'':evtPanel();   /* 2026-12-20 요청: 달력 옆 자료 미리보기 */
+  return dupBanner+`<div class="calx${CALSIDE?'':' nosd'}${panel?(EVTPANEL?' wp':' wpc'):''}">`+cal+calDayPanel()+panel+'</div>'+(TAB==='meetrep'?meetWeekTableHTML():'');
 }
 /* 달력 옆 색상 범례 · 회의일정보고 전용 */
 function calLegendHTML(){
@@ -10624,8 +10664,9 @@ function mileParseDays(x,M){
   while((mm=re.exec(cleaned))){if(mm[1]&&mm[2]){for(let d=+mm[1];d<=+mm[2]&&d<=31;d++)days.add(d);}else if(mm[3])days.add(+mm[3]);}
   return [...days].filter(d=>d>=1&&d<=31);
 }
+const CAL_HIDE_MGR=['kim','jang'];   /* 달력에서 숨길 담당자 (2026-12-20) */
 function mileFilterBar(count){
-  const CTRYS=['중국','대만','홍콩'];const ownerIds=[...new Set(MILESTONES.map(ownerOf))].filter(Boolean);
+  const CTRYS=['중국','대만','홍콩'];const ownerIds=[...new Set(MILESTONES.map(ownerOf))].filter(Boolean).filter(id=>!CAL_HIDE_MGR.includes(id));
   return '<div class="milefilt"><span class="fl">국가</span>'
     +`<select class="per-dd" onchange="setMileCtry(this.value)"><option value="" ${MILECTRY===''?'selected':''}>모두</option>`
     +CTRYS.map(c=>`<option value="${c}" ${MILECTRY===c?'selected':''}>${c}</option>`).join('')+'</select>'
@@ -10858,6 +10899,44 @@ function evtRepIcon(m){m=String(m||'');
   if(/pdf/.test(m))return 'PDF'; if(/image/.test(m))return 'IMG';
   if(/presentation|powerpoint/.test(m))return 'PPT'; if(/spreadsheet|excel/.test(m))return 'XLS';
   if(/document|word/.test(m))return 'DOC'; if(/video/.test(m))return 'VID'; return '파일';}
+/* 달력 옆 자료 패널 — 이 달 자료 목록 + 그 자리에서 미리보기 (드라이브로 나가지 않아도 됨) */
+let EVTPANEL=true; try{EVTPANEL=localStorage.getItem('wr_evtpanel')!=='0';}catch(e){}
+function toggleEvtPanel(){EVTPANEL=!EVTPANEL;try{localStorage.setItem('wr_evtpanel',EVTPANEL?'1':'0');}catch(e){}render();}
+/* 이 달에 속한 자료 — 날짜가 잡힌 것 우선, 그 다음 일자 미지정 */
+function evtRepMonth(y,m){
+  const p2=n=>String(n).padStart(2,'0');
+  const dim=new Date(y,m,0).getDate();
+  const dated=[], seen={};
+  for(let d=1;d<=dim;d++){const ds=`${y}-${p2(m)}-${p2(d)}`;
+    evtRepFor(ds).forEach(f=>{if(seen[f.id])return;seen[f.id]=1;dated.push({f,d:ds});});}
+  const rest=(EVTREP.files||[]).filter(f=>!seen[f.id]);
+  return {dated,rest};
+}
+function evtPanel(){
+  if(!EVTPANEL)return `<div class="evtp closed"><button class="evtp-tg" onclick="toggleEvtPanel()" title="자료 패널 열기">자료 ›</button></div>`;
+  const y=YEAR,m=MONTH;const {dated,rest}=evtRepMonth(y,m);
+  const open=(EVTREP.files||[]).find(f=>f.id===EVTREP_OPEN);
+  let h=`<div class="evtp"><div class="evtp-h"><b>일정·행사 자료</b><span class="n">${m}월 ${dated.length}건</span>
+    <button class="evtp-x" onclick="toggleEvtPanel()" title="접기">‹</button></div>`;
+  h+=`<div class="evtp-act"><a href="${EVTREP_FOLDER_URL}" target="_blank" rel="noopener">폴더 ↗</a>
+    <button onclick="evtRepPull()">${EVTREP_BUSY?'읽는 중…':'↻ 불러오기'}</button>
+    <span class="at">${EVTREP.at?esc(EVTREP.at):'아직 안 읽음'}</span></div>`;
+  h+=`<div class="evtp-fr">${open
+      ? `<iframe src="https://drive.google.com/file/d/${open.id}/preview" allow="autoplay"></iframe>`
+      : `<div class="evtp-ph">아래 자료를 누르면 여기에서 바로 보입니다.<br><span>드라이브로 나가지 않아도 됩니다.</span></div>`}</div>`;
+  if(open)h+=`<div class="evtp-on"><b title="${esc(open.name)}">${esc(evtRepTitle(open.name))}</b>
+    <a class="evtr-btn ic" href="${esc(open.link||('https://drive.google.com/file/d/'+open.id+'/view'))}" target="_blank" rel="noopener" title="새 창">\u2197</a>
+    <button class="evtr-btn" onclick="evtRepOpen('${open.id}')">닫기</button></div>`;
+  const row=(f,ds)=>{const ty=evtRepIcon(f.mime);const on=(EVTREP_OPEN===f.id);
+    return `<button class="evtp-r${on?' on':''}" onclick="evtRepOpen('${f.id}')" title="${esc(f.name)}">
+      <span class="evtr-ic t${ty}">${ty}</span><span class="nm">${esc(evtRepTitle(f.name))}</span>
+      <span class="d">${ds?ds.slice(5).replace('-','/'):''}</span></button>`;};
+  h+=`<div class="evtp-l">`;
+  h+=dated.length?dated.map(o=>row(o.f,o.d)).join(''):`<div class="evtp-e">${m}월 날짜에 붙은 자료가 없습니다.</div>`;
+  if(rest.length){h+=`<div class="evtp-sh">일자 미지정 <span>${rest.length}</span></div>`+rest.map(f=>row(f,'')).join('');}
+  h+=`</div></div>`;
+  return h;
+}
 function evtRepSec(date){
   const all=evtRepFor(date);
   const fs=all.filter(f=>!EVTREP_USED[f.id]);           /* 항목에 이미 붙은 자료는 빼고 */
@@ -11250,8 +11329,9 @@ function fMile(x){return (!CALKIND||CALKIND==='mile')&&(!MILECTRY||(x.country||'
 function fTrip(t){const g=MGRS.find(m=>m.name===t.mgr);return (!CALKIND||CALKIND==='trip')&&(!MILECTRY||(t.country||'')===MILECTRY)&&(!MILEMGR||(g&&g.id===MILEMGR))&&calMgrPass(g?g.id:'');}
 function fMeet(){return TAB==='meetrep'||(!CALKIND||CALKIND==='meet');} /* G2업무일정관리는 회의뿐이라 구분 필터의 영향을 받지 않음 */
 function calFilterBarX(){
-  const mgrIds=MGRS.map(m=>m.id);
-  const kinds=[['','구분 전체'],['mile','행사'],['trip','출장'],['meet','회의']];
+  /* 2026-12-20 요청: 달력에서 김유진(퇴사)·장민훈 제외 · 회의 구분 삭제 */
+  const mgrIds=MGRS.filter(m=>!CAL_HIDE_MGR.includes(m.id)).map(m=>m.id);
+  const kinds=[['','구분 전체'],['mile','행사'],['trip','출장']];
   return '<select class="calx-dd" title="구분" onchange="setCalKind(this.value)">'
     +kinds.map(([v,l])=>`<option value="${v}" ${CALKIND===v?'selected':''}>${l}</option>`).join('')+'</select>'
     +'<select class="calx-dd" title="국가" onchange="setMileCtry(this.value)">'
