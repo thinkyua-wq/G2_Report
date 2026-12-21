@@ -3290,6 +3290,48 @@ body,input,select,textarea,button,table{font-size:inherit}
 .evtp-r .evtr-btn.ic{padding:3px 7px;font-size:11.6px;line-height:1}
 .evtp-r .d{margin-right:2px}
 
+
+/* 중점추진과제 글자 축소 — 2026-12-21 1차 10% + 2차 5% = 총 0.9×0.95 = 0.855 */
+.mf-sm{font-size:85.5%}
+.mf-sm .mf-mbtn{font-size:10.4px}
+.mf-sm .mf-mbtn .mf-cnt{font-size:8.5px}
+.mf-sm .mftbl th,.mf-sm .mftbl td,.mf-sm .ptable th,.mf-sm .ptable td{font-size:85.5%}
+.mf-sm .mfb-h{font-size:11.3px}
+.mf-sm .mfb-h span{font-size:9.9px}
+.mf-sm .mfb-t,.mf-sm .mfb-d{font-size:11.3px}
+.mf-sm .mfb-cat{font-size:9.1px}
+.mf-sm .mf-ownchip{font-size:10.9px}
+.mf-sm .mf-ownopt{font-size:11.3px}
+.mf-sm .mf-ownph{font-size:11.3px}
+.mf-sm .ov-sec{font-size:85.5%}
+.mf-sm .mf-flag{font-size:16.9px}
+.mf-sm .mf-grprow td{font-size:11.5px!important}
+.mf-sm .mfb-cxg{font-size:10.4px}
+
+
+/* 마케팅 활동계획 (2026-12-21) */
+.mkt-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.mkt-c{border:1px solid var(--ln,#e3e8ee);border-radius:10px;padding:11px 13px;background:#fff}
+.mkt-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mkt-h .mon{flex:none;font-size:10.6px;font-weight:800;color:#fff;background:#2f9e79;border-radius:5px;padding:2px 7px}
+.mkt-h b{font-size:13.6px;font-weight:800;color:#0f172a;word-break:keep-all}
+.mkt-h .wk{margin-left:auto;font-size:10.6px;font-weight:700;color:var(--faint,#98a2b3)}
+.mkt-m{margin-top:5px;font-size:11.8px;font-weight:700;color:#5b6b78;word-break:keep-all}
+.mkt-b{margin-top:6px;font-size:12.2px;line-height:1.55;color:#1f2933;word-break:keep-all}
+.mkt-b .k{display:inline-block;font-size:10.2px;font-weight:800;color:#fff;background:#94a3b8;border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:1px}
+.mkt-b .k.g{background:#1e6f5c}.mkt-b .k.w{background:#d97706}
+.mkt-b.st{background:#fffbf2;border:1px solid #f3e3c4;border-radius:7px;padding:6px 9px}
+.mkt-f{display:flex;align-items:center;gap:8px;margin-top:9px}
+.mkt-f .pbar{flex:1;height:6px;background:#eef1f4;border-radius:3px;overflow:hidden}
+.mkt-f .pbar i{display:block;height:100%}
+.mkt-f .pn{flex:none;font-size:11.6px;font-weight:800;color:#334155;font-variant-numeric:tabular-nums}
+.mkt-f .bg{flex:none;font-size:10.8px;font-weight:700;color:var(--faint,#98a2b3)}
+.mkt-n{margin-top:6px;font-size:11.2px;color:var(--faint,#98a2b3);word-break:keep-all}
+.mkt-t th,.mkt-t td{font-size:12.4px;white-space:nowrap}
+.mkt-t td.zh{text-align:left}
+.mkt-t tr.g td{border-top:2px solid #dfe5ec}
+.mkt-t th.cur,.mkt-t td.cur{background:#f2f8f6}
+
 </style>
 </head>
 <body>
@@ -3306,7 +3348,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.21-M428</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.21-M432</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -3829,6 +3871,33 @@ function wkYearOff(){return !dataYearOK('week');}
 /* 2026-12-20: 시트 탭이 비어 있으면 importG2Master가 그 데이터를 건드리지 않아
    지난해 값이 그대로 남는다 → 묶음마다 "어느 해 시트에서 온 값인지"를 따로 기억한다. */
 let DATAYR={}; try{DATAYR=JSON.parse(localStorage.getItem('wr_datayr')||'{}')||{};}catch(e){DATAYR={};}
+/* ── 2026-12-21 요청: 마케팅 활동계획 (매주 갱신) ──
+   마스터 시트 「마케팅계획」(연간 활동 건수표) · 「마케팅행사」(주요 행사 상세·진행상황) 연동 */
+let MKTPLAN=[]; try{MKTPLAN=JSON.parse(localStorage.getItem('wr_mktplan')||'[]')||[];}catch(e){MKTPLAN=[];}
+let MKTEVT=[];  try{MKTEVT=JSON.parse(localStorage.getItem('wr_mktevt')||'[]')||[];}catch(e){MKTEVT=[];}
+function saveMkt(){try{localStorage.setItem('wr_mktplan',JSON.stringify(MKTPLAN));localStorage.setItem('wr_mktevt',JSON.stringify(MKTEVT));}catch(e){}}
+const MKMON=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+function mktImportPlan(hdr,body,ci,has){
+  const S=(r,i)=>String(i>=0?(r[i]==null?'':r[i]):'').trim();
+  const cG=ci('구분'),cI=ci('항목'),cP=ci('26년실적'),cT=ci('27년계획'),cPr=(has('진행')?ci('진행'):-1),cN=(has('비고')?ci('비고'):-1);
+  const mc=MKMON.map(m=>ci(m));
+  const out=[];
+  body.forEach(r=>{const it=S(r,cI);const gp=S(r,cG);
+    if(!it&&!/^합계/.test(gp))return;
+    out.push({grp:gp,item:it,prev:S(r,cP),plan:S(r,cT),mons:mc.map(i=>S(r,i)),prog:S(r,cPr),note:S(r,cN),sum:/^합계/.test(gp)});});
+  if(out.length){MKTPLAN=out;saveMkt();setDataYear('mkt');}
+  return out.length;}
+function mktImportEvt(hdr,body,ci,has){
+  const S=(r,i)=>String(i>=0?(r[i]==null?'':r[i]):'').trim();
+  const cM=ci('월'),cN=ci('행사명'),cD=ci('일정'),cP=ci('장소'),cT=(has('대상')?ci('대상'):-1),
+        cC=(has('주요내용')?ci('주요내용'):-1),cO=(has('목표')?ci('목표'):-1),cB=(has('예산')?ci('예산'):-1),
+        cR=(has('진행율')?ci('진행율'):-1),cW=(has('주차')?ci('주차'):-1),cS=(has('진행상황')?ci('진행상황'):-1),cZ=(has('비고')?ci('비고'):-1);
+  const out=[];
+  body.forEach(r=>{const nm=S(r,cN);if(!nm)return;
+    out.push({mon:S(r,cM),name:nm,when:S(r,cD),place:S(r,cP),who:S(r,cT),what:S(r,cC),goal:S(r,cO),
+      budget:S(r,cB),rate:S(r,cR),wk:S(r,cW),stat:S(r,cS),note:S(r,cZ)});});
+  if(out.length){MKTEVT=out;saveMkt();setDataYear('mkt');}
+  return out.length;}
 /* 2026-12-20: 불러오기 도중에 연도를 바꾸면 mSheetYear()가 이미 새 연도를 가리켜
    지난해 데이터가 새 연도 것으로 잘못 기록됐다 → 읽기 시작할 때 고정한 연도(IMPYR)를 쓴다 */
 let IMPYR=0;
@@ -7809,11 +7878,11 @@ function renderOverview(){
      2026-09-09 요청(2차): 「팀 종합현황」에 있던 출장일정을 업무현황 안, 중점추진과제 바로 뒤로 이동 */
   /* 2026-12-20 요청: 조직도를 본사실적 앞 별도 탭으로 분리 */
   /* 2026-12-21 요청: 중점추진과제를 조직도 바로 뒤로 */
-  let OVTABS=isMR?[['org','조직도'],['focus','중점추진과제'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['trip','출장일정'],['ops','지시사항F/U']]
-                 :[['main','본사실적'],['focus','중점추진과제'],['month','월별보고'],['trip','출장일정']];
+  let OVTABS=isMR?[['org','조직도'],['focus','중점추진과제'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['mkt','마케팅 활동계획'],['trip','출장일정'],['ops','지시사항F/U']]
+                 :[['main','본사실적'],['focus','중점추진과제'],['month','월별보고'],['mkt','마케팅 활동계획'],['trip','출장일정']];
   if(isMR&&RO()){
     if(GUEST)OVTABS=OVTABS.filter(([k])=>GUEST_OVTABS.includes(k)); /* 게스트(비로그인): 중점추진과제·월별보고·주간보고·출장일정만 */
-    else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['org','main','focus','month','kanban','ops','trip'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
+    else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['org','main','focus','mkt','month','kanban','ops','trip'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
     /* 중화팀공용 로그인(GUEST=false)은 업무현황 전체 탭 열람 허용 */
   }
   if(isMR&&!RO())OVTABS=OVTABS.filter(([k])=>k!=='kanban'&&k!=='sched'&&k!=='ops'); /* 2026-11-08 요청: BD/ARi 탭 삭제 · 지시사항F/U는 팀업무 메뉴로 이동(팀원 계정은 팀업무 접근이 없어 여기 유지) */ /* 팀장 화면: 과제진행율·업무일정은 팀업무 메뉴(통합 옆)로 이동 (팀원·공용계정은 팀업무 접근이 없어 여기 유지) */
@@ -7851,6 +7920,7 @@ function renderOverview(){
   else if(isMR&&CT==='month'&&!dataYearOK('month')){h+=noYearNote('월별보고','month','월말보고');}
   else if(isMR&&CT==='trip'&&!dataYearOK('trip')){h+=noYearNote('출장일정','trip','출장일정');}
   else if(isMR&&CT==='focus'&&!dataYearOK('mf')){h+=noYearNote('중점추진과제','mf','중점과제');}
+  else if(isMR&&CT==='mkt'){h+=(dataYearOK('mkt')?mktView():noYearNote('마케팅 활동계획','mkt','마케팅계획·마케팅행사'));}
   else if(CT==='org'){
     /* 2026-12-20 요청: 「조직도」 전용 탭 (본사실적 앞) · PPT 캡처 대상 아님 */
     h+='<div style="margin-top:2px">'+secBox('org_chart','중화팀 조직도','조직 · R&R · 2027년 기준 · PPT에는 포함되지 않음',()=>orgChartHTML())+'</div>';
@@ -7871,7 +7941,8 @@ function renderOverview(){
   } else if(CT==='trip'){
     h+='<div style="margin-top:2px">'+tripMonBar()+tripPanel('sel')+'</div>';
   } else if(CT==='focus'){
-    h+=secSafe('중점추진과제',()=>renderFocus());
+    /* 2026-12-21 요청: 중점추진과제 글자크기 10% 축소 */
+    h+='<div class="mf-sm">'+secSafe('중점추진과제',()=>renderFocus())+'</div>';
   } else if(CT==='month'){
     h+=secSafe('월별보고',()=>renderTeamMonthCards(isMR));
   } else {
@@ -9757,6 +9828,50 @@ function wkColList(list,mode){
     return `<div class="wk-g"><div class="wk-gh"><b>${esc(g.lb)}</b></div>`
       +g.rows.map(r=>cardFold(r,false,mode,true)).join('')+'</div>';
   }).join('');
+}
+/* ===== 마케팅 활동계획 (2026-12-21) — 매주 「진행상황·진행율」만 갱신하면 되는 구조 ===== */
+function mktView(){
+  const curW=(WEEKS[W]&&WEEKS[W].name)||'';
+  let h=`<div class="sec-h"><h2>${YEAR}년 마케팅 활동계획</h2><span class="hint">중화영업본부 · 매주 「진행상황」 갱신 · 원본 마스터 시트 「마케팅계획」·「마케팅행사」</span><span class="line"></span><span class="act"><a class="pill-btn" href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="text-decoration:none">마스터파일 열기 ↗</a></span></div>`;
+  if(!MKTPLAN.length&&!MKTEVT.length)
+    return h+`<div class="weeknote">마케팅 활동계획 데이터가 없습니다. 마스터 시트의 <b>「마케팅계획」</b>(연간 활동 건수표)·<b>「마케팅행사」</b>(주요 행사 상세) 탭을 채우고 <b>[구글시트 불러오기]</b>를 눌러 주세요.</div>`;
+  /* ① 주요 행사 — 이번 분기부터 */
+  if(MKTEVT.length){
+    const byM={};MKTEVT.forEach(e=>{const m=String(+e.mon||0);(byM[m]=byM[m]||[]).push(e);});
+    const mons=Object.keys(byM).map(Number).filter(Boolean).sort((a,b)=>a-b);
+    h+=`<div class="ov-sec">주요 행사 <span class="ov-sub">${MKTEVT.length}건 · 진행상황은 매주 갱신 (현재 ${esc(curW)})</span></div>`;
+    h+='<div class="mkt-ev">';
+    mons.forEach(m=>{byM[String(m)].forEach(e=>{
+      const pr=Math.max(0,Math.min(100,parseFloat(String(e.rate).replace('%',''))||0));
+      const col=pr>=70?'#1f9d57':pr>=30?'#9a7a10':'#c0392b';
+      h+=`<div class="mkt-c">
+        <div class="mkt-h"><span class="mon">${m}월</span><b>${esc(e.name)}</b>${e.wk?`<span class="wk">${esc(e.wk)} 기준</span>`:''}</div>
+        <div class="mkt-m">${[e.when,e.place,e.who].filter(Boolean).map(esc).join(' · ')}</div>
+        ${e.what?`<div class="mkt-b"><span class="k">내용</span>${esc(e.what)}</div>`:''}
+        ${e.goal?`<div class="mkt-b"><span class="k g">목표</span>${esc(e.goal)}</div>`:''}
+        ${e.stat?`<div class="mkt-b st"><span class="k w">진행</span>${esc(e.stat)}</div>`:''}
+        <div class="mkt-f"><span class="pbar"><i style="width:${pr}%;background:${col}"></i></span><span class="pn">${pr}%</span>${e.budget?`<span class="bg">예산 ${esc(e.budget)}</span>`:''}</div>
+        ${e.note?`<div class="mkt-n">${esc(e.note)}</div>`:''}
+      </div>`;});});
+    h+='</div>';
+  }
+  /* ② 연간 활동 건수표 */
+  if(MKTPLAN.length){
+    h+=`<div class="ov-sec" style="margin-top:18px">연간 활동 계획 <span class="ov-sub">26년 실적 대비 27년 계획 · 월별 건수/일정</span></div>`;
+    h+=`<div class="ov-wrap"><table class="ov-tbl mkt-t"><thead><tr><th>구분</th><th>항목</th><th class="n">26년</th><th class="n">27년</th>`
+      +MKMON.map((m,i)=>`<th class="n${(i+1)===MONTH?' cur':''}">${i+1}월</th>`).join('')+'</tr></thead><tbody>';
+    let pg='';
+    MKTPLAN.forEach(r=>{
+      if(r.sum){h+=`<tr class="sum"><td colspan="2">합계</td><td class="n">${esc(r.prev)}</td><td class="n">${esc(r.plan)}</td>`
+        +r.mons.map((v,i)=>`<td class="n${(i+1)===MONTH?' cur':''}">${esc(v)}</td>`).join('')+'</tr>';return;}
+      const newG=(r.grp&&r.grp!==pg); if(newG)pg=r.grp;
+      h+=`<tr${newG?' class="g"':''}><td class="zh">${newG?esc(r.grp):''}</td><td class="zh"><b>${esc(r.item)}</b></td>`
+        +`<td class="n">${esc(r.prev)}</td><td class="n"><b>${esc(r.plan)}</b></td>`
+        +r.mons.map((v,i)=>`<td class="n${(i+1)===MONTH?' cur':''}">${esc(v)}</td>`).join('')+'</tr>';});
+    h+='</tbody></table></div>';
+  }
+  h+=`<div class="ov-foot">※ 매주 갱신 = 마스터 시트 「마케팅행사」 탭의 <b>진행율·주차·진행상황</b> 칸만 고치면 이 화면에 그대로 반영됩니다. 행사 자체가 늘면 행을 추가하세요.</div>`;
+  return h;
 }
 /* 금주 실적 / 차주 계획 2단 — 주간보고 전용 (2026-12-20) */
 function wkHasNow(r){return String(r.note||'').trim()!=='';}
@@ -13758,7 +13873,7 @@ function importG2Master(wb,scope,yr){
     /* 셀 자체가 "담당자" 같은 짧은 열 제목인 경우만 인정 · 긴 안내문(예: "노란 칸만 입력·담당자/국가/구분은 드롭다운...")에 열 이름 단어가 우연히 포함돼 안내문 행을 헤더로 잘못 인식하는 것을 방지 */
     const hHas=(row,kw)=>row.some(x=>x.includes(kw)&&x.length<=kw.length+6);
     for(let i=0;i<Math.min(14,A.length);i++){const row=(A[i]||[]).map(x=>String(x).replace(/\s/g,''));
-      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||row.some(x=>/^\d{2}년목표$/.test(x))))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/중점과제/.test(sn)&&hHas(row,'과제')&&hHas(row,'지역'))||(/행사보고서/.test(sn)&&hHas(row,'일자')&&hHas(row,'요약'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
+      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||row.some(x=>/^\d{2}년목표$/.test(x))))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/중점과제/.test(sn)&&hHas(row,'과제')&&hHas(row,'지역'))||(/마케팅계획/.test(sn)&&hHas(row,'항목')&&hHas(row,'27년계획'))||(/마케팅행사/.test(sn)&&hHas(row,'행사명')&&hHas(row,'일정'))||(/행사보고서/.test(sn)&&hHas(row,'일자')&&hHas(row,'요약'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
     if(hi<0)return;
     const hdr=(A[hi]||[]).map(x=>String(x).replace(/\s/g,''));
     /* ★ 근본원인 수정(2026-09-05): 「출장일정」 등 헤더 위 안내문(배너)에 "담당자/국가/구분/상태는
@@ -13787,6 +13902,8 @@ function importG2Master(wb,scope,yr){
     if(/재고|现库量|库存/.test(sn)&&has('型号')&&has('数量')){const n=evImportStock(hdr,body,ci,has);if(n)done.push('에비던스 재고 '+n+'품목');return;}
     if(/행사보고서/.test(sn)&&has('일자')&&has('요약')){const n=evtSumImport(hdr,body,ci,has);if(n)done.push('행사보고서 요약 '+n+'건');return;}
     if(/중점과제/.test(sn)&&has('과제')&&has('지역')){const n=mfImport(hdr,body,ci,has);if(n){setDataYear('mf');done.push('중점과제 '+n+'건');}return;}
+    if(/마케팅계획/.test(sn)&&has('항목')&&has('27년계획')){const n=mktImportPlan(hdr,body,ci,has);if(n)done.push('마케팅 활동계획 '+n+'행');return;}
+    if(/마케팅행사/.test(sn)&&has('행사명')&&has('일정')){const n=mktImportEvt(hdr,body,ci,has);if(n)done.push('마케팅 주요행사 '+n+'건');return;}
     if(has('型号')&&has('누적주문')){const n=evImportPsi(hdr,body,ci,has);if(n)done.push('에비던스 PSI '+n+'품목');return;}
     if(/대리상매핑|매핑/.test(sn)){const n=evImportMap(hdr,body,ci,has);if(n)done.push('대리상 매핑 '+n+'건');return;}
     // ⓪-1 중화팀 행사(2026 중점시장활동): 월+일정명
