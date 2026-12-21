@@ -3332,6 +3332,19 @@ body,input,select,textarea,button,table{font-size:inherit}
 .mkt-t tr.g td{border-top:2px solid #dfe5ec}
 .mkt-t th.cur,.mkt-t td.cur{background:#f2f8f6}
 
+
+/* 주차별 마케팅 자료 (2026-12-21) */
+.mktf{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:1100px){.mktf{grid-template-columns:minmax(0,1fr)}}
+.mktf-l{border:1px solid var(--ln,#e3e8ee);border-radius:10px;background:#fff;padding:7px;max-height:420px;overflow:auto}
+.mktf-act{display:flex;align-items:center;gap:7px;padding:3px 3px 8px;border-bottom:1px solid #eef1f4;margin-bottom:5px}
+.mktf-act a,.mktf-act button{font:inherit;font-size:11.4px;font-weight:700;color:var(--accentInk,#1e6f5c);text-decoration:none;
+  background:#eef5f2;border:1px solid #cfe3db;border-radius:6px;padding:3px 9px;cursor:pointer}
+.mktf-e{padding:22px 10px;text-align:center;font-size:12.2px;font-weight:700;color:var(--faint,#98a2b3);line-height:1.7}
+.mktf-e span{font-size:11.2px;font-weight:600;color:#c3cbd2}
+.mktf-fr{height:420px;border:1px solid var(--ln,#e3e8ee);border-radius:10px;background:#fafbfc;overflow:hidden}
+.mktf-fr iframe{width:100%;height:100%;border:0;display:block}
+
 </style>
 </head>
 <body>
@@ -3348,7 +3361,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.21-M432</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.21-M433</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -7920,7 +7933,7 @@ function renderOverview(){
   else if(isMR&&CT==='month'&&!dataYearOK('month')){h+=noYearNote('월별보고','month','월말보고');}
   else if(isMR&&CT==='trip'&&!dataYearOK('trip')){h+=noYearNote('출장일정','trip','출장일정');}
   else if(isMR&&CT==='focus'&&!dataYearOK('mf')){h+=noYearNote('중점추진과제','mf','중점과제');}
-  else if(isMR&&CT==='mkt'){h+=(dataYearOK('mkt')?mktView():noYearNote('마케팅 활동계획','mkt','마케팅계획·마케팅행사'));}
+  else if(isMR&&CT==='mkt'){h+=mktView();}
   else if(CT==='org'){
     /* 2026-12-20 요청: 「조직도」 전용 탭 (본사실적 앞) · PPT 캡처 대상 아님 */
     h+='<div style="margin-top:2px">'+secBox('org_chart','중화팀 조직도','조직 · R&R · 2027년 기준 · PPT에는 포함되지 않음',()=>orgChartHTML())+'</div>';
@@ -9832,9 +9845,29 @@ function wkColList(list,mode){
 /* ===== 마케팅 활동계획 (2026-12-21) — 매주 「진행상황·진행율」만 갱신하면 되는 구조 ===== */
 function mktView(){
   const curW=(WEEKS[W]&&WEEKS[W].name)||'';
-  let h=`<div class="sec-h"><h2>${YEAR}년 마케팅 활동계획</h2><span class="hint">중화영업본부 · 매주 「진행상황」 갱신 · 원본 마스터 시트 「마케팅계획」·「마케팅행사」</span><span class="line"></span><span class="act"><a class="pill-btn" href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="text-decoration:none">마스터파일 열기 ↗</a></span></div>`;
+  let h=`<div class="sec-h"><h2>마케팅 활동계획</h2><span class="hint">중화영업본부 · 매주 갱신 · 드라이브 「중국_주차별_마케팅활동계획」 + 마스터 시트 「마케팅계획」·「마케팅행사」</span><span class="line"></span><span class="act"><a class="pill-btn" href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="text-decoration:none">마스터파일 열기 ↗</a></span></div>`;
+  /* ⓪ 주차별 자료 — 매주 올리는 보고 파일을 그 자리에서 미리보기 */
+  h+=`<div class="ov-sec">주차별 자료 <span class="ov-sub">드라이브 「중국_주차별_마케팅활동계획」 · ${(MKTREP.files||[]).length}건${MKTREP.at?' · '+esc(MKTREP.at)+' 기준':''}</span></div>`;
+  h+=`<div class="mktf"><div class="mktf-l">`
+    +`<div class="mktf-act"><a href="${MKT_FOLDER_URL}" target="_blank" rel="noopener">📁 폴더 ↗</a>`
+    +`<button onclick="mktRepPull()">${MKTREP_BUSY?'읽는 중…':'↻ 자료 불러오기'}</button></div>`;
+  if(!(MKTREP.files||[]).length){
+    h+=`<div class="mktf-e">아직 읽어온 자료가 없습니다.<br><span>[↻ 자료 불러오기]를 누르면 폴더의 주차별 보고 파일이 여기에 나옵니다.</span></div>`;
+  }else{
+    (MKTREP.files||[]).forEach(f=>{const ty=evtRepIcon(f.mime);const on=(MKTREP_OPEN===f.id);const wk=mktRepWk(f.name);
+      h+=`<div class="evtp-r${on?' on':''}" title="${esc(f.name)}">
+        <span class="evtr-ic t${ty}">${ty}</span>
+        <button class="nm" onclick="mktRepOpen('${f.id}')">${esc(evtRepTitle(f.name))}</button>
+        ${wk?`<span class="d">${esc(wk)}</span>`:''}
+        <button class="evtr-btn${on?' on':''}" onclick="mktRepOpen('${f.id}')">${on?'닫기':'미리보기'}</button>
+        <a class="evtr-btn ic" href="${esc(f.link||('https://drive.google.com/file/d/'+f.id+'/view'))}" target="_blank" rel="noopener" title="새 창에서 열기">\u2197</a>
+      </div>`;});
+  }
+  h+=`</div><div class="mktf-fr">${MKTREP_OPEN
+      ? `<iframe src="https://drive.google.com/file/d/${MKTREP_OPEN}/preview" allow="autoplay"></iframe>`
+      : `<div class="evtp-ph">왼쪽 자료의 <b>미리보기</b>를 누르면 여기에서 바로 보입니다.<br><span>매주 폴더에 올리면 ↻ 한 번으로 갱신됩니다.</span></div>`}</div></div>`;
   if(!MKTPLAN.length&&!MKTEVT.length)
-    return h+`<div class="weeknote">마케팅 활동계획 데이터가 없습니다. 마스터 시트의 <b>「마케팅계획」</b>(연간 활동 건수표)·<b>「마케팅행사」</b>(주요 행사 상세) 탭을 채우고 <b>[구글시트 불러오기]</b>를 눌러 주세요.</div>`;
+    return h+`<div class="weeknote" style="margin-top:14px">계획표 데이터가 없습니다. 마스터 시트의 <b>「마케팅계획」</b>(연간 활동 건수표)·<b>「마케팅행사」</b>(주요 행사 상세) 탭을 채우고 <b>[구글시트 불러오기]</b>를 눌러 주세요.</div>`;
   /* ① 주요 행사 — 이번 분기부터 */
   if(MKTEVT.length){
     const byM={};MKTEVT.forEach(e=>{const m=String(+e.mon||0);(byM[m]=byM[m]||[]).push(e);});
@@ -10970,6 +11003,31 @@ function evtSumFor(date,fname){
   return ls.find(x=>!x.file)||null;}
 
 const EVTREP_FOLDER='1WFfvH_usS0jFjXMD2lGP8Eps--ixy2Wx';
+/* 2026-12-21 요청: 「중국_주차별_마케팅활동계획」 드라이브 폴더 — 매주 올리는 자료를 여기서 바로 본다 */
+const MKT_FOLDER='1MM8kUcjsLA7pqfUG4s8xrbDbX7XcHSMs';
+const MKT_FOLDER_URL='https://drive.google.com/drive/folders/'+MKT_FOLDER;
+let MKTREP={at:'',files:[]};
+try{MKTREP=JSON.parse(localStorage.getItem('wr_mktrep')||'null')||{at:'',files:[]};}catch(e){MKTREP={at:'',files:[]};}
+let MKTREP_OPEN=''; let MKTREP_BUSY=false;
+function mktRepOpen(id){MKTREP_OPEN=(MKTREP_OPEN===id?'':id);render();}
+function mktRepPull(){ if(MKTREP_BUSY)return; cloudAuth(()=>doMktRepPull()); }
+async function doMktRepPull(){
+  MKTREP_BUSY=true;render();
+  try{
+    const q=encodeURIComponent(`'${MKT_FOLDER}' in parents and trashed = false`);
+    const url=`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,mimeType,modifiedTime,webViewLink,size)&orderBy=name desc&pageSize=200`;
+    const res=await fetch(url,{headers:{Authorization:'Bearer '+CLOUD.token}});
+    if(!res.ok){toast('마케팅 자료 폴더를 읽지 못했습니다 · HTTP '+res.status);MKTREP_BUSY=false;render();return;}
+    const j=await res.json();
+    MKTREP={at:new Date().toISOString().slice(0,16).replace('T',' '),files:(j.files||[]).map(f=>({
+      id:f.id,name:f.name,mime:f.mimeType,mt:(f.modifiedTime||'').slice(0,10),link:f.webViewLink||'',size:+f.size||0}))};
+    try{localStorage.setItem('wr_mktrep',JSON.stringify(MKTREP));}catch(e){}
+    toast('주차별 마케팅 자료 '+MKTREP.files.length+'건을 읽었습니다');
+  }catch(e){toast('마케팅 자료 오류: '+((e&&e.message)||e));}
+  MKTREP_BUSY=false;render();
+}
+/* 파일명에서 주차(W##)·연월 추출 — 정렬·표시용 */
+function mktRepWk(nm){const m=String(nm||'').match(/W\s?(\d{1,2})/i);return m?('W'+m[1]):'';}
 const EVTREP_FOLDER_URL='https://drive.google.com/drive/folders/'+EVTREP_FOLDER;
 let EVTREP={at:'',files:[]};
 try{EVTREP=JSON.parse(localStorage.getItem('wr_evtrep')||'null')||{at:'',files:[]};}catch(e){EVTREP={at:'',files:[]};}
