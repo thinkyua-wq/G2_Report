@@ -3281,6 +3281,15 @@ body,input,select,textarea,button,table{font-size:inherit}
 .rr .pcol .pcol-body .wk2-c.now .wk-g .wc-m.tt .wc-tt,
 .rr .pcol .pcol-body .wk2-c.now .wk-g .wc-m.tt .wc-tt *{font-weight:600!important;color:#334155}
 
+
+/* 자료 패널 줄 — 미리보기·새창 버튼 (2026-12-21) */
+.evtp-r .nm{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;
+  font-size:12.1px;font-weight:700;color:#1f2933;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evtp-r .nm:hover{color:var(--accentInk,#1e6f5c)}
+.evtp-r .evtr-btn{flex:none;padding:3px 8px;font-size:11px}
+.evtp-r .evtr-btn.ic{padding:3px 7px;font-size:11.6px;line-height:1}
+.evtp-r .d{margin-right:2px}
+
 </style>
 </head>
 <body>
@@ -3297,7 +3306,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.20-M425</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.21-M428</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -7799,8 +7808,9 @@ function renderOverview(){
   /* 2026-09-09 요청: 본사실적 다음은 주간보고 순으로, 중점추진과제는 맨 뒤로 이동
      2026-09-09 요청(2차): 「팀 종합현황」에 있던 출장일정을 업무현황 안, 중점추진과제 바로 뒤로 이동 */
   /* 2026-12-20 요청: 조직도를 본사실적 앞 별도 탭으로 분리 */
-  let OVTABS=isMR?[['org','조직도'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['focus','중점추진과제'],['trip','출장일정'],['ops','지시사항F/U']] /* 2026-09-12 요청: 지시사항F/U 탭을 맨 끝으로 이동 */
-                 :[['main','본사실적'],['month','월별보고'],['focus','중점추진과제'],['trip','출장일정']];
+  /* 2026-12-21 요청: 중점추진과제를 조직도 바로 뒤로 */
+  let OVTABS=isMR?[['org','조직도'],['focus','중점추진과제'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['trip','출장일정'],['ops','지시사항F/U']]
+                 :[['main','본사실적'],['focus','중점추진과제'],['month','월별보고'],['trip','출장일정']];
   if(isMR&&RO()){
     if(GUEST)OVTABS=OVTABS.filter(([k])=>GUEST_OVTABS.includes(k)); /* 게스트(비로그인): 중점추진과제·월별보고·주간보고·출장일정만 */
     else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['org','main','focus','month','kanban','ops','trip'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
@@ -9426,10 +9436,9 @@ function renderCalMergedKPI(){
       ${mkList(mm,x=>[md(x),(x.name||'')+(x.attn?` · ${x.attn}명`:'')],false)}</div>
     <div class="kpi"><div class="lb"><span class="dot" style="background:#4a90d9"></span>${MONTH}월 출장</div>
       <div class="val">${tp.length}<small>건</small></div><div class="foot">총 ${days}일</div>
-      ${mkList(tp,t=>[tripFmt(t.start,t.end),(t.name||t.visit||'출장')+' · '+(t.mgr||'')])}</div>
-    <div class="kpi"><div class="lb"><span class="dot" style="background:var(--accent)"></span>${MONTH}월 회의·일정</div>
-      <div class="val">${ev.length}<small>건</small></div><div class="foot">등록 일정 전체 ${CALLIST.length}건</div>
-      ${mkList(ev,e=>[String(e.sdate||e.date||'').slice(5).replace('-','/'),(e.start?e.start+' ':'')+(e.title||'(제목 없음)')])}</div>`;
+      ${mkList(tp,t=>[tripFmt(t.start,t.end),(t.name||t.visit||'출장')+' · '+(t.mgr||'')])}</div>`;
+  /* 2026-12-21 요청: 중화팀 일정·행사·출장 화면에서 「회의·일정」 KPI 카드는 표시하지 않는다
+     (달력에서 회의를 뺐으므로 이 카드만 남아 있으면 숫자가 어디서 온 건지 알 수 없다) */
 }
 function renderCalMonthKPI(){
   const today=todayStr();const ym=`${YEAR}-${String(MONTH).padStart(2,'0')}`;
@@ -10779,7 +10788,7 @@ const ORGC={
   cards:[
     {cls:'lead',tag:'팀장',nm:'이유아 부장',ro:'교육 · 마케팅 · 임플란트/B.L PM',
      li:['주간회의 · 팀장회의','프리미엄 판매','신제품/디지털풀마우스','전문 KOL 육성','영업사원 제품 전문성 강화'],
-     foot:'법인 <b>박재구 부장</b>'},
+     foot:'법인 <b>중국법인장 · 총경리 · 마케팅팀장</b>'},
     {cls:'',tag:'중국',nm:'탁종민 차장',ro:'교육 · 마케팅 · 디지털 PM',
      li:['교육 · KOL','마케팅 행사','교육/마케팅 비용 성과 관리','제품 경쟁력'],
      foot:'법인 <b>박재구 부장</b>'},
@@ -10946,9 +10955,13 @@ function evtPanel(){
     <a class="evtr-btn ic" href="${esc(open.link||('https://drive.google.com/file/d/'+open.id+'/view'))}" target="_blank" rel="noopener" title="새 창">\u2197</a>
     <button class="evtr-btn" onclick="evtRepOpen('${open.id}')">닫기</button></div>`;
   const row=(f,ds)=>{const ty=evtRepIcon(f.mime);const on=(EVTREP_OPEN===f.id);
-    return `<button class="evtp-r${on?' on':''}" onclick="evtRepOpen('${f.id}')" title="${esc(f.name)}">
-      <span class="evtr-ic t${ty}">${ty}</span><span class="nm">${esc(evtRepTitle(f.name))}</span>
-      <span class="d">${ds?ds.slice(5).replace('-','/'):''}</span></button>`;};
+    return `<div class="evtp-r${on?' on':''}" title="${esc(f.name)}">
+      <span class="evtr-ic t${ty}">${ty}</span>
+      <button class="nm" onclick="evtRepOpen('${f.id}')">${esc(evtRepTitle(f.name))}</button>
+      <span class="d">${ds?ds.slice(5).replace('-','/'):''}</span>
+      <button class="evtr-btn${on?' on':''}" onclick="evtRepOpen('${f.id}')">${on?'닫기':'미리보기'}</button>
+      <a class="evtr-btn ic" href="${esc(f.link||('https://drive.google.com/file/d/'+f.id+'/view'))}" target="_blank" rel="noopener" title="새 창에서 열기">\u2197</a>
+    </div>`;};
   h+=`<div class="evtp-l">`;
   h+=dated.length?dated.map(o=>row(o.f,o.d)).join(''):`<div class="evtp-e">${m}월 날짜에 붙은 자료가 없습니다.</div>`;
   if(rest.length){h+=`<div class="evtp-sh">일자 미지정 <span>${rest.length}</span></div>`+rest.map(f=>row(f,'')).join('');}
