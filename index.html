@@ -3621,6 +3621,41 @@ table.ov-tbl.cf-t{width:100%;font-size:12.4px}
 .cf-sh{font-size:14px;font-weight:800;color:#334155;margin-bottom:5px}
 .cf-ss{font-size:12.3px;color:#64748b}
 
+
+/* ===== 2026-12-22 요청: 데일리 PSI 달력 ===== */
+.calx-d.dc-has{background:#fbfdff}
+.cx-ev.dc{font-size:10.6px;font-weight:700;color:#334155}
+.cx-ev.dc .cxk{background:#94a3b8}
+.cx-ev.dc.psi{color:#1e6f5c;font-weight:800}.cx-ev.dc.psi .cxk{background:#1e6f5c}
+.cx-ev.dc.po .cxk{background:#4f46e5}
+.cx-ev.dc.sh .cxk{background:#0d9488}
+.cx-ev.dc.py .cxk{background:#b3781c}
+.cx-ev.dc.nt{color:#64748b;font-weight:600}
+.cx-ev.dc.none{color:#c3cad3;font-weight:600}
+.dcal-ms{margin-left:10px;font-size:11.4px;color:#5b6570;white-space:nowrap}
+.dcal-ms b{color:#0f172a;font-weight:800}
+.dcal-lg{margin-left:auto;font-size:10.6px;color:#8b93a0;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.dcal-lg i{width:8px;height:8px;display:inline-block;margin-left:6px}
+.dcal-lg i.psi{background:#1e6f5c}.dcal-lg i.po{background:#4f46e5}.dcal-lg i.sh{background:#0d9488}.dcal-lg i.py{background:#b3781c}
+.dcal-emp{font-size:12.2px;color:#64748b;line-height:1.6;padding:8px 6px}
+.dcal-sum{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 8px}
+.dcal-sum>div{background:#f5f8fb;border:1px solid #e3e9f0;padding:7px 9px;display:flex;flex-direction:column}
+.dcal-sum span{font-size:10.6px;font-weight:700;color:#8b93a0}
+.dcal-sum b{font-size:17px;font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums;margin-top:1px}
+.dcal-sum i{font-size:10.4px;color:#98a2b3;font-style:normal}
+.dcal-note{font-size:12px;font-weight:700;color:#8a6d10;background:#fdf4e3;border:1px solid #ecd9a6;padding:5px 9px;margin-bottom:8px}
+table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
+.dcal-t thead th{background:#eef0f3;font-size:11px;padding:3px 6px;text-align:right}
+.dcal-t thead th.rl{text-align:left}
+.dcal-t tbody td{padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid #eef1f5}
+.dcal-t tbody td.rl{text-align:left;font-weight:700}
+.dcal-t td.dly-a{font-weight:800;color:#1e2f5e}.dcal-t td.dly-z{color:#c3cad3}
+.dcal-cnt{font-weight:600;color:#b7bec7;margin-left:4px}
+.dcal-card .cxs-tag.gov{background:#fdf4e3;color:#9a7a10}.dcal-card .cxs-tag.prv{background:#eef1f4;color:#64748b}
+.dcal-v{flex:none;font-size:13.4px;font-weight:900;color:#1e6f5c;font-variant-numeric:tabular-nums;margin-left:4px}
+.dcal-v.neg{color:#b3261e}
+.dcal-go{display:block;width:100%;margin-top:8px;text-align:center;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -3637,7 +3672,7 @@ table.ov-tbl.cf-t{width:100%;font-size:12.4px}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M445</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M446</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4202,19 +4237,20 @@ let PMET='법인매출', PBUMON='전체', PMON=6;
 /* 2026-12-14 · 12-20 지시: 팀업무(팀장 전용)는 메뉴 맨 아래 · 라벨은 「팀업무 ★」 */
 const MENU=[['home','팀 종합현황','홈'],
   ['mreport','업무현황','업무'],
-  ['calmonth','중화팀 일정·행사','일정'],
+  ['calmonth','G2중화팀 일정 · 출장','일정'],
+  ['dcal','데일리 PSI','PSI'],   /* 2026-12-22 요청: 일정 달력을 복제해 데일리 PSI와 연동 */
   ['evid','에비던스','EV'],
   ['action','회의 액션','액션'],   /* 2026-12-14 · 팀원도 열람 (게스트 제외) */
   ['goals','팀업무 ★','목표']   /* 이유아 로그인 전용 */
 ]; /* 'meetrep'(G2업무일정관리(이유아)) 메뉴 삭제 요청(2026-09-05)으로 제거 — setTab()에서도 항상 home으로 돌리도록 처리 */
-const MENULB={action:'회의 액션트래커',evid:'에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'업무현황',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'중화팀 일정 · 행사 · 출장',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
+const MENULB={action:'회의 액션트래커',evid:'에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'업무현황',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'G2중화팀 일정 · 출장',dcal:'데일리 PSI 달력',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
 /* ===== 화면 보기(팀장/팀원) · 팀원=본인 스코프 + 전체 보기 토글 ===== */
 let VROLE='lead'; try{VROLE=localStorage.getItem('wr_vrole')||'lead';}catch(e){}
 let MEMBERID=''; try{MEMBERID=localStorage.getItem('wr_memberid')||'';}catch(e){}
 let VALL=false;
 /* 2026-12-14 지시: 「팀업무만 내가 로그인해서 보이게」 — 에비던스·회의 액션은 팀원도 열람,
    팀업무(goals)만 이유아 로그인 전용으로 둔다. 게스트(비로그인)는 종전대로 홈·업무현황만. */
-const MEMBER_TABS=['home','mreport','calmonth','evid','action']; // 팀원 메뉴: 월간업무현황 · 주간업무현황 · 중화팀 일정·행사 // 열람 허용 메뉴 (이유아 외 전원 + 공용 「중화팀」 계정)
+const MEMBER_TABS=['home','mreport','calmonth','dcal','evid','action']; // 팀원 메뉴: 월간업무현황 · 주간업무현황 · 중화팀 일정·행사 // 열람 허용 메뉴 (이유아 외 전원 + 공용 「중화팀」 계정)
 const GUEST_TABS=['home','mreport']; // 로그인 없이(게스트) 볼 때: 팀종합현황 · 업무현황만 (중화팀일정행사 제외)
 const GUEST_OVTABS=['focus','month','week','trip']; // 게스트: 업무현황 안에서 중점추진과제·월별보고·주간보고·출장일정만
 const MEMBER_RRTABS=['wsales','kanban']; // 팀원: 본사실적 · 과제진행율만 // 주간업무현황 중 열람 허용 탭
@@ -5200,7 +5236,7 @@ function render(){
   if(fmSel.options.length<=1){MGRS.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name+' '+m.title;fmSel.appendChild(o);});}
   const rows=activeRows();
   // rail menu
-  const cnt={action:(ACTD.acts.filter(a=>a.st!=='완료'&&a.due&&a.due<actToday()).length||''),evid:'',home:'',meetrep:'',overview:'',mreport:'',rr:rows.length,kanban:rows.length,calendar:mileAll().length,calmonth:mileAll().length,goals:'',perf:rows.length,sales:'',separate:MGRS.filter(m=>m.empty&&!TASKS.some(t=>t.mgr===m.id)).length+PROJECTS.length};
+  const cnt={action:(ACTD.acts.filter(a=>a.st!=='완료'&&a.due&&a.due<actToday()).length||''),evid:'',home:'',meetrep:'',overview:'',mreport:'',rr:rows.length,kanban:rows.length,calendar:mileAll().length,calmonth:mileAll().length,dcal:(function(){try{return Object.keys(dlyHasMap()).length||'';}catch(e){return '';}})(),goals:'',perf:rows.length,sales:'',separate:MGRS.filter(m=>m.empty&&!TASKS.some(t=>t.mgr===m.id)).length+PROJECTS.length};
   renderRailRole();
   renderRailCal();
   applyMemberScope();
@@ -5233,7 +5269,7 @@ function render(){
   const extra=(TAB==='goals'||TAB==='perf'||TAB==='sales'||TAB==='overview'||TAB==='mreport'||TAB==='evid')?'':(TAB==='separate')?` · 별도 항목 ${cnt.separate}건`:` · 표시 과제 ${rows.length}건${HIDEDONE?' · 완료 숨김':''}`;
   document.getElementById('asof').innerHTML=(TAB==='home'||(TAB==='goals'&&GOALSUB==='home'))?(`${YEAR}년 ${MONTH}월 · ${WEEKS[W]?WEEKS[W].name:''} · 실적·과제·지시·일정 한눈에 · 상세는 각 페이지에서`):(TAB==='mreport')?(`업무현황 · ${PERIOD==='week'?('주간 · '+(WEEKS[W]?WEEKS[W].name:'')):(MONTH+'월 월간')} · <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">마스터파일 열기 ↗</a> · [구글시트 불러오기] = 마스터 월간+주간 전체 반영(월말보고·주간업무·거래처실적·출장·행사·KPI)`):(TAB==='evid')?(`에비던스 · ${EVTAB==='daily'?'일일 업무보고':EVTAB==='ship'?'PSI':'주간 현황(DSO)'} · ${WEEKS[W]?WEEKS[W].name:''} · <a href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">에비던스 마스터파일 열기 ↗</a> · [에비던스 시트 불러오기] = 「일일보고」(날짜별 DSO 진척표)·「에비던스_일보」(일일 업무보고) 반영`):(TAB==='overview')?(`${periodLabel()} · 실적·팀 업무·역할·지시·루틴 한눈에`):(TAB==='sales')?(esc(SPERF.week||'')+' · 거래처별 수출·수금 KPI'):`${periodLabel()}${extra}`;
   // KPI / goalbar visibility
-  const showKPI=(TAB!=='goals'&&TAB!=='perf'&&TAB!=='sales'&&TAB!=='overview'&&TAB!=='mreport'&&TAB!=='rr'&&TAB!=='home'&&TAB!=='meetrep'&&TAB!=='evid'&&TAB!=='action');
+  const showKPI=(TAB!=='goals'&&TAB!=='perf'&&TAB!=='sales'&&TAB!=='overview'&&TAB!=='mreport'&&TAB!=='rr'&&TAB!=='home'&&TAB!=='meetrep'&&TAB!=='evid'&&TAB!=='action'&&TAB!=='dcal');
   document.getElementById('kpis').style.display=showKPI?'':'none';
   document.getElementById('kpis').className='kpis'+((TAB==='calendar'||TAB==='calmonth')?' compact cal4':(TAB==='kanban'?' compact':''));
   document.getElementById('goalbar').style.display='none';
@@ -5248,6 +5284,7 @@ function render(){
   else if(TAB==='rr')v.innerHTML=viewRR(rows);
   else if(TAB==='kanban')v.innerHTML=viewKanban(rows);
   else if(TAB==='calmonth'){CALVIEW='month';v.innerHTML=viewCalendar();}
+  else if(TAB==='dcal'){v.innerHTML=secSafe('데일리 PSI 달력',()=>dcalView());}
   else if(TAB==='goals')v.innerHTML=viewGoals();
   else if(TAB==='evid')v.innerHTML=viewEvid();
   else if(TAB==='separate')v.innerHTML=viewSeparate();
@@ -8305,7 +8342,7 @@ function renderHome(){
     if(!up.length)h+='<div class="hm-empty">예정 일정 없음</div>';
     up.forEach(e=>{const f=x=>x?x.slice(5).replace('-','/'):'';h+=`<div class="hm-ev" onclick="railCalPick('${e.ds}')"><div class="d hm-date">${f(e.ds)}${e.de?' → '+f(e.de):''}</div>${esc(e.title)}<div class="tags">${hmTag(e.kind,e.cls)}${hmTag(e.country,hmCtryCls(e.country))}</div></div>`;});
     h+='</div>';
-    h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🔗</span>INFORMATION</div><div class="hm-lk"><a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener">마스터파일 (구글시트)</a><span onclick="setTab('mreport');setOVtab('month')">월별보고</span><span onclick="setTab('mreport');setOVtab('week')">주간보고</span><span onclick="setTab('calmonth')">중화팀 일정·행사·출장</span></div></div>`;
+    h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🔗</span>INFORMATION</div><div class="hm-lk"><a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener">마스터파일 (구글시트)</a><span onclick="setTab('mreport');setOVtab('month')">월별보고</span><span onclick="setTab('mreport');setOVtab('week')">주간보고</span><span onclick="setTab('calmonth')">G2중화팀 일정 · 출장</span><span onclick="setTab('dcal')">데일리 PSI 달력</span></div></div>`;
     h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🎬</span>REPORT DECK</div><button class="tb-b" onclick="genGooglePPT('week')" style="width:100%">🖼 구글 PPT · 주간</button><button class="tb-b" onclick="genGooglePPT('month')" style="width:100%;margin-top:5px">🖼 구글 PPT · 월간 (${MONTH}월)</button><button class="tb-b" onclick="genGooglePPT('evid')" style="width:100%;margin-top:5px">🖼 구글 PPT · 에비던스 주간보고</button></div>`;
     h+='</div>';
   }
@@ -12007,6 +12044,105 @@ function corpFinView(){
     return h+'<div class="seccard cf-card cf-soon"><div class="cf-sh">주간 실적</div><div class="cf-ss">주간 실적은 「법인_PSI_주간」 시트에서 읽습니다 · 아직 연동 전이라 월간으로 보세요.</div></div>';
   h+=(CF_TAB==='kpi')?cfKpiTab():cfDetTab(CF_TAB.slice(1));
   h+='<div class="ov-foot">※ 원본 G2중국 대시보드 「본사영업관리」와 동일 구성 · 값은 마스터파일 <b>「법인주요지표」</b> 탭 연동(불러오기 전에는 내장 스냅샷 2026년 8월 기준) · 실적 칸을 클릭하면 수정되고 이 브라우저에 저장됩니다(누계·달성율·성장율 자동 재계산)</div>';
+  return h;
+}
+
+/* ===================== 데일리 PSI 달력 (2026-12-22 요청) =====================
+   「G2중화팀 일정 · 출장」 달력을 복제해, 칸마다 그날의 데일리 PSI(판매 증감)·SCM 로그(PO/출하/수금)를 붙이고
+   날짜를 누르면 오른쪽에 그날 상세(국가별 PO·출하·수금 · 대리상별 당일 증감 상위 · 비고)가 나온다.
+   데일리리포트 탭과 같은 데이터(DAILY_DET · DAILY_LOG · DAILY_PSI)를 쓰고, 날짜를 고르면 데일리리포트의
+   선택 일자(DLY_DAY)도 같이 바뀐다(= 연동). */
+let DCAL_Y=0, DCAL_M=0, DCAL_SEL='';
+function dcalYM(){ if(!DCAL_Y||!DCAL_M){const y=dlyYM(); DCAL_Y=y[0]; DCAL_M=y[1];} return [DCAL_Y,DCAL_M]; }
+function dcalKey(k){ /* '11/3' → '2026-11-03' */ const m=dlyPm(k), d=dlyPd(k); if(!m||!d)return ''; const Y=dlyYearOf(k); return `${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function dcalMD(iso){ const m=+iso.slice(5,7), d=+iso.slice(8,10); return m+'/'+d; }
+function dcalStep(d){ const [y,m]=dcalYM(); let M=m+d,Y=y; if(M<1){M=12;Y--;} if(M>12){M=1;Y++;} DCAL_Y=Y; DCAL_M=M; render(); }
+function dcalToday(){ const y=dlyYM(); DCAL_Y=y[0]; DCAL_M=y[1]; DCAL_SEL=dcalKey(dlyDefDay()); DLY_DAY=dlyDefDay(); render(); }
+function dcalPick(iso){ DCAL_SEL=iso; const k=dcalMD(iso); if(dlyDates().indexOf(k)>=0)DLY_DAY=k; render(); }
+function dcalGoDaily(){ const k=dcalMD(DCAL_SEL||''); if(k&&dlyDates().indexOf(k)>=0)DLY_DAY=k; setTab('mreport'); setOVtab('daily'); }
+/* 날짜별 집계 */
+function dcalStat(k){
+  const o={psi:0,psiN:0,po:0,ship:0,pay:0,note:'',has:false,rows:[]};
+  ((DAILY_DET&&DAILY_DET.rows)||[]).forEach(r=>{const v=r.d&&r.d[k]; if(v){o.psi+=v;o.psiN++;o.rows.push({rg:r.rg,nm:r.nm,sys:r.sys,cat:r.cat,v:v});}});
+  (DAILY_LOG||[]).forEach(l=>{if(l.d!==k)return; o.po=dlyKSum(l.po); o.ship=dlyKSum(l.ship); o.pay=dlyKSum(l.pay); o.note=l.note||''; o.log=l;});
+  o.has=!!(o.psiN||o.po||o.ship||o.pay||o.note);
+  return o;
+}
+function dcalSel(){ if(DCAL_SEL)return DCAL_SEL; const d=dlyDefDay(); return d?dcalKey(d):''; }
+/* 오른쪽 상세 */
+function dcalSide(){
+  const iso=dcalSel(); if(!iso)return '';
+  const k=dcalMD(iso), st=dcalStat(k), wd=dlyWd(k);
+  let h=`<div class="calx-sw"><div class="calx-side"><div class="cxs-h"><span class="d">${+iso.slice(5,7)}월 ${+iso.slice(8,10)}일</span><span class="w">${esc(wd)}요일</span><span class="n">${st.has?'데일리':'자료 없음'}</span></div><div class="cxs-b">`;
+  if(!st.has){
+    h+=`<div class="cxs-lb">이 날짜의 데일리 자료가 없습니다</div><div class="dcal-emp">주말·휴일이거나 메일이 아직 안 들어온 날입니다.<br>파란 점이 있는 날짜를 눌러 주세요.</div>`;
+    return h+'</div></div></div>';
+  }
+  /* ① 당일 요약 */
+  h+='<div class="cxs-lb">당일 요약</div><div class="dcal-sum">'
+    +`<div><span>임플란트 판매</span><b>${st.psi?dlyF0(st.psi):'—'}</b><i>${st.psiN?st.psiN+'건':''}</i></div>`
+    +`<div><span>PO</span><b>${st.po?'$'+dlyF0(st.po*1000):'—'}</b></div>`
+    +`<div><span>출하</span><b>${st.ship?'$'+dlyF0(st.ship*1000):'—'}</b></div>`
+    +`<div><span>수금</span><b>${st.pay?'$'+dlyF0(st.pay*1000):'—'}</b></div>`
+    +'</div>';
+  if(st.note)h+=`<div class="dcal-note">📝 ${esc(st.note)}</div>`;
+  /* ② 국가별 SCM 로그 */
+  if(st.log){
+    h+='<div class="cxs-lb">SCM 로그 · 국가별 (USD)</div><table class="ov-tbl dcal-t"><thead><tr><th class="rl">국가</th><th>PO</th><th>출하</th><th>수금</th></tr></thead><tbody>';
+    DLY_CTYS.forEach(c=>{const p=dlyPick(st.log.po,c[0]),s=dlyPick(st.log.ship,c[0]),y=dlyPick(st.log.pay,c[0]); if(!p&&!s&&!y)return;
+      h+=`<tr><td class="rl">${esc(c[1])}</td><td class="${p?'dly-a':'dly-z'}">${dlyKf(p)}</td><td class="${s?'dly-a':'dly-z'}">${dlyKf(s)}</td><td class="${y?'dly-a':'dly-z'}">${dlyKf(y)}</td></tr>`;});
+    h+='</tbody></table>';
+  }
+  /* ③ 대리상·시스템별 당일 증감 */
+  if(st.rows.length){
+    const rows=st.rows.slice().sort((a,b)=>b.v-a.v);
+    const top=rows.slice(0,12);
+    h+=`<div class="cxs-lb">대리상 · 시스템별 당일 증감 <span class="dcal-cnt">${rows.length}건${rows.length>12?' · 상위 12':''}</span></div>`;
+    top.forEach(r=>{
+      h+=`<div class="cxs-card dcal-card"><div class="cxs-r"><span class="cxs-nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="cxs-tag ${r.cat?'gov':'prv'}">${r.cat?'국영':'민영'}</span><b class="dcal-v${r.v<0?' neg':''}">${r.v>0?'+':''}${dlyF0(r.v)}</b></div><div class="cxs-lb" style="padding:0">${esc(r.rg)} · ${esc(r.sys)}</div></div>`;});
+  }
+  h+=`<button class="pill-btn dcal-go" onclick="dcalGoDaily()">데일리리포트에서 이 날짜 보기 →</button>`;
+  return h+'</div></div></div>';
+}
+function dcalView(){
+  const [y,m]=dcalYM(), pad=n=>String(n).padStart(2,'0');
+  const sel=dcalSel();
+  const td=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
+  const first=new Date(y,m-1,1).getDay(), dim=new Date(y,m,0).getDate();
+  const dates=dlyDates(), hs=dlyHasMap();
+  const inMonth=dates.filter(k=>dcalKey(k).slice(0,7)===`${y}-${pad(m)}`);
+  /* 월 합계 */
+  let mPsi=0,mPo=0,mShip=0,mPay=0,nDays=0;
+  inMonth.forEach(k=>{const s=dcalStat(k); if(!s.has)return; nDays++; mPsi+=s.psi; mPo+=s.po; mShip+=s.ship; mPay+=s.pay;});
+  let g='<div class="calx-hd"><div class="calx-dw wk">주차</div>'+['일','월','화','수','목','금','토'].map((l,i)=>`<div class="calx-dw s${i}">${l}</div>`).join('')+'</div><div class="calx-g">';
+  const CX=[];
+  for(let i=0;i<first;i++)CX.push({emp:1});
+  for(let d=1;d<=dim;d++){
+    const iso=`${y}-${pad(m)}-${pad(d)}`, k=`${m}/${d}`, dw=new Date(y,m-1,d).getDay();
+    const known=dates.indexOf(k)>=0, st=known?dcalStat(k):null;
+    let chips=[];
+    if(st&&st.has){
+      if(st.psiN)chips.push(`<span class="cx-ev dc psi" title="임플란트 판매 ${dlyF0(st.psi)} · ${st.psiN}건"><i class="cxk"></i>PSI ${dlyF0(st.psi)}</span>`);
+      if(st.po)chips.push(`<span class="cx-ev dc po" title="PO $${dlyF0(st.po*1000)}"><i class="cxk"></i>PO $${dlyF0(st.po)}K</span>`);
+      if(st.ship)chips.push(`<span class="cx-ev dc sh" title="출하 $${dlyF0(st.ship*1000)}"><i class="cxk"></i>출하 $${dlyF0(st.ship)}K</span>`);
+      if(st.pay)chips.push(`<span class="cx-ev dc py" title="수금 $${dlyF0(st.pay*1000)}"><i class="cxk"></i>수금 $${dlyF0(st.pay)}K</span>`);
+      if(st.note)chips.push(`<span class="cx-ev dc nt" title="${esc(st.note)}">📝 ${esc(st.note.slice(0,14))}</span>`);
+    } else if(known){
+      chips.push('<span class="cx-ev dc none">자료 없음</span>');
+    }
+    CX.push({date:iso,html:`<button class="calx-d s${dw}${iso===td?' tod':''}${iso===sel?' sel':''}${(st&&st.has)?' dc-has':''}" onclick="dcalPick('${iso}')"><span class="calx-dn">${d}</span>${chips.slice(0,5).join('')}</button>`});
+  }
+  const tot=dim+first; for(let i=0;i<(7-tot%7)%7;i++)CX.push({emp:1});
+  g+=cxRows(CX)+'</div>';
+  const cal='<div class="calx-cal"><div class="calx-top"><div class="calx-tt">'+y+'년 '+m+'월</div>'
+    +'<div class="calx-nv"><button onclick="dcalStep(-1)" title="이전달">‹</button><button onclick="dcalStep(1)" title="다음달">›</button></div>'
+    +'<button class="calx-today" onclick="dcalToday()">최신 실적일</button>'
+    +`<span class="dcal-ms">${m}월 데일리 ${nDays}일 · 임플란트 <b>${dlyF0(mPsi)}</b> · PO <b>$${dlyF0(mPo*1000)}</b> · 출하 <b>$${dlyF0(mShip*1000)}</b> · 수금 <b>$${dlyF0(mPay*1000)}</b></span>`
+    +'<span class="dcal-lg"><i class="psi"></i>PSI 판매 <i class="po"></i>PO <i class="sh"></i>출하 <i class="py"></i>수금</span>'
+    +'</div>'+g+'</div>';
+  let h=`<div class="sec-h"><h2>데일리 PSI 달력</h2><span class="hint">날짜를 누르면 그날의 임플란트 판매(PSI) · PO · 출하 · 수금과 대리상별 증감이 오른쪽에 나옵니다 · 데일리리포트와 같은 자료 · 기준 PSI ${esc((DAILY_PSI&&DAILY_PSI.d)||'')} / 일일보고 ${esc((DAILY_SALES&&DAILY_SALES.d)||'')}</span><span class="line"></span><span class="act"><button class="pill-btn" onclick="dcalGoDaily()">데일리리포트 열기 →</button></span></div>`;
+  h+='<div class="calx">'+cal+dcalSide()+'</div>';
+  h+='<div class="ov-foot">※ PSI = Daily PSI(非集采/集采) 시트의 그날 증감 합(음수는 반품·취소) · PO/출하/수금 = SCM 메일 요약(단위 천$ → 칸에는 K, 상세에는 $) · 회색 칸은 자료 없는 날(주말·미수신)</div>';
   return h;
 }
 
@@ -16463,10 +16599,10 @@ async function buildDeckBase64(kind){
   /* ── 맨 뒤: 중화팀 일정·행사·출장 (2026-09-20 요청) ──
      1장 = 상단 KPI 카드(행사·출장·회의 목록) · 1장 = 달력만. 제목 한 줄만 얹고 나머지는 캡쳐 그대로. */
   const CALPAGES=MONTHLY
-    ? [['cal',`${YEAR}년 ${MONTH}월 중화팀 일정 · 행사 달력`],
+    ? [['cal',`${YEAR}년 ${MONTH}월 G2중화팀 일정 · 출장 달력`],
        ['mile',`${MONTH}월 중화팀 행사`],
        ['trip',`${MONTH}월 출장일정`]]
-    : [['kpi',`중화팀 일정 · 행사 · 출장`],['cal',`${YEAR}년 ${MONTH}월 달력`]];
+    : [['kpi',`G2중화팀 일정 · 출장`],['cal',`${YEAR}년 ${MONTH}월 달력`]];
   for(const [which,title] of CALPAGES){
     const cap=await pptCaptureCal(which);
     if(!cap||!cap.dataUrl)continue;
