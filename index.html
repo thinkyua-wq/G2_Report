@@ -4065,6 +4065,15 @@ body.vw-mreport .ptable tbody tr:hover td{background:#fff!important}
 .evi-days button.z{opacity:.55}.evi-days button b{font-weight:800;margin-left:2px}
 .evi-mail{margin-bottom:12px}.evi-mail .dly-card{box-shadow:none;border:1px solid #e3e8ee}
 .evi-tiles .om-tv small{font-size:11px;margin-left:2px}
+/* M470 */
+.bg-mx,.bg-mx2{table-layout:fixed}.bg-mx th.rl,.bg-mx td.rl{width:17%}.bg-mx2 th.rl:first-child,.bg-mx2 td.rl:first-child{width:13%}.bg-mx2 th.rl:nth-child(2),.bg-mx2 td.rl:nth-child(2){width:9%}
+.bg-mx td,.bg-mx th,.bg-mx2 td,.bg-mx2 th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-flat li.mk-click{cursor:pointer;flex-wrap:wrap}
+.mk-flat li.mk-click:hover{background:#f3f6f9}
+.mk-rdot{font-size:10px;font-weight:800;color:#1e6f5c;background:#e3f2ec;border-radius:4px;padding:1px 5px;margin-left:4px}
+.mk-res{display:none;flex-basis:100%;width:100%;margin:4px 0 2px 2px;padding:6px 8px;border-left:3px solid #1e6f5c;background:#f4faf7;font-size:12.3px;color:#000;line-height:1.45;white-space:pre-wrap}
+li.mk-click.open .mk-res{display:block}
+.mk-res b{color:#1e6f5c;margin-right:4px}.mk-nores{color:#8a93a0;font-weight:500}.mk-goal{color:#475569;font-size:11.6px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -4081,7 +4090,7 @@ body.vw-mreport .ptable tbody tr:hover td{background:#fff!important}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M469</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M470</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -7505,11 +7514,14 @@ function mrFocusTiles(extra){ // 중점추진과제 KPI = 담당자별 핵심과
     if(!o.tasks.length)return `<div class="mo-tile mo-empty"><div class="mo-hd"><span class="mo-av" style="background:${o.color}">${esc(o.ini)}</span><span class="mo-nm">${esc(o.name)}</span><span class="mo-cnt">0건</span></div><div class="mo-mut">${o.isNew?'신규 마케팅 담당 — 과제 표의 담당자에서 「신규마케팅」을 지정하면 여기에 모입니다':'배정된 과제 없음'}</div></div>`;
     const rows=o.tasks.slice(0,6).map(t=>{
       const rg=String(t.region||'중국'), wl=mfWLabel(t), col=RCOL[rg]||'#64748b';
-      return `<li title="${esc((t.task||'')+(t.goal?' · '+t.goal:''))}">`
+      const res=String(t.res||'').trim();
+      /* 2026-12-22 요청: 항목을 누르면 아래에 「결과」(표의 결과 열)가 펼쳐진다 */
+      return `<li class="mk-click${res?' has-res':''}" title="${esc((t.task||'')+(t.goal?' · '+t.goal:''))} · 누르면 결과" onclick="this.classList.toggle('open')">`
         +`<span class="mk-rg" style="background:${col}1a;color:${col}">${esc(rg)}</span>`
         +`<span class="mk-w w${wl}">${esc(wl)}</span>`
         +`<span class="mk-t">${esc(t.task||'')}</span>`
-        +`<span class="mk-du">(${esc(t.due||'일정 미정')})</span></li>`;}).join('');
+        +`<span class="mk-du">(${esc(t.due||'일정 미정')})</span>${res?'<span class="mk-rdot" title="결과 입력됨">결과</span>':''}`
+        +`<div class="mk-res">${res?`<b>결과</b> ${esc(res)}`:`<span class="mk-nores">결과 미입력 — 아래 중점추진과제 표의 「결과」 칸에 적으면 여기 표시됩니다</span>`}${t.goal?`<div class="mk-goal">목표 · ${esc(t.goal)}</div>`:''}</div></li>`;}).join('');
     const more=o.tasks.length>6?`<div class="mo-mut">외 ${o.tasks.length-6}건</div>`:'';
     return `<div class="mo-tile">
       <div class="mo-hd"><span class="mo-av" style="background:${o.color}">${esc(o.ini)}</span><span class="mo-nm">${esc(o.name)}</span><span class="mo-cnt">${o.tasks.length}건</span></div>
@@ -12985,7 +12997,7 @@ function dcalView(){
     +`<span class="dcal-ms">${msum}</span></div>`+g+'</div>';
   const stale=dlyStale();
   let h=`<div class="sec-h dcal-h"><h2>데일리PSI캘린더</h2><span class="hint">월~금 달력 + 토요일 자리 주간 집계 · 탭(전체 / 중국 PSI / 본사 SCM / 에비던스)에 따라 달력·당일 요약이 바뀜 · 날짜를 누르면 오른쪽에 당일 요약 · 데일리리포트와 같은 자료 (PSI ${esc((DAILY_PSI&&DAILY_PSI.d)||'')} · 일일보고 ${esc((DAILY_SALES&&DAILY_SALES.d)||'')})</span></div>`+tabBar;
-  if(stale&&stale.days>3)h+=`<div class="weeknote dcal-stale"><b>⚠ 마지막 PSI 자료일 ${stale.iso} — ${stale.days}일 전</b> · 지금 화면은 ${esc(DLY_SRC)} 기준입니다. 「닝보메가젠 PSI」 메일이 그 뒤로 안 왔거나, 왔는데 마스터 시트 <b>「데일리PSI」</b> 탭에 아직 안 들어간 상태입니다 → 받은 메일의 xlsx 첨부를 <b>[엑셀 불러오기]</b>에 그대로 넣으면(시트 Daily PSI（非集采）/(集采)/摘要 자동 인식) 그 달 1일부터 당일까지 바로 채워집니다. 「Evidence PSI」 첨부도 같은 방법으로 에비던스 화면에 들어갑니다.</div>`;
+  /* 2026-12-22 요청: 지연 경고 띠 삭제 (메일→시트 자동화로 대체) */
   h+='<div class="calx">'+cal+dcalSide()+'</div>';
   h+=dcalDetail();
   if(DCAL_TAB==='all'&&sel&&dcalStat(sel).hasEv)h+=dcalEvDetail(sel);
@@ -13060,7 +13072,7 @@ function budgetView(){
   const corps=['중국','닝보','북경'];
   let h=`<div class="sec-h"><h2>법인예산 · 계획</h2><span class="hint">중국법인(닝보 · 북경) 비용 예산 · 3개월 예측 · 실행 — 원본 「3个月预测费用管理执行表」 · 단위 K RMB(천 위안) · 과목별 · 부서별</span><span class="line"></span><span class="act"><a class="pill-btn" href="https://drive.google.com/drive/folders/${BG_FOLDER}" target="_blank" rel="noopener" style="text-decoration:none">월별 보고 폴더 ↗</a></span></div>`;
   h+='<div class="cf-corps">'+corps.map(c=>`<button class="${corp===c?'on':''}" onclick="bgSetCorp('${c}')">${c==='중국'?'<i class="cf-sq"></i>':''}${c}</button>`).join('')+'</div>';
-  h+=`<div class="bg-mbar"><span class="cf-pl">기준월</span>${Array.from({length:12},(_,i)=>i+1).map(m=>`<button class="${m===M?'on':''}${m>BG_ACT_LAST?' noact':''}" onclick="bgSetM(${m})" title="${m>BG_ACT_LAST?m+'월: 실적 없음(예측만)':m+'월 실적 있음'}">${m}월</button>`).join('')}<span class="cf-pn">3개월 예측 창 = ${M}~${M3}월 · 누적 = 1~${M}월 · 실적 마감 ${BG_ACT_LAST}월${M>BG_ACT_LAST?` · <b class="bg-warn">${M}월 실적 없음 — 예측 기준</b>`:''}</span></div>`;
+  h+=`<div class="bg-mbar"><span class="cf-pl">기준월</span>${Array.from({length:12},(_,i)=>i+1).map(m=>`<button class="${m===M?'on':''}${m>BG_ACT_LAST?' noact':''}" onclick="bgSetM(${m})" title="${m>BG_ACT_LAST?m+'월: 실적 없음(예측만)':m+'월 실적 있음'}">${m}월</button>`).join('')}<span class="cf-pn">3개월 예측 창 = ${M}~${M3}월 · 누적 = 누적 · 실적 마감 ${BG_ACT_LAST}월${M>BG_ACT_LAST?` · <b class="bg-warn">${M}월 실적 없음 — 예측 기준</b>`:''}</span></div>`;
   /* 2026-12-22 요청: 월별 실행표·보고 자료 표는 삭제 — 핵심 메모만 아래 각주에 */
   if(!bgHasData(corp))return h+`<div class="seccard cf-card cf-soon"><div class="cf-sh">${esc(corp)} 예산 자료가 없습니다</div><div class="cf-ss">마스터파일 「법인예산」 탭에 ${esc(corp)} 행을 넣고 [구글시트 불러오기]를 누르면 표시됩니다.</div></div>`;
   /* KPI */
@@ -13074,10 +13086,10 @@ function budgetView(){
   h+='<div class="om-tiles bg-tiles">'
     +card('연간 예산',bgK(yB,0)+'<span class="om-tu">K</span>',`변동 ${bgK(bgSum(T.filter(r=>r[2]==='변동'),'예산',1,12),0)} · 고정 ${bgK(bgSum(T.filter(r=>r[2]==='고정'),'예산',1,12),0)}`)
     +card('연간 예측(전망)',bgK(yF,0)+'<span class="om-tu">K</span>',`예산 대비 ${bgSign(yF!=null&&yB?yF/yB-1:null)} · ${yF!=null&&yB?(yF<=yB?'예산 내':'예산 초과'):'—'}`,rateCls(yF!=null&&yB?yF/yB:null))
-    +card(`1~${Ma}월 누적 실적${M>Ma?' (실적 마감)':''}`,bgK(cA,0)+'<span class="om-tu">K</span>',`집행율 ${bgPct(cA,cB)} · 예산 ${bgK(cB,0)} · 예측 ${bgK(cF,0)}`,rateCls(cA!=null&&cB?cA/cB:null))
+    +card(`누적 실적${M>Ma?' (실적 마감)':''}`,bgK(cA,0)+'<span class="om-tu">K</span>',`집행율 ${bgPct(cA,cB)} · 예산 ${bgK(cB,0)} · 예측 ${bgK(cF,0)}`,rateCls(cA!=null&&cB?cA/cB:null))
     +card(`${M}월 당월${mA==null?' (실적 없음 · 예측)':''}`,bgK(mA!=null?mA:mF,0)+'<span class="om-tu">K</span>',`예산 ${bgK(mB,0)} · 예측 ${bgK(mF,0)} · 집행율 ${bgPct(mA,mB)}`,rateCls(mA!=null&&mB?mA/mB:null))
     +card(`${M}~${M3}월 3개월 예측`,bgK(qF,0)+'<span class="om-tu">K</span>',`예산 ${bgK(qB,0)} · 차이 ${bgSign(qF!=null&&qB?qF/qB-1:null)}`,rateCls(qF!=null&&qB?qF/qB:null))
-    +card(`매출 대비 비용율 (1~${Ma}월)`,bgPct(cA,sA),`실적 기준 · 예산 기준 ${bgPct(cB,sB)} · 매출(-VAT) ${bgK(sA,0)}K`)
+    +card(`매출 대비 비용율 (누적)`,bgPct(cA,sA),`실적 기준 · 예산 기준 ${bgPct(cB,sB)} · 매출(-VAT) ${bgK(sA,0)}K`)
     +'</div>';
   /* 탭 */
   /* 2026-12-22 요청: 항목별 + 3개월 예측 + 월별 추이를 한 탭으로 — 위에 차트 3개, 아래는 표별 하위 탭 */
@@ -13139,15 +13151,15 @@ function bgItemTab(corp,M,items,T,S,part){
   const vA=bgSum(T.filter(r=>r[2]==='변동'),'실적',1,Ma)||0, fA=bgSum(T.filter(r=>r[2]==='고정'),'실적',1,Ma)||0;
   const shareList=bl.slice(0,6).map(x=>({lb:x.lb,v:x.a||0})); const restV=bl.slice(6).reduce((a,x)=>a+(x.a||0),0); if(restV)shareList.push({lb:'기타',v:restV});
   let h='';
-  if(part!=='table')h+=`<div class="bg-3col"><div class="seccard cf-card"><div class="ov-sec">과목별 1~${Ma}월 실적 vs 예산 <span class="ov-sub">막대 = 실적 · 선 = 예산 · 상위 10</span></div>${totCA==null?'<div class="bg-none-box">실적 없음</div>':bgBullet(top)}<div class="bg-lgd"><i class="ok"></i>95%↓ <i class="warn"></i>95~105% <i class="bad"></i>105%↑ <i class="mk"></i>예산</div></div>
-    <div class="seccard cf-card"><div class="ov-sec">비용 구성 <span class="ov-sub">1~${Ma}월 실적 비중</span></div>
+  if(part!=='table')h+=`<div class="bg-3col"><div class="seccard cf-card"><div class="ov-sec">과목별 누적 실적 vs 예산 <span class="ov-sub">막대 = 실적 · 선 = 예산 · 상위 10</span></div>${totCA==null?'<div class="bg-none-box">실적 없음</div>':bgBullet(top)}<div class="bg-lgd"><i class="ok"></i>95%↓ <i class="warn"></i>95~105% <i class="bad"></i>105%↑ <i class="mk"></i>예산</div></div>
+    <div class="seccard cf-card"><div class="ov-sec">비용 구성 <span class="ov-sub">누적 실적 비중</span></div>
       <div class="bg-sh-h">변동 · 고정</div>${bgShare([{lb:'변동비',v:vA},{lb:'고정비(인건비)',v:fA}])}
       <div class="bg-sh-h" style="margin-top:12px">과목 상위 6 + 기타</div>${bgShare(shareList)}</div>
     ${bgTrendTab(corp,M,items,T,'chart')}</div>`;
   if(part==='charts')return h;
-  h+=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 과목별 예산 · 예측 · 실적 <span class="ov-sub">${M}월 당월 / 1~${M}월 누적 / 연간 · K RMB · 비중 = 과목 실적 ÷ 전체 실적${M>BG_ACT_LAST?` · ${M}월 실적 없음(예측 비중)`:''}</span></div>`
+  h+=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 과목별 예산 · 예측 · 실적 <span class="ov-sub">${M}월 당월 / 누적 / 연간 · K RMB · 비중 = 과목 실적 ÷ 전체 실적${M>BG_ACT_LAST?` · ${M}월 실적 없음(예측 비중)`:''}</span></div>`
     +'<table class="ov-tbl cf-t bg-t"><thead>'
-    +`<tr><th rowspan="2" class="rl">과목</th><th rowspan="2" class="rl">원문</th><th class="gh bd-x" colspan="5">${M}월 당월</th><th class="gh bd-x" colspan="5">1~${M}월 누적${M>Ma?` <small>(실적·집행율은 1~${Ma}월)</small>`:''}</th><th class="gh" colspan="3">연간</th></tr>`
+    +`<tr><th rowspan="2" class="rl">과목</th><th rowspan="2" class="rl">원문</th><th class="gh bd-x" colspan="5">${M}월 당월</th><th class="gh bd-x" colspan="5">누적${M>Ma?` <small>(실적·집행율은 누적)</small>`:''}</th><th class="gh" colspan="3">연간</th></tr>`
     +'<tr class="sub"><th>예산</th><th>예측</th><th>실적</th><th>집행율</th><th class="bd-x">비중</th><th>예산</th><th>예측</th><th>실적</th><th>집행율</th><th class="bd-x">비중</th><th>예산</th><th>예측</th><th>잔여</th></tr></thead><tbody>';
   const row=(lb,cn,rows,cls)=>{
     const mB=bgSum(rows,'예산',M,M),mF=bgSum(rows,'예측',M,M),mA=bgSum(rows,'실적',M,M);
@@ -13180,11 +13192,11 @@ function bgItemTab(corp,M,items,T,S,part){
 function bgDeptTab(corp,M){
   const depts=bgDepts(corp);
   if(!depts.length)return `<div class="seccard cf-card cf-soon"><div class="cf-sh">${esc(corp)} 부서별 자료가 없습니다</div><div class="cf-ss">${corp==='닝보'?'닝보 실행표의 2026년 부서별 시트(2026预算-销售本部 등)가 비어 있습니다 — 법인이 채우면 「법인예산」 탭에 부서 행을 추가해 표시합니다.':'마스터파일 「법인예산」 탭에 부서 행을 넣어 주세요.'}</div></div>`;
-  const rng=BG_RANGE, from=rng==='mon'?M:1, to=rng==='year'?12:M, rl=rng==='mon'?M+'월':(rng==='year'?'연간':'1~'+M+'월');
+  const rng=BG_RANGE, from=rng==='mon'?M:1, to=rng==='year'?12:M, rl=rng==='mon'?M+'월':(rng==='year'?'연간':'누적');
   const DR=d=>bgRows(corp).filter(r=>r[1]===d&&(r[2]==='변동'||r[2]==='고정'));
   /* 2026-12-22 요청: 매트릭스 값·범위를 각각 한 줄 탭으로 */
   let h=`<div class="bg-tabrow"><span class="lb">매트릭스 값</span><div class="pm-tabs ev-sub bg-tabs">${BG_TYPES.map(t=>`<button class="${BG_VT===t?'on':''}" onclick="bgSetVT('${t}')">${t}</button>`).join('')}</div></div>`
-    +`<div class="bg-tabrow"><span class="lb">범위</span><div class="pm-tabs ev-sub bg-tabs">${[['mon',M+'월'],['cum','1~'+M+'월 누적'],['year','연간']].map(t=>`<button class="${rng===t[0]?'on':''}" onclick="bgSetRange('${t[0]}')">${t[1]}</button>`).join('')}</div></div>`;
+    +`<div class="bg-tabrow"><span class="lb">범위</span><div class="pm-tabs ev-sub bg-tabs">${[['mon',M+'월'],['cum','누적'],['year','연간']].map(t=>`<button class="${rng===t[0]?'on':''}" onclick="bgSetRange('${t[0]}')">${t[1]}</button>`).join('')}</div></div>`;
   /* 부서 카드 */
   h+='<div class="bg-dcards">';
   const toA=Math.min(to,BG_ACT_LAST); const bA=R=>bgSum(R,'예산',from,toA);
@@ -13203,7 +13215,7 @@ function bgDeptTab(corp,M){
   /* 부서 × 과목 매트릭스 */
   const kos=[]; depts.forEach(d=>DR(d).forEach(r=>{if(kos.indexOf(r[5])<0)kos.push(r[5]);}));
   h+=`<div class="seccard cf-card"><div class="ov-sec">부서 × 과목 <span class="ov-sub">${esc(BG_VT)} · ${rl} · K RMB · 칸을 누르면 아래에 세부(지역·담당) 표시</span></div>`
-    +'<table class="ov-tbl cf-t bg-t"><thead><tr><th class="rl">과목</th>'+depts.map(d=>`<th class="${BG_DEPT===d?'bg-on':''}">${esc(d)}</th>`).join('')+'<th>합계</th><th>비중</th></tr></thead><tbody>';
+    +'<table class="ov-tbl cf-t bg-t bg-mx"><thead><tr><th class="rl">과목</th>'+depts.map(d=>`<th class="${BG_DEPT===d?'bg-on':''}">${esc(d)}</th>`).join('')+'<th>합계</th><th>비중</th></tr></thead><tbody>';
   const colTot=depts.map(d=>bgSum(DR(d),BG_VT,from,to)||0), grand=colTot.reduce((a,b)=>a+b,0);
   kos.forEach(ko=>{let rowT=0; const cells=depts.map(d=>{const v=bgSum(DR(d).filter(r=>r[5]===ko),BG_VT,from,to); rowT+=v||0; return `<td class="${BG_DEPT===d?'bg-on':''}">${v?bgK(v):'<span class="cf-na">·</span>'}</td>`;}).join('');
     if(!rowT)return;
@@ -13217,7 +13229,7 @@ function bgDeptTab(corp,M){
     h+=`<div class="seccard cf-card"><div class="ov-sec">${esc(BG_DEPT)} · 세부(지역 · 담당 · 항목)별 <span class="ov-sub">${esc(BG_VT)} 월별 · K RMB</span><button class="tb-b col-tg" onclick="bgSetDept('${esc(BG_DEPT)}')">닫기</button></div>`;
     if(!subs.length)h+='<div class="cf-ss" style="padding:10px 4px">이 부서는 세부 항목이 없습니다(과목 단위로만 입력됨).</div>';
     else{
-      h+='<table class="ov-tbl cf-t bg-t cf-det"><thead><tr><th class="rl">세부</th><th class="rl">과목</th>'+Array.from({length:12},(_,i)=>`<th class="${i+1===M?'bg-on':''}">${i+1}월</th>`).join('')+'<th>합계</th></tr></thead><tbody>';
+      h+='<table class="ov-tbl cf-t bg-t cf-det bg-mx2"><thead><tr><th class="rl">세부</th><th class="rl">과목</th>'+Array.from({length:12},(_,i)=>`<th class="${i+1===M?'bg-on':''}">${i+1}월</th>`).join('')+'<th>합계</th></tr></thead><tbody>';
       subs.forEach(k=>{const [ko,sub]=k.split('|'); const rows=R.filter(r=>r[5]===ko&&r[6]===sub);
         const ser=bgSeries(rows,BG_VT); const tot=ser.reduce((a,b)=>a+(b||0),0); if(!tot)return;
         h+=`<tr><td class="rl cf-k">${esc(sub)}</td><td class="rl cf-dim">${esc(ko)}</td>${ser.map((v,i)=>`<td class="${i+1===M?'bg-on':''}">${v?bgK(v):''}</td>`).join('')}<td class="bg-b">${bgK(tot)}</td></tr>`;});
@@ -17485,18 +17497,21 @@ async function pptCaptureCal(which){
   const prevTAB=TAB, prevLTab=(typeof CALLTAB!=='undefined'?CALLTAB:null);
   const prevMileMons=(typeof MILEMONS!=='undefined')?MILEMONS.slice():null;
   const prevTripMons=(typeof TRIPMONS!=='undefined')?TRIPMONS.slice():null;
-  let restoreSec=null;
+  let restoreSec=null, svYM=null;
   try{
     /* 2026-09-29: 월간 PPT용 — 「중화팀행사 당월」·「출장일정 당월」은 그 달만 남기고 캡쳐 */
     if(which==='mile'){CALLTAB='mile';MILEMONS=[MONTH];}
     if(which==='trip'){CALLTAB='trip';TRIPMONS=[MONTH];}
-    if(which==='cal'){CALLTAB='cal';}
+    if(which==='cal'||which==='calnext'||which==='kpiw'){CALLTAB='cal';}
+    if(which==='calnext'){svYM=[YEAR,MONTH]; if(MONTH<12)MONTH=MONTH+1; else {MONTH=1;YEAR=YEAR+1;}}
     TAB='calmonth';render();
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     await new Promise(r=>setTimeout(r,300));
     let el=null;
     const undo=[];
-    if(which==='kpi'){
+    if(which==='kpiw'){
+      el=document.getElementById('kpis');   /* 2026-12-22: 행사·출장 | 주요 행사 카드 2장 — 원래 폭 그대로(가로 띠) */
+    }else if(which==='kpi'){
       el=document.getElementById('kpis');
       /* 카드 3장이 한 줄로 늘어서면 가로:세로가 8:1이라 슬라이드 폭에 맞추는 순간 글씨가
          깨알만 해지고 아래가 텅 빈다. 잠시 폭을 좁혀 2단으로 접히게 해서 슬라이드 비율에
@@ -17528,6 +17543,7 @@ async function pptCaptureCal(which){
     if(prevLTab!=null)CALLTAB=prevLTab;
     if(prevMileMons)MILEMONS=prevMileMons;
     if(prevTripMons)TRIPMONS=prevTripMons;
+    if(svYM){YEAR=svYM[0];MONTH=svYM[1];}
     TAB=prevTAB;render();
   }
 }
@@ -17657,6 +17673,52 @@ function pptTaskRowH(r){
    · 한 사람 = 1장~(넘치면 다음 장으로 이어짐) · KPI 항목 제목 아래에 같은 KPI의 중점추진과제와 설명(당월 업무 결과·달성률·익월 실행계획)
    · 마지막에 그 사람의 「N월 중점추진과제」(4분기 슬라이드 등)를 같은 방식으로 붙인다
    · 칸 안 글이 길면 줄 단위로 잘라 다음 장에 「(계속)」으로 이어 붙인다(잘려 사라지는 글자 없음) */
+/* 2026-12-22 요청: 월간 덱 · 「N월 중점추진과제 · 담당자별 결과」 — 현지실적 앞 한 장(넘치면 이어서) */
+function pptMonthFocus(P,o){
+  const {F,G,DG,INK,MUT,LN,BOTTOM,PAGES,rm}=o;
+  try{ensureMFocusSeeds();}catch(e){}
+  const list=(MFOCUS[String(rm)]||[]).filter(t=>String(t.task||'').trim()); if(!list.length)return;
+  const ORDER=['이유아','탁종민','서혜민','정수진','유훈종','신규마케팅'];
+  const map={}; list.forEach(t=>{const own=mfOwners(t); (own.length?own:['미지정']).forEach(n=>{(map[n]=map[n]||[]).push(t);});});
+  const names=ORDER.filter(n=>map[n]).concat(Object.keys(map).filter(n=>ORDER.indexOf(n)<0));
+  const COLW=[0.6,0.6,2.5,3.6,4.0,0.93], FS=9.5, TH=0.3, GH=0.27, LH=0.172, PAD=0.09, HEAD=1.02;
+  const rowH=n=>Math.max(0.27,n*LH+PAD);
+  const rows=[];
+  names.forEach(n=>{rows.push({kind:'grp',name:n,n:map[n].length}); map[n].forEach(t=>{
+    const det=[t.goal?'목표: '+String(t.goal).replace(/^\s*[-·]\s*/,''):'',t.plan?'대응: '+String(t.plan).replace(/^\s*[-·]\s*/,''):''].filter(Boolean).join('\n');
+    const res=String(t.res||'').trim();
+    const l=Math.max(pptLineCount(t.task||'',COLW[2],FS,true),pptLineCount(det,COLW[3],FS,false),pptLineCount(res||'(결과 미입력)',COLW[4],FS,false),1);
+    rows.push({kind:'row',t,det,res,lines:l});});});
+  const AVAIL=BOTTOM-HEAD-TH;
+  /* 한 장에 거의 들어가면(12% 이내 초과) 행 높이를 조금 줄여 한 장에 담는다 */
+  let total=rows.reduce((a,r)=>a+(r.kind==='grp'?GH:rowH(r.lines)),0); const SC=(total>AVAIL&&total<=AVAIL*1.04)?AVAIL/total:1;   /* 4% 넘게 줄이면 LibreOffice·PPT가 행을 다시 늘려 아래로 넘친다 */
+  const hOf=r=>(r.kind==='grp'?GH:rowH(r.lines))*SC;
+  const pages=[]; let cur=[],used=0;
+  rows.forEach((r,i)=>{let h=hOf(r); if(r.kind==='grp'&&rows[i+1])h+=hOf(rows[i+1]);   /* 담당자 제목만 장 끝에 남지 않게 */
+    if(cur.length&&used+h>AVAIL){pages.push(cur);cur=[];used=0;} cur.push(r);used+=hOf(r);});
+  if(cur.length)pages.push(cur);
+  const nRes=list.filter(t=>String(t.res||'').trim()).length;
+  pages.forEach((pg,pi)=>{
+    const sl=P.addSlide(); sl.background={color:'FFFFFF'}; mgBrandChrome(sl); PAGES.push(sl);
+    sl.addText(`${rm}월 중점추진과제 · 담당자별 결과`+(pages.length>1?`  (${pi+1}/${pages.length})`:''),{x:0.55,y:0.3,w:12,h:0.5,fontFace:F,fontSize:24,bold:true,color:DG,valign:'middle'});
+    sl.addText(`${list.length}건 · 담당자 ${names.length}명 · 결과 입력 ${nRes}건 · 결과는 마스터 시트 「중점과제」 결과 열`,{x:0.55,y:0.76,w:12,h:0.24,fontFace:F,fontSize:10.5,color:MUT});
+    const th=['지역','중요도','과제','과제목표 · 대응방안','결과','일정'];
+    const tr=[th.map(h=>({text:h,options:{bold:true,color:'FFFFFF',fill:{color:G},align:'center',valign:'middle',fontSize:11}}))];
+    const hs=[TH];
+    pg.forEach(r=>{
+      if(r.kind==='grp'){tr.push([{text:`${r.name}  ·  ${r.n}건`,options:{colspan:6,bold:true,color:DG,fill:{color:'E7EAF3'},align:'left',valign:'middle',fontSize:11.5}}]);hs.push(hOf(r));return;}
+      const t=r.t, has=!!r.res;
+      tr.push([
+        {text:t.region||'중국',options:{align:'center',fontSize:FS,color:INK,valign:'middle'}},
+        {text:mfWLabel(t),options:{align:'center',fontSize:FS,color:INK,valign:'middle'}},
+        {text:t.task||'',options:{align:'left',bold:true,fontSize:FS,color:INK,valign:'top'}},
+        {text:r.det,options:{align:'left',fontSize:FS,color:'333333',valign:'top'}},
+        {text:has?r.res:'(결과 미입력)',options:{align:'left',fontSize:FS,color:has?'1E6F5C':'A0A6B0',bold:has,valign:'top'}},
+        {text:t.due||'',options:{align:'center',fontSize:9.5,color:MUT,valign:'middle'}}]);
+      hs.push(hOf(r));});
+    sl.addTable(tr,{x:0.55,y:HEAD,w:12.23,colW:COLW,rowH:hs,fontFace:F,fontSize:FS,valign:'middle',border:{type:'solid',color:LN,pt:1}});
+  });
+}
 function pptMonthPeople(P,o){
   const {F,G,DG,INK,MUT,LN,BOTTOM,PAGES,rm}=o, nm=rm<12?rm+1:12;
   const pptHx=c=>String(c||'#6b7280').replace('#','')||'6B7280';
@@ -17822,6 +17884,8 @@ async function buildDeckBase64(kind){
     ['local','현지실적',null]
   ];
   for(const [capTab,capName,extra] of CAPTABS){
+    /* 2026-12-22 요청: 현지실적 앞에 「중점추진과제 · 담당자별 결과」 장 */
+    if(MONTHLY&&capTab==='local'){try{pptMonthFocus(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES,rm:pptRepMonth()});}catch(e){console.error('월간 중점추진과제 슬라이드 실패',e);}}
     const sl=P.addSlide(); sl.background={color:'FFFFFF'}; PAGES.push(sl);
     sl.addText('For Lifetime Smiles',{x:10.5,y:TAGY,w:2.68,h:0.2,fontFace:'Microsoft YaHei',fontSize:9,bold:true,color:'A6A6A6',align:'right'});
     const cap=await pptCaptureTab(capTab, Object.assign({},monthOpt||{},extra||{}));
@@ -17836,6 +17900,14 @@ async function buildDeckBase64(kind){
   }
 
   const pptHx=c=>String(c||'#6b7280').replace('#','')||'6B7280';
+  /* 2026-12-22 요청: 인원별 장 앞에 월별보고 「핵심 지표 · 담당자별 주요내용」 카드 한 장 */
+  if(MONTHLY){try{
+    const cap=await pptCaptureTab('month',Object.assign({},monthOpt||{},{hide:['.ovw .ov-tabc','.ovw .ov-foot']}));
+    if(cap&&cap.dataUrl){const sl=P.addSlide(); sl.background={color:'FFFFFF'}; mgBrandChrome(sl); PAGES.push(sl);
+      sl.addText(`${pptRepMonth()}월 월별보고 · 핵심 지표 · 담당자별 주요내용`,{x:0.55,y:0.32,w:12,h:0.5,fontFace:F,fontSize:26,bold:true,color:DG,valign:'middle'});
+      const maxW=12.23,maxH=BOTTOM-1.02; let w=maxW,h=w*cap.h/cap.w; if(h>maxH){h=maxH;w=h*cap.w/cap.h;}
+      sl.addImage({data:cap.dataUrl,x:0.55+(maxW-w)/2,y:0.98,w,h});}
+  }catch(e){console.error('월간 핵심지표 카드 장 실패',e);}}
   if(MONTHLY){try{pptMonthPeople(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES,rm:pptRepMonth()});}catch(e){console.error('월간 담당자 슬라이드 실패',e);}}
   (MONTHLY?[]:people).forEach(m=>{const list=sortByKpiOrder(m.name,byM[m.id]);
     /* 담당자별 슬라이드 첫 장에 웹 카드 헤더(아바타·이름·직함·카테고리/지역 칩·과제·완료·주의·평균)를
@@ -17947,6 +18019,22 @@ async function buildDeckBase64(kind){
        ['trip',`${MONTH}월 출장일정`]]
     : [['kpi',`G2중화팀 일정 · 출장`],['cal',`${YEAR}년 ${MONTH}월 달력`]];
   for(const [which,title] of CALPAGES){
+    if(MONTHLY&&which==='cal'){
+      /* 2026-12-22 요청: 달력 장 = 위 「N월 행사·출장 | 주요 행사」 카드 + 아래 왼쪽 이번 달 · 오른쪽 다음 달 달력 */
+      try{
+        const capK=await pptCaptureCal('kpiw'), capC=await pptCaptureCal('cal'), capN=await pptCaptureCal('calnext');
+        const sl=P.addSlide(); sl.background={color:'FFFFFF'}; mgBrandChrome(sl); PAGES.push(sl);
+        const nm=MONTH<12?MONTH+1:1, ny=MONTH<12?YEAR:YEAR+1;
+        sl.addText(`${YEAR}년 ${MONTH}월 G2중화팀 일정 · 출장  <${MONTH}월 · ${nm}월 달력>`,{x:0.55,y:0.32,w:12,h:0.5,fontFace:F,fontSize:24,bold:true,color:DG,valign:'middle'});
+        let y=0.92; const X0=0.55, WW=12.23;
+        if(capK&&capK.dataUrl){let w=WW,h=w*capK.h/capK.w; if(h>2.3){h=2.3;w=h*capK.w/capK.h;} sl.addImage({data:capK.dataUrl,x:X0+(WW-w)/2,y,w,h}); y+=h+0.14;}
+        const availH=BOTTOM-y, gap=0.25, halfW=(WW-gap)/2;
+        const put=(cap,x)=>{if(!cap||!cap.dataUrl)return; let w=halfW,h=w*cap.h/cap.w; if(h>availH){h=availH;w=h*cap.w/cap.h;} sl.addImage({data:cap.dataUrl,x:x+(halfW-w)/2,y,w,h});};
+        put(capC,X0); put(capN,X0+halfW+gap);
+        if(!capC&&!capN)sl.addText('달력을 캡쳐하지 못했습니다.',{x:0.55,y:3.2,w:12.23,h:1,fontFace:F,fontSize:16,color:MUT,align:'center'});
+      }catch(e){console.error('월간 달력 장 실패',e);}
+      continue;
+    }
     const cap=await pptCaptureCal(which);
     if(!cap||!cap.dataUrl)continue;
     const sl=P.addSlide(); sl.background={color:'FFFFFF'};
@@ -17957,6 +18045,15 @@ async function buildDeckBase64(kind){
     if(h>maxH){h=maxH;w=h*cap.w/cap.h;}
     sl.addImage({data:cap.dataUrl,x:x0+(maxW-w)/2,y:y0,w,h});
   }
+  /* 2026-12-22 요청: 월간 덱 맨 끝 = 중화팀 조직도 */
+  if(MONTHLY){try{
+    const svOpen=SECOPEN['org_chart']; SECOPEN['org_chart']=true;
+    let cap=null; try{cap=await pptCaptureTab('org',{sel:'.ovw .ov-tabc'});}finally{SECOPEN['org_chart']=svOpen;}
+    if(cap&&cap.dataUrl){const sl=P.addSlide(); sl.background={color:'FFFFFF'}; mgBrandChrome(sl); PAGES.push(sl);
+      sl.addText('중화팀 조직도',{x:0.55,y:0.32,w:12,h:0.5,fontFace:F,fontSize:26,bold:true,color:DG,valign:'middle'});
+      const maxW=12.23,maxH=BOTTOM-1.02; let w=maxW,h=w*cap.h/cap.w; if(h>maxH){h=maxH;w=h*cap.w/cap.h;}
+      sl.addImage({data:cap.dataUrl,x:0.55+(maxW-w)/2,y:0.98,w,h});}
+  }catch(e){console.error('월간 조직도 장 실패',e);}}
   /* 페이지번호 · 하단 우측, For Lifetime Smiles 바로 위 (2026-09-12 요청) · 표지 제외, 전체 장수 기준 */
   {
     const tot=PAGES.length+1;
