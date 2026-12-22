@@ -3402,6 +3402,24 @@ body,input,select,textarea,button,table{font-size:inherit}
 .cnr-gh span{font-size:10.6px;font-weight:700;color:var(--faint,#98a2b3)}
 .cnr-no{display:inline-block;min-width:15px;margin-right:5px;font-size:10.6px;font-weight:800;color:#fff;background:#94a3b8;border-radius:4px;padding:1px 4px;text-align:center}
 
+
+/* 중점추진과제 — 높이·결과 열 (2026-12-22) */
+.mftbl .rr-cell{min-height:30px;padding:5px 7px;line-height:1.5}
+.mftbl td,.mftbl th{vertical-align:top}
+.mf-rh{display:block;font-size:9.9px;font-weight:700;color:var(--faint,#98a2b3);margin-top:1px}
+.mftbl .mf-rescell{background:#fbfdfc}
+.mftbl .rr-cell.mf-res{background:#fbfdfc;color:#1e6f5c;font-weight:700}
+.mftbl .rr-cell.mf-res::placeholder{color:#b9c6c1;font-weight:600}
+.mftbl .rr-cell.mf-res:focus{background:#fff}
+/* 담당자별 KPI 카드 글자 10% 확대 (2026-12-22 요청) */
+.mo-grid .mo-tile .mo-nm{font-size:14.5px}
+.mo-grid .mo-tile .mo-cnt,.mo-grid .mo-tile .mo-pv{font-size:12.5px}
+.mo-grid .mo-tile .mk-t{font-size:13.6px;line-height:1.5}
+.mo-grid .mo-tile .mk-d,.mo-grid .mo-tile .mk-p{font-size:12.1px}
+.mo-grid .mo-tile .mo-mut{font-size:12.1px}
+.mf-sumbar .mfsb-l,.mf-sumbar .mfsb-s{font-size:12.6px}
+.mf-sumbar b{font-size:16.5px}
+
 </style>
 </head>
 <body>
@@ -3418,7 +3436,7 @@ body,input,select,textarea,button,table{font-size:inherit}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.21-M438</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M440</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -5041,7 +5059,10 @@ function render(){
   document.querySelectorAll('.rr-memo,.qc-t,.rr-cell,.md-t,.mcal-memo textarea,.mg-one,.rep-sum,.rep-ti,.miletbl .infc textarea,.mile-date,.cxs-tx,.cxs-rep-in,.cxs-memo,.trip-tx').forEach(autogrow);
   if(NEWEVFOCUS){const nid=NEWEVFOCUS;NEWEVFOCUS=null;setTimeout(()=>{const el=document.getElementById('cev_title_'+nid);if(el){el.focus();}},0);}
 }
-function autogrow(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+function autogrow(el){el.style.height='auto';
+  /* 2026-12-22 요청: 중점추진과제 칸은 내용 높이에 맞추되 한 줄 정도 여유를 남긴다 */
+  const pad=el.classList&&el.classList.contains('rr-cell')&&el.closest&&el.closest('.mftbl')?18:2;
+  el.style.height=(el.scrollHeight+pad)+'px';}
 
 function renderKPI(rows){
   const total=rows.length;
@@ -5153,7 +5174,8 @@ function mfImport(hdr,body,ci,has){
   const cM=ci('월'),cR=ci('지역'),cW=(has('중요도')?ci('중요도'):-1),cT=ci('과제'),
         cG=(has('과제목표')?ci('과제목표'):-1),cP=(has('대응방안')?ci('대응방안'):-1),
         cO=(has('담당자')?ci('담당자'):-1),cD=(has('일정')?ci('일정'):-1),
-        cPr=(has('진행율')?ci('진행율'):-1),cN=(has('비고')?ci('비고'):-1);
+        cPr=(has('진행율')?ci('진행율'):-1),cN=(has('비고')?ci('비고'):-1),
+        cRs=(has('결과')?ci('결과'):-1);   /* 2026-12-22: 실행결과 */
   const S=(r,i)=>String(i>=0?(r[i]==null?'':r[i]):'').trim();
   const by={};
   body.forEach(r=>{
@@ -5163,7 +5185,7 @@ function mfImport(hdr,body,ci,has){
     if(!/^(Y|[1-9]|1[0-2])$/.test(mk))return;
     const own=S(r,cO).split(/[,·\/]/).map(x=>x.trim()).filter(Boolean);
     (by[mk]=by[mk]||[]).push({region:S(r,cR)||'중국',w:S(r,cW)||'주요',grp:'',
-      task,goal:S(r,cG),plan:S(r,cP),owner:own,due:S(r,cD),prog:S(r,cPr),note:S(r,cN)});});
+      task,goal:S(r,cG),plan:S(r,cP),owner:own,due:S(r,cD),prog:S(r,cPr),note:S(r,cN),res:S(r,cRs)});});
   const ks=Object.keys(by); if(!ks.length)return 0;
   ks.forEach(k=>{MFOCUS[k]=by[k];});
   saveMFocus();
@@ -5450,7 +5472,8 @@ function renderFocus(){
     return h;
   }
   /* 2026-10-02 요청: 「핵심과제」 요약 카드(중국/대만·홍콩) 삭제 */
-  h+=`<div style="overflow-x:auto"><table class="ptable ptasktbl mftbl"><thead><tr><th style="width:6.6%">지역</th><th style="width:7%">중요도</th><th style="text-align:left;width:26.5%">과제</th><th style="text-align:left;width:17.7%">과제목표</th><th style="text-align:left;width:21.4%">대응방안</th><th style="width:8.8%">담당자</th><th style="width:7%">일정</th><th style="width:3%"></th></tr></thead><tbody>`;
+  /* 2026-12-22 요청: 휴지통 삭제 · 지역·중요도 폭 축소 · 과제 세팅 후 적는 「결과」 열 신설 */
+  h+=`<div style="overflow-x:auto"><table class="ptable ptasktbl mftbl"><thead><tr><th style="width:5%">지역</th><th style="width:5.5%">중요도</th><th style="text-align:left;width:21%">과제</th><th style="text-align:left;width:14.5%">과제목표</th><th style="text-align:left;width:17%">대응방안</th><th style="text-align:left;width:19.5%">결과 <span class="mf-rh">${esc(mlabel)} 실행결과</span></th><th style="width:8.5%">담당자</th><th style="width:9%">일정</th></tr></thead><tbody>`;
   let _pg=null;
   rows.forEach((t,i)=>{
     if(rows.some(x=>x.grp)){const gg=String(t.grp||'').trim();if(gg!==_pg){_pg=gg;if(gg)h+=`<tr class="mf-grprow"><td colspan="8" style="background:#eef1f5;font-weight:800;font-size:13.5px;text-align:left;padding:6px 10px;color:#000">${esc(t.region)} · ${esc(gg)}</td></tr>`;}}
@@ -5462,9 +5485,9 @@ function renderFocus(){
       <td class="rl"><textarea class="rr-cell" style="font-weight:700" oninput="autogrow(this)" onchange="editMF(${i},'task',this.value)">${esc(t.task)}</textarea></td>
       <td class="rl"><textarea class="rr-cell" oninput="autogrow(this)" onchange="editMF(${i},'goal',this.value)">${esc(t.goal)}</textarea></td>
       <td class="rl"><textarea class="rr-cell" oninput="autogrow(this)" onchange="editMF(${i},'plan',this.value)">${esc(t.plan)}</textarea></td>
+      <td class="rl mf-rescell"><textarea class="rr-cell mf-res" placeholder="실행결과를 적어 주세요 (예: 12/18 완료 · 진입 9곳 · 미결 2건)" oninput="autogrow(this)" onchange="editMF(${i},'res',this.value)">${esc(t.res||'')}</textarea></td>
       <td class="mf-owncell">${ownerCellMF(t,i)}</td>
       <td><input class="pt-in" value="${esc(t.due||'')}" placeholder="일정" onchange="editMF(${i},'due',this.value)"></td>
-      <td style="text-align:center"><button class="mile-del" onclick="delMFRow(${i})" title="삭제">🗑</button></td>
     </tr>`;});
   return h+'</tbody></table></div></div>';
 }
@@ -6524,7 +6547,8 @@ function tripPanel(mode){   /* mode: 'week' | 'month' | 'year' | 'sel'(=중화�
   const allMon=TRIPMONS.length>=12;
   const list=((mode==='week')?tripsOfWeek(iso):(mode==='year')?(allMon?TRIPS.slice():tripsOfMonths(TRIPMONS)):(mode==='sel')?tripsOfMonths(MILEMONS):tripsOfMonth(MONTH))
     .filter(t=>(!MILECTRY||(t.country||'')===MILECTRY)&&(!MILEMGR||(MGRS.find(m=>m.name===t.mgr)||{}).id===MILEMGR));
-  const sorted=list.slice().sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+  /* 2026-12-22 요청: 출장일정은 최신(가장 늦은 출발일)이 위로 */
+  const sorted=list.slice().sort((a,b)=>String(b.start).localeCompare(String(a.start)));
   let h='';
   if(mode==='sel')h+=`<div class="pm-head" style="margin:10px 0 0"><h3 style="font-size:16.5px">🧳 출장일정</h3><span class="unit">${sorted.length}건</span></div>`;
   else{
