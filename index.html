@@ -3656,6 +3656,95 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .dcal-v.neg{color:#b3261e}
 .dcal-go{display:block;width:100%;margin-top:8px;text-align:center;font-weight:800}
 
+
+/* ===== 2026-12-22 요청: 법인예산 · 계획 ===== */
+.bg-mbar{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:0 0 10px}
+.bg-mbar button{font-size:11.6px;font-weight:700;padding:3px 9px;border:1px solid #e0e5ec;background:#f5f7fa;color:#5b6570;cursor:pointer}
+.bg-mbar button.on{background:#1e6f5c;border-color:#1e6f5c;color:#fff}
+.bg-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1500px){.bg-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bg-tile{padding:10px 12px 9px;background:#eef6fc;border-color:#cfe2f1}
+.bg-tile .om-tl{font-size:11.88px}.bg-tile .om-tv{font-size:23px}.bg-tile .om-ts{font-size:10.89px}
+.bg-tile.ok{background:#eef8f2;border-color:#cfe7d7}.bg-tile.warn{background:#fdf6e6;border-color:#eedcb0}.bg-tile.bad{background:#fdf1ef;border-color:#f0cbc4}
+.bg-tile.bad .om-tv{color:#b3261e}
+.bg-t td.bg-b{font-weight:800}
+.bg-t td.bg-cn{color:#98a2b3;font-size:11.2px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.bg-t tbody tr.bg-grp>td{background:#eef1f5;font-weight:800;font-size:11.6px;color:#334155;padding:3px 7px}
+.bg-t tbody tr.bg-sales>td{background:#f7f9fc;color:#334155}
+.bg-t tbody tr.bg-ref>td{background:#fbfbfc;color:#8b93a0;font-style:italic}
+.bg-t tbody tr.bg-ratio>td{background:#f7f9fc;color:#5b6570;font-weight:700}
+.bg-t td.bg-rt{min-width:70px;line-height:1.05;font-weight:800}
+.bg-t td.bg-rt i{display:block;height:3px;background:#e3e9f0;margin-top:2px}
+.bg-t td.bg-rt i b{display:block;height:100%}
+.bg-t td.bg-rt.ok i b{background:#5b8a6e}.bg-t td.bg-rt.warn i b{background:#e8a33d}.bg-t td.bg-rt.bad i b{background:#d96565}
+.bg-t td.bg-rt.ok span{color:#1e6f5c}.bg-t td.bg-rt.warn span{color:#9a7a10}.bg-t td.bg-rt.bad span{color:#b3261e}
+.bg-t th.bg-on,.bg-t td.bg-on{background:#eaf2fb!important}
+.bg-t th.gh{background:#d8dde4;color:#334155;font-size:12.4px;font-weight:800;text-align:center}
+.bg-t .bd-x{border-right:2px solid #94a3b8}
+.bg-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.bg-dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.bg-dc{background:#fff;border:1px solid #e7ebf0;padding:10px 12px 9px;cursor:pointer;transition:.12s}
+.bg-dc:hover{box-shadow:0 2px 10px rgba(16,24,40,.1)}
+.bg-dc.on{border-color:#1e6f5c;box-shadow:0 0 0 2px #cfe7d7 inset}
+.bg-dn{font-size:12.6px;font-weight:800;color:#0f172a;display:flex;justify-content:space-between}
+.bg-dn span{font-size:10.5px;color:#8b93a0;font-weight:700}
+.bg-dv{margin-top:4px}.bg-dv b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}.bg-dv small{font-size:10.5px;color:#98a2b3;margin-left:4px;font-weight:700}
+.bg-dm{font-size:11px;color:#64748b;margin-top:2px}
+.bg-dbar{height:4px;background:#e3e9f0;margin:6px 0 4px}
+.bg-dbar i{display:block;height:100%;background:#5b8a6e}.bg-dbar i.warn{background:#e8a33d}.bg-dbar i.bad{background:#d96565}
+.bg-dr{font-size:11px;color:#5b6570}.bg-dr b{color:#0f172a}
+
+
+/* ===== 데일리 PSI 달력 2차 (월~금 + 주간집계 · 탭 · 배지 양식) ===== */
+.calx-hd.dc6,.calx-g.dc6{grid-template-columns:44px repeat(5,minmax(0,1fr)) minmax(150px,1.05fr)}
+.calx-dw.dcwh{color:#1e6f5c;font-weight:800}
+.calx-d.dcw{background:#f6f9f7;cursor:default;border-left:2px solid #d5e5dc;gap:2px}
+.dcw-h{font-size:10.8px;font-weight:800;color:#1e6f5c;letter-spacing:.02em;margin-bottom:2px}
+.dcw-r{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:#64748b;gap:4px}
+.dcw-r b{font-size:12.6px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dcw-emp{font-size:10.6px;color:#c3cad3}
+.dcal-tabs{display:inline-flex;gap:3px;margin-left:10px}
+.dcal-tabs button{font-size:11.8px;font-weight:800;padding:3px 11px;border:1px solid #e0e5ec;background:#f5f7fa;color:#5b6570;cursor:pointer}
+.dcal-tabs button.on{background:#1e6f5c;border-color:#1e6f5c;color:#fff}
+.cx-ev.dc{font-size:11.2px;font-weight:700;color:#334155;background:#f2f4f6}
+.cx-ev.dc small{font-size:9.8px;color:#8b93a0;font-weight:600;margin-left:2px}
+.cx-ev.dc .cxk{background:#94a3b8;min-width:22px;text-align:center}
+.cx-ev.dc.psi{background:#e9f5f1;color:#186b56}.cx-ev.dc.psi .cxk{background:#1e6f5c}
+.cx-ev.dc.sy{background:#f2f4f6;color:#475569}.cx-ev.dc.sy .cxk{background:#64748b}
+.cx-ev.dc.po{background:#eef0ff;color:#3730a3}.cx-ev.dc.po .cxk{background:#4f46e5}
+.cx-ev.dc.sh{background:#e6f6f4;color:#0f766e}.cx-ev.dc.sh .cxk{background:#0d9488}
+.cx-ev.dc.py{background:#fdf3e2;color:#8a5a00}.cx-ev.dc.py .cxk{background:#b3781c}
+.cx-ev.dc.nt{background:#f2f4f6;color:#64748b;font-weight:600}.cx-ev.dc.nt .cxk{background:#94a3b8}
+.cx-ev.dc.ev{background:#eaf2fc;color:#1c4e80}.cx-ev.dc.ev .cxk{background:#2d5f86}
+.cx-ev.dc.evf{background:#f2f4f6;color:#475569}.cx-ev.dc.evf .cxk{background:#94a3b8}
+.cx-ev.dc.evk{background:#fdf3e2;color:#8a5a00}.cx-ev.dc.evk .cxk{background:#c9821a}
+.cx-ev.dc.eva{background:#f6f9f7;color:#1e6f5c}.cx-ev.dc.eva .cxk{background:#5b8a6e}
+.cx-ev.dc.none{background:transparent;color:#c3cad3;font-weight:600;cursor:default}
+.dcal-lg i.sy{background:#64748b}.dcal-lg i.ev{background:#2d5f86}.dcal-lg i.evf{background:#94a3b8}.dcal-lg i.evk{background:#c9821a}
+.dcal-sum.c3{grid-template-columns:1fr 1fr 1fr}
+.dcal-sum b.neg{color:#b3261e}
+.dcal-mini{font-size:11.4px;color:#98a2b3;padding:4px 2px 8px}
+.dcal-bar{height:5px;background:#e3e9f0}.dcal-bar i{display:block;height:100%;background:#5b8a6e}
+.dcal-tg{cursor:pointer;display:flex;align-items:center;gap:5px;user-select:none}
+.dcal-tg .ar{font-size:10px;color:#64748b}
+.dcal-tgb{margin-left:auto;font-size:10.4px;font-weight:700;color:#5b6570;border:1px solid #e0e5ec;background:#fff;padding:0 7px}
+.dcal-tg:hover .dcal-tgb{background:#eef4ef}
+.ov-sec.dcal-tg2{cursor:pointer;user-select:none}
+.ov-sec.dcal-tg2 .ar{font-size:11px;color:#64748b;margin-right:6px}
+.dcal-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+@media(max-width:1100px){.dcal-2col{grid-template-columns:1fr}}
+.dcal-st{font-size:10.6px;font-weight:800;padding:1px 7px}
+.dcal-st.done{background:#eef1f5;color:#64748b}.dcal-st.ing{background:#e9f5f1;color:#1e6f5c}
+
+
+/* 2026-12-22 요청: 중점추진과제 — 담당자 카드 2장씩 · 지역/중요도는 표시만 */
+.mo-grid.mo-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.mo-grid.mo-grid2{grid-template-columns:1fr}}
+.mo-tile.mo-empty{background:#fafbfc;border-style:dashed}
+.mo-tile.mo-empty .mo-mut{font-size:11.8px;color:#98a2b3;margin-top:6px;line-height:1.5}
+.mf-rg{font-weight:800;font-size:12.4px}
+.mf-wl{font-weight:800;font-size:12.4px}
+
 </style>
 </head>
 <body>
@@ -3672,7 +3761,7 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M446</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M449</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -5403,7 +5492,7 @@ function mfItemsForOwner(name,monthKey){const list=MFOCUS[String(monthKey)]||[];
 function mfTasksForOwner(name,monthKey){const list=MFOCUS[String(monthKey)]||[];return list.filter(t=>mfOwners(t).includes(name)).map(t=>t.task).filter(Boolean);}
 function ownerCellMF(t,i){const own=mfOwners(t);
   const chips=own.length?`<div class="mf-ownchips">${own.map(n=>`<span class="mf-ownchip">${esc(n)}</span>`).join('')}</div>`:'<span class="mf-ownph">담당자</span>';
-  const menu=MFOWN===i?`<div class="mf-ownmenu">${MGRS.filter(m=>!m.retired||own.includes(m.name)).map(m=>{const on=own.includes(m.name);return `<div class="mf-ownopt${on?' on':''}" onclick="toggleMFOwner(${i},'${esc(m.name)}')"><span class="mf-ck">${on?'✓':''}</span><span class="mf-nm">${esc(m.name)}</span></div>`;}).join('')}</div>`:'';
+  const menu=MFOWN===i?`<div class="mf-ownmenu">${MGRS.filter(m=>!m.retired||own.includes(m.name)).map(m=>({name:m.name})).concat([{name:'신규마케팅'}]).map(m=>{const on=own.includes(m.name);return `<div class="mf-ownopt${on?' on':''}" onclick="toggleMFOwner(${i},'${esc(m.name)}')"><span class="mf-ck">${on?'✓':''}</span><span class="mf-nm">${esc(m.name)}</span></div>`;}).join('')}</div>`:'';
   return `<div class="mf-owntrig" onclick="toggleMFOwnMenu(${i})">${chips}<span class="mf-cx">▾</span></div>${menu}`;}
 /* 시트 「중점과제」 탭 → 월별 중점추진과제.
    열: 월 | 지역 | 중요도 | 과제 | 과제목표 | 대응방안 | 담당자 | 일정 | 진행율 | 비고
@@ -5718,8 +5807,8 @@ function renderFocus(){
     const col=rc[t.region]||'#555';
     const pv=(t.prog||'').toString().replace('%','').trim();const isNum=pv!==''&&!isNaN(+pv);
     h+=`<tr>
-      <td style="text-align:center"><select class="pt-in" style="padding:5px 4px" onchange="editMF(${i},'region',this.value)">${[...new Set(['중국','대만','홍콩','대만·홍콩',t.region].filter(Boolean))].map(r=>`<option ${t.region===r?'selected':''}>${esc(r)}</option>`).join('')}</select></td>
-      <td style="text-align:center"><select class="pt-in mfw-${mfW(t)}" style="padding:5px 4px;font-weight:800" onchange="editMF(${i},'w',this.value)">${['핵심','주요','일반'].map(w=>`<option ${mfWLabel(t)===w?'selected':''}>${w}</option>`).join('')}</select></td>
+      <td style="text-align:center"><span class="mf-rg" style="color:${col}">${esc(t.region||'중국')}</span></td>
+      <td style="text-align:center"><span class="mf-wl mfw-${mfW(t)}">${esc(mfWLabel(t))}</span></td>
       <td class="rl"><textarea class="rr-cell" style="font-weight:700" oninput="autogrow(this)" onchange="editMF(${i},'task',this.value)">${esc(t.task)}</textarea></td>
       <td class="rl"><textarea class="rr-cell" oninput="autogrow(this)" onchange="editMF(${i},'goal',this.value)">${esc(t.goal)}</textarea></td>
       <td class="rl"><textarea class="rr-cell" oninput="autogrow(this)" onchange="editMF(${i},'plan',this.value)">${esc(t.plan)}</textarea></td>
@@ -7015,11 +7104,14 @@ function mrFocusTiles(extra){ // 중점추진과제 KPI = 담당자별 핵심과
   // 담당자 지정된 과제만 인원별로 묶기
   const map={},unassigned=[];
   list.forEach(t=>{const own=mfOwners(t); if(!own.length){unassigned.push(t);return;} own.forEach(n=>{(map[n]=map[n]||[]).push(t);});});
-  const order={};MGRS.forEach((g,i)=>order[g.name]=i);
-  const owns=Object.keys(map).sort((a,b)=>(order[a]??98)-(order[b]??99)).map(n=>{
-    const g=MGRS.find(x=>x.name===n), ts=map[n];
+  /* 2026-12-22 요청: 카드는 2장씩 · 이유아|탁종민 / 서혜민|정수진 / 유훈종|신규마케팅 고정 순서 · 「신규마케팅」 카드 추가 */
+  const MF_ORDER=['이유아','탁종민','서혜민','정수진','유훈종','신규마케팅'];
+  const order={};MF_ORDER.forEach((n,i)=>order[n]=i);
+  const names=MF_ORDER.slice(); Object.keys(map).forEach(n=>{if(names.indexOf(n)<0)names.push(n);});
+  const owns=names.filter(n=>order[n]!=null||(map[n]&&map[n].length)).map(n=>{
+    const g=MGRS.find(x=>x.name===n), ts=map[n]||[];
     const ps=ts.map(t=>mfProgNum(t,fm)).filter(p=>p!=null);
-    return {name:n,color:(g&&g.color)||'#94a3b8',ini:(g&&g.ini)||n.slice(0,1),tasks:ts,
+    return {name:n,color:(g&&g.color)||(n==='신규마케팅'?'#c9821a':'#94a3b8'),ini:(g&&g.ini)||(n==='신규마케팅'?'新':n.slice(0,1)),tasks:ts,isNew:n==='신규마케팅',
             pct:ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length):null};
   });
   let h=`<div class="mf-sumbar">
@@ -7032,11 +7124,12 @@ function mrFocusTiles(extra){ // 중점추진과제 KPI = 담당자별 핵심과
       </div>
       <div class="mfsb-s" style="margin-left:auto">${unassigned.length?`미지정 ${unassigned.length}건`:''}</div>
     </div>`;
-  if(!owns.length)
+  if(!owns.some(o=>o.tasks.length))
     return h+`<div class="om-tile" style="margin-bottom:14px"><div class="om-tl">담당자별 일정 · 진행율</div><div class="om-ts" style="margin-top:8px">아래 ${ml} 중점추진과제 표에서 <b>담당자</b>를 지정하면, 그 담당자의 핵심과제·일정·진행율이 여기에 인원별로 정리됩니다. (현재 ${N}건 모두 미지정)</div></div>`;
   /* 2026-12-22 요청: 진행율 막대는 의미 없어 삭제 → 「국가 · 중요도 · 과제 (일정)」로 정리 */
   const RCOL={'중국':'#c0392b','대만':'#0d9488','홍콩':'#b3781c','대만·홍콩':'#0d9488'};
-  h+='<div class="mo-grid">'+owns.map(o=>{
+  h+='<div class="mo-grid mo-grid2">'+owns.map(o=>{
+    if(!o.tasks.length)return `<div class="mo-tile mo-empty"><div class="mo-hd"><span class="mo-av" style="background:${o.color}">${esc(o.ini)}</span><span class="mo-nm">${esc(o.name)}</span><span class="mo-cnt">0건</span></div><div class="mo-mut">${o.isNew?'신규 마케팅 담당 — 과제 표의 담당자에서 「신규마케팅」을 지정하면 여기에 모입니다':'배정된 과제 없음'}</div></div>`;
     const rows=o.tasks.slice(0,6).map(t=>{
       const rg=String(t.region||'중국'), wl=mfWLabel(t), col=RCOL[rg]||'#64748b';
       return `<li title="${esc((t.task||'')+(t.goal?' · '+t.goal:''))}">`
@@ -8360,11 +8453,11 @@ function renderOverview(){
   /* 2026-12-20 요청: 조직도를 본사실적 앞 별도 탭으로 분리 */
   /* 2026-12-21 요청: 중점추진과제를 조직도 바로 뒤로 */
   /* 2026-12-22 요청: 「데일리리포트」를 조직도 바로 뒤에 신설 */
-  let OVTABS=isMR?[['org','조직도'],['daily','데일리리포트'],['focus','중점추진과제'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['mkt','마케팅 활동계획'],['trip','출장일정'],['ops','지시사항F/U'],['cfin','중국법인'],['cnrep','중국법인보고']]
-                 :[['daily','데일리리포트'],['main','본사실적'],['focus','중점추진과제'],['month','월별보고'],['mkt','마케팅 활동계획'],['trip','출장일정'],['cfin','중국법인'],['cnrep','중국법인보고']];
+  let OVTABS=isMR?[['org','조직도'],['daily','데일리리포트'],['focus','중점추진과제'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['mkt','마케팅 활동계획'],['trip','출장일정'],['ops','지시사항F/U'],['cfin','중국법인'],['budget','법인예산 · 계획'],['cnrep','중국법인보고']]
+                 :[['daily','데일리리포트'],['main','본사실적'],['focus','중점추진과제'],['month','월별보고'],['mkt','마케팅 활동계획'],['trip','출장일정'],['cfin','중국법인'],['budget','법인예산 · 계획'],['cnrep','중국법인보고']];
   if(isMR&&RO()){
     if(GUEST)OVTABS=OVTABS.filter(([k])=>GUEST_OVTABS.includes(k)); /* 게스트(비로그인): 중점추진과제·월별보고·주간보고·출장일정만 */
-    else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['org','daily','main','focus','mkt','month','kanban','ops','trip','cfin','cnrep'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
+    else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['org','daily','main','focus','mkt','month','kanban','ops','trip','cfin','budget','cnrep'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
     /* 중화팀공용 로그인(GUEST=false)은 업무현황 전체 탭 열람 허용 */
   }
   if(isMR&&!RO())OVTABS=OVTABS.filter(([k])=>k!=='kanban'&&k!=='sched'&&k!=='ops'); /* 2026-11-08 요청: BD/ARi 탭 삭제 · 지시사항F/U는 팀업무 메뉴로 이동(팀원 계정은 팀업무 접근이 없어 여기 유지) */ /* 팀장 화면: 과제진행율·업무일정은 팀업무 메뉴(통합 옆)로 이동 (팀원·공용계정은 팀업무 접근이 없어 여기 유지) */
@@ -8405,6 +8498,7 @@ function renderOverview(){
   else if(isMR&&CT==='mkt'){h+=mktView();}
   else if(CT==='daily'){h+=secSafe('데일리리포트',()=>dailyView());}
   else if(CT==='cfin'){h+=secSafe('중국법인',()=>corpFinView());}
+  else if(CT==='budget'){h+=secSafe('법인예산',()=>budgetView());}
   else if(CT==='cnrep'){h+=cnRepView();}
   else if(CT==='org'){
     /* 2026-12-20 요청: 「조직도」 전용 탭 (본사실적 앞) · PPT 캡처 대상 아님 */
@@ -12047,103 +12141,472 @@ function corpFinView(){
   return h;
 }
 
-/* ===================== 데일리 PSI 달력 (2026-12-22 요청) =====================
-   「G2중화팀 일정 · 출장」 달력을 복제해, 칸마다 그날의 데일리 PSI(판매 증감)·SCM 로그(PO/출하/수금)를 붙이고
-   날짜를 누르면 오른쪽에 그날 상세(국가별 PO·출하·수금 · 대리상별 당일 증감 상위 · 비고)가 나온다.
-   데일리리포트 탭과 같은 데이터(DAILY_DET · DAILY_LOG · DAILY_PSI)를 쓰고, 날짜를 고르면 데일리리포트의
-   선택 일자(DLY_DAY)도 같이 바뀐다(= 연동). */
-let DCAL_Y=0, DCAL_M=0, DCAL_SEL='';
+/* ===================== 데일리 PSI 달력 (2026-12-22 요청 · 2차 개편) =====================
+   · 달력은 월~금만, 토요일 자리는 「주간 집계」 칸 (주말 자료는 그 주 집계에 합산)
+   · 탭 3개: 중국 PSI(임플란트 판매 증감) / 본사 SCM(PO·출하·수금) / 에비던스(닝보 출고명세)
+   · 칸 표기는 G2중화팀 달력과 같은 배지 양식(색 배지 + 내용)
+   · 오른쪽 당일 요약: ① 본사 PO·출하·수금 ② SCM 로그 국가별 ③ 법인 임플 판매 ④ 시스템별 임플란트 판매 ⑤ 에비던스 출고
+   · 달력 아래 「누적 · 월별 마감 정리」: 월별 영업일·PSI·PO·출하·수금·에비던스 + 연간 누적 */
+let DCAL_Y=0, DCAL_M=0, DCAL_SEL='', DCAL_TAB='psi';
+let DCAL_SHOW={rg:true,dl:false,det:true};
+try{const o=JSON.parse(localStorage.getItem('wr_dcalshow')||'null'); if(o&&typeof o==='object')DCAL_SHOW=Object.assign(DCAL_SHOW,o);}catch(e){}
+function dcalTog(k){DCAL_SHOW[k]=!DCAL_SHOW[k];try{localStorage.setItem('wr_dcalshow',JSON.stringify(DCAL_SHOW));}catch(e){}render();}
+function dcalTg(k,lb,n){return `<div class="cxs-lb dcal-tg" onclick="dcalTog('${k}')"><span class="ar">${DCAL_SHOW[k]?'▾':'▸'}</span>${lb}${n!=null?` <span class="dcal-cnt">${n}</span>`:''}<span class="dcal-tgb">${DCAL_SHOW[k]?'숨기기':'보기'}</span></div>`;}
+const DCAL_TABS=[['psi','중국 PSI'],['scm','본사 SCM'],['ev','에비던스']];
 function dcalYM(){ if(!DCAL_Y||!DCAL_M){const y=dlyYM(); DCAL_Y=y[0]; DCAL_M=y[1];} return [DCAL_Y,DCAL_M]; }
-function dcalKey(k){ /* '11/3' → '2026-11-03' */ const m=dlyPm(k), d=dlyPd(k); if(!m||!d)return ''; const Y=dlyYearOf(k); return `${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
-function dcalMD(iso){ const m=+iso.slice(5,7), d=+iso.slice(8,10); return m+'/'+d; }
+function dcalKey(k){ const m=dlyPm(k), d=dlyPd(k); if(!m||!d)return ''; const Y=dlyYearOf(k); return `${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function dcalMD(iso){ return (+iso.slice(5,7))+'/'+(+iso.slice(8,10)); }
 function dcalStep(d){ const [y,m]=dcalYM(); let M=m+d,Y=y; if(M<1){M=12;Y--;} if(M>12){M=1;Y++;} DCAL_Y=Y; DCAL_M=M; render(); }
 function dcalToday(){ const y=dlyYM(); DCAL_Y=y[0]; DCAL_M=y[1]; DCAL_SEL=dcalKey(dlyDefDay()); DLY_DAY=dlyDefDay(); render(); }
 function dcalPick(iso){ DCAL_SEL=iso; const k=dcalMD(iso); if(dlyDates().indexOf(k)>=0)DLY_DAY=k; render(); }
+function dcalTab(t){ DCAL_TAB=t; render(); }
 function dcalGoDaily(){ const k=dcalMD(DCAL_SEL||''); if(k&&dlyDates().indexOf(k)>=0)DLY_DAY=k; setTab('mreport'); setOVtab('daily'); }
-/* 날짜별 집계 */
-function dcalStat(k){
-  const o={psi:0,psiN:0,po:0,ship:0,pay:0,note:'',has:false,rows:[]};
-  ((DAILY_DET&&DAILY_DET.rows)||[]).forEach(r=>{const v=r.d&&r.d[k]; if(v){o.psi+=v;o.psiN++;o.rows.push({rg:r.rg,nm:r.nm,sys:r.sys,cat:r.cat,v:v});}});
+/* ── 날짜별 집계 (iso 기준 · PSI/SCM은 'M/D' 키, 에비던스는 'YYYY-MM-DD' 키) ── */
+function dcalEv(iso){ const z={paid:0,free:0,kit:0,amt:0,n:0,byDealer:{}};
+  (EVSHIP||[]).forEach(x=>{ if(String(x.d).slice(0,10)!==iso)return; z.n++; z.amt+=(+x.amt||0);
+    if(evIsKit(x))z.kit+=x.qty; else if(evIsFree(x))z.free+=x.qty; else z.paid+=x.qty;
+    const d=x.dealer||'(미지정)'; z.byDealer[d]=(z.byDealer[d]||0)+(evIsKit(x)?0:x.qty); });
+  return z; }
+function dcalStat(iso){
+  const k=dcalMD(iso);
+  const o={psi:0,psiN:0,po:0,ship:0,pay:0,note:'',rows:[],sys:{},log:null,ev:dcalEv(iso),known:dlyDates().indexOf(k)>=0};
+  ((DAILY_DET&&DAILY_DET.rows)||[]).forEach(r=>{const v=r.d&&r.d[k]; if(v){o.psi+=v;o.psiN++;o.rows.push({rg:r.rg,nm:r.nm,sys:r.sys,cat:r.cat,v:v}); o.sys[r.sys]=(o.sys[r.sys]||0)+v;}});
   (DAILY_LOG||[]).forEach(l=>{if(l.d!==k)return; o.po=dlyKSum(l.po); o.ship=dlyKSum(l.ship); o.pay=dlyKSum(l.pay); o.note=l.note||''; o.log=l;});
-  o.has=!!(o.psiN||o.po||o.ship||o.pay||o.note);
+  o.hasPsi=!!o.psiN; o.hasScm=!!(o.po||o.ship||o.pay||o.note); o.hasEv=!!o.ev.n;
+  o.has=o.hasPsi||o.hasScm||o.hasEv;
   return o;
 }
+function dcalSum(list){ const s={psi:0,psiN:0,po:0,ship:0,pay:0,evPaid:0,evFree:0,evKit:0,evAmt:0,days:0,dPsi:0,dScm:0,dEv:0};
+  list.forEach(st=>{ if(!st.has)return; s.days++; s.psi+=st.psi; s.psiN+=st.psiN; s.po+=st.po; s.ship+=st.ship; s.pay+=st.pay;
+    s.evPaid+=st.ev.paid; s.evFree+=st.ev.free; s.evKit+=st.ev.kit; s.evAmt+=st.ev.amt; if(st.hasPsi)s.dPsi++; if(st.hasScm)s.dScm++; if(st.hasEv)s.dEv++; });
+  return s; }
 function dcalSel(){ if(DCAL_SEL)return DCAL_SEL; const d=dlyDefDay(); return d?dcalKey(d):''; }
-/* 오른쪽 상세 */
+/* 칸 안 배지 (G2중화팀 달력 양식: 색 배지 + 내용) */
+function dcalChips(st){
+  const c=[]; const K=v=>'$'+dlyF0(v)+'K';
+  if(DCAL_TAB==='psi'){
+    if(st.hasPsi){c.push(`<span class="cx-ev dc psi" title="임플란트 판매 ${dlyF0(st.psi)} · ${st.psiN}건"><i class="cxk">PSI</i>${st.psi>0?'+':''}${dlyF0(st.psi)} <small>${st.psiN}건</small></span>`);
+      const top=Object.entries(st.sys).sort((a,b)=>b[1]-a[1]).slice(0,2);
+      top.forEach(([s,v])=>c.push(`<span class="cx-ev dc sy" title="${esc(s)} ${dlyF0(v)}"><i class="cxk">SYS</i>${esc(s)} ${dlyF0(v)}</span>`));}
+  } else if(DCAL_TAB==='scm'){
+    if(st.po)c.push(`<span class="cx-ev dc po" title="PO $${dlyF0(st.po*1000)}"><i class="cxk">PO</i>${K(st.po)}</span>`);
+    if(st.ship)c.push(`<span class="cx-ev dc sh" title="출하 $${dlyF0(st.ship*1000)}"><i class="cxk">출하</i>${K(st.ship)}</span>`);
+    if(st.pay)c.push(`<span class="cx-ev dc py" title="수금 $${dlyF0(st.pay*1000)}"><i class="cxk">수금</i>${K(st.pay)}</span>`);
+    if(st.note)c.push(`<span class="cx-ev dc nt" title="${esc(st.note)}"><i class="cxk">비고</i>${esc(st.note.slice(0,12))}</span>`);
+  } else {
+    if(st.ev.paid)c.push(`<span class="cx-ev dc ev" title="유상 출고 ${dlyF0(st.ev.paid)}"><i class="cxk">출고</i>${dlyF0(st.ev.paid)}<small>개</small></span>`);
+    if(st.ev.free)c.push(`<span class="cx-ev dc evf" title="무상 샘플 ${dlyF0(st.ev.free)}"><i class="cxk">무상</i>${dlyF0(st.ev.free)}</span>`);
+    if(st.ev.kit)c.push(`<span class="cx-ev dc evk" title="KIT ${dlyF0(st.ev.kit)}"><i class="cxk">KIT</i>${dlyF0(st.ev.kit)}</span>`);
+    if(st.ev.amt)c.push(`<span class="cx-ev dc eva" title="출고금액 ${dlyF0(st.ev.amt)}元"><i class="cxk">元</i>${dlyF0(st.ev.amt)}</span>`);
+  }
+  return c;
+}
+/* 토요일 자리 = 주간 집계 */
+function dcalWeekCell(stats,wk){
+  const s=dcalSum(stats);
+  let body='';
+  if(DCAL_TAB==='psi')body=`<div class="dcw-r"><span>PSI 판매</span><b>${s.psi?dlyF0(s.psi):'—'}</b></div><div class="dcw-r"><span>영업일 · 일평균</span><b>${s.dPsi?s.dPsi+'일 · '+dlyF0(s.psi/s.dPsi):'—'}</b></div>`;
+  else if(DCAL_TAB==='scm')body=`<div class="dcw-r"><span>PO</span><b>${s.po?'$'+dlyF0(s.po*1000):'—'}</b></div><div class="dcw-r"><span>출하</span><b>${s.ship?'$'+dlyF0(s.ship*1000):'—'}</b></div><div class="dcw-r"><span>수금</span><b>${s.pay?'$'+dlyF0(s.pay*1000):'—'}</b></div>`;
+  else body=`<div class="dcw-r"><span>유상 출고</span><b>${s.evPaid?dlyF0(s.evPaid):'—'}</b></div><div class="dcw-r"><span>무상 · KIT</span><b>${(s.evFree||s.evKit)?dlyF0(s.evFree)+' · '+dlyF0(s.evKit):'—'}</b></div><div class="dcw-r"><span>금액(元)</span><b>${s.evAmt?dlyF0(s.evAmt):'—'}</b></div>`;
+  return `<div class="calx-d dcw"><div class="dcw-h">${wk?wk+' ':''}주간 집계</div>${s.days?body:'<div class="dcw-emp">자료 없음</div>'}</div>`;
+}
+/* 오른쪽 당일 요약 */
 function dcalSide(){
   const iso=dcalSel(); if(!iso)return '';
-  const k=dcalMD(iso), st=dcalStat(k), wd=dlyWd(k);
-  let h=`<div class="calx-sw"><div class="calx-side"><div class="cxs-h"><span class="d">${+iso.slice(5,7)}월 ${+iso.slice(8,10)}일</span><span class="w">${esc(wd)}요일</span><span class="n">${st.has?'데일리':'자료 없음'}</span></div><div class="cxs-b">`;
-  if(!st.has){
-    h+=`<div class="cxs-lb">이 날짜의 데일리 자료가 없습니다</div><div class="dcal-emp">주말·휴일이거나 메일이 아직 안 들어온 날입니다.<br>파란 점이 있는 날짜를 눌러 주세요.</div>`;
-    return h+'</div></div></div>';
-  }
-  /* ① 당일 요약 */
-  h+='<div class="cxs-lb">당일 요약</div><div class="dcal-sum">'
-    +`<div><span>임플란트 판매</span><b>${st.psi?dlyF0(st.psi):'—'}</b><i>${st.psiN?st.psiN+'건':''}</i></div>`
+  const k=dcalMD(iso), st=dcalStat(iso), wd=dlyWd(k);
+  let h=`<div class="calx-sw"><div class="calx-side"><div class="cxs-h"><span class="d">${+iso.slice(5,7)}월 ${+iso.slice(8,10)}일</span><span class="w">${esc(wd)}요일</span><span class="n">${st.has?'당일 요약':'자료 없음'}</span></div><div class="cxs-b">`;
+  if(!st.has){ h+=`<div class="cxs-lb">이 날짜의 데일리 자료가 없습니다</div><div class="dcal-emp">주말·휴일이거나 메일이 아직 안 들어온 날입니다.<br>배지가 있는 날짜를 눌러 주세요.</div>`; return h+'</div></div></div>'; }
+  /* ① 본사 PO · 출하 · 수금 */
+  h+='<div class="cxs-lb">① 본사 PO · 출하 · 수금 (USD)</div><div class="dcal-sum c3">'
     +`<div><span>PO</span><b>${st.po?'$'+dlyF0(st.po*1000):'—'}</b></div>`
     +`<div><span>출하</span><b>${st.ship?'$'+dlyF0(st.ship*1000):'—'}</b></div>`
-    +`<div><span>수금</span><b>${st.pay?'$'+dlyF0(st.pay*1000):'—'}</b></div>`
-    +'</div>';
+    +`<div><span>수금</span><b>${st.pay?'$'+dlyF0(st.pay*1000):'—'}</b></div></div>`;
   if(st.note)h+=`<div class="dcal-note">📝 ${esc(st.note)}</div>`;
-  /* ② 국가별 SCM 로그 */
-  if(st.log){
-    h+='<div class="cxs-lb">SCM 로그 · 국가별 (USD)</div><table class="ov-tbl dcal-t"><thead><tr><th class="rl">국가</th><th>PO</th><th>출하</th><th>수금</th></tr></thead><tbody>';
-    DLY_CTYS.forEach(c=>{const p=dlyPick(st.log.po,c[0]),s=dlyPick(st.log.ship,c[0]),y=dlyPick(st.log.pay,c[0]); if(!p&&!s&&!y)return;
+  /* ② SCM 로그 · 국가별 */
+  h+='<div class="cxs-lb">② SCM 로그 · 국가별 (USD)</div>';
+  if(st.log){ h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">국가</th><th>PO</th><th>출하</th><th>수금</th></tr></thead><tbody>';
+    let any=false; DLY_CTYS.forEach(c=>{const p=dlyPick(st.log.po,c[0]),s=dlyPick(st.log.ship,c[0]),y=dlyPick(st.log.pay,c[0]); if(!p&&!s&&!y)return; any=true;
       h+=`<tr><td class="rl">${esc(c[1])}</td><td class="${p?'dly-a':'dly-z'}">${dlyKf(p)}</td><td class="${s?'dly-a':'dly-z'}">${dlyKf(s)}</td><td class="${y?'dly-a':'dly-z'}">${dlyKf(y)}</td></tr>`;});
-    h+='</tbody></table>';
-  }
-  /* ③ 대리상·시스템별 당일 증감 */
+    if(!any)h+='<tr><td class="rl dly-z" colspan="4">이 날은 국가별 거래가 없습니다</td></tr>';
+    h+=`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyKf(st.po)}</td><td>${dlyKf(st.ship)}</td><td>${dlyKf(st.pay)}</td></tr></tbody></table>`; }
+  else h+='<div class="dcal-mini">SCM 메일 로그 없음</div>';
+  /* ③ 법인 임플 판매 */
+  h+='<div class="cxs-lb">③ 법인 임플란트 판매 (PSI 데일리)</div><div class="dcal-sum c3">'
+    +`<div><span>판매 증감</span><b class="${st.psi<0?'neg':''}">${st.hasPsi?(st.psi>0?'+':'')+dlyF0(st.psi):'—'}</b><i>${st.psiN?st.psiN+'건':''}</i></div>`
+    +`<div><span>민영</span><b>${st.hasPsi?dlyF0(st.rows.filter(r=>!r.cat).reduce((a,r)=>a+r.v,0)):'—'}</b></div>`
+    +`<div><span>국영(集采)</span><b>${st.hasPsi?dlyF0(st.rows.filter(r=>r.cat).reduce((a,r)=>a+r.v,0)):'—'}</b></div></div>`;
+  /* ④ 시스템별 */
+  const sysList=Object.entries(st.sys).sort((a,b)=>b[1]-a[1]);
+  if(sysList.length){ const mx=Math.max(1,...sysList.map(x=>Math.abs(x[1])));
+    h+='<div class="cxs-lb">④ 시스템별 임플란트 판매 개수</div><table class="ov-tbl dcal-t"><thead><tr><th class="rl">System</th><th>개수</th><th class="rl" style="width:40%">비중</th></tr></thead><tbody>';
+    sysList.forEach(([s,v])=>{h+=`<tr><td class="rl">${esc(s)}</td><td class="${v<0?'cf-bad':'dly-a'}">${v>0?'+':''}${dlyF0(v)}</td><td class="rl"><div class="dcal-bar"><i style="width:${Math.round(Math.abs(v)/mx*100)}%"></i></div></td></tr>`;});
+    h+=`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyF0(st.psi)}</td><td class="rl dly-z">${st.psiN}건</td></tr></tbody></table>`;
+  } else h+='<div class="cxs-lb">④ 시스템별 임플란트 판매 개수</div><div class="dcal-mini">이 날 PSI 증감 없음</div>';
+  /* ⑤ 지역별 판매 (토글) — 원본 「지역별 임플란트 현황」 양식을 당일 증감으로 */
   if(st.rows.length){
-    const rows=st.rows.slice().sort((a,b)=>b.v-a.v);
-    const top=rows.slice(0,12);
-    h+=`<div class="cxs-lb">대리상 · 시스템별 당일 증감 <span class="dcal-cnt">${rows.length}건${rows.length>12?' · 상위 12':''}</span></div>`;
-    top.forEach(r=>{
-      h+=`<div class="cxs-card dcal-card"><div class="cxs-r"><span class="cxs-nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="cxs-tag ${r.cat?'gov':'prv'}">${r.cat?'국영':'민영'}</span><b class="dcal-v${r.v<0?' neg':''}">${r.v>0?'+':''}${dlyF0(r.v)}</b></div><div class="cxs-lb" style="padding:0">${esc(r.rg)} · ${esc(r.sys)}</div></div>`;});
+    const rg={}; st.rows.forEach(r=>{const k2=r.rg||'(지역 미지정)'; const o=rg[k2]=rg[k2]||{prv:0,gov:0,n:0}; if(r.cat)o.gov+=r.v; else o.prv+=r.v; o.n++;});
+    const rl=Object.entries(rg).map(([k2,o])=>[k2,o]).sort((a,b)=>(b[1].prv+b[1].gov)-(a[1].prv+a[1].gov));
+    h+=dcalTg('rg','⑤ 지역별 판매 (당일 증감)',rl.length+'개 지역');
+    if(DCAL_SHOW.rg){
+      h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">지역</th><th>민영</th><th>국영</th><th>합계</th><th>건</th></tr></thead><tbody>';
+      let tp=0,tg=0,tn=0;
+      rl.forEach(([k2,o])=>{tp+=o.prv;tg+=o.gov;tn+=o.n; h+=`<tr><td class="rl">${esc(k2)}</td><td>${dlyF0(o.prv)}</td><td class="${o.gov?'':'dly-z'}">${dlyF0(o.gov)}</td><td class="dly-a">${(o.prv+o.gov)>0?'+':''}${dlyF0(o.prv+o.gov)}</td><td class="dly-z">${o.n}</td></tr>`;});
+      h+=`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyF0(tp)}</td><td>${dlyF0(tg)}</td><td>${dlyF0(tp+tg)}</td><td>${tn}</td></tr></tbody></table>`;}
+    /* ⑥ 대리상 · 시스템별 당일 증감 (토글 · 기본 접힘) */
+    const top=st.rows.slice().sort((a,b)=>b.v-a.v).slice(0,12);
+    h+=dcalTg('dl','⑥ 대리상 · 시스템별 당일 증감',st.rows.length+'건'+(st.rows.length>12?' · 상위 12':''));
+    if(DCAL_SHOW.dl)top.forEach(r=>{h+=`<div class="cxs-card dcal-card"><div class="cxs-r"><span class="cxs-nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="cxs-tag ${r.cat?'gov':'prv'}">${r.cat?'국영':'민영'}</span><b class="dcal-v${r.v<0?' neg':''}">${r.v>0?'+':''}${dlyF0(r.v)}</b></div><div class="cxs-lb" style="padding:0">${esc(r.rg)} · ${esc(r.sys)}</div></div>`;});
+  }
+  /* ⑤ 에비던스 */
+  if(st.hasEv){ const e=st.ev;
+    h+='<div class="cxs-lb">⑦ 에비던스 출고 (닝보 출고명세)</div><div class="dcal-sum c3">'
+      +`<div><span>유상</span><b>${dlyF0(e.paid)}</b></div><div><span>무상 · KIT</span><b>${dlyF0(e.free)} · ${dlyF0(e.kit)}</b></div><div><span>금액(元)</span><b>${dlyF0(e.amt)}</b></div></div>`;
+    const dl=Object.entries(e.byDealer).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    if(dl.length){h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">거래선</th><th>유상 출고</th></tr></thead><tbody>'+dl.map(([d,v])=>`<tr><td class="rl">${esc(d)}</td><td class="dly-a">${dlyF0(v)}</td></tr>`).join('')+'</tbody></table>';}
+    const bm={}; (EVSHIP||[]).forEach(x=>{if(String(x.d).slice(0,10)!==iso||evIsKit(x))return; const m2=x.model||x.name||'(型号 없음)'; bm[m2]=(bm[m2]||0)+(+x.qty||0);});
+    const ml=Object.entries(bm).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    if(ml.length){h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">型号</th><th>수량</th></tr></thead><tbody>'+ml.map(([m2,v])=>`<tr><td class="rl">${esc(m2)}</td><td class="dly-a">${dlyF0(v)}</td></tr>`).join('')+'</tbody></table>';}
   }
   h+=`<button class="pill-btn dcal-go" onclick="dcalGoDaily()">데일리리포트에서 이 날짜 보기 →</button>`;
   return h+'</div></div></div>';
+}
+/* 누적 · 월별 마감 정리 */
+function dcalMonthly(){
+  const [cy,cm]=dcalYM();
+  const months={}; const add=(iso)=>{const key=iso.slice(0,7); (months[key]=months[key]||[]).push(iso);};
+  const seen={};
+  dlyDates().forEach(k=>{const iso=dcalKey(k); if(iso&&!seen[iso]){seen[iso]=1;add(iso);}});
+  (EVSHIP||[]).forEach(x=>{const iso=String(x.d||'').slice(0,10); if(/^\d{4}-\d{2}-\d{2}$/.test(iso)&&!seen[iso]){seen[iso]=1;add(iso);}});
+  const keys=Object.keys(months).sort();
+  if(!keys.length)return '';
+  const yr=`${cy}`; const yk=keys.filter(k=>k.startsWith(yr));
+  let h=`<div class="seccard cf-card" style="margin-top:12px"><div class="ov-sec">누적 · 월별 마감 정리 <span class="ov-sub">월별 영업일 · 임플란트 판매(PSI) · 본사 PO/출하/수금(USD) · 에비던스 출고 · ${cy}년 누적</span></div>`
+    +'<table class="ov-tbl cf-t bg-t"><thead><tr><th class="rl">월</th><th>영업일</th><th class="gh bd-x" colspan="2">중국 PSI</th><th class="gh bd-x" colspan="3">본사 SCM (USD)</th><th class="gh" colspan="3">에비던스</th><th>상태</th></tr>'
+    +'<tr class="sub"><th class="rl"></th><th>자료일</th><th>판매 합</th><th class="bd-x">일평균</th><th>PO</th><th>출하</th><th class="bd-x">수금</th><th>유상</th><th>무상·KIT</th><th>금액(元)</th><th></th></tr></thead><tbody>';
+  const tot={psi:0,po:0,ship:0,pay:0,evPaid:0,evFree:0,evKit:0,evAmt:0,days:0,dPsi:0};
+  yk.forEach(key=>{const stats=months[key].map(iso=>dcalStat(iso)); const s=dcalSum(stats);
+    tot.psi+=s.psi;tot.po+=s.po;tot.ship+=s.ship;tot.pay+=s.pay;tot.evPaid+=s.evPaid;tot.evFree+=s.evFree;tot.evKit+=s.evKit;tot.evAmt+=s.evAmt;tot.days+=s.days;tot.dPsi+=s.dPsi;
+    const m=+key.slice(5,7); const cur=(key===`${cy}-${String(cm).padStart(2,'0')}`);
+    const closed=(m<dlyYM()[1]);
+    h+=`<tr class="${cur?'cf-now':''}"><td class="rl cf-k">${m}월</td><td>${s.days}</td><td class="bg-b">${s.psi?dlyF0(s.psi):'—'}</td><td class="bd-x cf-dim">${s.dPsi?dlyF0(s.psi/s.dPsi):'—'}</td>`
+      +`<td>${s.po?'$'+dlyF0(s.po*1000):'—'}</td><td>${s.ship?'$'+dlyF0(s.ship*1000):'—'}</td><td class="bd-x">${s.pay?'$'+dlyF0(s.pay*1000):'—'}</td>`
+      +`<td class="bg-b">${s.evPaid?dlyF0(s.evPaid):'—'}</td><td class="cf-dim">${(s.evFree||s.evKit)?dlyF0(s.evFree)+' · '+dlyF0(s.evKit):'—'}</td><td>${s.evAmt?dlyF0(s.evAmt):'—'}</td>`
+      +`<td><span class="dcal-st ${closed?'done':'ing'}">${closed?'마감':'진행중'}</span></td></tr>`;});
+  h+=`<tr class="ov-tot-row"><td class="rl">${cy}년 누적</td><td>${tot.days}</td><td>${dlyF0(tot.psi)}</td><td class="bd-x">${tot.dPsi?dlyF0(tot.psi/tot.dPsi):'—'}</td><td>$${dlyF0(tot.po*1000)}</td><td>$${dlyF0(tot.ship*1000)}</td><td class="bd-x">$${dlyF0(tot.pay*1000)}</td><td>${dlyF0(tot.evPaid)}</td><td>${dlyF0(tot.evFree)} · ${dlyF0(tot.evKit)}</td><td>${dlyF0(tot.evAmt)}</td><td></td></tr>`;
+  /* 참고: PSI 데일리 월 합계(원본 집계) */
+  const DP=DAILY_PSI||{};
+  if(DP.tot)h+=`<tr class="bg-ref"><td class="rl">PSI 데일리 원본 ${DP.m||''}월 합계 (참고)</td><td></td><td>${dlyF0(DP.tot[3])}</td><td class="bd-x"></td><td colspan="3" class="bd-x rl">연간누계 ${dlyF0(DP.tot[4])} · 기준 ${esc(DP.d||'')}</td><td colspan="4"></td></tr>`;
+  h+='</tbody></table><div class="ov-foot">※ 「판매 합」은 Daily PSI 시트의 일자별 증감을 더한 값이라 원본 월 합계와 차이가 날 수 있음(미수신일·마감 조정) · 마감 = 다음 달 자료가 들어온 달 · 에비던스는 닝보 출고명세(EVSHIP) 일자 기준</div></div>';
+  return h;
+}
+/* 달력 아래: 선택 일자의 대리상 · 시스템별 상세 (데일리리포트 「대리상·시스템별 상세」와 같은 열) */
+function dcalEvDetail(iso){
+  const rows=(EVSHIP||[]).filter(x=>String(x.d).slice(0,10)===iso);
+  const k=dcalMD(iso);
+  let h=`<div class="seccard cf-card" style="margin-top:12px"><div class="ov-sec dcal-tg2" onclick="dcalTog('det')"><span class="ar">${DCAL_SHOW.det?'▾':'▸'}</span>에비던스 출고 상세 <span class="ov-sub">${esc(k)} (${esc(dlyWd(k))}) 닝보 출고명세 ${rows.length}건 · 거래선 · 품명 · 型号 · 수량 · 금액</span><button class="tb-b col-tg" data-noppt="1">${DCAL_SHOW.det?'숨기기':'보기'}</button></div>`;
+  if(!DCAL_SHOW.det)return h+'</div>';
+  if(!rows.length)return h+'<div class="dcal-mini" style="padding:8px 4px">이 날은 에비던스 출고가 없습니다.</div></div>';
+  /* 거래선 × 型号 요약 + 명세 */
+  const byM={}; rows.forEach(x=>{const m=x.model||x.name||'(型号 없음)'; const o=byM[m]=byM[m]||{q:0,amt:0,n:0}; o.q+=(+x.qty||0); o.amt+=(+x.amt||0); o.n++;});
+  const ml=Object.entries(byM).sort((a,b)=>b[1].q-a[1].q);
+  h+='<div class="dcal-2col"><div><div class="cxs-lb">型号별 출고</div><table class="ov-tbl dly-t"><thead><tr><th class="rl">型号</th><th>수량</th><th>금액(元)</th><th>건</th></tr></thead><tbody>'
+    +ml.map(([m,o])=>`<tr><td class="rl">${esc(m)}</td><td class="dly-a">${dlyF0(o.q)}</td><td>${dlyF0(o.amt)}</td><td class="dly-z">${o.n}</td></tr>`).join('')
+    +`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyF0(ml.reduce((a,[,o])=>a+o.q,0))}</td><td>${dlyF0(ml.reduce((a,[,o])=>a+o.amt,0))}</td><td>${rows.length}</td></tr></tbody></table></div>`;
+  const byD={}; rows.forEach(x=>{const d=x.dealer||'(미지정)'; const o=byD[d]=byD[d]||{paid:0,free:0,kit:0,amt:0}; if(evIsKit(x))o.kit+=x.qty; else if(evIsFree(x))o.free+=x.qty; else o.paid+=x.qty; o.amt+=(+x.amt||0);});
+  const dl=Object.entries(byD).sort((a,b)=>b[1].paid-a[1].paid);
+  h+='<div><div class="cxs-lb">거래선별 출고</div><table class="ov-tbl dly-t"><thead><tr><th class="rl">거래선</th><th>유상</th><th>무상</th><th>KIT</th><th>금액(元)</th></tr></thead><tbody>'
+    +dl.map(([d,o])=>`<tr><td class="rl">${esc(d)}</td><td class="dly-a">${dlyF0(o.paid)}</td><td class="${o.free?'':'dly-z'}">${dlyF0(o.free)}</td><td class="${o.kit?'':'dly-z'}">${dlyF0(o.kit)}</td><td>${dlyF0(o.amt)}</td></tr>`).join('')+'</tbody></table></div></div>';
+  h+='<div class="cxs-lb" style="margin-top:8px">출고 명세</div><table class="ov-tbl dly-t"><thead><tr>'+['거래선','구분','품명','型号','수량','단가','금액(元)','비고','단호'].map((x,i)=>`<th${i<4||i>6?' class="rl"':''}>${x}</th>`).join('')+'</tr></thead><tbody>';
+  rows.forEach(x=>{const kind=evIsKit(x)?'KIT':(evIsFree(x)?'무상':'유상');
+    h+=`<tr><td class="rl">${esc(x.dealer||'')}</td><td class="rl ${kind==='유상'?'dly-corp':'dly-prv'}">${kind}</td><td class="rl">${esc(x.name||'')}</td><td class="rl">${esc(x.model||'')}</td><td class="dly-a">${dlyF0(x.qty)}</td><td>${x.price?dlyF0(x.price):'—'}</td><td>${x.amt?dlyF0(x.amt):'—'}</td><td class="rl dly-z">${esc(x.note||'')}</td><td class="rl dly-z">${esc(x.no||'')}</td></tr>`;});
+  h+='</tbody></table></div>';
+  return h;
+}
+function dcalDetail(){
+  const iso=dcalSel(); if(!iso)return '';
+  if(DCAL_TAB==='ev')return dcalEvDetail(iso);
+  const k=dcalMD(iso);
+  const rows=((DAILY_DET&&DAILY_DET.rows)||[]).map(r=>({rg:r.rg,nm:r.nm,sys:r.sys,cat:r.cat,y:r.y,m:dlyMSum(r),t:(r.d&&r.d[k])||0})).filter(r=>r.t).sort((a,b)=>(b.t-a.t)||(b.m-a.m));
+  let h=`<div class="seccard cf-card" style="margin-top:12px"><div class="ov-sec dcal-tg2" onclick="dcalTog('det')"><span class="ar">${DCAL_SHOW.det?'▾':'▸'}</span>대리상 · 시스템별 상세 <span class="ov-sub">${esc(k)} (${esc(dlyWd(k))}) 당일 증감이 있는 대리상 ${rows.length}건 · 년누계 · 월누계 · 당일</span><button class="tb-b col-tg" data-noppt="1">${DCAL_SHOW.det?'숨기기':'보기'}</button></div>`;
+  if(!DCAL_SHOW.det)return h+'</div>';
+  if(!rows.length)return h+'<div class="dcal-mini" style="padding:8px 4px">이 날은 대리상별 증감 자료가 없습니다.</div></div>';
+  h+='<table class="ov-tbl dly-t"><thead><tr>'+['지역','대리상 명칭','System','구분','년누계','월누계','당일('+k+')'].map((x,i)=>`<th${i<4?' class="rl"':''}>${x}</th>`).join('')+'</tr></thead><tbody>';
+  const T={y:0,m:0,t:0};
+  rows.forEach(r=>{T.y+=r.y;T.m+=r.m;T.t+=r.t;
+    h+=`<tr class="dly-hit"><td class="rl">${esc(r.rg)}</td><td class="rl">${esc(r.nm)}</td><td class="rl dly-corp">${esc(r.sys)}</td><td class="rl ${r.cat?'dly-gov':'dly-prv'}">${r.cat?'국영':'민영'}</td><td>${dlyF0(r.y)}</td><td class="dly-b">${dlyF0(r.m)}</td><td class="${r.t<0?'cf-bad':'dly-a'}">${r.t>0?'+':''}${dlyF0(r.t)}</td></tr>`;});
+  h+=`<tr class="ov-tot-row"><td class="rl" colspan="4">합계 · ${rows.length}행</td><td>${dlyF0(T.y)}</td><td>${dlyF0(T.m)}</td><td>${dlyF0(T.t)}</td></tr></tbody></table></div>`;
+  return h;
 }
 function dcalView(){
   const [y,m]=dcalYM(), pad=n=>String(n).padStart(2,'0');
   const sel=dcalSel();
   const td=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
-  const first=new Date(y,m-1,1).getDay(), dim=new Date(y,m,0).getDate();
-  const dates=dlyDates(), hs=dlyHasMap();
-  const inMonth=dates.filter(k=>dcalKey(k).slice(0,7)===`${y}-${pad(m)}`);
-  /* 월 합계 */
-  let mPsi=0,mPo=0,mShip=0,mPay=0,nDays=0;
-  inMonth.forEach(k=>{const s=dcalStat(k); if(!s.has)return; nDays++; mPsi+=s.psi; mPo+=s.po; mShip+=s.ship; mPay+=s.pay;});
-  let g='<div class="calx-hd"><div class="calx-dw wk">주차</div>'+['일','월','화','수','목','금','토'].map((l,i)=>`<div class="calx-dw s${i}">${l}</div>`).join('')+'</div><div class="calx-g">';
-  const CX=[];
-  for(let i=0;i<first;i++)CX.push({emp:1});
-  for(let d=1;d<=dim;d++){
-    const iso=`${y}-${pad(m)}-${pad(d)}`, k=`${m}/${d}`, dw=new Date(y,m-1,d).getDay();
-    const known=dates.indexOf(k)>=0, st=known?dcalStat(k):null;
-    let chips=[];
-    if(st&&st.has){
-      if(st.psiN)chips.push(`<span class="cx-ev dc psi" title="임플란트 판매 ${dlyF0(st.psi)} · ${st.psiN}건"><i class="cxk"></i>PSI ${dlyF0(st.psi)}</span>`);
-      if(st.po)chips.push(`<span class="cx-ev dc po" title="PO $${dlyF0(st.po*1000)}"><i class="cxk"></i>PO $${dlyF0(st.po)}K</span>`);
-      if(st.ship)chips.push(`<span class="cx-ev dc sh" title="출하 $${dlyF0(st.ship*1000)}"><i class="cxk"></i>출하 $${dlyF0(st.ship)}K</span>`);
-      if(st.pay)chips.push(`<span class="cx-ev dc py" title="수금 $${dlyF0(st.pay*1000)}"><i class="cxk"></i>수금 $${dlyF0(st.pay)}K</span>`);
-      if(st.note)chips.push(`<span class="cx-ev dc nt" title="${esc(st.note)}">📝 ${esc(st.note.slice(0,14))}</span>`);
-    } else if(known){
-      chips.push('<span class="cx-ev dc none">자료 없음</span>');
-    }
-    CX.push({date:iso,html:`<button class="calx-d s${dw}${iso===td?' tod':''}${iso===sel?' sel':''}${(st&&st.has)?' dc-has':''}" onclick="dcalPick('${iso}')"><span class="calx-dn">${d}</span>${chips.slice(0,5).join('')}</button>`});
-  }
-  const tot=dim+first; for(let i=0;i<(7-tot%7)%7;i++)CX.push({emp:1});
-  g+=cxRows(CX)+'</div>';
+  const dim=new Date(y,m,0).getDate();
+  /* 월~금 5칸 + 주간집계 1칸 */
+  let g='<div class="calx-hd dc6"><div class="calx-dw wk">주차</div>'+['월','화','수','목','금'].map((l,i)=>`<div class="calx-dw s${i+1}">${l}</div>`).join('')+'<div class="calx-dw s6 dcwh">주간 집계</div></div><div class="calx-g dc6">';
+  /* 주 단위로 묶기: 월요일 시작 */
+  const first=new Date(y,m-1,1); let dow=(first.getDay()+6)%7; /* 0=월 */
+  let d=1; const weeks=[];
+  while(d<=dim){ const w=[null,null,null,null,null,null,null]; const start=d;
+    for(let i=dow;i<7&&d<=dim;i++,d++)w[i]=d; dow=0; weeks.push(w); }
+  const mStats=[];
+  weeks.forEach(w=>{
+    const stats=[]; let wkLabel='';
+    for(let i=0;i<7;i++){ if(!w[i])continue; const iso=`${y}-${pad(m)}-${pad(w[i])}`; const st=dcalStat(iso); stats.push(st); mStats.push(st); if(!wkLabel){try{wkLabel='W'+isoWeekNum(iso);}catch(e){}} }
+    g+=`<div class="calx-wk"><b>${wkLabel}</b></div>`;
+    for(let i=0;i<5;i++){
+      if(!w[i]){g+='<div class="calx-d emp"></div>';continue;}
+      const iso=`${y}-${pad(m)}-${pad(w[i])}`, st=dcalStat(iso);
+      const chips=dcalChips(st);
+      const show=DCAL_TAB==='psi'?st.hasPsi:(DCAL_TAB==='scm'?st.hasScm:st.hasEv);
+      g+=`<button class="calx-d s${i+1}${iso===td?' tod':''}${iso===sel?' sel':''}${show?' dc-has':''}" onclick="dcalPick('${iso}')"><span class="calx-dn">${w[i]}</span>${chips.length?chips.slice(0,4).join(''):(st.known?'<span class="cx-ev dc none">자료 없음</span>':'')}</button>`;}
+    /* 주말 자료 안내(토·일에 자료가 있으면 집계에 포함) */
+    g+=dcalWeekCell(stats,wkLabel);
+  });
+  g+='</div>';
+  const ms=dcalSum(mStats);
+  const tabBar='<div class="dcal-tabs">'+DCAL_TABS.map(t=>`<button class="${DCAL_TAB===t[0]?'on':''}" onclick="dcalTab('${t[0]}')">${t[1]}</button>`).join('')+'</div>';
+  const legend=DCAL_TAB==='psi'?'<span class="dcal-lg"><i class="psi"></i>PSI 판매 증감 <i class="sy"></i>시스템 상위</span>'
+    :(DCAL_TAB==='scm'?'<span class="dcal-lg"><i class="po"></i>PO <i class="sh"></i>출하 <i class="py"></i>수금</span>':'<span class="dcal-lg"><i class="ev"></i>유상 출고 <i class="evf"></i>무상 <i class="evk"></i>KIT</span>');
+  const msum=DCAL_TAB==='psi'?`${m}월 PSI 판매 <b>${dlyF0(ms.psi)}</b> · 자료 ${ms.dPsi}일 · 일평균 <b>${ms.dPsi?dlyF0(ms.psi/ms.dPsi):'—'}</b>`
+    :(DCAL_TAB==='scm'?`${m}월 PO <b>$${dlyF0(ms.po*1000)}</b> · 출하 <b>$${dlyF0(ms.ship*1000)}</b> · 수금 <b>$${dlyF0(ms.pay*1000)}</b>`
+    :`${m}월 유상 출고 <b>${dlyF0(ms.evPaid)}</b> · 무상 ${dlyF0(ms.evFree)} · KIT ${dlyF0(ms.evKit)} · 금액 <b>${dlyF0(ms.evAmt)}元</b>`);
   const cal='<div class="calx-cal"><div class="calx-top"><div class="calx-tt">'+y+'년 '+m+'월</div>'
     +'<div class="calx-nv"><button onclick="dcalStep(-1)" title="이전달">‹</button><button onclick="dcalStep(1)" title="다음달">›</button></div>'
-    +'<button class="calx-today" onclick="dcalToday()">최신 실적일</button>'
-    +`<span class="dcal-ms">${m}월 데일리 ${nDays}일 · 임플란트 <b>${dlyF0(mPsi)}</b> · PO <b>$${dlyF0(mPo*1000)}</b> · 출하 <b>$${dlyF0(mShip*1000)}</b> · 수금 <b>$${dlyF0(mPay*1000)}</b></span>`
-    +'<span class="dcal-lg"><i class="psi"></i>PSI 판매 <i class="po"></i>PO <i class="sh"></i>출하 <i class="py"></i>수금</span>'
-    +'</div>'+g+'</div>';
-  let h=`<div class="sec-h"><h2>데일리 PSI 달력</h2><span class="hint">날짜를 누르면 그날의 임플란트 판매(PSI) · PO · 출하 · 수금과 대리상별 증감이 오른쪽에 나옵니다 · 데일리리포트와 같은 자료 · 기준 PSI ${esc((DAILY_PSI&&DAILY_PSI.d)||'')} / 일일보고 ${esc((DAILY_SALES&&DAILY_SALES.d)||'')}</span><span class="line"></span><span class="act"><button class="pill-btn" onclick="dcalGoDaily()">데일리리포트 열기 →</button></span></div>`;
+    +'<button class="calx-today" onclick="dcalToday()">최신 실적일</button>'+tabBar
+    +`<span class="dcal-ms">${msum}</span>`+legend+'</div>'+g+'</div>';
+  let h=`<div class="sec-h"><h2>데일리 PSI 달력</h2><span class="hint">월~금 달력 + 토요일 자리 주간 집계 · 탭으로 중국 PSI / 본사 SCM / 에비던스 전환 · 날짜를 누르면 오른쪽에 당일 요약 · 데일리리포트와 같은 자료(PSI ${esc((DAILY_PSI&&DAILY_PSI.d)||'')} · 일일보고 ${esc((DAILY_SALES&&DAILY_SALES.d)||'')})</span><span class="line"></span><span class="act"><button class="pill-btn" onclick="dcalGoDaily()">데일리리포트 열기 →</button></span></div>`;
   h+='<div class="calx">'+cal+dcalSide()+'</div>';
-  h+='<div class="ov-foot">※ PSI = Daily PSI(非集采/集采) 시트의 그날 증감 합(음수는 반품·취소) · PO/출하/수금 = SCM 메일 요약(단위 천$ → 칸에는 K, 상세에는 $) · 회색 칸은 자료 없는 날(주말·미수신)</div>';
+  h+=dcalDetail();
+  h+=dcalMonthly();
+  h+='<div class="ov-foot">※ PSI = Daily PSI(非集采/集采) 시트의 그날 증감 합(음수는 반품·취소) · PO/출하/수금 = SCM 메일 요약(칸에는 K$, 요약에는 $) · 에비던스 = 닝보 출고명세 일자 기준 · 토·일 자료는 그 주 집계에 포함</div>';
   return h;
+}
+
+/* ===== 법인예산 내장 데이터 (북경 2026 실행표 0831 · 닝보 2026TOTAL) ===== */
+const CORP_BUDGET_EMB=[["북경","영업본부","변동","","交际应酬费","접대비","北京销售部 · 招待客户","예산",4000.0,2000.0,2000.0,2000.0,2000.0,4000.0,2000.0,2000.0,2000.0,5000.0,2000.0,2000.0],["북경","영업본부","변동","","交际应酬费","접대비","北京销售部 · 招待客户","예측",3000.0,2000.0,3000.0,3000.0,2000.0,5000.0,2000.0,2000.0,2000.0,2000.0,2000.0,""],["북경","영업본부","변동","","交际应酬费","접대비","北京销售部 · 招待客户","실적",6670.76,2699.29,589.0,"",1200.0,"","",418.0,"","","",""],["북경","영업본부","변동","","市内交通费","시내교통비","北京销售部","예측","","","","","",1000.0,"","","","","",""],["북경","영업본부","변동","","市内交通费","시내교통비","北京销售部","실적","",300.0,"","","","",114.0,"","","","",""],["북경","영업본부","변동","","差旅费","출장비","北京销售部 · 业务出差","예산",4000.0,3000.0,6000.0,5000.0,4000.0,6000.0,4000.0,4000.0,6000.0,4000.0,4000.0,6000.0],["북경","영업본부","변동","","差旅费","출장비","北京销售部 · 业务出差","예측",8000.0,5000.0,6000.0,4000.0,3000.0,2000.0,3000.0,10000.0,6000.0,5000.0,2000.0,""],["북경","영업본부","변동","","差旅费","출장비","北京销售部 · 业务出差","실적",4072.56,9615.27,2680.0,1062.0,4962.0,"",458.0,5685.56,"","","",""],["북경","영업본부","변동","","交际应酬费","접대비","东北销售 · 招待客户","예산",5000.0,5000.0,8000.0,5000.0,5000.0,7000.0,5000.0,5000.0,5000.0,5000.0,5000.0,5000.0],["북경","영업본부","변동","","交际应酬费","접대비","东北销售 · 招待客户","예측",5000.0,4000.0,6000.0,4000.0,3000.0,6000.0,4000.0,3000.0,5000.0,5000.0,5000.0,""],["북경","영업본부","변동","","交际应酬费","접대비","东北销售 · 招待客户","실적",893.0,5595.4,"",1553.0,2327.0,8205.0,1728.0,4546.0,"","","",""],["북경","영업본부","변동","","交际应酬费","접대비","东北销售 · 礼品及其他","예산",500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,"",500.0,500.0],["북경","영업본부","변동","","交际应酬费","접대비","东北销售 · 礼品及其他","예측","","","","","",2000.0,1000.0,"","","","",""],["북경","영업본부","변동","","差旅费","출장비","东北销售 · 业务出差","예산",12000.0,10000.0,19000.0,19000.0,19000.0,22000.0,19000.0,19000.0,19000.0,20000.0,19000.0,19000.0],["북경","영업본부","변동","","差旅费","출장비","东北销售 · 业务出差","예측",13000.0,8000.0,15000.0,12000.0,19000.0,17000.0,17000.0,25000.0,20000.0,20000.0,20000.0,""],["북경","영업본부","변동","","差旅费","출장비","东北销售 · 业务出差","실적",17092.5,21548.77,12571.97,9676.65,13411.79,27296.77,29042.71,22721.55,"","","",""],["북경","영업본부","변동","","差旅费","출장비","东北销售 · 展会/年会活动出差","예측","","",4000.0,4000.0,"",5000.0,"","","","","",""],["북경","영업본부","변동","","差旅费","출장비","东北销售 · 展会/年会活动出差","실적","","","",2261.3,"",2585.6,"","","","","",""],["북경","영업본부","변동","","交际应酬费","접대비","河北销售 · 招待客户","예산",3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0],["북경","영업본부","변동","","交际应酬费","접대비","河北销售 · 招待客户","예측",2000.0,"","","",1000.0,1000.0,2000.0,1000.0,1000.0,1000.0,1000.0,""],["북경","영업본부","변동","","交际应酬费","접대비","河北销售 · 招待客户","실적","","","",882.0,"","","","","","","",""],["북경","영업본부","변동","","差旅费","출장비","河北销售 · 业务出差","예산",10000.0,5000.0,10000.0,10000.0,10000.0,10000.0,10000.0,10000.0,10000.0,10000.0,10000.0,10000.0],["북경","영업본부","변동","","差旅费","출장비","河北销售 · 业务出差","예측",10000.0,8000.0,15000.0,14000.0,18000.0,13000.0,15000.0,16000.0,12000.0,12000.0,12000.0,""],["북경","영업본부","변동","","差旅费","출장비","河北销售 · 业务出差","실적",12987.6,17781.42,11074.53,18480.18,13544.82,11168.14,19568.69,12279.32,"","","",""],["북경","영업본부","변동","","差旅费","출장비","河北销售 · 展会/年会活动出差","예측","","","","","",3000.0,"","","","","",""],["북경","영업본부","변동","","交际应酬费","접대비","内蒙销售 · 招待客户","예산",1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0],["북경","영업본부","변동","","交际应酬费","접대비","内蒙销售 · 招待客户","예측",800.0,800.0,1000.0,500.0,500.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,""],["북경","영업본부","변동","","交际应酬费","접대비","内蒙销售 · 招待客户","실적","",411.85,"",441.59,"","","",69.0,"","","",""],["북경","영업본부","변동","","差旅费","출장비","内蒙销售 · 业务出差","예산",4000.0,2000.0,2000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0],["북경","영업본부","변동","","差旅费","출장비","内蒙销售 · 业务出差","예측",4000.0,3000.0,4000.0,3000.0,3000.0,6000.0,4000.0,2000.0,2000.0,2000.0,2000.0,""],["북경","영업본부","변동","","差旅费","출장비","内蒙销售 · 业务出差","실적","",3063.37,722.0,4356.5,"",4608.43,1279.75,999.0,"","","",""],["북경","영업본부","변동","","差旅费","출장비","内蒙销售 · 展会/年会活动出差","예측","","","","","",2000.0,"","","","","",""],["북경","영업본부","변동","","交际应酬费","접대비","天津销售 · 招待客户","예산",1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0],["북경","영업본부","변동","","交际应酬费","접대비","天津销售 · 招待客户","예측","","",1000.0,800.0,500.0,1500.0,1500.0,6000.0,1000.0,1000.0,1000.0,""],["북경","영업본부","변동","","交际应酬费","접대비","天津销售 · 招待客户","실적","","",462.9,"",1797.0,"",1957.74,4812.35,"","","",""],["북경","영업본부","변동","","差旅费","출장비","天津销售 · 业务出差","예산",3000.0,1000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0],["북경","영업본부","변동","","差旅费","출장비","天津销售 · 业务出差","예측","","",2500.0,1500.0,1000.0,2500.0,2500.0,1000.0,1000.0,1000.0,1000.0,""],["북경","영업본부","변동","","差旅费","출장비","天津销售 · 业务出差","실적","","",565.0,"",1194.87,1697.2,1235.28,"","","","",""],["북경","영업본부","변동","","交际应酬费","접대비","白总 · 招待客户","예측","","",5000.0,3000.0,1500.0,2000.0,1500.0,1500.0,"","","",""],["북경","영업본부","변동","","交际应酬费","접대비","白总 · 招待客户","실적","","",948.0,784.0,1525.0,6989.0,2146.4,560.0,"","","",""],["북경","영업본부","변동","","市内交通费","시내교통비","白总","예측","","","","",800.0,800.0,800.0,800.0,"","","",""],["북경","영업본부","변동","","市内交通费","시내교통비","白总","실적","","",919.5,358.96,473.9,666.04,"",479.06,"","","",""],["북경","영업본부","변동","","差旅费","출장비","白总 · 业务出差","예측","","",8000.0,5000.0,3000.0,2000.0,4000.0,2000.0,"","","",""],["북경","영업본부","변동","","差旅费","출장비","白总 · 业务出差","실적","","",1538.3,623.72,588.8,873.4,2832.04,2388.37,"","","",""],["북경","영업본부","변동","","交际应酬费","접대비","林大盛 · 招待客户","예산","","","","","","","","",40000.0,"","",40000.0],["북경","영업본부","변동","","交际应酬费","접대비","林大盛 · 招待客户","예측",1000.0,3000.0,"","",1000.0,1000.0,500.0,1000.0,3000.0,3000.0,3000.0,""],["북경","영업본부","변동","","交际应酬费","접대비","林大盛 · 招待客户","실적","","","",562.0,"","",1460.5,539.3,"","","",""],["북경","영업본부","변동","","市内交通费","시내교통비","林大盛","예산",200.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0],["북경","영업본부","변동","","差旅费","출장비","林大盛 · 业务出差","예측",5800.0,8000.0,7000.0,7000.0,7000.0,7000.0,7000.0,7000.0,10000.0,10000.0,10000.0,""],["북경","영업본부","변동","","差旅费","출장비","林大盛 · 业务出差","실적",7341.0,7976.66,4862.99,3700.14,5076.84,2655.54,5764.3,3016.9,"","","",""],["북경","마케팅부","변동","660105","交际应酬费","접대비","招待客户","예산",0.0,0.0,2000.0,0.0,0.0,2000.0,0.0,0.0,1000.0,0.0,0.0,1000.0],["북경","마케팅부","변동","660105","交际应酬费","접대비","招待客户","예측",800.0,740.0,2000.0,"","",20000.0,8600.0,"","","","",""],["북경","마케팅부","변동","660105","交际应酬费","접대비","招待客户","실적","",738.69,"","","","",8610.09,25500.0,"","","",""],["북경","마케팅부","변동","660106","市内交通费","시내교통비","","예산",500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0],["북경","마케팅부","변동","660106","市内交通费","시내교통비","","예측","","",500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,""],["북경","마케팅부","변동","660106","市内交通费","시내교통비","","실적","","",85.48,"",22.08,"",198.8,"","","","",""],["북경","마케팅부","변동","660107","差旅费","출장비","业务出差","예산",2000.0,2000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0,3000.0],["북경","마케팅부","변동","660107","差旅费","출장비","业务出差","예측","",1000.0,3000.0,3000.0,2000.0,1500.0,1000.0,1000.0,1000.0,1000.0,1000.0,""],["북경","마케팅부","변동","660107","差旅费","출장비","业务出差","실적","","",3205.86,857.5,"","","",889.0,"","","",""],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","展会费","예산",0.0,0.0,100000.0,0.0,0.0,260000.0,0.0,0.0,0.0,0.0,0.0,0.0],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","展会费","예측",40579.0,"",243200.0,"","",26337.5,100000.0,"","","","",""],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","展会费","실적",22579.0,"",174400.0,2591.07,622.84,46337.5,103683.06,"","","","",""],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","宣传物品","예산",70000.0,30000.0,50000.0,50000.0,50000.0,80000.0,40000.0,40000.0,40000.0,40000.0,30000.0,20000.0],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","宣传物品","예측",70000.0,30000.0,50000.0,50000.0,50000.0,73150.0,23694.0,26625.0,36000.0,19025.0,25025.0,""],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","宣传物品","실적",59227.0,22830.0,42591.0,47007.0,20465.39,34910.0,14044.2,1520.0,"","","",""],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","DSO门店活动费","예산",10000.0,0.0,10000.0,10000.0,20000.0,40000.0,40000.0,40000.0,40000.0,40000.0,20000.0,20000.0],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","DSO门店活动费","예측",15800.0,10000.0,25000.0,13000.0,20000.0,8000.0,13000.0,22375.0,4000.0,8000.0,8000.0,""],["북경","마케팅부","변동","660115","展览费和广告费","전시·광고비","DSO门店活动费","실적",15074.96,3000.0,31888.0,10167.0,1990.0,1990.0,6090.85,3494.43,"","","",""],["북경","마케팅부","변동","660120","展览费和广告费","전시·광고비","ARI","예산",0.0,0.0,0.0,0.0,0.0,0.0,40000.0,40000.0,40000.0,40000.0,20000.0,20000.0],["북경","마케팅부","변동","660120","展览费和广告费","전시·광고비","ARI","예측","","","",30000.0,3000.0,6000.0,7000.0,7000.0,0.0,"","",""],["북경","마케팅부","변동","660120","展览费和广告费","전시·광고비","ARI","실적","","","",30000.0,3000.0,"","",6500.0,"","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","DSO/奖励","예산",0.0,0.0,50000.0,0.0,50000.0,50000.0,0.0,0.0,50000.0,0.0,0.0,50000.0],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","DSO/奖励","예측","","","","",30000.0,35000.0,0.0,54700.0,180000.0,90000.0,"",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","DSO/奖励","실적","","","","","",32760.0,"",50958.0,"","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","韩国TASK","예산",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,360000.0,0.0,0.0,0.0],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","韩国TASK","예측","","","","","","","",77000.0,"","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","韩国TASK","실적","","","","","","","",73180.0,"","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","游学沙龙","예산",0.0,0.0,0.0,0.0,0.0,0.0,250000.0,0.0,0.0,0.0,0.0,0.0],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","多轮多年会","예산",0.0,0.0,0.0,0.0,0.0,200000.0,0.0,0.0,0.0,0.0,0.0,0.0],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","多轮多年会","예측","","","","","",250000.0,"",24591.0,"","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","多轮多年会","실적","","","","","",250000.0,"",24591.0,"","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","澳大利亚","예산",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,600000.0,0.0],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","澳大利亚","예측","","","","","","","","","","",660000.0,""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","其他","예산",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,630000.0,0.0,0.0],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","仙本那","예측","","",330000.0,"","","","","","","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","仙本那","실적","","",279404.0,0.0,"","","","","","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","云南","예측","","","",228000.0,"","","","","","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","云南","실적","","","",228000.0,-50150.0,"","","","","","",""],["북경","마케팅부","변동","660128","研讨会议费","세미나·회의비","新疆","예측","","","","","","","","",370000.0,"","",""],["북경","교육부","변동","660106","市内交通费","시내교통비","","예산",1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0],["북경","교육부","변동","660106","市内交通费","시내교통비","","예측",500.0,200.0,200.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,500.0,""],["북경","교육부","변동","660106","市内交通费","시내교통비","","실적",73.23,29.79,88.62,"",95.41,91.93,"",159.31,"","","",""],["북경","교육부","변동","660107","差旅费","출장비","","예산",0.0,0.0,8000.0,8000.0,8000.0,8000.0,8000.0,8000.0,8000.0,8000.0,8000.0,8000.0],["북경","교육부","변동","660107","差旅费","출장비","","예측",1000.0,2000.0,2000.0,3000.0,3000.0,2000.0,3000.0,4000.0,2000.0,2000.0,2000.0,""],["북경","교육부","변동","660107","差旅费","출장비","","실적",1323.0,"",3046.64,1285.7,3734.65,1105.0,1756.69,2577.0,"","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","沙龙实操网课讲师费","예산",6300.0,0.0,26250.0,33600.0,15750.0,44100.0,26250.0,26250.0,44100.0,26250.0,26250.0,44100.0],["북경","교육부","변동","660124","培训费","교육훈련비","沙龙实操网课讲师费","예측",12600.0,4260.0,49080.0,25800.0,16800.0,40150.0,49350.0,35400.0,35850.0,31550.0,31550.0,""],["북경","교육부","변동","660124","培训费","교육훈련비","沙龙实操网课讲师费","실적",8360.0,-4100.0,28927.5,35500.0,195.48,27050.0,34650.0,10850.0,"","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","模型","예산",0.0,0.0,0.0,2500.0,0.0,2500.0,0.0,0.0,2500.0,0.0,0.0,2500.0],["북경","교육부","변동","660124","培训费","교육훈련비","模型","예측","","",1500.0,400.0,800.0,"",5000.0,1200.0,2000.0,2650.0,2650.0,""],["북경","교육부","변동","660124","培训费","교육훈련비","模型","실적","","",518.8,6973.65,3250.0,1875.0,3000.0,"","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","讲师差旅及餐费","예산",2700.0,0.0,11250.0,10400.0,6750.0,14900.0,11250.0,11250.0,14900.0,11250.0,11250.0,14900.0],["북경","교육부","변동","660124","培训费","교육훈련비","讲师差旅及餐费","예측",900.0,240.0,1500.0,"","","",5950.0,8800.0,3650.0,"","",""],["북경","교육부","변동","660124","培训费","교육훈련비","讲师差旅及餐费","실적",2410.0,13488.0,2316.06,7249.47,4563.0,52.0,186.43,3507.7,"","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","精品班","예산",0.0,0.0,"",35000.0,"",35000.0,0.0,0.0,0.0,0.0,0.0,""],["북경","교육부","변동","660124","培训费","교육훈련비","精品班","예측","","","",35000.0,"",40000.0,"","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","精品班","실적","","","",26875.0,3883.59,35162.75,"","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","国际沙龙","예산",0.0,0.0,0.0,0.0,0.0,60000.0,0.0,0.0,0.0,0.0,0.0,0.0],["북경","교육부","변동","660124","培训费","교육훈련비","国际沙龙","예측",5000.0,"","",5000.0,20000.0,"","","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","国际沙龙","실적",5000.0,-2919.9,"",10000.0,12084.25,203.0,"","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","CEO沙龙","예산",0.0,0.0,0.0,40000.0,0.0,0.0,0.0,40000.0,0.0,0.0,0.0,0.0],["북경","교육부","변동","660124","培训费","교육훈련비","首尔","예산",0.0,0.0,40000.0,0.0,0.0,35000.0,0.0,0.0,35000.0,0.0,0.0,35000.0],["북경","교육부","변동","660124","培训费","교육훈련비","首尔","예측","",0.0,"","",60000.0,"","","",30000.0,"","",""],["북경","교육부","변동","660124","培训费","교육훈련비","首尔","실적","","","","",37452.0,0.0,"","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","MegaSchool","예산",0.0,40000.0,0.0,0.0,35000.0,0.0,0.0,35000.0,0.0,0.0,35000.0,0.0],["북경","교육부","변동","660124","培训费","교육훈련비","MegaSchool","예측","","","","",50000.0,"",10000.0,"","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","MegaSchool","실적","","","","",22845.0,0.0,7232.0,0.0,"","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","KOL会议","예산",0.0,50000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["북경","교육부","변동","660124","培训费","교육훈련비","KOL会议","예측","",60000.0,"","","","","","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","KOL会议","실적","",58488.0,213.58,"","","","","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","案例大赛","예측",26000.0,"",37674.0,"","","","","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","案例大赛","실적",31212.0,"",37674.0,"","","","","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","经销商培训","예측",2000.0,"","","",21000.0,"",10000.0,"","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","经销商培训","실적","","","","",12520.0,"","","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","DSO沙龙","예측","",5000.0,8000.0,"",30000.0,"","","","","","",""],["북경","교육부","변동","660124","培训费","교육훈련비","DSO沙龙","실적","","","","",12000.0,"","","","","","",""],["북경","영업전략부(디지털)","변동","660107","差旅费","출장비","","예산",2000.0,2000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0,4000.0],["북경","영업전략부(디지털)","변동","660107","差旅费","출장비","","예측",3500.0,2000.0,2000.0,3000.0,4000.0,3000.0,3000.0,3000.0,2000.0,2000.0,2000.0,""],["북경","영업전략부(디지털)","변동","660107","差旅费","출장비","","실적",5290.7,1910.0,2292.14,"",3418.89,"",845.77,3107.5,"","","",""],["북경","전체","소계","","变动费用小计","변동비 소계","","예산",142200.0,125500.0,306000.0,198000.0,194000.0,840000.0,424000.0,249000.0,644000.0,804000.0,759000.0,""],["북경","전체","소계","","变动费用小计","변동비 소계","","예측",231279.0,115440.0,755654.0,397200.0,311600.0,506137.5,240594.0,266691.0,667500.0,157225.0,733225.0,""],["북경","전체","소계","","变动费用小计","변동비 소계","","실적",150549.89,93464.58,606651.68,406506.39,91992.58,431537.18,180297.89,206833.94,667500.0,157225.0,733225.0,""],["북경","전체","고정","660110","职工薪酬","인건비","","예산",600560.2,600560.2,600560.2,600560.2,604560.2,604560.2,604560.2,604560.2,637560.2,637560.2,637560.2,""],["북경","전체","고정","660110","职工薪酬","인건비","","예측",557960.2,456557.0,527043.0,527043.0,528063.0,504243.0,504103.0,514730.0,472041.0,472041.0,472041.0,""],["북경","전체","고정","660110","职工薪酬","인건비","","실적",429102.65,536495.0,512482.0,512580.0,528063.0,723126.0,503260.06,516429.5,472041.0,472041.0,472041.0,""],["북경","전체","매출","","销售额（-VAT)","매출액(-VAT)","","예산",3345945.18,2059043.19,4890227.57,4632847.17,4632847.17,4632847.17,3603325.58,3860705.98,5147607.97,4890227.57,5147607.97,""],["북경","전체","매출","","销售额（-VAT)","매출액(-VAT)","","예측",3345945.18,2059043.45,4890227.57,4169562.46,3845263.15,3845263.15,2882660.46,3088564.78,4118086.38,3912182.06,4118086.38,""],["북경","전체","매출","","销售额（-VAT)","매출액(-VAT)","","실적",3447587.75,1905319.48,4095775.51,3450962.18,3427820.49,3527687.76,2372065.76,2470296.18,4118086.38,3912182.06,4118086.38,""],["북경","전체","매출","","销售额（+VAT)","매출액(+VAT)","","예산",3979913.74,2449177.69,5816797.01,5510649.8,5510649.8,5510649.8,4286060.95,4592208.16,6122944.22,5816797.01,6122944.22,""],["북경","전체","매출","","销售额（+VAT)","매출액(+VAT)","","예측",3979913.74,2449178.0,5816797.01,4959584.82,4573839.33,4573839.33,3428848.76,3673766.53,4898355.37,4653437.6,4898355.37,""],["북경","전체","매출","","销售额（+VAT)","매출액(+VAT)","","실적",3895774.16,2153011.01,4628226.33,3999532.26,3924982.94,3986287.17,2680434.31,2791434.68,4898355.37,4653437.6,4898355.37,""],["북경","전체","고정","660110","职工薪酬","인건비","工资(销售)","예산",402092.7,402092.7,402092.7,402092.7,406092.7,406092.7,406092.7,406092.7,439092.7,439092.7,439092.7,""],["북경","전체","고정","660110","职工薪酬","인건비","工资(销售)","예측",359492.7,328624.0,435073.0,435073.0,437073.0,413513.0,413513.0,424000.0,381311.0,381311.0,381311.0,""],["북경","전체","고정","660110","职工薪酬","인건비","工资(销售)","실적",302797.0,393862.0,421532.0,421476.0,331292.0,632536.0,413610.06,424899.5,381311.0,381311.0,381311.0,""],["북경","전체","고정","660112","职工薪酬","인건비","保险金(销售)","예산",67774.94,67774.94,67774.94,67774.94,67774.94,67774.94,67774.94,67774.94,67774.94,67774.94,67774.94,""],["북경","전체","고정","660112","职工薪酬","인건비","保险金(销售)","예측",67774.94,66470.94,66470.94,66470.94,70711.83,66658.87,66795.0,66093.46,66093.46,66093.46,66093.46,""],["북경","전체","고정","660112","职工薪酬","인건비","保险金(销售)","실적",64418.69,64515.99,62963.18,66151.83,54176.14,67343.2,66093.46,66101.21,66093.46,66093.46,66093.46,""],["북경","전체","고정","660113","职工薪酬","인건비","福利费(销售)","예산",4700.0,4700.0,4700.0,4700.0,5700.0,5700.0,5700.0,5700.0,4700.0,4700.0,4700.0,""],["북경","전체","고정","660113","职工薪酬","인건비","福利费(销售)","예측",5600.0,6100.0,24100.0,24100.0,21100.0,21100.0,33550.0,33324.0,14800.0,14800.0,14800.0,""],["북경","전체","고정","660113","职工薪酬","인건비","福利费(销售)","실적",4100.0,4619.0,36583.39,20468.0,20547.0,21184.0,31397.5,31324.0,14800.0,14800.0,14800.0,""],["북경","전체","고정","660125","职工薪酬","인건비","公积金(销售)","예산",24740.0,24740.0,24740.0,24740.0,24740.0,24740.0,24740.0,24740.0,24740.0,24740.0,24740.0,""],["북경","전체","고정","660125","职工薪酬","인건비","公积金(销售)","예측",24740.0,23930.0,23930.0,23930.0,25270.0,24730.0,24150.0,23050.0,23050.0,23050.0,23050.0,""],["북경","전체","고정","660125","职工薪酬","인건비","公积金(销售)","실적",23410.0,23410.0,22630.0,22220.0,22150.0,23650.0,23050.0,23050.0,23050.0,23050.0,23050.0,""],["북경","전체","고정","660209","职工薪酬","인건비","工资(管理)","예산",198467.5,198467.5,198467.5,198467.5,198467.5,198467.5,198467.5,198467.5,198467.5,198467.5,198467.5,""],["북경","전체","고정","660209","职工薪酬","인건비","工资(管理)","예측",198467.5,127933.0,91970.0,91970.0,90990.0,90730.0,90590.0,90730.0,90730.0,90730.0,90730.0,""],["북경","전체","고정","660209","职工薪酬","인건비","工资(管理)","실적",126305.65,142633.0,90950.0,91104.0,90730.0,90590.0,89650.0,91530.0,90730.0,90730.0,90730.0,""],["북경","전체","고정","660210","职工薪酬","인건비","保险金(管理)","예산",21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,""],["북경","전체","고정","660210","职工薪酬","인건비","保险金(管理)","예측",21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,22661.6,21161.6,21161.6,21161.6,21161.6,""],["북경","전체","고정","660210","职工薪酬","인건비","保险金(管理)","실적",21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,21161.6,""],["북경","전체","고정","660211","职工薪酬","인건비","福利费(管理)","예산",70500.0,70500.0,70500.0,70500.0,20200.0,20200.0,20200.0,20200.0,20200.0,20200.0,20200.0,""],["북경","전체","고정","660211","职工薪酬","인건비","福利费(管理)","예측",18000.0,18000.0,300.0,300.0,300.0,1000.0,1000.0,1000.0,11200.0,11200.0,11200.0,""],["북경","전체","고정","660211","职工薪酬","인건비","福利费(管理)","실적",18327.49,25869.29,4684.79,18780.8,1013.3,6787.96,577.4,30.88,11200.0,11200.0,11200.0,""],["북경","전체","고정","660229","职工薪酬","인건비","公积金(管理)","예산",7784.0,7784.0,7784.0,7784.0,7784.0,7784.0,7784.0,7784.0,7784.0,7784.0,7784.0,""],["북경","전체","고정","660229","职工薪酬","인건비","公积金(管理)","예측",7784.0,7780.0,7780.0,7780.0,7780.0,7780.0,8880.0,7780.0,7780.0,7780.0,7780.0,""],["북경","전체","고정","660229","职工薪酬","인건비","公积金(管理)","실적",7780.0,7780.0,7780.0,7780.0,7780.0,7780.0,7780.0,7780.0,7780.0,7780.0,7780.0,""],["닝보","전체","변동","660101","差旅费","출장비","","예산",58000.0,29000.0,98000.0,78000.0,68000.0,48000.0,53000.0,43000.0,78000.0,98000.0,98000.0,48000.0],["닝보","전체","변동","660101","差旅费","출장비","","예측",42520.0,21580.0,79360.0,90260.0,70100.0,82401.0,61080.0,105640.0,101300.0,75000.0,55000.0,105000.0],["닝보","전체","변동","660101","差旅费","출장비","","실적",55886.47,14681.21,30775.1,92576.01,54346.54,51051.39,105040.57,71541.99,101300.0,75000.0,55000.0,105000.0],["닝보","전체","변동","660102","业务招待费","접대비","","예산",33000.0,208000.0,60000.0,17000.0,18000.0,17000.0,15000.0,18000.0,250000.0,17000.0,18000.0,14000.0],["닝보","전체","변동","660102","业务招待费","접대비","","예측",0.0,48300.0,102943.0,10000.0,10000.0,114000.0,16000.0,10000.0,174000.0,16000.0,10000.0,13000.0],["닝보","전체","변동","660102","业务招待费","접대비","","실적",26913.7,28358.07,94078.42,73822.95,228817.19,99813.65,80394.75,1067.5,174000.0,16000.0,10000.0,13000.0],["닝보","전체","변동","660103","展会费","전시회비","","예산",50000.0,20000.0,400000.0,150000.0,100000.0,20000.0,90000.0,30000.0,180000.0,400000.0,100000.0,60000.0],["닝보","전체","변동","660103","展会费","전시회비","","예측",223000.0,30000.0,70000.0,123000.0,43000.0,99000.0,82000.0,245000.0,33000.0,190000.0,60000.0,170000.0],["닝보","전체","변동","660103","展会费","전시회비","","실적",225155.0,145350.0,0.0,133000.0,50000.0,50000.0,36180.0,232700.0,33000.0,190000.0,60000.0,170000.0],["닝보","전체","변동","","国内运费","국내운임","","실적","","","","",0.0,18.0,715.63,1411.25,0.0,0.0,0.0,0.0],["닝보","전체","변동","660106","包装费","포장비","","예산",0.0,0.0,30000.0,0.0,0.0,0.0,0.0,0.0,30000.0,0.0,0.0,0.0],["닝보","전체","변동","660106","包装费","포장비","","예측",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","660106","包装费","포장비","","실적",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","660108","广告费","광고비","","예산",0.0,0.0,0.0,0.0,0.0,80000.0,0.0,0.0,0.0,0.0,0.0,80000.0],["닝보","전체","변동","660108","广告费","광고비","","예측",0.0,0.0,0.0,0.0,0.0,0.0,80000.0,0.0,0.0,0.0,0.0,80000.0],["닝보","전체","변동","660108","广告费","광고비","","실적",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,80000.0],["닝보","전체","변동","660111","业务宣传费","판촉·홍보비","","예산",80500.0,110000.0,130500.0,122500.0,175500.0,100500.0,200000.0,102000.0,120500.0,101000.0,160500.0,162500.0],["닝보","전체","변동","660111","业务宣传费","판촉·홍보비","","예측",194000.0,116417.0,108060.0,178000.0,171687.0,300534.0,93259.0,128590.0,120950.0,108500.0,70500.0,378700.0],["닝보","전체","변동","660111","业务宣传费","판촉·홍보비","","실적",255088.1,49290.52,116030.43,136148.52,99057.45,429336.31,211296.8,108768.94,120950.0,108500.0,70500.0,378700.0],["닝보","전체","변동","","租赁费","임차료","","실적","","","","",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","660113","招标费用(保险费）","입찰비용","","예산",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","660113","招标费用(保险费）","입찰비용","","예측",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","660113","招标费用(保险费）","입찰비용","","실적",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","660114","电话费","통신비","","예산",1000.0,0.0,0.0,1000.0,0.0,0.0,1000.0,0.0,0.0,1000.0,0.0,0.0],["닝보","전체","변동","660114","电话费","통신비","","예측",0.0,0.0,0.0,1000.0,0.0,0.0,1000.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","660114","电话费","통신비","","실적",0.0,0.0,0.0,0.0,0.0,0.0,119.0,71.4,0.0,0.0,0.0,0.0],["닝보","전체","변동","660115","印刷费","인쇄비","","예산",10000.0,0.0,30000.0,20000.0,20000.0,0.0,30000.0,0.0,0.0,30000.0,0.0,10000.0],["닝보","전체","변동","660115","印刷费","인쇄비","","예측",16000.0,30000.0,23000.0,10000.0,5200.0,191800.0,77000.0,9000.0,20000.0,20000.0,10000.0,15000.0],["닝보","전체","변동","660115","印刷费","인쇄비","","실적",15480.0,1155.0,30759.5,26120.0,6238.2,15235.0,10903.0,12909.5,20000.0,20000.0,10000.0,15000.0],["닝보","전체","변동","660116","会务费","회의·행사비","","예산",0.0,0.0,950000.0,1550000.0,50000.0,2840000.0,0.0,140000.0,2450000.0,50000.0,5050000.0,600000.0],["닝보","전체","변동","660116","会务费","회의·행사비","","예측",120000.0,58000.0,726000.0,1210000.0,1105000.0,1880000.0,2298000.0,2456000.0,1540000.0,454500.0,3305000.0,2860000.0],["닝보","전체","변동","660116","会务费","회의·행사비","","실적",233148.0,38000.0,829107.66,1189191.0,376663.56,2129353.0,698023.51,3305687.0,1540000.0,454500.0,3305000.0,2860000.0],["닝보","전체","변동","660117","培训班耗材","교육 소모품","","예산",21400.0,16080.0,23450.0,46120.0,11000.0,49370.0,35690.0,17080.0,37740.0,40870.0,12250.0,41670.0],["닝보","전체","변동","660117","培训班耗材","교육 소모품","","예측",10290.0,4080.0,15547.0,35280.0,15813.0,26192.0,34286.0,6472.0,28610.0,22730.0,10730.0,21830.0],["닝보","전체","변동","660117","培训班耗材","교육 소모품","","실적",28921.6,52.8,18473.77,31284.05,9236.2,3224.0,53412.96,3412.02,28610.0,22730.0,10730.0,21830.0],["닝보","전체","변동","660109","培训班讲师费用（培训费）","강사료","","예산",103200.0,202600.0,463787.2,486659.2,404600.0,691146.4,398059.0,345700.0,625246.4,596859.2,531300.0,638446.4],["닝보","전체","변동","660109","培训班讲师费用（培训费）","강사료","","예측",75400.0,941643.0,136320.0,147683.0,588148.0,826809.0,456289.0,199568.0,507830.0,209040.0,415668.0,640240.0],["닝보","전체","변동","660109","培训班讲师费用（培训费）","강사료","","실적",-412361.31,867118.12,77566.99,201002.4,213337.32,309050.75,234910.4,175394.88,507830.0,209040.0,415668.0,640240.0],["닝보","전체","변동","","KOL","KOL","","예산",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","","KOL","KOL","","예측",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","","KOL","KOL","","실적",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","","赞助费","후원비","","예산",0.0,0.0,0.0,2000.0,0.0,2000.0,0.0,2000.0,0.0,2000.0,0.0,2000.0],["닝보","전체","변동","","赞助费","후원비","","예측",18600.0,0.0,0.0,2000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","","赞助费","후원비","","실적",27895.4,10274.01,47269.95,17922.57,31772.72,20665.0,136107.0,25860.63,0.0,0.0,0.0,0.0],["닝보","전체","변동","","装修费（维修费）","수리·인테리어","","예산",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","","装修费（维修费）","수리·인테리어","","예측",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],["닝보","전체","변동","","装修费（维修费）","수리·인테리어","","실적",0.0,0.0,0.0,0.0,0.0,0.0,0.0,596.0,0.0,0.0,0.0,0.0],["닝보","전체","소계","","变动费用小计","변동비 소계","","예산",357100.0,585680.0,2185737.2,2473279.2,847100.0,3848016.4,822749.0,697780.0,3771486.4,1336729.2,5970050.0,1656616.4],["닝보","전체","소계","","变动费用小计","변동비 소계","","예측",699810.0,1250020.0,1261230.0,1807223.0,2008948.0,3520736.0,3198914.0,3160270.0,2525690.0,1095770.0,3936898.0,4283770.0],["닝보","전체","소계","","变动费用小计","변동비 소계","","실적",456126.96,1154279.73,1244061.82,1901067.5,1069652.18,3110336.94,1571352.19,3940744.9,2525690.0,1095770.0,3936898.0,4283770.0],["닝보","전체","고정","660104","职工薪酬","인건비","","예산",2686774.0,2686774.0,2686774.0,2941010.0,2686774.0,2686774.0,2941010.0,2686774.0,2689911.0,2944147.0,2701226.0,5008827.0],["닝보","전체","고정","660104","职工薪酬","인건비","","예측",2439994.0,3759994.0,2339633.0,2563633.0,2310300.0,2336502.0,2536802.0,2342302.0,2367802.0,2585402.0,2372602.0,3393906.0],["닝보","전체","고정","660104","职工薪酬","인건비","","실적",1818515.91,3801523.32,2067329.12,2795365.35,2160457.7,2057325.64,2112319.25,2119695.26,2367802.0,2585402.0,2372602.0,3393906.0],["닝보","전체","매출","","销售额（-VAT)","매출액(-VAT)","","예산",15710730.09,9668141.59,22961836.28,21753318.58,21753318.58,21753318.58,16919247.79,18127765.49,24170353.98,22961836.28,25378871.68,20544800.88],["닝보","전체","매출","","销售额（-VAT)","매출액(-VAT)","","예측",15099115.04,10349115.04,21791150.44,20665652.65,19142920.35,19142920.35,14888938.05,14502212.39,19336283.19,18369469.03,20303097.35,16435840.71],["닝보","전체","매출","","销售额（-VAT)","매출액(-VAT)","","실적",14264561.88,10224177.03,22792422.76,17401340.47,16349097.99,17376955.37,12110248.74,14502212.39,19336283.19,18369469.03,20303097.35,16435840.71],["닝보","전체","매출","","销售额（+VAT)","매출액(+VAT)","","예산",18687500.0,11500000.0,27312500.0,25875000.0,25875000.0,25875000.0,20125000.0,21562500.0,28750000.0,27312500.0,30187500.0,24437500.0],["닝보","전체","매출","","销售额（+VAT)","매출액(+VAT)","","예측",17960000.0,12310000.0,25920000.0,24581250.0,22770000.0,22770000.0,17710000.0,17250000.0,23000000.0,21850000.0,24150000.0,19550000.0],["닝보","전체","매출","","销售额（+VAT)","매출액(+VAT)","","실적",16118954.93,11553320.04,25755437.72,19663514.73,18474480.73,19635959.57,13684581.08,17250000.0,23000000.0,21850000.0,24150000.0,19550000.0]];
+/* ===================== 법인예산 · 계획 (2026-12-22 요청) =====================
+   원본: 북경·닝보 「3个月预测费用管理执行表」(월별 예산·예측·실적 × 과목 × 부서) + 드라이브 월별 보고 폴더
+   구조: 법인(중국=닝보+북경 / 닝보 / 북경) × 기준월 → ① 항목별 ② 부서별 ③ 월별 추이 ④ 3개월 예측
+   수식: 집행율 = 실적 ÷ 예산 · 예측차 = 예측 − 예산 · 비용율 = 비용 ÷ 매출액(-VAT) · 잔여 = 연간 예산 − 누적 실적
+   데이터: 마스터파일 「법인예산」 탭(법인|부서|비용구분|과목코드|과목명|과목(한글)|세부|유형|1~12월) — 없으면 내장 스냅샷 */
+let CORP_BUDGET=CORP_BUDGET_EMB.slice();
+let BG_CORP='중국', BG_TAB='item', BG_M=9, BG_DEPT='', BG_VT='실적', BG_ITEM='', BG_RANGE='cum';
+const BG_FOLDER='1DUZt9tvxxP1OmcSlDkMC2sExV5iPQgc6';
+const BG_TYPES=['예산','예측','실적'];
+function bgSetCorp(c){BG_CORP=c;BG_DEPT='';render();}
+function bgSetTab(t){BG_TAB=t;render();}
+function bgSetM(m){BG_M=+m;render();}
+function bgSetDept(d){BG_DEPT=(BG_DEPT===d?'':d);render();}
+function bgSetVT(v){BG_VT=v;render();}
+function bgSetItem(v){BG_ITEM=v;render();}
+function bgSetRange(v){BG_RANGE=v;render();}
+function bgK(v,d){ if(v==null||isNaN(v))return '—'; const k=v/1000; const a=Math.abs(k);
+  const dd=(d!=null)?d:(a<10?1:0); return k.toLocaleString('en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd}); }
+function bgPct(a,b){ if(!b||a==null)return '—'; return Math.round(a/b*100)+'%'; }
+function bgSign(v){ if(v==null||isNaN(v))return '—'; return (v>0?'+':'')+Math.round(v*100)+'%'; }
+function bgRows(corp){ return CORP_BUDGET.filter(r=>corp==='중국'?(r[0]==='닝보'||r[0]==='북경'):r[0]===corp); }
+function bgSum(rows,typ,mFrom,mTo){ let s=0,any=false; rows.forEach(r=>{ if(r[7]!==typ)return; for(let m=mFrom;m<=mTo;m++){const v=r[7+m]; if(typeof v==='number'){s+=v;any=true;}} }); return any?s:null; }
+function bgSeries(rows,typ){ const a=[]; for(let m=1;m<=12;m++){a.push(bgSum(rows,typ,m,m));} return a; }
+/* 법인 레벨 과목별 집계: 닝보=전체 행 / 북경=부서 행 합(변동)+전체 고정 · 중국=둘 다. 과목(한글) 기준으로 묶는다 */
+function bgItemRows(corp){
+  const rows=bgRows(corp).filter(r=>{
+    if(r[2]==='매출'||r[2]==='소계')return false;
+    if(r[0]==='닝보')return r[1]==='전체';
+    if(r[0]==='북경'){ if(r[2]==='고정')return r[1]==='전체'&&!r[6]; return r[1]!=='전체'; }
+    return false;});
+  const map={}, order=[];
+  rows.forEach(r=>{const key=r[2]+'|'+r[5]; if(!map[key]){map[key]={kind:r[2],ko:r[5],cn:r[4],code:r[3],rows:[]};order.push(key);} map[key].rows.push(r);
+    if(map[key].cn!==r[4]&&map[key].cn.indexOf(r[4])<0)map[key].cn+=' / '+r[4];});
+  return order.map(k=>map[k]).sort((a,b)=>(a.kind==='고정')-(b.kind==='고정'));
+}
+function bgTotRows(corp){ return bgRows(corp).filter(r=>r[2]==='변동'||r[2]==='고정').filter(r=>{
+  if(r[0]==='닝보')return r[1]==='전체'; if(r[2]==='고정')return r[1]==='전체'&&!r[6]; return r[1]!=='전체';}); }
+function bgSalesRows(corp){ return bgRows(corp).filter(r=>r[2]==='매출'&&/-VAT/.test(r[4])); }
+function bgDepts(corp){ const s=[]; bgRows(corp).forEach(r=>{ if(r[1]!=='전체'&&s.indexOf(r[1])<0)s.push(r[1]); }); return s; }
+function bgHasData(corp){ return bgTotRows(corp).length>0; }
+/* ── 본문 ── */
+function budgetView(){
+  const corp=BG_CORP, M=Math.min(12,Math.max(1,BG_M)), M3=Math.min(12,M+2);
+  const T=bgTotRows(corp), S=bgSalesRows(corp), items=bgItemRows(corp);
+  const corps=['중국','닝보','북경'];
+  let h=`<div class="sec-h"><h2>법인예산 · 계획</h2><span class="hint">중국법인(닝보 · 북경) 비용 예산 · 3개월 예측 · 실행 — 원본 「3个月预测费用管理执行表」 · 단위 K RMB(천 위안) · 과목별 · 부서별</span><span class="line"></span><span class="act"><a class="pill-btn" href="https://drive.google.com/drive/folders/${BG_FOLDER}" target="_blank" rel="noopener" style="text-decoration:none">월별 보고 폴더 ↗</a></span></div>`;
+  h+='<div class="cf-corps">'+corps.map(c=>`<button class="${corp===c?'on':''}" onclick="bgSetCorp('${c}')">${c==='중국'?'<i class="cf-sq"></i>':''}${c}</button>`).join('')+'</div>';
+  h+=`<div class="bg-mbar"><span class="cf-pl">기준월</span>${Array.from({length:12},(_,i)=>i+1).map(m=>`<button class="${m===M?'on':''}" onclick="bgSetM(${m})">${m}월</button>`).join('')}<span class="cf-pn">3개월 예측 창 = ${M}~${M3}월 · 누적 = 1~${M}월</span></div>`;
+  if(!bgHasData(corp))return h+`<div class="seccard cf-card cf-soon"><div class="cf-sh">${esc(corp)} 예산 자료가 없습니다</div><div class="cf-ss">마스터파일 「법인예산」 탭에 ${esc(corp)} 행을 넣고 [구글시트 불러오기]를 누르면 표시됩니다.</div></div>`;
+  /* KPI */
+  const yB=bgSum(T,'예산',1,12), yF=bgSum(T,'예측',1,12), cB=bgSum(T,'예산',1,M), cF=bgSum(T,'예측',1,M), cA=bgSum(T,'실적',1,M);
+  const mB=bgSum(T,'예산',M,M), mF=bgSum(T,'예측',M,M), mA=bgSum(T,'실적',M,M);
+  const qB=bgSum(T,'예산',M,M3), qF=bgSum(T,'예측',M,M3);
+  const sA=bgSum(S,'실적',1,M), sB=bgSum(S,'예산',1,M);
+  const card=(l,v,s,cls)=>`<div class="om-tile bg-tile${cls?' '+cls:''}"><div class="om-tl">${l}</div><div class="om-tv">${v}</div><div class="om-ts">${s}</div></div>`;
+  const rateCls=r=>r==null?'':(r>1.05?'bad':(r>0.95?'warn':'ok'));
+  h+='<div class="om-tiles bg-tiles">'
+    +card('연간 예산',bgK(yB,0)+'<span class="om-tu">K</span>',`변동 ${bgK(bgSum(T.filter(r=>r[2]==='변동'),'예산',1,12),0)} · 고정 ${bgK(bgSum(T.filter(r=>r[2]==='고정'),'예산',1,12),0)}`)
+    +card('연간 예측(전망)',bgK(yF,0)+'<span class="om-tu">K</span>',`예산 대비 ${bgSign(yF!=null&&yB?yF/yB-1:null)} · ${yF!=null&&yB?(yF<=yB?'예산 내':'예산 초과'):'—'}`,rateCls(yF!=null&&yB?yF/yB:null))
+    +card(`1~${M}월 누적 실적`,bgK(cA,0)+'<span class="om-tu">K</span>',`집행율 ${bgPct(cA,cB)} · 예산 ${bgK(cB,0)} · 예측 ${bgK(cF,0)}`,rateCls(cA!=null&&cB?cA/cB:null))
+    +card(`${M}월 당월`,bgK(mA!=null?mA:mF,0)+'<span class="om-tu">K</span>',`예산 ${bgK(mB,0)} · 예측 ${bgK(mF,0)} · 집행율 ${bgPct(mA,mB)}`,rateCls(mA!=null&&mB?mA/mB:null))
+    +card(`${M}~${M3}월 3개월 예측`,bgK(qF,0)+'<span class="om-tu">K</span>',`예산 ${bgK(qB,0)} · 차이 ${bgSign(qF!=null&&qB?qF/qB-1:null)}`,rateCls(qF!=null&&qB?qF/qB:null))
+    +card(`매출 대비 비용율 (1~${M}월)`,bgPct(cA,sA),`실적 기준 · 예산 기준 ${bgPct(cB,sB)} · 매출(-VAT) ${bgK(sA,0)}K`)
+    +'</div>';
+  /* 탭 */
+  const TABS=[['item','① 항목별'],['dept','② 부서별'],['trend','③ 월별 추이'],['fc','④ 3개월 예측']];
+  h+='<div class="pm-tabs dly-tabs">'+TABS.map(t=>`<button class="${BG_TAB===t[0]?'on':''}" onclick="bgSetTab('${t[0]}')">${t[1]}</button>`).join('')+'</div>';
+  if(BG_TAB==='item')h+=bgItemTab(corp,M,items,T,S);
+  else if(BG_TAB==='dept')h+=bgDeptTab(corp,M);
+  else if(BG_TAB==='trend')h+=bgTrendTab(corp,M,items,T);
+  else h+=bgFcTab(corp,M,M3,items,T,S);
+  h+='<div class="ov-foot">※ 단위 K RMB(천 위안) · 집행율 = 실적 ÷ 예산 · 예측(전망) = 법인이 매월 갱신하는 3개월 예측값(지난 달은 실적과 같음) · 비용율 = 비용 ÷ 매출액(-VAT) · 북경 변동비는 부서 시트 합, 고정비(인건비)는 법인 합계 · 닝보는 2026년 부서별 시트가 비어 있어 법인 합계만 · 값은 마스터파일 「법인예산」 탭 연동(없으면 내장 스냅샷 · 2026년 8월 말 기준)</div>';
+  return h;
+}
+/* ① 항목별 */
+function bgItemTab(corp,M,items,T,S){
+  const cell=(v,b)=>`<td class="${b?'bg-b':''}">${bgK(v)}</td>`;
+  const rt=(a,b)=>{const r=(a!=null&&b)?a/b:null; if(r==null)return '<td class="cf-na">—</td>';
+    const w=Math.max(2,Math.min(100,Math.round(r*100))); const c=r>1.05?'bad':(r>0.95?'warn':'ok');
+    return `<td class="bg-rt ${c}"><span>${Math.round(r*100)}%</span><i><b style="width:${w}%"></b></i></td>`;};
+  let h=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 과목별 예산 · 예측 · 실적 <span class="ov-sub">${M}월 당월 / 1~${M}월 누적 / 연간 · K RMB</span></div>`
+    +'<table class="ov-tbl cf-t bg-t"><thead>'
+    +`<tr><th rowspan="2" class="rl">과목</th><th rowspan="2" class="rl">원문</th><th class="gh bd-x" colspan="4">${M}월 당월</th><th class="gh bd-x" colspan="4">1~${M}월 누적</th><th class="gh" colspan="3">연간</th></tr>`
+    +'<tr class="sub"><th>예산</th><th>예측</th><th>실적</th><th class="bd-x">집행율</th><th>예산</th><th>예측</th><th>실적</th><th class="bd-x">집행율</th><th>예산</th><th>예측</th><th>잔여</th></tr></thead><tbody>';
+  const row=(lb,cn,rows,cls)=>{
+    const mB=bgSum(rows,'예산',M,M),mF=bgSum(rows,'예측',M,M),mA=bgSum(rows,'실적',M,M);
+    const cB=bgSum(rows,'예산',1,M),cF=bgSum(rows,'예측',1,M),cA=bgSum(rows,'실적',1,M);
+    const yB=bgSum(rows,'예산',1,12),yF=bgSum(rows,'예측',1,12);
+    if([mB,mF,mA,cB,cF,cA,yB,yF].every(v=>!v))return '';
+    return `<tr class="${cls||''}"><td class="rl cf-k">${esc(lb)}</td><td class="rl bg-cn">${esc(cn||'')}</td>`
+      +cell(mB)+cell(mF)+cell(mA,1)+rt(mA,mB).replace('<td class="','<td class="bd-x ')
+      +cell(cB)+cell(cF)+cell(cA,1)+rt(cA,cB).replace('<td class="','<td class="bd-x ')
+      +cell(yB)+cell(yF)+`<td class="${(yB!=null&&cA!=null&&yB-cA<0)?'cf-bad':''}">${bgK(yB!=null?yB-(cA||0):null)}</td></tr>`;};
+  const V=items.filter(x=>x.kind==='변동'), F=items.filter(x=>x.kind==='고정');
+  h+=`<tr class="bg-grp"><td colspan="13" class="rl">변동비</td></tr>`;
+  V.forEach(x=>{h+=row(x.ko,x.cn,x.rows);});
+  h+=row('변동비 소계','',T.filter(r=>r[2]==='변동'),'ov-sub-row');
+  {const SUB=bgRows(corp).filter(r=>r[2]==='소계'); if(SUB.length&&corp!=='닝보'){const rr=row('재무 汇总 변동비 소계 (참고)','法人汇总',SUB,'bg-ref'); if(rr)h+=rr;}}
+  h+=`<tr class="bg-grp"><td colspan="13" class="rl">고정비</td></tr>`;
+  F.forEach(x=>{h+=row(x.ko,x.cn,x.rows);});
+  h+=row('고정비 소계','',T.filter(r=>r[2]==='고정'),'ov-sub-row');
+  h+=row('합계','',T,'ov-tot-row');
+  /* 매출·비용율 */
+  const sM=bgSum(S,'실적',M,M),sBm=bgSum(S,'예산',M,M),sFm=bgSum(S,'예측',M,M), sC=bgSum(S,'실적',1,M),sBc=bgSum(S,'예산',1,M),sFc=bgSum(S,'예측',1,M), sY=bgSum(S,'예산',1,12),sYF=bgSum(S,'예측',1,12);
+  const tMb=bgSum(T,'예산',M,M),tMf=bgSum(T,'예측',M,M),tMa=bgSum(T,'실적',M,M),tCb=bgSum(T,'예산',1,M),tCf=bgSum(T,'예측',1,M),tCa=bgSum(T,'실적',1,M),tYb=bgSum(T,'예산',1,12),tYf=bgSum(T,'예측',1,12);
+  if(S.length){
+    h+=`<tr class="bg-sales"><td class="rl cf-k">매출액(-VAT)</td><td class="rl bg-cn">销售额</td>${cell(sBm)}${cell(sFm)}${cell(sM,1)}<td class="bd-x cf-na">—</td>${cell(sBc)}${cell(sFc)}${cell(sC,1)}<td class="bd-x cf-na">—</td>${cell(sY)}${cell(sYF)}<td class="cf-na">—</td></tr>`;
+    const p=(a,b)=>`<td>${bgPct(a,b)}</td>`;
+    h+=`<tr class="bg-ratio"><td class="rl cf-k">비용율 (비용 ÷ 매출)</td><td class="rl bg-cn">(%)</td>${p(tMb,sBm)}${p(tMf,sFm)}<td class="bg-b">${bgPct(tMa,sM)}</td><td class="bd-x cf-na">—</td>${p(tCb,sBc)}${p(tCf,sFc)}<td class="bg-b">${bgPct(tCa,sC)}</td><td class="bd-x cf-na">—</td>${p(tYb,sY)}${p(tYf,sYF)}<td class="cf-na">—</td></tr>`;}
+  h+='</tbody></table><div class="ov-foot">※ 「재무 汇总 변동비 소계」는 북경 재무 집계표의 변동비 합(2월부터 영업본부 비용이 빠져 있음 — 부서 시트 합과 차이) · 집행율 막대: 95% 이하 초록 · 95~105% 주황 · 105% 초과 빨강 · 잔여 = 연간 예산 − 누적 실적(음수 = 이미 초과) · 중국(합계)은 닝보·북경 과목명이 달라 한글 과목으로 묶음</div></div>';
+  return h;
+}
+/* ② 부서별 */
+function bgDeptTab(corp,M){
+  const depts=bgDepts(corp);
+  if(!depts.length)return `<div class="seccard cf-card cf-soon"><div class="cf-sh">${esc(corp)} 부서별 자료가 없습니다</div><div class="cf-ss">${corp==='닝보'?'닝보 실행표의 2026년 부서별 시트(2026预算-销售本部 등)가 비어 있습니다 — 법인이 채우면 「법인예산」 탭에 부서 행을 추가해 표시합니다.':'마스터파일 「법인예산」 탭에 부서 행을 넣어 주세요.'}</div></div>`;
+  const rng=BG_RANGE, from=rng==='mon'?M:1, to=rng==='year'?12:M, rl=rng==='mon'?M+'월':(rng==='year'?'연간':'1~'+M+'월');
+  const DR=d=>bgRows(corp).filter(r=>r[1]===d&&(r[2]==='변동'||r[2]==='고정'));
+  let h=`<div class="bg-sub"><span class="cf-pl">범위</span><span class="cf-seg" style="margin:0">${[['mon',M+'월'],['cum','1~'+M+'월 누적'],['year','연간']].map(t=>`<button class="${rng===t[0]?'on':''}" onclick="bgSetRange('${t[0]}')">${t[1]}</button>`).join('')}</span>`
+    +`<span class="cf-pl" style="margin-left:14px">매트릭스 값</span><span class="cf-seg" style="margin:0">${BG_TYPES.map(t=>`<button class="${BG_VT===t?'on':''}" onclick="bgSetVT('${t}')">${t}</button>`).join('')}</span></div>`;
+  /* 부서 카드 */
+  h+='<div class="bg-dcards">';
+  depts.forEach(d=>{const R=DR(d); const b=bgSum(R,'예산',from,to),f=bgSum(R,'예측',from,to),a=bgSum(R,'실적',from,to); const r=(a!=null&&b)?a/b:null;
+    h+=`<div class="bg-dc${BG_DEPT===d?' on':''}" onclick="bgSetDept('${esc(d)}')"><div class="bg-dn">${esc(d)}<span>${corp==='중국'?esc(R[0]?R[0][0]:''):''}</span></div>
+      <div class="bg-dv"><b>${bgK(a,0)}</b><small>K 실적</small></div>
+      <div class="bg-dm">예산 ${bgK(b,0)} · 예측 ${bgK(f,0)}</div>
+      <div class="bg-dbar"><i style="width:${Math.min(100,Math.round((r||0)*100))}%" class="${r==null?'':(r>1.05?'bad':(r>0.95?'warn':'ok'))}"></i></div>
+      <div class="bg-dr">집행율 <b>${bgPct(a,b)}</b> · ${rl}</div></div>`;});
+  h+='</div>';
+  /* 부서 × 과목 매트릭스 */
+  const kos=[]; depts.forEach(d=>DR(d).forEach(r=>{if(kos.indexOf(r[5])<0)kos.push(r[5]);}));
+  h+=`<div class="seccard cf-card"><div class="ov-sec">부서 × 과목 <span class="ov-sub">${esc(BG_VT)} · ${rl} · K RMB · 칸을 누르면 아래에 세부(지역·담당) 표시</span></div>`
+    +'<table class="ov-tbl cf-t bg-t"><thead><tr><th class="rl">과목</th>'+depts.map(d=>`<th class="${BG_DEPT===d?'bg-on':''}">${esc(d)}</th>`).join('')+'<th>합계</th><th>비중</th></tr></thead><tbody>';
+  const colTot=depts.map(d=>bgSum(DR(d),BG_VT,from,to)||0), grand=colTot.reduce((a,b)=>a+b,0);
+  kos.forEach(ko=>{let rowT=0; const cells=depts.map(d=>{const v=bgSum(DR(d).filter(r=>r[5]===ko),BG_VT,from,to); rowT+=v||0; return `<td class="${BG_DEPT===d?'bg-on':''}">${v?bgK(v):'<span class="cf-na">·</span>'}</td>`;}).join('');
+    if(!rowT)return;
+    h+=`<tr><td class="rl cf-k">${esc(ko)}</td>${cells}<td class="bg-b">${bgK(rowT)}</td><td class="cf-dim">${bgPct(rowT,grand)}</td></tr>`;});
+  h+=`<tr class="ov-tot-row"><td class="rl">합계</td>${colTot.map(v=>`<td>${bgK(v)}</td>`).join('')}<td>${bgK(grand)}</td><td>100%</td></tr>`;
+  h+='</tbody></table></div>';
+  /* 세부 드릴 */
+  if(BG_DEPT){
+    const R=DR(BG_DEPT).filter(r=>r[6]);
+    const subs=[]; R.forEach(r=>{const k=r[5]+'|'+r[6]; if(subs.indexOf(k)<0)subs.push(k);});
+    h+=`<div class="seccard cf-card"><div class="ov-sec">${esc(BG_DEPT)} · 세부(지역 · 담당 · 항목)별 <span class="ov-sub">${esc(BG_VT)} 월별 · K RMB</span><button class="tb-b col-tg" onclick="bgSetDept('${esc(BG_DEPT)}')">닫기</button></div>`;
+    if(!subs.length)h+='<div class="cf-ss" style="padding:10px 4px">이 부서는 세부 항목이 없습니다(과목 단위로만 입력됨).</div>';
+    else{
+      h+='<table class="ov-tbl cf-t bg-t cf-det"><thead><tr><th class="rl">세부</th><th class="rl">과목</th>'+Array.from({length:12},(_,i)=>`<th class="${i+1===M?'bg-on':''}">${i+1}월</th>`).join('')+'<th>합계</th></tr></thead><tbody>';
+      subs.forEach(k=>{const [ko,sub]=k.split('|'); const rows=R.filter(r=>r[5]===ko&&r[6]===sub);
+        const ser=bgSeries(rows,BG_VT); const tot=ser.reduce((a,b)=>a+(b||0),0); if(!tot)return;
+        h+=`<tr><td class="rl cf-k">${esc(sub)}</td><td class="rl cf-dim">${esc(ko)}</td>${ser.map((v,i)=>`<td class="${i+1===M?'bg-on':''}">${v?bgK(v):''}</td>`).join('')}<td class="bg-b">${bgK(tot)}</td></tr>`;});
+      h+='</tbody></table>';}
+    h+='</div>';}
+  return h;
+}
+/* ③ 월별 추이 */
+function bgTrendTab(corp,M,items,T){
+  const opts=[['','전체(변동+고정)']].concat(items.map(x=>[x.kind+'|'+x.ko,(x.kind==='고정'?'[고정] ':'')+x.ko]));
+  const sel=opts.some(o=>o[0]===BG_ITEM)?BG_ITEM:'';
+  const rows=sel?(items.find(x=>(x.kind+'|'+x.ko)===sel)||{rows:[]}).rows:T;
+  const B=bgSeries(rows,'예산'),F=bgSeries(rows,'예측'),A=bgSeries(rows,'실적');
+  const mx=Math.max(1,...B.map(v=>v||0),...F.map(v=>v||0),...A.map(v=>v||0))*1.15;
+  const W=760,H=230,L=58,R=16,TP=14,BT=30,base=H-BT,band=(W-L-R)/12,bw=Math.min(22,band*0.3);
+  const X=i=>L+band*i+band/2, Y=v=>TP+(base-TP)*(1-(v||0)/mx);
+  let g='',yl=''; const step=niceStep(mx,4);
+  for(let v=0;v<=mx;v+=step){g+=`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#eef1f5"/>`;yl+=`<text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#9aa2ad">${bgK(v,0)}</text>`;}
+  let bars='',xl='',lp=[],dots='';
+  for(let i=0;i<12;i++){const cx=X(i),cur=(i+1===M);
+    if(B[i])bars+=`<rect x="${(cx-bw-1).toFixed(1)}" y="${Y(B[i]).toFixed(1)}" width="${bw}" height="${(base-Y(B[i])).toFixed(1)}" fill="#cfd5dc"/>`;
+    if(A[i])bars+=`<rect x="${(cx+1).toFixed(1)}" y="${Y(A[i]).toFixed(1)}" width="${bw}" height="${(base-Y(A[i])).toFixed(1)}" fill="${A[i]>(B[i]||0)*1.05?'#d96565':'#5b8a6e'}"/>`;
+    if(F[i]!=null){lp.push(`${cx.toFixed(1)},${Y(F[i]).toFixed(1)}`);dots+=`<circle cx="${cx.toFixed(1)}" cy="${Y(F[i]).toFixed(1)}" r="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>`;}
+    xl+=`<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="11" font-weight="${cur?'800':'600'}" fill="${cur?'#1e6f5c':'#8b93a0'}">${i+1}월</text>`;}
+  const line=lp.length>1?`<polyline points="${lp.join(' ')}" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4"/>`:'';
+  let h=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 월별 예산 · 예측 · 실적 추이 <span class="ov-sub">K RMB · 막대 = 예산(회색) · 실적(초록, 예산 105% 초과 빨강) · 점선 = 예측</span>`
+    +`<select class="calx-dd" style="margin-left:auto" onchange="bgSetItem(this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===sel?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`
+    +`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}${yl}${bars}${line}${dots}${xl}</svg>`
+    +'<table class="ov-tbl cf-t bg-t cf-det" style="margin-top:10px"><thead><tr><th class="rl">구분</th>'+Array.from({length:12},(_,i)=>`<th class="${i+1===M?'bg-on':''}">${i+1}월</th>`).join('')+'<th>연간</th></tr></thead><tbody>';
+  const tr=(lb,ser,b)=>`<tr class="${b?'cf-tot':''}"><td class="rl cf-k">${lb}</td>${ser.map((v,i)=>`<td class="${i+1===M?'bg-on':''}">${v!=null?bgK(v):''}</td>`).join('')}<td class="bg-b">${bgK(ser.reduce((a,v)=>a+(v||0),0))}</td></tr>`;
+  h+=tr('예산',B)+tr('예측',F)+tr('실적',A,1);
+  h+=`<tr><td class="rl cf-k">집행율</td>${A.map((v,i)=>{const r=(v!=null&&B[i])?v/B[i]:null;return `<td class="${r==null?'cf-na':(r>1.05?'cf-bad':(r>0.95?'cf-mid':'cf-up'))}${i+1===M?' bg-on':''}">${r==null?'':Math.round(r*100)+'%'}</td>`;}).join('')}<td class="bg-b">${bgPct(A.reduce((a,v)=>a+(v||0),0),B.reduce((a,v)=>a+(v||0),0))}</td></tr>`;
+  h+=`<tr><td class="rl cf-k">예측 − 예산</td>${F.map((v,i)=>{const d=(v!=null&&B[i]!=null)?v-B[i]:null;return `<td class="${d==null?'cf-na':(d>0?'cf-bad':'cf-good')}${i+1===M?' bg-on':''}">${d==null?'':(d>0?'+':'')+bgK(d)}</td>`;}).join('')}<td class="bg-b">${bgK(F.reduce((a,v)=>a+(v||0),0)-B.reduce((a,v)=>a+(v||0),0))}</td></tr>`;
+  h+='</tbody></table></div>';
+  return h;
+}
+/* ④ 3개월 예측 (원본 3个月报告) */
+function bgFcTab(corp,M,M3,items,T,S){
+  const ms=[]; for(let m=M;m<=M3;m++)ms.push(m);
+  let h=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · ${M}~${M3}월 3개월 예측 <span class="ov-sub">원본 「3个月报告」 양식 · K RMB · 예산 vs 예측 · 차이 = 예측 − 예산</span></div>`
+    +'<table class="ov-tbl cf-t bg-t"><thead><tr><th rowspan="2" class="rl">과목</th>'+ms.map(m=>`<th class="gh" colspan="3">${m}월</th>`).join('')+`<th class="gh bd-x" colspan="3">${M}~${M3}월 합</th><th class="gh" colspan="4">1~${M3}월</th></tr>`
+    +'<tr class="sub">'+ms.map(()=>'<th>예산</th><th>예측</th><th>차이</th>').join('')+'<th>예산</th><th>예측</th><th class="bd-x">달성률</th><th>예산</th><th>예측</th><th>실적</th><th>달성률</th></tr></thead><tbody>';
+  const dcell=(b,f)=>{const d=(b!=null&&f!=null)?f-b:null; return `<td class="${d==null?'cf-na':(d>0?'cf-bad':(d<0?'cf-good':''))}">${d==null?'—':(d>0?'+':'')+bgK(d)}</td>`;};
+  const row=(lb,rows,cls)=>{
+    let any=false; let c='';
+    ms.forEach(m=>{const b=bgSum(rows,'예산',m,m),f=bgSum(rows,'예측',m,m); if(b||f)any=true; c+=`<td>${bgK(b)}</td><td class="bg-b">${bgK(f)}</td>${dcell(b,f)}`;});
+    const qB=bgSum(rows,'예산',M,M3),qF=bgSum(rows,'예측',M,M3); const yB=bgSum(rows,'예산',1,M3),yF=bgSum(rows,'예측',1,M3),yA=bgSum(rows,'실적',1,M3);
+    if(!any&&!yB&&!yF&&!yA)return '';
+    const r1=(qF!=null&&qB)?qF/qB-1:null, r2=(yA!=null&&yB)?yA/yB-1:null;
+    return `<tr class="${cls||''}"><td class="rl cf-k">${esc(lb)}</td>${c}<td>${bgK(qB)}</td><td class="bg-b">${bgK(qF)}</td><td class="bd-x ${r1==null?'cf-na':(r1>0?'cf-bad':'cf-good')}">${bgSign(r1)}</td><td>${bgK(yB)}</td><td>${bgK(yF)}</td><td class="bg-b">${bgK(yA)}</td><td class="${r2==null?'cf-na':(r2>0?'cf-bad':'cf-good')}">${bgSign(r2)}</td></tr>`;};
+  h+=`<tr class="bg-grp"><td colspan="${1+ms.length*3+7}" class="rl">변동비</td></tr>`;
+  items.filter(x=>x.kind==='변동').forEach(x=>{h+=row(x.ko,x.rows);});
+  h+=row('변동비 소계',T.filter(r=>r[2]==='변동'),'ov-sub-row');
+  h+=`<tr class="bg-grp"><td colspan="${1+ms.length*3+7}" class="rl">고정비</td></tr>`;
+  items.filter(x=>x.kind==='고정').forEach(x=>{h+=row(x.ko,x.rows);});
+  h+=row('고정비 소계',T.filter(r=>r[2]==='고정'),'ov-sub-row');
+  h+=row('합계',T,'ov-tot-row');
+  if(S.length){h+=row('매출액(-VAT)',S,'bg-sales');
+    let c=''; ms.forEach(m=>{c+=`<td>${bgPct(bgSum(T,'예산',m,m),bgSum(S,'예산',m,m))}</td><td class="bg-b">${bgPct(bgSum(T,'예측',m,m),bgSum(S,'예측',m,m))}</td><td class="cf-na">—</td>`;});
+    h+=`<tr class="bg-ratio"><td class="rl cf-k">비용율</td>${c}<td>${bgPct(bgSum(T,'예산',M,M3),bgSum(S,'예산',M,M3))}</td><td class="bg-b">${bgPct(bgSum(T,'예측',M,M3),bgSum(S,'예측',M,M3))}</td><td class="bd-x cf-na">—</td><td>${bgPct(bgSum(T,'예산',1,M3),bgSum(S,'예산',1,M3))}</td><td>${bgPct(bgSum(T,'예측',1,M3),bgSum(S,'예측',1,M3))}</td><td class="bg-b">${bgPct(bgSum(T,'실적',1,M3),bgSum(S,'실적',1,M3))}</td><td class="cf-na">—</td></tr>`;}
+  h+='</tbody></table><div class="ov-foot">※ 달성률 = 예측(또는 실적) ÷ 예산 − 1 · 음수(초록) = 예산 안에서 집행 · 양수(빨강) = 예산 초과 전망 · 원본 「3个月报告」와 같은 수식</div></div>';
+  return h;
+}
+/* ── 시트 「법인예산」 → CORP_BUDGET ── */
+function bgImport(hdr,body,ci,has){
+  const cC=ci('법인'),cD=ci('부서'),cK=ci('비용구분'),cCode=ci('과목코드'),cN=ci('과목명'),cKo=ci('과목(한글)'),cS=ci('세부'),cT=ci('유형');
+  if(cC<0||cK<0||cN<0||cT<0)return 0;
+  const mIdx=[]; for(let m=1;m<=12;m++)mIdx.push(ci(m+'월'));
+  const S=(r,i)=>i<0?'':String(r[i]==null?'':r[i]).trim();
+  const N=(r,i)=>{if(i<0)return null;const t=String(r[i]==null?'':r[i]).replace(/,/g,'').trim();if(t==='')return null;const v=+t;return isNaN(v)?null:v;};
+  const out=[];
+  body.forEach(r=>{const corp=S(r,cC),typ=S(r,cT),kind=S(r,cK),nm=S(r,cN); if(!corp||!typ||!nm)return;
+    out.push([corp,S(r,cD)||'전체',kind,S(r,cCode),nm,S(r,cKo)||nm,S(r,cS),typ].concat(mIdx.map(i=>N(r,i))));});
+  if(!out.length)return 0;
+  CORP_BUDGET=out; try{setDataYear('budget');}catch(e){} return out.length;
 }
 
 function cnRepView(){
@@ -15120,7 +15583,7 @@ function importG2Master(wb,scope,yr){
     /* 셀 자체가 "담당자" 같은 짧은 열 제목인 경우만 인정 · 긴 안내문(예: "노란 칸만 입력·담당자/국가/구분은 드롭다운...")에 열 이름 단어가 우연히 포함돼 안내문 행을 헤더로 잘못 인식하는 것을 방지 */
     const hHas=(row,kw)=>row.some(x=>x.includes(kw)&&x.length<=kw.length+6);
     for(let i=0;i<Math.min(14,A.length);i++){const row=(A[i]||[]).map(x=>String(x).replace(/\s/g,''));
-      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||row.some(x=>/^\d{2}년목표$/.test(x))))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/중점과제/.test(sn)&&hHas(row,'과제')&&hHas(row,'지역'))||(/법인주요지표/.test(sn)&&hHas(row,'지표번호')&&hHas(row,'법인'))||(/마케팅계획/.test(sn)&&hHas(row,'항목')&&hHas(row,'27년계획'))||(/마케팅행사/.test(sn)&&hHas(row,'행사명')&&hHas(row,'일정'))||(/행사보고서/.test(sn)&&hHas(row,'일자')&&hHas(row,'요약'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
+      if(hHas(row,'거래처')||hHas(row,'담당자')||hHas(row,'일정명')||hHas(row,'출발일')||(hHas(row,'날짜')&&hHas(row,'제목'))||(hHas(row,'법인')&&hHas(row,'항목'))/* 2026-09-15: 「현지실적」 탭 */||(hHas(row,'KPI항목')&&(hHas(row,'연간목표')||row.some(x=>/^\d{2}년목표$/.test(x))))||(hHas(row,'DSO')&&(hHas(row,'목표')||hHas(row,'식립량')))||(hHas(row,'날짜')&&hHas(row,'보고내용'))||(/에비던스/.test(sn)&&hHas(row,'날짜')&&hHas(row,'내용'))||(hHas(row,'代理商')&&hHas(row,'型号'))||(/재고|现库量|库存/.test(sn)&&hHas(row,'型号')&&hHas(row,'数量'))||(hHas(row,'型号')&&hHas(row,'누적주문'))||(/중점과제/.test(sn)&&hHas(row,'과제')&&hHas(row,'지역'))||(/법인주요지표/.test(sn)&&hHas(row,'지표번호')&&hHas(row,'법인'))||(/법인예산/.test(sn)&&hHas(row,'비용구분')&&hHas(row,'유형'))||(/마케팅계획/.test(sn)&&hHas(row,'항목')&&hHas(row,'27년계획'))||(/마케팅행사/.test(sn)&&hHas(row,'행사명')&&hHas(row,'일정'))||(/행사보고서/.test(sn)&&hHas(row,'일자')&&hHas(row,'요약'))||(/대리상매핑|매핑/.test(sn)&&i===0)){hi=i;break;}}
     if(hi<0)return;
     const hdr=(A[hi]||[]).map(x=>String(x).replace(/\s/g,''));
     /* ★ 근본원인 수정(2026-09-05): 「출장일정」 등 헤더 위 안내문(배너)에 "담당자/국가/구분/상태는
@@ -15149,6 +15612,7 @@ function importG2Master(wb,scope,yr){
     if(/재고|现库量|库存/.test(sn)&&has('型号')&&has('数量')){const n=evImportStock(hdr,body,ci,has);if(n)done.push('에비던스 재고 '+n+'품목');return;}
     if(/행사보고서/.test(sn)&&has('일자')&&has('요약')){const n=evtSumImport(hdr,body,ci,has);if(n)done.push('행사보고서 요약 '+n+'건');return;}
     if(/중점과제/.test(sn)&&has('과제')&&has('지역')){const n=mfImport(hdr,body,ci,has);if(n){setDataYear('mf');done.push('중점과제 '+n+'건');}return;}
+    if(/법인예산/.test(sn)&&has('비용구분')&&has('유형')){const n=bgImport(hdr,body,ci,has);if(n)done.push('법인예산 '+n+'행');return;}
     if(/법인주요지표/.test(sn)&&has('지표번호')&&has('법인')){const n=cfImportKpid(hdr,body,ci,has);if(n)done.push('중국법인 주요지표 '+n+'행');return;}
     if(/마케팅계획/.test(sn)&&has('항목')&&has('27년계획')){const n=mktImportPlan(hdr,body,ci,has);if(n)done.push('마케팅 활동계획 '+n+'행');return;}
     if(/마케팅행사/.test(sn)&&has('행사명')&&has('일정')){const n=mktImportEvt(hdr,body,ci,has);if(n)done.push('마케팅 주요행사 '+n+'건');return;}
@@ -15680,7 +16144,7 @@ function cloudLoadSheet(){cloudAuth(()=>{ if(TAB==='goals'&&GOALSUB==='kpi'){doK
    ※ 앞으로 탭 이름을 바꾸시면 이 줄에 새 이름을 추가해야 한다. */
 /* 2026-10-02: 시트가 「수출실적26(주간)」·「수출실적26(월간)」·「현지실적26(주간)」·「현지실적26(월간)」으로 갈라졌다.
    이름을 "시작 문자열"로 보고 그 글자로 시작하는 탭을 전부 읽는다(주간·월간 둘 다). 옛 「거래처실적_주간(u)」은 삭제됨. */
-const PUBLIC_SYNC_TABS=['주간보고','수출실적','월말보고','KPI지표','중화팀일정','출장일정','현지실적','에비던스','중점과제','마케팅계획','마케팅행사','행사보고서','법인주요지표'];
+const PUBLIC_SYNC_TABS=['주간보고','수출실적','월말보고','KPI지표','중화팀일정','출장일정','현지실적','에비던스','중점과제','마케팅계획','마케팅행사','행사보고서','법인주요지표','법인예산'];
 /* 탭 목록을 못 받았을 때(네트워크)만 쓰는 이름 그대로의 대비 목록 */
 const PUBLIC_SYNC_FALLBACK=['주간보고','수출실적26(주간)','수출실적26(월간)','월말보고','KPI지표','중화팀일정','출장일정','현지실적26(주간)','현지실적26(월간)','에비던스_DSO','에비던스_일보']; /* 출장일정이 빠져 있어 [구글시트 불러오기]를 직접 누르지 않으면(공개 자동 동기화만으로는) 출장 날짜 수정이 전혀 반영되지 않던 문제 수정
   · 2026-09-06, Code.gs 디버그 응답(availableSheets)으로 실제 마스터시트의 탭 이름을 전부 대조해보니 이 목록에 두 개가 실제 탭
