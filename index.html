@@ -2798,7 +2798,7 @@ body,input,select,textarea,button,table{font-size:inherit}
 .evp-pb{height:7px;background:#eef1f4;border-radius:3px;overflow:hidden;margin-bottom:2px}
 .evp-pb i{display:block;height:100%}
 .evp-neg{color:#b42318;font-weight:800}.evp-pos{color:#1f9d57;font-weight:800}
-.evp-ok{color:#1f9d57;font-weight:800}.evp-late{color:#b42318;font-weight:800}.evp-soon{color:#9a7a10;font-weight:800}
+.evp-ok{color:#2b7fc1;font-weight:800}.evp-late{color:#b42318;font-weight:800}.evp-soon{color:#9a7a10;font-weight:800}
 .evp-tbl td{vertical-align:top}
 .evp-st{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;cursor:zoom-in;font-size:11.8px;line-height:1.35}
 .evp-st.open{display:block;-webkit-line-clamp:unset;cursor:zoom-out}
@@ -3622,7 +3622,7 @@ table.ov-tbl.cf-t{width:100%;font-size:12.4px}
 .cf-ss{font-size:12.3px;color:#64748b}
 
 
-/* ===== 2026-12-22 요청: 데일리 PSI 달력 ===== */
+/* ===== 2026-12-22 요청: Daily PSI 달력 ===== */
 .calx-d.dc-has{background:#fbfdff}
 .cx-ev.dc{font-size:10.6px;font-weight:700;color:#334155}
 .cx-ev.dc .cxk{background:#94a3b8}
@@ -3695,7 +3695,7 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .bg-dr{font-size:11px;color:#5b6570}.bg-dr b{color:#0f172a}
 
 
-/* ===== 데일리 PSI 달력 2차 (월~금 + 주간집계 · 탭 · 배지 양식) ===== */
+/* ===== Daily PSI 달력 2차 (월~금 + 주간집계 · 탭 · 배지 양식) ===== */
 .calx-hd.dc6,.calx-g.dc6{grid-template-columns:44px repeat(5,minmax(0,1fr)) minmax(150px,1.05fr)}
 .calx-dw.dcwh{color:#1e6f5c;font-weight:800}
 .calx-d.dcw{background:#f6f9f7;cursor:default;border-left:2px solid #d5e5dc;gap:2px}
@@ -3745,6 +3745,251 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .mf-rg{font-weight:800;font-size:12.4px}
 .mf-wl{font-weight:800;font-size:12.4px}
 
+
+/* ===== Daily PSI 달력 3차: 중국어 YaHei · 탭 상단 고정 · 한 줄 머리 · 색상 ===== */
+.dcal-page,.dcal-page *{font-family:"Malgun Gothic","맑은 고딕","Microsoft YaHei","微软雅黑","Apple SD Gothic Neo",sans-serif}
+.dcal-h{flex-wrap:nowrap}
+.dcal-h h2{white-space:nowrap}
+.dcal-h .hint{font-size:11.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.dcal-tabbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e7ebf0;padding:7px 12px;margin:0 0 10px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.dcal-tabbar .dcal-tabs{margin-left:0}
+.dcal-tabbar .dcal-lg{margin-left:auto}
+.dcal-top{flex-wrap:wrap}
+.dcal-top .dcal-ms{flex-basis:100%;margin:4px 0 0;font-size:11.6px}
+.dcal-top .dcal-ms b{font-size:12.4px}
+/* ── 데일리 PSI 당일요약: 첨부 양식(왼쪽 초록 띠 제목 · 회색 머리 · 격자 표) · 글자는 작게 (2026-12-22) */
+.dcal-page .cxs-lb.dcs{font-size:12.8px;font-weight:800;color:var(--accentInk,#1e6f5c);letter-spacing:0;padding:0 0 0 8px;border-left:3px solid var(--accent,#2f9e79);margin:11px 0 6px;line-height:1.25;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dcal-page .cxs-lb.dcs:first-child{margin-top:2px}
+.dcal-page .cxs-lb.dcs small{font-size:10.8px;font-weight:600;color:#8b93a0}
+.dcal-page .cxs-lb.dcs .dcal-tgb{margin-left:auto}
+.dcal-page .cxs-card .cxs-lb{border:0;padding:0;margin:0;font-size:10.5px;color:#98a2b3;font-weight:800}
+.dcal-page .dcal-sum{gap:5px;margin:0 0 6px}
+.dcal-page .dcal-sum>div{background:#fff;border:1px solid #cbd5e1;padding:6px 9px}
+.dcal-page .dcal-sum span{color:#5b6570;font-size:10.8px}
+.dcal-page .dcal-sum b{font-size:16.5px;color:#000}
+.dcal-page table.dcal-t{border:1px solid #cbd5e1;border-collapse:separate;border-spacing:0;margin-bottom:4px}
+.dcal-page .dcal-t thead th{background:#eef0f3;color:#475467;font-size:11.4px;font-weight:700;padding:4px 7px;border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;text-align:right}
+.dcal-page .dcal-t thead th:last-child{border-right:0}
+.dcal-page .dcal-t tbody td{font-size:12.4px;color:#000;padding:3.5px 7px;border-top:0;border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;text-align:right}
+.dcal-page .dcal-t tbody td:last-child{border-right:0}
+.dcal-page .dcal-t tbody tr:last-child td{border-bottom:0}
+.dcal-page .dcal-t tbody td.rl{font-weight:700}
+.dcal-page .dcal-t td.dly-a{color:#1e2f5e;font-weight:800}
+.dcal-page .dcal-t td.dly-z{color:#9aa3ad}
+.dcal-page .dcal-t tr.ov-tot-row td{background:#f1f3f6;font-weight:800;color:#000}
+/* ── 에비던스: 하위 탭 · 한눈에 규격 카드 · 변경+이슈 한 네모 · 파이프라인 */
+.pm-tabs.ev-sub{border-bottom:1px solid #e3e9f0;gap:0;margin:0 0 14px;flex-wrap:nowrap}
+.pm-tabs.ev-sub button{border:0;background:none;border-bottom:2px solid transparent;border-radius:0;padding:6px 14px;font-size:12.9px;font-weight:700;color:#5b6b78;margin-bottom:-1px}
+.pm-tabs.ev-sub button:hover{color:var(--accentInk);background:none}
+.pm-tabs.ev-sub button.on{border-bottom-color:var(--accent);color:var(--accentInk);background:none;font-weight:800}
+.evov2{padding:12px 14px 14px;margin-bottom:14px}
+.evov2 .ov-sec{margin-top:0}
+.evov2-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.evov2-c{border:1px solid #cbd5e1;background:#fff;display:flex;flex-direction:column;min-width:0}
+.evov2-t{font-size:12.6px;font-weight:800;color:#1c2a3a;background:#eef0f3;padding:6px 10px;border-bottom:1px solid #cbd5e1;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.evov2-t small{font-weight:700;color:#64748b;font-size:10.8px}
+.evov2-big{display:flex;align-items:baseline;gap:8px;padding:10px 10px 6px;min-height:44px}
+.evov2-big b{font-size:24px;font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1}
+.evov2-big b small{font-size:12px;font-weight:700;color:#5b6b78;margin-left:2px}
+.evov2-big .d{font-size:12.6px;font-weight:800}
+.evov2-bar{margin:0 10px 6px;height:6px;background:#eef1f4}
+.evov2-bar i{display:block;height:100%}
+.evov2-kv{width:100%;border-collapse:collapse;margin-top:auto}
+.evov2-kv td{font-size:12.2px;padding:4.5px 10px;border-top:1px solid #e6ebf0;color:#334155;font-weight:600;line-height:1.4}
+.evov2-kv td:last-child{text-align:right;font-weight:800;color:#000;font-variant-numeric:tabular-nums;white-space:nowrap}
+.evov2-kv td.tx{text-align:left;font-weight:600;color:#1f2933;white-space:normal;word-break:keep-all}
+.evov2-kv td .k{display:inline-block;font-size:10.2px;font-weight:800;color:#fff;background:#d97706;padding:1px 6px;margin-right:6px;vertical-align:middle}
+.evov2-kv a{color:#1f2933;text-decoration:none;border-bottom:1px solid #dfe5ec}
+.evov2-kv .up{color:#1f9d57;font-weight:800}.evov2-kv .dn{color:#c0392b;font-weight:800}.evov2-kv .fl,.evov2-big .fl{color:#c3cbd2;font-weight:800}
+.evov2-big .up{color:#1f9d57}.evov2-big .dn{color:#c0392b}
+.evov2-lnk{padding:7px 10px;border-top:1px solid #e6ebf0;display:flex;gap:12px;flex-wrap:wrap}
+.evov2-lnk a{font-size:11.6px;font-weight:800;color:var(--accentInk);text-decoration:none}
+.evov2-none{font-size:12px;font-weight:700;color:#98a2b3;padding:8px 10px 12px;margin-top:auto}
+.bg-svg{width:100%;height:auto;max-height:240px;display:block;margin:4px 0 2px}
+.bg-lg{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#5b6570;margin-left:10px}
+.bg-lg i{display:inline-block;width:12px;height:9px;margin-left:8px}
+.bg-lg i:first-child{margin-left:0}
+.bg-lg i.ln{width:14px;height:0;border-top:2px solid #1e3a8a}
+
+/* ── 법인예산 2026-12-22: 없음 표기 · 자료 현황 패널 · 불릿/구성 차트 */
+.bg-none{color:#b7bec7;font-weight:600;font-size:.92em}
+.bg-none-box{padding:18px 0;text-align:center;color:#98a2b3;font-weight:700;font-size:12.4px}
+.bg-mbar button.noact{color:#9aa3ad;background:#fafbfc;border-style:dashed}
+.bg-mbar button.noact.on{background:#64748b;border-color:#64748b;color:#fff;border-style:solid}
+.bg-warn{color:#9a7a10;font-weight:800}
+.bg-fp{border:1px solid #dfe5ec;background:#fff;margin:0 0 12px}
+.bg-fp-h{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;user-select:none}
+.bg-fp-h .ar{font-size:10px;color:#64748b}
+.bg-fp-h b{font-size:12.8px;font-weight:800;color:#0f172a}
+.bg-fp-h span{font-size:11.2px;font-weight:700;color:#5b6b78}
+.bg-fp-h .pill-btn{font-size:11px;padding:2px 9px}
+.bg-fp table.bg-fpt{border-top:1px solid #e3e9f0;border-left:0;border-right:0;border-bottom:0}
+.bg-fpt tbody td{font-size:11.6px;padding:3px 6px}
+.bg-fpt tbody td a{font-size:10.6px;font-weight:800;color:#1c4e80;text-decoration:none;background:#e3f1fb;padding:1px 6px;display:inline-block;margin:1px 0}
+.bg-fpt tbody td a:hover{background:#cfe6f7}
+.bg-fpt tr.bg-fp-act td b.ok{color:#1e6f5c;font-weight:800}.bg-fpt tr.bg-fp-act td b.fc{color:#1e3a8a;font-weight:800}
+.bg-fp-note{font-size:11.4px;color:#475467;line-height:1.6;padding:7px 12px 9px;border-top:1px solid #eef1f5;background:#fbfcfd}
+.bg-fp-note b{color:#9a4a00}
+.bg-2col{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-bottom:12px}
+@media(max-width:1100px){.bg-2col{grid-template-columns:1fr}}
+.bg-2col .seccard{margin:0}
+.bgb{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.bgb-r{display:grid;grid-template-columns:118px 1fr 118px;align-items:center;gap:9px}
+.bgb-l{font-size:12px;font-weight:700;color:#1f2933;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.bgb-t{position:relative;height:14px;background:#f1f4f7}
+.bgb-t i{position:absolute;left:0;top:0;height:100%;background:#2f9e79}
+.bgb-t i.warn{background:#d4a017}.bgb-t i.bad{background:#c0392b}.bgb-t i.na{background:#cbd5e1}
+.bgb-t b{position:absolute;top:-3px;width:2px;height:20px;background:#1e3a8a;margin-left:-1px}
+.bgb-v{display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bgb-v b{font-size:12.6px;font-weight:800;color:#000}
+.bgb-v small{font-size:11px;font-weight:800}
+.bgb-v small.ok{color:#1e6f5c}.bgb-v small.warn{color:#9a7a10}.bgb-v small.bad{color:#b3261e}
+.bgb-v em{font-style:normal;font-size:10.6px;color:#8b93a0}
+.bg-lgd{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:10.8px;font-weight:700;color:#5b6b78}
+.bg-lgd i{display:inline-block;width:12px;height:8px;margin-left:8px}
+.bg-lgd i:first-child{margin-left:0}
+.bg-lgd i.ok{background:#2f9e79}.bg-lgd i.warn{background:#d4a017}.bg-lgd i.bad{background:#c0392b}.bg-lgd i.mk{width:2px;height:12px;background:#1e3a8a}
+.bg-sh-h{font-size:11.4px;font-weight:800;color:#5b6b78;margin:4px 0 5px}
+.bgs-bar{display:flex;height:22px;overflow:hidden;background:#eef1f4}
+.bgs-bar i{display:block;height:100%;font-style:normal;font-size:10.6px;font-weight:800;color:#fff;line-height:22px;text-align:center;white-space:nowrap;overflow:hidden}
+.bgs-lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px}
+.bgs-lg span{display:inline-flex;align-items:baseline;gap:5px;font-size:11.6px;font-weight:700;color:#334155}
+.bgs-lg span i{width:9px;height:9px;display:inline-block;align-self:center}
+.bgs-lg span b{color:#000;font-weight:800;font-variant-numeric:tabular-nums}
+.bgs-lg span small{font-size:10.6px;color:#8b93a0;font-weight:700}
+.bg-t td.bg-rt2{font-weight:800}
+.bg-t td.bg-rt2.ok{color:#1e6f5c}.bg-t td.bg-rt2.warn{color:#9a7a10}.bg-t td.bg-rt2.bad{color:#b3261e}
+.bg-t td.bg-sh{color:#475467;font-weight:700}
+
+/* ── 2026-12-22: 일정 화면 KPI 자리(주요 행사 + 행사·출장) · 달력 탭 · 중점과제 담당자 칩 · 법인보고 아카이브 */
+.kpis.cal4.calmk{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media(max-width:1000px){.kpis.cal4.calmk{grid-template-columns:1fr}}
+.kpi.cal-mk .lb,.kpi.cal-ev2 .lb{display:flex;align-items:center;gap:6px}
+.cmk-lnk{margin-left:auto;font-size:11px;font-weight:800;color:var(--accentInk,#1e6f5c);text-decoration:none;white-space:nowrap}
+.cmk-list{margin-top:8px;border-top:1px solid var(--ln);padding-top:6px;display:flex;flex-direction:column;gap:3px;max-height:330px;overflow:auto}
+.cmk-r{display:grid;grid-template-columns:38px 1fr 42px;gap:8px;align-items:start;padding:4px 2px;border-bottom:1px dashed #eef1f4}
+.cmk-r:last-child{border-bottom:0}
+.cmk-m{font-size:11.4px;font-weight:800;color:#5b6b78;background:#f1f4f7;text-align:center;padding:2px 0;margin-top:1px}
+.cmk-m.cur{background:#1e6f5c;color:#fff}
+.cmk-b{min-width:0;display:flex;flex-direction:column;gap:1px}
+.cmk-b b{font-size:12.6px;font-weight:800;color:#0f172a;line-height:1.35;word-break:keep-all}
+.cmk-b span{font-size:11.2px;font-weight:600;color:#64748b;line-height:1.35}
+.cmk-b em{font-style:normal;font-size:11.2px;font-weight:700;color:#1e3a8a;line-height:1.35}
+.cmk-p{font-size:12.2px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;margin-top:1px}
+.kpi.cal-ev2 .cal-ev2-s+.cal-ev2-s{border-top:1px solid var(--ln);margin-top:10px;padding-top:9px}
+.kpi.cal-ev2 .lb .cnt{margin-left:auto;font-size:14.6px;font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums}
+.kpi.cal-ev2 .foot{margin-top:2px}
+.cal-tabcard .cltab-b{padding-top:10px}
+.mf-ownf{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-left:10px}
+.mf-ownf .lb{font-size:11px;font-weight:800;color:#8b93a0;margin-right:2px}
+.mf-ownf button{font:inherit;font-size:11.4px;font-weight:700;padding:3px 9px;border:1px solid #e0e5ec;background:#fff;color:#5b6570;cursor:pointer}
+.mf-ownf button:hover{background:#f2f5f8}
+.mf-ownf button.on{background:#1f2933;border-color:#1f2933;color:#fff}
+.cnwk-top{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.cnwk-chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cnwk-chips .lb{font-size:11.4px;font-weight:800;color:#8b93a0;min-width:30px}
+.cnwk-chips button{font:inherit;font-size:11.8px;font-weight:700;padding:3px 10px;border:1px solid #e0e5ec;background:#fff;color:#5b6570;cursor:pointer}
+.cnwk-chips button span{font-size:10.4px;color:#98a2b3;margin-left:3px;font-weight:800}
+.cnwk-chips button.on{background:#1f2933;border-color:#1f2933;color:#fff}
+.cnwk-chips button.on span{color:#c3cbd2}
+.cnwk-q input{width:100%;max-width:420px;font:inherit;font-size:12.6px;padding:6px 10px;border:1px solid #cbd5e1;background:#fff}
+.cnwk-q input:focus{outline:none;border-color:var(--accent)}
+.cnwk-g{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:1100px){.cnwk-g{grid-template-columns:1fr}}
+.cnwk-l{border:1px solid #e3e8ee;background:#fff;padding:6px;max-height:720px;overflow:auto}
+.cnwk-w{border-bottom:1px solid #eef1f5;padding-bottom:4px;margin-bottom:4px}
+.cnwk-w:last-child{border-bottom:0}
+.cnwk-wh{display:flex;align-items:center;gap:6px;padding:6px 6px;cursor:pointer;user-select:none}
+.cnwk-wh:hover{background:#f4f7f9}
+.cnwk-w.on .cnwk-wh{background:#eef5f2}
+.cnwk-wh .ar{font-size:10px;color:#64748b;width:10px}
+.cnwk-wh b{flex:1;min-width:0;font-size:12.8px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnwk-wh .n{font-size:10.8px;font-weight:800;color:#5b6570;background:#f1f4f7;padding:1px 6px}
+.cnwk-wh .dt{font-size:10.8px;font-weight:700;color:#98a2b3;font-variant-numeric:tabular-nums}
+.cnwk-wh .fl{font-size:12px;color:#98a2b3;text-decoration:none;padding:0 4px}
+.cnwk-wh .fl:hover{color:var(--accentInk)}
+.cnwk-sub{font-size:10.8px;font-weight:800;color:#1e6f5c;padding:5px 8px 2px 18px}
+.cnwk-l .evtp-r{padding:3px 6px 3px 16px}
+.cnwk-l .evtp-r .nm{white-space:normal;line-height:1.3;font-size:12px}
+.cnwk-r{border:1px solid #e3e8ee;background:#fafbfc;min-height:400px;display:flex;flex-direction:column}
+.cnwk-r iframe{width:100%;height:640px;border:0;display:block;background:#fff}
+.cnwk-ph{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #e3e8ee;background:#fff;flex-wrap:wrap}
+.cnwk-ph b{flex:1;min-width:160px;font-size:12.8px;font-weight:800;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnwk-ph .w{flex-basis:100%;font-size:11px;font-weight:700;color:#8b93a0;order:9}
+.cnwk-ph .nav{display:flex;gap:4px}
+.cnwk-ph .evtr-btn{text-decoration:none;font-size:11.4px;padding:3px 9px}
+.cnwk-ph .evtr-btn[disabled]{opacity:.4;cursor:default}
+.cnwk-note{font-size:11px;color:#8b93a0;padding:6px 10px;border-top:1px solid #eef1f5;line-height:1.5}
+.cnwk-fv{border:1px solid #e3e8ee;background:#fff}
+.cnwk-fv iframe{width:100%;height:720px;border:0;display:block}
+.pill-btn.on{background:#1f2933;color:#fff;border-color:#1f2933}
+/* 에비던스 한눈에 카드 너비: 연간 진도 -10% · 이번 주 변화 -30% · 나머지는 지금 처리할 일 (2026-12-22) */
+.evsec.notog{border:0;background:none;padding:0;margin:0 0 8px}
+.evsec.notog>.evsec-b{padding:0}
+.evov2-g{grid-template-columns:0.9fr 0.7fr 1.4fr}
+@media(max-width:900px){.evov2-g{grid-template-columns:1fr}}
+.bg-tabrow{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.bg-tabrow .lb{font-size:11.8px;font-weight:800;color:#5b6570;white-space:nowrap;min-width:72px}
+.pm-tabs.ev-sub.bg-tabs{margin:0;flex:1}
+.bg-tabrow:last-of-type{margin-bottom:10px}
+.ev-2box{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
+.ev-2b{padding:8px 14px 10px;min-width:0}
+.ev-2b+.ev-2b{border-left:1px solid var(--ln)}
+.ev-2b.iss{background:#fffdf5}
+.ev-2b .ev-sh{margin-bottom:4px;padding-bottom:4px;border-bottom:0}
+@media(max-width:900px){.ev-2box{grid-template-columns:1fr}.ev-2b+.ev-2b{border-left:0;border-top:1px solid var(--ln)}.evov2-g{grid-template-columns:1fr}}
+.evf{border:1px solid #dfe5ec;background:#fff;padding:10px 12px 11px;margin:0 0 12px}
+.evf-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.evf-h b{font-size:13.6px;font-weight:800;color:#0f172a}
+.evf-h span{font-size:11.6px;font-weight:700;color:#5b6b78}
+.evf-clr{margin-left:auto;font:inherit;font-size:11.4px;font-weight:800;border:1px solid #cbd5e1;background:#fff;padding:2px 9px;cursor:pointer;color:#334155}
+.evf-g{display:flex;align-items:stretch;gap:4px}
+.evf-c{flex:1;min-width:0;border:1px solid #e3e9f0;background:#f8fafc;padding:8px 10px;cursor:pointer;transition:.12s}
+.evf-c:hover{border-color:#94a3b8}
+.evf-c.off{opacity:.38}
+.evf-c.pick{box-shadow:0 0 0 2px #334155 inset}
+.evf-c.s5{background:#e3f1fb;border-color:#b9d8f0}
+.evf-l{display:flex;align-items:center;gap:5px;font-size:11.4px;font-weight:800;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evf-l i{width:8px;height:8px;border-radius:50%;flex:none}
+.evf-n{font-size:22px;font-weight:900;color:#0f172a;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.evf-n small{font-size:11px;font-weight:700;color:#5b6b78;margin-left:2px}
+.evf-t{font-size:11.4px;font-weight:700;color:#5b6b78;margin-top:1px}
+.evf-b{height:4px;background:#e6ebf0;margin-top:6px}
+.evf-b i{display:block;height:100%}
+.evf-ar{align-self:center;color:#c3cbd2;font-size:18px;font-weight:800;flex:none}
+.evf-bar{display:flex;height:18px;margin-top:10px;background:#eef1f4;overflow:hidden}
+.evf-bar i{display:block;height:100%;font-style:normal;font-size:10.6px;font-weight:800;color:#fff;line-height:18px;text-align:center;white-space:nowrap;overflow:hidden}
+.evf-note{font-size:11px;color:#8b93a0;margin-top:4px;font-weight:600}
+.evq-tbl th.n,.evq-tbl td.n{text-align:right}
+.evq-tbl tr.evq-g td{background:#f1f4f7;font-size:12.2px;padding:5px 8px;text-align:left;border-top:2px solid #cbd5e1}
+.evq-tbl tr.evq-g td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.evq-tbl tr.evq-g td b{font-weight:800;color:#0f172a;margin-right:8px}
+.evq-tbl tr.evq-g td span{font-size:11.4px;font-weight:700;color:#5b6b78}
+.evq-tbl tr.evq-g.s5 td{background:#cfe6f7;color:#1c4e80}
+.evq-tbl tr.evq-g.s5 td b,.evq-tbl tr.evq-g.s5 td span{color:#1c4e80}
+.evq-tbl tr.evq-r.s5 td{background:#e3f1fb}
+.evq-tbl tr.evq-r.s5 td b{color:#1c4e80}
+.evq-tbl tr.evq-r:hover td{filter:brightness(.97)}
+.evq-tbl tr.evq-r td{vertical-align:middle}
+.evq-dso{cursor:pointer;text-align:left}
+.evq-dso b{font-weight:800;font-size:12.6px}
+.evq-dso small{display:block;font-size:10.8px;color:var(--dim);font-weight:600;margin-top:1px}
+.evq-tbl td.n small{display:block;font-size:10.4px;color:var(--dim);font-weight:600}
+.evq-chg{font-size:10.8px;font-weight:800;color:#c0652b;white-space:nowrap}
+.evq-tbl td.b{font-weight:800}
+.evq-tbl tr.evp-det td{text-align:left}
+
+/* 본사 SCM: PO·수금 하늘색 계열(배지 포인트색만 다르게) · 출하 청록 */
+.cx-ev.dc.po{background:#eaf2fc;color:#1c4e80}.cx-ev.dc.po .cxk{background:#4a90d9}
+.cx-ev.dc.py{background:#eaf2fc;color:#1c4e80}.cx-ev.dc.py .cxk{background:#1e3a8a}
+.dcal-lg i.po{background:#4a90d9}.dcal-lg i.py{background:#1e3a8a}
+/* 에비던스: 회색(옛 SYS 배지 색) */
+.cx-ev.dc.ev{background:#f2f4f6;color:#475569}.cx-ev.dc.ev .cxk{background:#64748b}
+.cx-ev.dc.evf{background:#f2f4f6;color:#64748b}.cx-ev.dc.evf .cxk{background:#94a3b8}
+.cx-ev.dc.evk{background:#f2f4f6;color:#475569}.cx-ev.dc.evk .cxk{background:#4b5563}
+.cx-ev.dc.eva{background:#f2f4f6;color:#475569}.cx-ev.dc.eva .cxk{background:#64748b}
+.dcal-lg i.ev{background:#64748b}.dcal-lg i.evf{background:#94a3b8}.dcal-lg i.evk{background:#4b5563}
+
 </style>
 </head>
 <body>
@@ -3761,7 +4006,7 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M449</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.22-M454</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4327,12 +4572,12 @@ let PMET='법인매출', PBUMON='전체', PMON=6;
 const MENU=[['home','팀 종합현황','홈'],
   ['mreport','업무현황','업무'],
   ['calmonth','G2중화팀 일정 · 출장','일정'],
-  ['dcal','데일리 PSI','PSI'],   /* 2026-12-22 요청: 일정 달력을 복제해 데일리 PSI와 연동 */
+  ['dcal','Daily PSI','PSI'],   /* 2026-12-22 요청: 일정 달력을 복제해 데일리 PSI와 연동 */
   ['evid','에비던스','EV'],
   ['action','회의 액션','액션'],   /* 2026-12-14 · 팀원도 열람 (게스트 제외) */
   ['goals','팀업무 ★','목표']   /* 이유아 로그인 전용 */
 ]; /* 'meetrep'(G2업무일정관리(이유아)) 메뉴 삭제 요청(2026-09-05)으로 제거 — setTab()에서도 항상 home으로 돌리도록 처리 */
-const MENULB={action:'회의 액션트래커',evid:'에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'업무현황',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'G2중화팀 일정 · 출장',dcal:'데일리 PSI 달력',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
+const MENULB={action:'회의 액션트래커',evid:'에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'업무현황',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'G2중화팀 일정 · 출장',dcal:'Daily PSI 달력',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
 /* ===== 화면 보기(팀장/팀원) · 팀원=본인 스코프 + 전체 보기 토글 ===== */
 let VROLE='lead'; try{VROLE=localStorage.getItem('wr_vrole')||'lead';}catch(e){}
 let MEMBERID=''; try{MEMBERID=localStorage.getItem('wr_memberid')||'';}catch(e){}
@@ -4466,7 +4711,7 @@ function loginScreen(showCancel){
   </div></div>`;
 }
 function railCalStep(d){let m=MONTH+d,y=YEAR;if(m<1){m=12;y--;}if(m>12){m=1;y++;}MONTH=m;YEAR=y;WEEKS=buildWeeks(MONTH);if(W>=WEEKS.length)W=WEEKS.length-1;render();}
-function railCalPick(date){TAB='calmonth';CALVIEW='month';SECOPEN['cal_cal']=true;CALSEL=date;try{localStorage.setItem('wr_secopen_v1',JSON.stringify(SECOPEN));}catch(e){}render();}
+function railCalPick(date){TAB='calmonth';CALVIEW='month';CALLTAB='cal';SECOPEN['cal_cal']=true;CALSEL=date;try{localStorage.setItem('wr_secopen_v1',JSON.stringify(SECOPEN));}catch(e){}render();}
 function railCalToday(){const d=TODAY;YEAR=d.getFullYear();MONTH=d.getMonth()+1;WEEKS=buildWeeks(MONTH);if(W>=WEEKS.length)W=WEEKS.length-1;render();}
 function railDayMarks(date){
   const out={e:false,c:false,t:false};
@@ -4794,7 +5039,11 @@ function evHidden(k){return EVHIDE[k]===undefined?!!EV_HIDE_DEFAULT[k]:!!EVHIDE[
 function evHideSave(){try{localStorage.setItem('wr_evhide2',JSON.stringify(EVHIDE));}catch(e){}}
 function evSecToggle(k){EVHIDE[k]=!evHidden(k);evHideSave();render();}
 function evSecAll(v){document.querySelectorAll('.evsec').forEach(el=>{EVHIDE[el.dataset.k]=!!v;});evHideSave();render();}
-function evSec(k,title,html,style){if(!html)return '';const hid=evHidden(k);
+/* 2026-12-22 요청("토글이 너무 많음"): 요약 타일·KPI 같은 작은 블록은 접기 머리 없이 그냥 보여준다 */
+const EV_NOTOG={wtiles:1,stiles:1,dkpi:1};
+function evSec(k,title,html,style){if(!html)return '';
+  if(EV_NOTOG[k])return `<div class="evsec notog" data-k="${k}"${style?` style="${style}"`:''}><div class="evsec-b">${html}</div></div>`;
+  const hid=evHidden(k);
   return `<div class="evsec${hid?' hid':''}" data-k="${k}"${style?` style="${style}"`:''}><div class="evsec-t" onclick="evSecToggle('${k}')"><span class="evsec-cx">${hid?'▸':'▾'}</span><b>${title}</b><span class="evsec-a">${hid?'보기':'숨기기'}</span></div>${hid?'':`<div class="evsec-b">${html}</div>`}</div>`;}
 let EVPSTG=[];   /* 파이프라인 단계 필터(중복 선택) · 비어 있으면 전체 */
 try{EVPSTG=JSON.parse(localStorage.getItem('wr_evpstg')||'[]')||[];}catch(e){EVPSTG=[];}
@@ -4812,7 +5061,8 @@ try{EVTAB=localStorage.getItem('wr_evtab')||'daily';}catch(e){}
 /* 2026-12-20: 기본 탭을 일일 업무보고로 바꾸면서, 종전 기본값('week')이 저장돼 있던 사용자도 한 번만 이동 */
 try{if(!localStorage.getItem('wr_evtab_d1')){EVTAB='daily';localStorage.setItem('wr_evtab','daily');localStorage.setItem('wr_evtab_d1','1');}}catch(e){}
 function evSave(){evSave2();try{localStorage.setItem('wr_evdso',JSON.stringify(EVDSO));localStorage.setItem('wr_evdaily',JSON.stringify(EVDAILY));localStorage.setItem('wr_evedit',JSON.stringify(EVEDIT));}catch(e){}}
-function setEvTab(t){EVTAB=t;try{localStorage.setItem('wr_evtab',t);}catch(e){}render();}
+let EVSUB='daily'; try{EVSUB=localStorage.getItem('wr_evsub')||'daily';}catch(e){}  /* 「일일 · 주간 보고」 안에서 마지막으로 본 하위 탭 */
+function setEvTab(t){EVTAB=t;if(t==='daily'||t==='week'||t==='pipe'){EVSUB=t;try{localStorage.setItem('wr_evsub',t);}catch(e){}}try{localStorage.setItem('wr_evtab',t);}catch(e){}render();}
 const EV_GRP_ORDER=['已签订','第一目标','第二目标','기타'];
 const EV_GRP_KO={'已签订':'계약 완료','第一目标':'1차 목표','第二目标':'2차 목표','기타':'기타'};
 function evGrpNorm(s){s=String(s||'').replace(/\s/g,'');if(/签|계약|완료/.test(s))return '已签订';if(/第一|1차|일차|1st/.test(s))return '第一目标';if(/第二|2차|이차|2nd/.test(s))return '第二目标';return s||'기타';}
@@ -4928,7 +5178,7 @@ function evEditCell(el,iso,dso,f){if(roBlock())return;el.contentEditable='true';
 function evSaveCell(el,iso,dso,f){if(el.contentEditable!=='true')return;el.contentEditable='false';const v=el.innerText.trim();const k=iso+'|'+dso+'|'+f;if(v==='')delete EVEDIT[k];else EVEDIT[k]=v;evSave();el.classList.add('cell-ok');setTimeout(()=>el.classList.remove('cell-ok'),700);render();}
 function evVal(iso,r,f){const k=iso+'|'+r.dso+'|'+f;return EVEDIT[k]!=null?EVEDIT[k]:r[f];}
 /* 진도 텍스트 → 단계(0~5) */
-const EV_STAGE=[{l:'미착수',c:'#8a8f98',p:4},{l:'사전미팅',c:'#5b6b8a',p:20},{l:'소개·협의',c:'#1f6fb0',p:40},{l:'테스트',c:'#9a7a10',p:60},{l:'협상·계약대기',c:'#c0652b',p:80},{l:'계약완료',c:'#1f9d57',p:100}];
+const EV_STAGE=[{l:'미착수',c:'#8a8f98',p:4},{l:'사전미팅',c:'#5b6b8a',p:20},{l:'소개·협의',c:'#1f6fb0',p:40},{l:'테스트',c:'#9a7a10',p:60},{l:'협상·계약대기',c:'#c0652b',p:80},{l:'계약완료',c:'#2b7fc1',p:100}];
 function evStage(p){p=String(p||'').trim();if(/계약\s*완료|签|完成/.test(p))return 5;if(/협의\s*완료|계약\s*대기|협상|조건/.test(p))return 4;if(/임상|test|테스트|샘플/i.test(p))return 3;if(/소개|협의|协|견적|报价|대리상/.test(p))return 2;if(/미팅|사전|일정/.test(p))return 1;return 0;}
 function evPriceOf(s){s=String(s||'');const m=/(\d{2,4})/.exec(s.replace(/[¥￥元]/g,''));return m?+m[1]:null;}
 function evCompMin(s){s=String(s||'');const ns=[];const re=/(\d{2,4})\s*元/g;let m;while((m=re.exec(s)))ns.push(+m[1]);if(!ns.length){const re2=/\/\s*(\d{2,4})\s*元?/g;while((m=re2.exec(s)))ns.push(+m[1]);}return ns.length?Math.min(...ns):null;}
@@ -4940,10 +5190,15 @@ function evProgCls(p){p=String(p||'');if(/계약\s*완료|签|完成/.test(p))re
 /* ───── 페이지 ───── */
 function viewEvid(){
   evSyncState();
-  /* 2026-12-20 요청: 일일 업무보고를 맨 앞으로 */
-  const tabs=[['daily','일일 업무보고'],['week','주간 현황 (DSO)'],['ship','PSI']];
-  let h=`<div class="ev-page"><div class="pm-tabs gtabs-sm" style="margin-bottom:14px;display:flex;align-items:center;gap:6px">${tabs.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}<span style="margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap">표 <a href="#" onclick="evSecAll(false);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 보기</a> · <a href="#" onclick="evSecAll(true);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 숨기기</a></span></div>`;
-  return h+evOverview()+(EVTAB==='daily'?evViewDaily():EVTAB==='ship'?evViewShip():evViewWeek())+'</div>';}
+  /* 2026-12-22 요청: 「한눈에」는 단독 탭 · 일일 업무보고 + 주간 현황(DSO) + DSO 파이프라인은 「일일 · 주간 보고」 한 탭 아래 하위 탭 */
+  const isRep=(EVTAB==='daily'||EVTAB==='week'||EVTAB==='pipe');
+  const tabs=[['ov','한눈에'],['rep','일일 · 주간 보고'],['ship','PSI']];
+  const on=k=>k==='rep'?isRep:EVTAB===k;
+  const go=k=>k==='rep'?`setEvTab('${(EVSUB==='week'||EVSUB==='pipe')?EVSUB:'daily'}')`:`setEvTab('${k}')`;
+  let h=`<div class="ev-page"><div class="pm-tabs gtabs-sm" style="margin-bottom:${isRep?'8':'14'}px;display:flex;align-items:center;gap:6px">${tabs.map(([k,l])=>`<button class="${on(k)?'on':''}" onclick="${go(k)}">${l}</button>`).join('')}<span style="margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap">표 <a href="#" onclick="evSecAll(false);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 보기</a> · <a href="#" onclick="evSecAll(true);return false" style="color:var(--accentInk);font-weight:800;text-decoration:none">전체 숨기기</a></span></div>`;
+  if(isRep){const sub=[['daily','일일 업무보고'],['week','주간 현황 (DSO)'],['pipe','DSO 파이프라인']];
+    h+=`<div class="pm-tabs ev-sub">${sub.map(([k,l])=>`<button class="${EVTAB===k?'on':''}" onclick="setEvTab('${k}')">${l}</button>`).join('')}</div>`;}
+  return h+(EVTAB==='ov'?evOverview():EVTAB==='ship'?evViewShip():EVTAB==='pipe'?evViewPipe():EVTAB==='week'?evViewWeek():evViewDaily())+'</div>';}
 /* 출고 · 재고 — 마스터 시트 「출고명세」(닝보 出库明细) · 「재고」(现库量) */
 function evShipToggle(k){EVSHOPEN[k]=!EVSHOPEN[k];render();}
 function evViewShip(){
@@ -5075,8 +5330,7 @@ function evDsoDates(){return Object.keys(EVDSO).filter(k=>/^\d{4}-\d{2}-\d{2}$/.
 /* ════ 에비던스 「한눈에」 — 세 탭 공통 머리 블록 (2026-12-21 요청) ════
    세 탭이 날짜·주차·전체누적으로 기준이 달라 "지금 상황"이 한 군데 모이지 않던 문제를 메운다.
    ① 연간 진도(목표 대비) ② 이번 주 변화(전주 대비) ③ 지금 처리할 일 */
-let EVOV=true; try{EVOV=localStorage.getItem('wr_evov')!=='0';}catch(e){}
-function toggleEvOv(){EVOV=!EVOV;try{localStorage.setItem('wr_evov',EVOV?'1':'0');}catch(e){}render();}
+/* 2026-12-22: 단독 탭이 되면서 접기(EVOV)는 없앰 · 세 카드의 틀을 통일(제목 띠 → 큰 숫자 한 줄 → 항목표) */
 function evShipRange(a,b){const z={qty:0,free:0,kit:0,amt:0,n:0};
   (EVSHIP||[]).forEach(x=>{if(x.d<a||x.d>b)return;
     if(evIsKit(x))z.kit+=x.qty; else if(evIsFree(x))z.free+=x.qty; else z.qty+=x.qty;
@@ -5106,33 +5360,28 @@ function evOverview(){
   try{const low=(EVSTOCK.rows||[]).filter(r=>(r.qty||0)<=0).length;
     if(low)todo.push({k:'재고',t:`재고 0 품목 ${low}건 — 보충 발주 검토`});}catch(e){}
   const asof=evPsiAsof();
-  if(!EVOV)return `<div class="evov closed"><button onclick="toggleEvOv()">▾ 한눈에 보기</button></div>`;
-  return `<div class="evov">
-    <div class="evov-h"><b>에비던스 한눈에</b><span>${asof?evFmtKo(asof)+'자 기준':''}${wb?` · ${WEEKS[W].name} ${wb.start.slice(5).replace('-','/')}~${wb.end.slice(5).replace('-','/')}`:''}</span>
-      <button class="evov-x" onclick="toggleEvOv()" title="접기">▴</button></div>
-    <div class="evov-g">
-      <div class="evov-c">
-        <div class="t">연간 진도</div>
-        <div class="big">${acc.toLocaleString()}<small>개</small></div>
-        <div class="sub">${yt?`연간목표 ${yt.toLocaleString()}개 · 잔여 ${Math.max(0,yt-acc).toLocaleString()}개`:'KPI 「Evidence 판매수량」 목표 미설정'}</div>
-        ${pct!=null?`<div class="bar"><i style="width:${Math.min(100,pct)}%;background:${pct>=90?'#1f9d57':pct>=50?'#9a7a10':'#c0392b'}"></i></div><div class="pct">${pct}%</div>`:''}
-        <div class="kv"><span>판매금액</span><b>${S.amt.toLocaleString()}元</b></div>
-        <div class="kv"><span>평균 단가</span><b>${S.avg.toLocaleString()}元</b></div>
-        <div class="kv"><span>재고</span><b>${PI.stock.toLocaleString()}개</b>${PK.stock?` · KIT ${PK.stock}set`:''}</div>
+  const kv=(rows)=>`<table class="evov2-kv">${rows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>`;
+  const wkLb=wb?`${WEEKS[W].name} ${wb.start.slice(5).replace('-','/')}~${wb.end.slice(5).replace('-','/')}`:'';
+  return `<div class="seccard evov2">
+    <div class="ov-sec">에비던스 한눈에 <span class="ov-sub">${asof?evFmtKo(asof)+'자 기준':''}${wkLb?' · '+wkLb:''} · 연간 진도 · 이번 주 변화 · 지금 처리할 일</span></div>
+    <div class="evov2-g">
+      <div class="evov2-c">
+        <div class="evov2-t">① 연간 진도 <small>누적 출고(유상) · 연간 목표 대비</small></div>
+        <div class="evov2-big"><b>${acc.toLocaleString()}<small>개</small></b>${pct!=null?`<span class="d" style="color:${pct>=90?'#1f9d57':pct>=50?'#9a7a10':'#c0392b'}">${pct}%</span>`:''}</div>
+        ${pct!=null?`<div class="evov2-bar"><i style="width:${Math.min(100,pct)}%;background:${pct>=90?'#1f9d57':pct>=50?'#9a7a10':'#c0392b'}"></i></div>`:''}
+        ${kv([['연간 목표',yt?yt.toLocaleString()+'개':'<span class="fl">KPI 「Evidence 판매수량」 미설정</span>'],['잔여',yt?Math.max(0,yt-acc).toLocaleString()+'개':'–'],['판매금액',S.amt.toLocaleString()+'元'],['평균 단가',S.avg.toLocaleString()+'元'],['재고',PI.stock.toLocaleString()+'개'+(PK.stock?` · KIT ${PK.stock}set`:'')]])}
       </div>
-      <div class="evov-c">
-        <div class="t">이번 주 변화 <small>전주 대비</small></div>
-        <div class="big">${cur.qty.toLocaleString()}<small>개</small></div>
-        <div class="sub">출고 ${cur.n}건 · ${d(cur.qty,prv.qty)} (전주 ${prv.qty.toLocaleString()}개)</div>
-        <div class="kv"><span>금액</span><b>${cur.amt.toLocaleString()}元</b> ${d(cur.amt,prv.amt)}</div>
-        <div class="kv"><span>무상·샘플</span><b>${cur.free.toLocaleString()}개</b></div>
-        <div class="kv"><span>KIT</span><b>${cur.kit}set</b></div>
-        <div class="lnk"><a href="#" onclick="setEvTab('ship');return false">출고 상세 →</a><a href="#" onclick="setEvTab('week');return false">DSO 진척 →</a></div>
+      <div class="evov2-c">
+        <div class="evov2-t">② 이번 주 변화 <small>${wkLb||'주차'} · 전주 대비</small></div>
+        <div class="evov2-big"><b>${cur.qty.toLocaleString()}<small>개</small></b><span class="d">${d(cur.qty,prv.qty)}</span></div>
+        ${kv([['출고 건수',cur.n+'건'],['전주 출고',prv.qty.toLocaleString()+'개'],['금액',cur.amt.toLocaleString()+'元 '+d(cur.amt,prv.amt)],['무상·샘플',cur.free.toLocaleString()+'개'],['KIT',cur.kit+'set']])}
+        <div class="evov2-lnk"><a href="#" onclick="setEvTab('ship');return false">출고 상세 →</a><a href="#" onclick="setEvTab('week');return false">DSO 진척 →</a><a href="#" onclick="setEvTab('pipe');return false">파이프라인 →</a></div>
       </div>
-      <div class="evov-c todo">
-        <div class="t">지금 처리할 일 <small>${todo.length}건</small></div>
-        ${todo.length?`<ul>${todo.slice(0,5).map(x=>`<li><span class="k">${esc(x.k)}</span>${x.d?`<a href="#" onclick="setEvTab('daily');evSetDate('${x.d}');return false">${esc(x.t)}</a>`:esc(x.t)}</li>`).join('')}</ul>`
-          :'<div class="none">걸리는 항목이 없습니다.</div>'}
+      <div class="evov2-c">
+        <div class="evov2-t">③ 지금 처리할 일 <small>${todo.length}건 · 공급·검산·일보 이슈·재고</small></div>
+        <div class="evov2-big"><b>${todo.length}<small>건</small></b></div>
+        ${todo.length?`<table class="evov2-kv todo">${todo.slice(0,6).map(x=>`<tr><td class="tx"><span class="k">${esc(x.k)}</span>${x.d?`<a href="#" onclick="setEvTab('daily');evSetDate('${x.d}');return false">${esc(x.t)}</a>`:esc(x.t)}</td></tr>`).join('')}</table>`
+          :'<div class="evov2-none">걸리는 항목이 없습니다.</div>'}
       </div>
     </div></div>`;
 }
@@ -5174,46 +5423,60 @@ function evViewWeek(dateKey){
     <div class="om-tile"><div class="om-tl">누적 출고 (유상)</div><div class="om-tv">${ship.paid.toLocaleString()}<small>개</small></div><div class="om-ts">증정 ${ship.free}개 · KIT ${ship.kit} · 매출 ${ship.amt.toLocaleString()}元${ship.last?' · ~'+ship.last.slice(5).replace('-','/'):''}</div></div>
     <div class="om-tile"><div class="om-tl">법인 재고</div><div class="om-tv">${stockT?stockT.toLocaleString():'–'}<small>${stockT?'개':''}</small></div><div class="om-ts">${EVSTOCK.rows.length?EVSTOCK.rows.length+'품목'+(EVSTOCK.asof?' · '+EVSTOCK.asof.slice(5).replace('-','/')+' 기준':''):'시트 「재고」 탭 없음'}</div></div></div>`;
   h+=evSec('wtiles','요약 타일 · 목표·계약·협상·출고·재고',hp);}
-  /* 변경 사항 */
-  {let hp='';
-  if(!isFinal)hp+=`<div class="ev-sec evp-diff"><div class="ev-sh"><b>직전 표 대비 변경 (${diffs.length})</b><span class="hint" style="margin-left:6px">${prevKey?evFmtDate(prevKey)+' → '+evFmtDate(S.date):'비교할 직전 표 없음'}</span></div>${diffs.length?`<div class="ev-issl">${diffs.map(d=>`<div>▲ <b class="zh">${esc(d.dso)}</b> — ${d.t}</div>`).join('')}</div>`:'<div class="foot-note">직전 표와 같음 (진도·현황·报价·목표일 변경 없음)</div>'}</div>`;
-  h+=evSec('wdiff','직전 표 대비 변경',hp);}
-  /* 이슈 · 결정 필요 — 표 위에(2026-11-28 요청): 계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건 */
-  {let hp='';
-  const iss=rows.filter(r=>!/계약\s*완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
-  hp+=`<div class="ev-sec ev-iss ev-iss-top"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 현황에 협상·대기·요청이 걸린 건</span></div>${iss.length?`<div class="ev-issl">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> <small>(${esc(r.hq)} · ${esc(r.dealer)})</small> — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>'}</div>`;
-  h+=evSec('wiss','이슈 · 결정 필요',hp);}
-  /* 파이프라인 표(의사결정용): 단계·수량·가격격차·일정·출고를 한 줄에 */
-  const agg=evShipAgg(S.date);const maxQ=Math.max(1,...rows.map(r=>r.qty||0));
-  const sortedAll=st.slice().sort((a,b)=>b.s-a.s||(b.r.tgt||0)-(a.r.tgt||0));
-  const sorted=EVPSTG.length?sortedAll.filter(x=>EVPSTG.includes(x.s)):sortedAll;
-  {let hp='';
-  hp+=`<div class="sec-h" style="margin-top:14px"><h2>DSO 파이프라인 · ${evFmtDate(S.date)}</h2><span class="hint">단계순 정렬 · DSO 클릭 → 경쟁브랜드 현황·현황 · 목표/식립량 바 = 占比 · 가격 격차 = 报价 − 경쟁 최저가 · 출고는 대리상 합계</span><span class="line"></span></div>`;
-  /* 단계 필터 칩(중복 선택) */
-  const EV_STG_ICON=['○','◔','◑','◕','●','★'];
-  hp+=`<div class="evp-chips"><span class="evp-chipl">단계</span>${EV_STAGE.map((g,k)=>{const n=st.filter(x=>x.s===k).length;const on=!EVPSTG.length||EVPSTG.includes(k);return `<button class="evp-chip${on?' on':''}" style="--c:${g.c}" onclick="evPStgToggle(${k})" title="${g.l} · ${n}개소 (클릭으로 중복 선택)"><i>${EV_STG_ICON[k]}</i>${k}·${g.l}<b>${n}</b></button>`;}).join('')}<button class="evp-chip all${EVPSTG.length?'':' on'}" onclick="evPStgAll()">전체</button><span class="evp-chipn">${EVPSTG.length?`${sorted.length}/${rows.length}개소 표시`:`${rows.length}개소`}</span></div>`;
-  hp+=`<div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit evp-tbl"><colgroup><col style="width:11%"><col style="width:20%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11%"></colgroup><thead><tr><th>단계</th><th>DSO (门店) <small style="font-weight:600;color:var(--dim)">클릭 → 경쟁브랜드·현황</small></th><th class="n">목표 / 식립량</th><th>가격 (报价 · 경쟁)</th><th>진도</th><th>목표일</th><th class="n">출고</th></tr></thead><tbody>`;
-  sorted.forEach(({r,s})=>{const stg=EV_STAGE[s];const pc=evPriceOf(r.price),cm=evCompMin(r.comp);const gap=(pc!=null&&cm!=null)?pc-cm:null;const dd=evDueInfo(r.due,S.date,s);const sh=agg[r.dealer];const chg=diffs.find(d=>d.dso===r.dso);
-    const op=!!EVPOPEN[r.dso];
-    hp+=`<tr class="evp-s${s}"><td><span class="evp-stg" style="background:${stg.c}1a;color:${stg.c}">${s}·${stg.l}</span><br><small class="evp-grp">${esc(EV_GRP_KO[r.grp]||r.grp)}</small></td>
-      <td class="zh b evp-dso" onclick="evPToggle('${esc(r.dso)}')" title="클릭 → 경쟁브랜드 현황·현황 펼치기"><span class="wc-cx">${op?'▾':'▸'}</span> ${esc(r.dso)}${chg?' <span class="evp-chg" title="직전 표 대비 변경">▲</span>':''}${r.status?' <span class="evp-dot" title="현황 있음">●</span>':''}<br><small>${esc(r.hq)} · ${esc(r.dealer)}</small></td>
-      <td class="n"><b>${evWan(r.tgt)}</b> / ${evWan(r.qty)}<div class="evp-bar" title="占比 ${esc(r.share||'')}"><i style="width:${Math.min(100,Math.round((r.qty||0)/maxQ*100))}%"></i><b style="width:${Math.min(100,Math.round((r.tgt||0)/maxQ*100))}%"></b></div><small>占比 ${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':'–'))}</small></td>
-      <td><b>${esc(r.price||'–')}</b><br><small class="zh">${cm!=null?'경쟁 최저 '+cm+'元':'경쟁가 없음'}${gap!=null?` <span class="${gap>0?'evp-neg':'evp-pos'}">(${gap>0?'+':''}${gap})</span>`:''}</small></td>
-      <td><div class="evp-pb"><i style="width:${stg.p}%;background:${stg.c}"></i></div><small class="zh">${esc(r.prog||'–')}</small></td>
-      <td class="n"><span class="${dd.cls}">${esc(dd.t)}</span>${dd.sub?`<br><small>${esc(dd.sub)}</small>`:''}</td>
-      <td class="n">${sh?`<b>${sh.paid.toLocaleString()}</b>${sh.free?`<br><small>증정 ${sh.free}</small>`:''}${sh.kit?`<br><small>KIT ${sh.kit}</small>`:''}<br><small class="zh" style="color:var(--dim)">${esc(r.dealer)} 합계</small>`:'<small>–</small>'}</td></tr>`;
-    if(op){const pv=prev?prev.find(x=>x.dso===r.dso):null;
-      hp+=`<tr class="evp-det"><td></td><td colspan="6"><div class="evp-detg"><div><div class="evp-k">경쟁브랜드 현황</div><div class="zh">${esc(r.comp||'–')}</div><div class="evp-k" style="margin-top:6px">报价 · 목표일</div><div>${esc(r.price||'–')} · ${esc(r.due||'–')}${cm!=null?` · 경쟁 최저 ${cm}元`:''}${gap!=null?` · 격차 <span class="${gap>0?'evp-neg':'evp-pos'}">${gap>0?'+':''}${gap}元</span>`:''}</div></div><div><div class="evp-k">현황 (${evFmtDate(S.date)})</div><div class="zh" style="white-space:pre-wrap">${esc(r.status||'–')}</div>${pv&&(pv.status||'')!==(r.status||'')?`<div class="evp-k" style="margin-top:6px">직전 (${evFmtDate(prevKey)})</div><div class="zh" style="white-space:pre-wrap;color:var(--dim)">${esc(pv.status||'–')}</div>`:''}</div></div></td></tr>`;}});
-  if(!sorted.length)hp+=`<tr><td colspan="7" style="text-align:center;color:var(--dim);padding:14px">선택한 단계에 해당하는 DSO가 없습니다</td></tr>`;
-  hp+=`<tr class="sum"><td colspan="2">합계 · ${rows.length}개소 <small style="font-weight:600;color:var(--dim)">· <a href="#" onclick="evPOpenAll(true);return false">전체 펼치기</a> · <a href="#" onclick="evPOpenAll(false);return false">접기</a></small></td><td class="n">${evWan(T)} / ${evWan(Q)} · ${Q?Math.round(T/Q*100):0}%</td><td colspan="3">계약 ${signed.length} · 협상/테스트 ${negot.length} · 소개/미팅 ${intro.length} · 미착수 ${none.length}</td><td class="n"><b>${ship.paid.toLocaleString()}</b></td></tr></tbody></table></div>`;
-  h+=evSec('wpipe','DSO 파이프라인 (단계 필터 · DSO 클릭 → 경쟁브랜드·현황)',hp);}
-  {let hp='';
-  /* 원본 표(편집용)는 접어둠 */
-  const cell=(r,f,cls)=>`<td class="${cls||''} evc" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','${f}')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','${f}')" title="더블클릭 → 수정">${esc(r[f]==null?'':(f==='tgt'||f==='qty'?'':r[f]))}${(f==='tgt')?evWan(r.tgt):(f==='qty')?evWan(r.qty):''}</td>`;
-  hp+=`<details class="ev-dayt" style="margin-top:12px"><summary>원본 진척표 (시트 형식 · 셀 더블클릭 수정)</summary><div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:5%"><col style="width:7%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:4.5%"><col style="width:15%"><col style="width:7%"><col style="width:8.5%"><col style="width:20%"><col style="width:5%"></colgroup><thead><tr><th>구분</th><th>DSO (门店)</th><th>본부</th><th>대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th>경쟁브랜드 현황</th><th>报价</th><th>销售进度</th><th>현황</th><th>목표일</th></tr></thead><tbody>`;
-  EV_GRP_ORDER.forEach(g=>{const gr=rows.filter(r=>r.grp===g);gr.forEach((r,i)=>{hp+=`<tr class="ev-${g==='已签订'?'s':g==='第一目标'?'1':g==='第二目标'?'2':'x'}">${i===0?`<td rowspan="${gr.length}" class="ev-grp">${EV_GRP_KO[g]||g}<br><small>${g}</small></td>`:''}<td class="zh b">${esc(r.dso)}</td><td class="zh">${esc(r.hq)}</td>${cell(r,'dealer','zh')}${cell(r,'tgt','n')}${cell(r,'qty','n')}<td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':''))}</td>${cell(r,'comp','zh')}${cell(r,'price','n')}<td class="evc ${evProgCls(r.prog)}" ondblclick="evEditCell(this,${S.date},'${esc(r.dso)}','prog')" onblur="evSaveCell(this,${S.date},'${esc(r.dso)}','prog')">${esc(r.prog||'-')}</td>${cell(r,'status','zh wrap')}${cell(r,'due','n')}</tr>`;});});
-  hp+=`<tr class="sum"><td colspan="4">합계</td><td class="n">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="5"></td></tr></tbody></table></div></details>`;
-  h+=evSec('worig','원본 진척표 (시트 형식 · 셀 더블클릭 수정)',hp);}
+  /* 직전 표 대비 변경 + 이슈 · 결정 필요 — 한 네모에 좌우로 (2026-12-22 요청) */
+  {const iss=rows.filter(r=>!/계약\s*완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
+  const hp=`<div class="ev-sec ev-2box"><div class="ev-2b"><div class="ev-sh"><b>직전 표 대비 변경 (${diffs.length})</b><span class="hint" style="margin-left:6px">${prevKey?evFmtDate(prevKey)+' → '+evFmtDate(S.date):'비교할 직전 표 없음'}</span></div>${diffs.length?`<div class="ev-issl">${diffs.map(d=>`<div>▲ <b class="zh">${esc(d.dso)}</b> — ${d.t}</div>`).join('')}</div>`:'<div class="foot-note">직전 표와 같음 (진도·현황·报价·목표일 변경 없음)</div>'}</div>
+    <div class="ev-2b iss"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 협상·대기·요청이 걸린 건</span></div>${iss.length?`<div class="ev-issl">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> <small>(${esc(r.hq)} · ${esc(r.dealer)})</small> — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>'}</div></div>`;
+  h+=evSec('wiss','직전 표 대비 변경 · 이슈 · 결정 필요',hp);}
+  /* DSO 파이프라인은 독립 하위 탭(evViewPipe) · 원본 진척표는 2026-12-22 요청으로 삭제 */
+  return h;}
+/* ═══ DSO 파이프라인 — 독립 탭 (2026-12-22 요청: 보기 쉽게 재구성 · 계약 체결 = 하늘색) ═══
+   단계별 현황(깔때기) → 단계별로 묶은 표. 막대·아이콘을 걷어내고 숫자 한 칸에 한 값만 둔다. */
+function evPipeData(){
+  const wk=WEEKS[W]||{}; const ks=evDsoDates(); const cur=evWkDate();
+  const S=cur&&EVDSO[cur]?{date:cur,rows:EVDSO[cur]}:null;
+  if(!S)return {wk,ks,cur,S:null};
+  const rows=S.rows.map(r=>{const o={...r};['tgt','qty','share','comp','price','prog','status','due','hq','dealer'].forEach(f=>{const v=evVal(S.date,r,f);if(v!==r[f]){o[f]=(f==='tgt'||f==='qty')?evNum(v):v;}});return o;});
+  const st=rows.map(r=>({r,s:evStage(r.prog)}));
+  const prevKey=ks.filter(k=>k<S.date).slice(-1)[0]||''; const prev=prevKey?EVDSO[prevKey]:null;
+  const chg={}; if(prev){rows.forEach(r=>{const p=prev.find(x=>x.dso===r.dso); if(!p){chg[r.dso]='신규';return;} const c=[]; if((p.prog||'')!==(r.prog||''))c.push('진도'); if((p.status||'')!==(r.status||''))c.push('현황'); if((p.price||'')!==(r.price||''))c.push('报价'); if((p.due||'')!==(r.due||''))c.push('목표일'); if(c.length)chg[r.dso]=c.join('·');});}
+  return {wk,ks,cur,S,rows,st,prevKey,prev,chg,agg:evShipAgg(S.date)};
+}
+function evViewPipe(){
+  const D=evPipeData(); const {wk,ks,cur,S}=D;
+  let h=`<div class="sec-h"><h2>DSO 파이프라인${S?' · '+evFmtDate(S.date):''}</h2><span class="hint">단계별 현황 → 단계별 표 · 단계 칸을 누르면 그 단계만 · DSO 이름을 누르면 경쟁브랜드·현황 · 계약 체결 = 하늘색 · 원본: 에비던스 마스터 시트 「일일보고」</span><span class="line"></span><span class="act"><a class="pill-btn" href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="text-decoration:none">마스터파일 열기 ↗</a> <button class="pill-btn" onclick="evPull()">↻ 에비던스 시트 불러오기</button></span></div>`;
+  h+=evWeekStrip(wk.iso); h+=evDateNav('week',cur,ks);
+  if(!S)return h+`<div class="weeknote">아직 에비던스 진척표가 없습니다. [↻ 에비던스 시트 불러오기]를 누르세요(구글 로그인 필요).${evPullNote()}</div>`;
+  const {rows,st,prevKey,chg,agg}=D;
+  const T=rows.reduce((a,r)=>a+(r.tgt||0),0), Q=rows.reduce((a,r)=>a+(r.qty||0),0);
+  const ship=evShipTotal(S.date);
+  /* ① 단계별 현황 */
+  const byS=[0,1,2,3,4,5].map(k=>{const a=st.filter(x=>x.s===k).map(x=>x.r);return {k,n:a.length,tgt:a.reduce((s,r)=>s+(r.tgt||0),0)};});
+  const maxN=Math.max(1,...byS.map(b=>b.n));
+  h+=`<div class="evf"><div class="evf-h"><b>단계별 현황</b><span>${rows.length}개소 · 목표 합 ${evWan(T)} · 계약 체결 ${byS[5].n}개소 ${evWan(byS[5].tgt)} (목표의 ${T?Math.round(byS[5].tgt/T*100):0}%)</span>${EVPSTG.length?`<button class="evf-clr" onclick="evPStgAll()">단계 필터 해제</button>`:''}</div><div class="evf-g">`;
+  byS.forEach(b=>{const g=EV_STAGE[b.k]; const on=!EVPSTG.length||EVPSTG.includes(b.k);
+    h+=`<div class="evf-c s${b.k}${on?'':' off'}${EVPSTG.includes(b.k)?' pick':''}" onclick="evPStgToggle(${b.k})" title="클릭 → 이 단계만 보기 (중복 선택)"><div class="evf-l"><i style="background:${g.c}"></i>${b.k}. ${g.l}</div><div class="evf-n">${b.n}<small>개소</small></div><div class="evf-t">목표 ${evWan(b.tgt)}</div><div class="evf-b"><i style="width:${Math.round(b.n/maxN*100)}%;background:${g.c}"></i></div></div>`;
+    if(b.k<5)h+='<div class="evf-ar">›</div>';});
+  h+='</div>';
+  h+=`<div class="evf-bar">${byS.filter(b=>b.tgt>0).map(b=>`<i style="width:${b.tgt/(T||1)*100}%;background:${EV_STAGE[b.k].c}" title="${EV_STAGE[b.k].l} ${evWan(b.tgt)}">${b.tgt/(T||1)>=.08?`${EV_STAGE[b.k].l} ${Math.round(b.tgt/T*100)}%`:''}</i>`).join('')}</div><div class="evf-note">막대 = 단계별 목표 수량 비중 · 오른쪽 하늘색이 계약으로 확보된 물량</div></div>`;
+  /* ② 단계별 표 — 계약 체결 행 하늘색 */
+  const groups=[5,4,3,2,1,0].map(k=>({k,list:st.filter(x=>x.s===k).sort((a,b)=>(b.r.tgt||0)-(a.r.tgt||0))})).filter(g=>g.list.length&&(!EVPSTG.length||EVPSTG.includes(g.k)));
+  h+=`<div class="ov-wrap ev-wrap"><table class="ov-tbl ev-tbl ev-fit evq-tbl"><colgroup><col style="width:23%"><col style="width:7%"><col style="width:7%"><col style="width:6%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:6.5%"><col style="width:14%"><col style="width:8%"><col style="width:6.5%"><col style="width:7%"></colgroup>
+    <thead><tr><th>DSO (门店) · 본부 · 대리상</th><th class="n">목표</th><th class="n">식립량</th><th class="n">占比</th><th class="n">报价</th><th class="n">경쟁 최저</th><th class="n">격차</th><th>진도 (销售进度)</th><th class="n">목표일</th><th class="n">출고</th><th>변경</th></tr></thead><tbody>`;
+  groups.forEach(g=>{const stg=EV_STAGE[g.k]; const gt=g.list.reduce((s,x)=>s+(x.r.tgt||0),0);
+    h+=`<tr class="evq-g s${g.k}"><td colspan="11"><i style="background:${stg.c}"></i><b>${g.k}. ${stg.l}</b><span>${g.list.length}개소 · 목표 ${evWan(gt)} · 전체의 ${T?Math.round(gt/T*100):0}%</span></td></tr>`;
+    g.list.forEach(({r,s})=>{const pc=evPriceOf(r.price),cm=evCompMin(r.comp);const gap=(pc!=null&&cm!=null)?pc-cm:null;const dd=evDueInfo(r.due,S.date,s);const sh=agg[r.dealer];const op=!!EVPOPEN[r.dso];const c=chg[r.dso];
+      h+=`<tr class="evq-r s${s}${op?' open':''}"><td class="zh evq-dso" onclick="evPToggle('${esc(r.dso)}')" title="클릭 → 경쟁브랜드 현황·현황"><span class="wc-cx">${op?'▾':'▸'}</span> <b>${esc(r.dso)}</b><small>${esc(r.hq)} · ${esc(r.dealer)} · ${esc(EV_GRP_KO[r.grp]||r.grp)}</small></td>
+        <td class="n b">${evWan(r.tgt)}</td><td class="n">${evWan(r.qty)}</td><td class="n">${esc(r.share||(r.qty?Math.round((r.tgt||0)/r.qty*100)+'%':'–'))}</td>
+        <td class="n">${esc(r.price||'–')}</td><td class="n">${cm!=null?cm+'元':'–'}</td><td class="n">${gap!=null?`<span class="${gap>0?'evp-neg':'evp-pos'}">${gap>0?'+':''}${gap}</span>`:'–'}</td>
+        <td class="zh">${esc(r.prog||'–')}</td><td class="n"><span class="${dd.cls}">${esc(dd.t)}</span>${dd.sub?`<small>${esc(dd.sub)}</small>`:''}</td>
+        <td class="n">${sh?`<b>${sh.paid.toLocaleString()}</b>${sh.free?`<small>증정 ${sh.free}</small>`:''}`:'–'}</td><td>${c?`<span class="evq-chg">▲ ${esc(c)}</span>`:''}</td></tr>`;
+      if(op){const pv=D.prev?D.prev.find(x=>x.dso===r.dso):null;
+        h+=`<tr class="evp-det"><td colspan="11"><div class="evp-detg"><div><div class="evp-k">경쟁브랜드 현황</div><div class="zh">${esc(r.comp||'–')}</div></div><div><div class="evp-k">현황 (${evFmtDate(S.date)})</div><div class="zh" style="white-space:pre-wrap">${esc(r.status||'–')}</div>${pv&&(pv.status||'')!==(r.status||'')?`<div class="evp-k" style="margin-top:6px">직전 (${evFmtDate(prevKey)})</div><div class="zh" style="white-space:pre-wrap;color:var(--dim)">${esc(pv.status||'–')}</div>`:''}</div></div></td></tr>`;}
+    });});
+  if(!groups.length)h+=`<tr><td colspan="11" style="text-align:center;color:var(--dim);padding:14px">선택한 단계에 해당하는 DSO가 없습니다</td></tr>`;
+  h+=`<tr class="sum"><td>합계 · ${rows.length}개소 <small style="font-weight:600;color:var(--dim)">· <a href="#" onclick="evPOpenAll(true);return false">전체 펼치기</a> · <a href="#" onclick="evPOpenAll(false);return false">접기</a></small></td><td class="n b">${evWan(T)}</td><td class="n">${evWan(Q)}</td><td class="n">${Q?Math.round(T/Q*100):0}%</td><td colspan="4" style="text-align:left">계약 ${byS[5].n} · 협상·계약대기 ${byS[4].n} · 테스트 ${byS[3].n} · 소개·협의 ${byS[2].n} · 사전미팅 ${byS[1].n} · 미착수 ${byS[0].n}</td><td></td><td class="n"><b>${ship.paid.toLocaleString()}</b></td><td></td></tr></tbody></table></div>`;
+  h+=`<div class="foot-note" style="margin-top:6px">목표·식립량 단위 万개 · 占比 = 목표 ÷ 식립량 · 격차 = 报价 − 경쟁 최저가(+ 는 우리가 비쌈) · 출고 = 대리상 유상 출고 누계(${evFmtDate(S.date)}까지) · 변경 = 직전 표${prevKey?'('+evFmtDate(prevKey)+')':''} 대비 바뀐 항목</div>`;
   return h;}
 function evViewDaily(){
   const ds=evDates();const cur=evPickDate();const has=!!(cur&&EVDAILY[cur]);
@@ -5222,8 +5485,7 @@ function evViewDaily(){
   if(!has){h+=`<div class="weeknote" style="margin-top:10px"><b>${cur?evFmtDate(cur):'선택한 날짜'}</b> 보고가 없습니다.${ds.length?` 가장 가까운 보고: ${(()=>{const b=ds.filter(d=>d<cur).slice(-1)[0],a=ds.find(d=>d>cur);return [b?`<a href="#" onclick="evSetDate('${b}');return false">${evFmtDate(b)}</a>`:'',a?`<a href="#" onclick="evSetDate('${a}');return false">${evFmtDate(a)}</a>`:''].filter(Boolean).join(' · ');})()}`:' 아직 등록된 일보가 없습니다.'}${evPullNote()}</div>`;
   }
   else h+=evOwnerCard(cur);
-  /* 붙여넣기 */
-  h+=`<details class="ev-paste"><summary>＋ 일보 붙여넣기 (날짜 자동 인식 · 이 기기 저장)</summary><div class="ev-paste-b"><input type="date" id="evPasteDate" class="ev-date"><textarea id="evPasteText" placeholder="11월26일(금)\n일일 업무보고\n\n1. 에비던스 영업 업무\n    1)上海创驰\n       - 딜러 계약서 완료 예정(차주 월요일)\n   ...\n2. 관리 업무\n3. 차주 주요 일정"></textarea><div><button class="pill-btn on" onclick="evPaste()">저장</button> <span class="foot-note">시트 「에비던스_일보」에 같은 날짜가 있으면 시트 값이 우선합니다. 1. / 1) / - / -> 구조를 그대로 붙여넣으면 자동으로 나눠집니다.</span></div></div></details>`;
+  /* 일보 붙여넣기는 2026-12-22 요청으로 삭제(시트 「에비던스_일보」가 원본) */
   return h;}
 /* ── 일보 → 과제 카드(업무현황 형식) ── */
 const EV_CAT_COLOR={'영업':'#5b8a6e','관리':'#d99429','일정':'#6b7280','보고':'#6b7280'};
@@ -5356,11 +5618,11 @@ function render(){
   document.getElementById('viewTitle').textContent=MENULB[TAB];
   {const mc=document.getElementById('mtCur');if(mc)mc.textContent=MENULB[TAB];}
   const extra=(TAB==='goals'||TAB==='perf'||TAB==='sales'||TAB==='overview'||TAB==='mreport'||TAB==='evid')?'':(TAB==='separate')?` · 별도 항목 ${cnt.separate}건`:` · 표시 과제 ${rows.length}건${HIDEDONE?' · 완료 숨김':''}`;
-  document.getElementById('asof').innerHTML=(TAB==='home'||(TAB==='goals'&&GOALSUB==='home'))?(`${YEAR}년 ${MONTH}월 · ${WEEKS[W]?WEEKS[W].name:''} · 실적·과제·지시·일정 한눈에 · 상세는 각 페이지에서`):(TAB==='mreport')?(`업무현황 · ${PERIOD==='week'?('주간 · '+(WEEKS[W]?WEEKS[W].name:'')):(MONTH+'월 월간')} · <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">마스터파일 열기 ↗</a> · [구글시트 불러오기] = 마스터 월간+주간 전체 반영(월말보고·주간업무·거래처실적·출장·행사·KPI)`):(TAB==='evid')?(`에비던스 · ${EVTAB==='daily'?'일일 업무보고':EVTAB==='ship'?'PSI':'주간 현황(DSO)'} · ${WEEKS[W]?WEEKS[W].name:''} · <a href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">에비던스 마스터파일 열기 ↗</a> · [에비던스 시트 불러오기] = 「일일보고」(날짜별 DSO 진척표)·「에비던스_일보」(일일 업무보고) 반영`):(TAB==='overview')?(`${periodLabel()} · 실적·팀 업무·역할·지시·루틴 한눈에`):(TAB==='sales')?(esc(SPERF.week||'')+' · 거래처별 수출·수금 KPI'):`${periodLabel()}${extra}`;
+  document.getElementById('asof').innerHTML=(TAB==='home'||(TAB==='goals'&&GOALSUB==='home'))?(`${YEAR}년 ${MONTH}월 · ${WEEKS[W]?WEEKS[W].name:''} · 실적·과제·지시·일정 한눈에 · 상세는 각 페이지에서`):(TAB==='mreport')?(`업무현황 · ${PERIOD==='week'?('주간 · '+(WEEKS[W]?WEEKS[W].name:'')):(MONTH+'월 월간')} · <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">마스터파일 열기 ↗</a> · [구글시트 불러오기] = 마스터 월간+주간 전체 반영(월말보고·주간업무·거래처실적·출장·행사·KPI)`):(TAB==='evid')?(`에비던스 · ${EVTAB==='ov'?'한눈에':EVTAB==='daily'?'일일 업무보고':EVTAB==='pipe'?'DSO 파이프라인':EVTAB==='ship'?'PSI':'주간 현황(DSO)'} · ${WEEKS[W]?WEEKS[W].name:''} · <a href="${EVID_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">에비던스 마스터파일 열기 ↗</a> · [에비던스 시트 불러오기] = 「일일보고」(날짜별 DSO 진척표)·「에비던스_일보」(일일 업무보고) 반영`):(TAB==='overview')?(`${periodLabel()} · 실적·팀 업무·역할·지시·루틴 한눈에`):(TAB==='sales')?(esc(SPERF.week||'')+' · 거래처별 수출·수금 KPI'):`${periodLabel()}${extra}`;
   // KPI / goalbar visibility
   const showKPI=(TAB!=='goals'&&TAB!=='perf'&&TAB!=='sales'&&TAB!=='overview'&&TAB!=='mreport'&&TAB!=='rr'&&TAB!=='home'&&TAB!=='meetrep'&&TAB!=='evid'&&TAB!=='action'&&TAB!=='dcal');
   document.getElementById('kpis').style.display=showKPI?'':'none';
-  document.getElementById('kpis').className='kpis'+((TAB==='calendar'||TAB==='calmonth')?' compact cal4':(TAB==='kanban'?' compact':''));
+  document.getElementById('kpis').className='kpis'+((TAB==='calendar'||TAB==='calmonth')?' compact cal4'+(TAB==='calmonth'?' calmk':''):(TAB==='kanban'?' compact':''));
   document.getElementById('goalbar').style.display='none';
   if(showKPI){ if(TAB==='calmonth')renderCalMergedKPI(); else renderKPI(rows); }
   // view
@@ -5373,7 +5635,7 @@ function render(){
   else if(TAB==='rr')v.innerHTML=viewRR(rows);
   else if(TAB==='kanban')v.innerHTML=viewKanban(rows);
   else if(TAB==='calmonth'){CALVIEW='month';v.innerHTML=viewCalendar();}
-  else if(TAB==='dcal'){v.innerHTML=secSafe('데일리 PSI 달력',()=>dcalView());}
+  else if(TAB==='dcal'){v.innerHTML=secSafe('Daily PSI 달력',()=>dcalView());}
   else if(TAB==='goals')v.innerHTML=viewGoals();
   else if(TAB==='evid')v.innerHTML=viewEvid();
   else if(TAB==='separate')v.innerHTML=viewSeparate();
@@ -5748,6 +6010,11 @@ const MF_NEEDKEY=[['승인','승인'],['협조','부서 협조'],['요청','지�
 function mfNeeds(list){const out={};list.forEach(t=>{const txt=[t.goal,t.plan,t.prog].join(' ');
   for(const [k,lb] of MF_NEEDKEY){if(txt.includes(k)){out[lb]=(out[lb]||0)+1;break;}}});return out;}
 let MFSTAT=''; function setMFStat(v){MFSTAT=(MFSTAT===v)?'':v;render();}
+/* 2026-12-22 요청: 정상·주의·지연 옆에 담당자 탭 — 한 명씩 또는 여러 명 겹쳐서 */
+let MFOWNF=[]; function setMFOwn(n){if(!n){MFOWNF=[];}else{const i=MFOWNF.indexOf(n);if(i>=0)MFOWNF.splice(i,1);else MFOWNF.push(n);}render();}
+function mfOwnFilt(rows){if(!MFOWNF.length)return rows;return rows.filter(t=>{const o=mfOwners(t);return o.some(n=>MFOWNF.includes(n))||(MFOWNF.includes('미지정')&&!o.length);});}
+function mfOwnChips(){const names=(typeof MF_ORDER!=='undefined'?MF_ORDER:['이유아','탁종민','서혜민','정수진','유훈종','신규마케팅']).concat(['미지정']);
+  return `<div class="mf-ownf"><span class="lb">담당</span><button class="${MFOWNF.length?'':'on'}" onclick="setMFOwn('')">전체</button>${names.map(n=>{const g=MGRS.find(x=>x.name===n);const on=MFOWNF.includes(n);return `<button class="${on?'on':''}" style="${on&&g?`background:${g.color};border-color:${g.color}`:''}" onclick="setMFOwn('${n}')">${esc(n)}</button>`;}).join('')}</div>`;}
 function mfSyncFromMReports(mo,opts){ /* 마스터 「월말보고」 → 중점추진과제 자동 반영 (과제명 매칭 · 기존 행 유지) */
   mo=String(mo);const rows=(MREPORTS[mo]||[]);if(!rows.length)return 0;
   const norm=x=>String(x||'').replace(/\s+/g,'').replace(/[()·,\/]/g,'').toLowerCase();
@@ -5792,6 +6059,7 @@ function renderFocus(){
   const mlabel=MFMON==='Y'?'2026년':MFMON+'월';
   let rows=mfRows();
   if(MFSTAT){const pl=mfPlanPct(MFMON);rows=rows.filter(t=>mfStatOf(t,pl,MFMON)===MFSTAT);}
+  rows=mfOwnFilt(rows);
   /* 2026-10-02 요청: 부제·안내문·「과제 추가 / 8월 내용 복사 / 월말보고 동기화」 버튼 삭제 */
   h+=`<div class="ptable-wrap" style="margin-top:16px"><div class="pm-head" style="margin-bottom:10px"><h3 style="font-size:16.5px">🎯 ${mlabel} 중점 추진과제</h3></div>`;
   if(!rows.length){
@@ -7108,7 +7376,7 @@ function mrFocusTiles(extra){ // 중점추진과제 KPI = 담당자별 핵심과
   const MF_ORDER=['이유아','탁종민','서혜민','정수진','유훈종','신규마케팅'];
   const order={};MF_ORDER.forEach((n,i)=>order[n]=i);
   const names=MF_ORDER.slice(); Object.keys(map).forEach(n=>{if(names.indexOf(n)<0)names.push(n);});
-  const owns=names.filter(n=>order[n]!=null||(map[n]&&map[n].length)).map(n=>{
+  const owns=names.filter(n=>(order[n]!=null||(map[n]&&map[n].length))&&(!MFOWNF.length||MFOWNF.includes(n))).map(n=>{
     const g=MGRS.find(x=>x.name===n), ts=map[n]||[];
     const ps=ts.map(t=>mfProgNum(t,fm)).filter(p=>p!=null);
     return {name:n,color:(g&&g.color)||(n==='신규마케팅'?'#c9821a':'#94a3b8'),ini:(g&&g.ini)||(n==='신규마케팅'?'新':n.slice(0,1)),tasks:ts,isNew:n==='신규마케팅',
@@ -7122,6 +7390,7 @@ function mrFocusTiles(extra){ // 중점추진과제 KPI = 담당자별 핵심과
         <span class="mfs warn${MFSTAT==='warn'?' on':''}" onclick="setMFStat('warn')">주의 <b>${warn}</b></span>
         <span class="mfs late${MFSTAT==='late'?' on':''}" onclick="setMFStat('late')">지연 <b>${late}</b></span>
       </div>
+      ${mfOwnChips()}
       <div class="mfsb-s" style="margin-left:auto">${unassigned.length?`미지정 ${unassigned.length}건`:''}</div>
     </div>`;
   if(!owns.some(o=>o.tasks.length))
@@ -8435,7 +8704,7 @@ function renderHome(){
     if(!up.length)h+='<div class="hm-empty">예정 일정 없음</div>';
     up.forEach(e=>{const f=x=>x?x.slice(5).replace('-','/'):'';h+=`<div class="hm-ev" onclick="railCalPick('${e.ds}')"><div class="d hm-date">${f(e.ds)}${e.de?' → '+f(e.de):''}</div>${esc(e.title)}<div class="tags">${hmTag(e.kind,e.cls)}${hmTag(e.country,hmCtryCls(e.country))}</div></div>`;});
     h+='</div>';
-    h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🔗</span>INFORMATION</div><div class="hm-lk"><a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener">마스터파일 (구글시트)</a><span onclick="setTab('mreport');setOVtab('month')">월별보고</span><span onclick="setTab('mreport');setOVtab('week')">주간보고</span><span onclick="setTab('calmonth')">G2중화팀 일정 · 출장</span><span onclick="setTab('dcal')">데일리 PSI 달력</span></div></div>`;
+    h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🔗</span>INFORMATION</div><div class="hm-lk"><a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener">마스터파일 (구글시트)</a><span onclick="setTab('mreport');setOVtab('month')">월별보고</span><span onclick="setTab('mreport');setOVtab('week')">주간보고</span><span onclick="setTab('calmonth')">G2중화팀 일정 · 출장</span><span onclick="setTab('dcal')">Daily PSI 달력</span></div></div>`;
     h+=`<div class="hm-blk"><div class="hm-sec"><span class="em">🎬</span>REPORT DECK</div><button class="tb-b" onclick="genGooglePPT('week')" style="width:100%">🖼 구글 PPT · 주간</button><button class="tb-b" onclick="genGooglePPT('month')" style="width:100%;margin-top:5px">🖼 구글 PPT · 월간 (${MONTH}월)</button><button class="tb-b" onclick="genGooglePPT('evid')" style="width:100%;margin-top:5px">🖼 구글 PPT · 에비던스 주간보고</button></div>`;
     h+='</div>';
   }
@@ -8453,8 +8722,8 @@ function renderOverview(){
   /* 2026-12-20 요청: 조직도를 본사실적 앞 별도 탭으로 분리 */
   /* 2026-12-21 요청: 중점추진과제를 조직도 바로 뒤로 */
   /* 2026-12-22 요청: 「데일리리포트」를 조직도 바로 뒤에 신설 */
-  let OVTABS=isMR?[['org','조직도'],['daily','데일리리포트'],['focus','중점추진과제'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['mkt','마케팅 활동계획'],['trip','출장일정'],['ops','지시사항F/U'],['cfin','중국법인'],['budget','법인예산 · 계획'],['cnrep','중국법인보고']]
-                 :[['daily','데일리리포트'],['main','본사실적'],['focus','중점추진과제'],['month','월별보고'],['mkt','마케팅 활동계획'],['trip','출장일정'],['cfin','중국법인'],['budget','법인예산 · 계획'],['cnrep','중국법인보고']];
+  let OVTABS=isMR?[['org','조직도'],['focus','중점추진과제'],['main','본사실적'],['local','현지실적'],['week','주간보고'],['month','월별보고'],['kanban','과제진행율'],['sched','업무일정'],['ops','지시사항F/U'],['cfin','중국법인KPI'],['budget','법인예산 · 계획'],['cnrep','중국법인보고']] /* 2026-12-22: 출장일정·마케팅 활동계획 탭 삭제(출장은 일정 화면 탭, 주요 행사는 일정 화면 상단) */
+                 :[['main','본사실적'],['focus','중점추진과제'],['month','월별보고'],['cfin','중국법인KPI'],['budget','법인예산 · 계획'],['cnrep','중국법인보고']];
   if(isMR&&RO()){
     if(GUEST)OVTABS=OVTABS.filter(([k])=>GUEST_OVTABS.includes(k)); /* 게스트(비로그인): 중점추진과제·월별보고·주간보고·출장일정만 */
     else if(LOGINUID!=='team')OVTABS=OVTABS.filter(([k])=>['org','daily','main','focus','mkt','month','kanban','ops','trip','cfin','budget','cnrep'].includes(k)); /* 개별 팀원 계정 · 지시사항F/U·출장일정 포함 */
@@ -10079,14 +10348,23 @@ function renderCalMergedKPI(){
       +'</div>';
   };
   const fstat=`${MILECTRY||'전체 국가'} · ${MILEMGR?((mgrById(MILEMGR)||{}).name||'')+' 담당':'전체 담당자'}`;
+  /* 2026-12-22 요청: KPI 카드 대신 「마케팅 활동계획 › 주요 행사」를 왼쪽에, 「N월 행사 · N월 출장」은 오른쪽 한 칸에 */
+  /* 활동계획은 연간(차년도 포함) 표라 이번 달부터 돌아가며 정렬(12월 화면이면 12월 → 1월 → …) · 지난 달 행사도 뒤에 붙는다 */
+  const cyc=m=>((+m||0)-MONTH+12)%12;
+  const up=(typeof MKTEVT!=='undefined'?MKTEVT:[]).slice().sort((a,b)=>(cyc(a.mon)-cyc(b.mon))||String(a.when||'').localeCompare(String(b.when||'')));
+  const mkEv=up.length?`<div class="cmk-list">${up.slice(0,12).map(e=>{const pr=Math.max(0,Math.min(100,parseFloat(String(e.rate||'').replace('%',''))||0));const col=pr>=70?'#1f9d57':pr>=30?'#9a7a10':'#c0392b';
+      return `<div class="cmk-r"><span class="cmk-m${+e.mon===MONTH?' cur':''}">${+e.mon}월</span><div class="cmk-b"><b>${esc(e.name||'')}</b><span>${[e.when,e.place,e.who].filter(Boolean).map(esc).join(' · ')}</span>${e.stat?`<em>${esc(e.stat)}</em>`:''}</div><span class="cmk-p" style="color:${col}">${pr}%</span></div>`;}).join('')}${up.length>12?`<div class="kli emp">외 ${up.length-12}건 — 마케팅 활동계획에서</div>`:''}</div>`
+    :`<div class="kli emp">마케팅 활동계획의 주요 행사가 아직 없습니다 — 업무현황 › 마케팅 활동계획에서 「마케팅행사」 시트를 불러오면 여기 표시됩니다.</div>`;
   document.getElementById('kpis').innerHTML=`
-    <div class="kpi">
-      <div class="lb"><span class="dot" style="background:#c9821a"></span>${MONTH}월 행사 <span style="font-size:9.9px;color:var(--faint)">전체 ${mileAll().length}건 중</span></div><div class="val">${mm.length}<small>건</small></div>
-      <div class="foot">${esc(fstat)}</div>
-      ${mkList(mm,x=>[md(x),(x.name||'')+(x.attn?` · ${x.attn}명`:'')],false)}</div>
-    <div class="kpi"><div class="lb"><span class="dot" style="background:#4a90d9"></span>${MONTH}월 출장</div>
-      <div class="val">${tp.length}<small>건</small></div><div class="foot">총 ${days}일</div>
-      ${mkList(tp,t=>[tripFmt(t.start,t.end),(t.name||t.visit||'출장')+' · '+(t.mgr||'')])}</div>`;
+    <div class="kpi cal-mk">
+      <div class="lb"><span class="dot" style="background:#1e6f5c"></span>주요 행사 <span style="font-size:9.9px;color:var(--faint)">마케팅 활동계획 · ${up.length}건 · ${MONTH}월부터</span><span class="cmk-lnk" title="마스터 시트 「마케팅행사」 탭 연동">시트 「마케팅행사」 연동</span></div>
+      ${mkEv}</div>
+    <div class="kpi cal-ev2">
+      <div class="cal-ev2-s"><div class="lb"><span class="dot" style="background:#c9821a"></span>${MONTH}월 행사 <span style="font-size:9.9px;color:var(--faint)">전체 ${mileAll().length}건 중</span><b class="cnt">${mm.length}건</b></div>
+        <div class="foot">${esc(fstat)}</div>
+        ${mkList(mm,x=>[md(x),(x.name||'')+(x.attn?` · ${x.attn}명`:'')],false)}</div>
+      <div class="cal-ev2-s"><div class="lb"><span class="dot" style="background:#4a90d9"></span>${MONTH}월 출장<b class="cnt">${tp.length}건 · ${days}일</b></div>
+        ${mkList(tp,t=>[tripFmt(t.start,t.end),(t.name||t.visit||'출장')+' · '+(t.mgr||'')])}</div></div>`;
   /* 2026-12-21 요청: 중화팀 일정·행사·출장 화면에서 「회의·일정」 KPI 카드는 표시하지 않는다
      (달력에서 회의를 뺐으므로 이 카드만 남아 있으면 숫자가 어디서 온 건지 알 수 없다) */
 }
@@ -11252,7 +11530,7 @@ function monthCalendarBody(){
     +'</div>'+(TAB==='meetrep'?calLegendHTML():'')+g+'</div>';
   const dups=calMileDups();
   const dupBanner=dups.length?`<div class="weeknote" style="border-color:#e6b800;background:#fff8e1;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>⚠ 행사와 중복된 일정 ${dups.length}건</b> — 같은 항목이 「중화팀 행사」와 이 「일정」에 모두 있습니다. 행사(중점시장활동·세미나)는 <b>「중화팀 행사」</b>, 팀 내부 회의·루틴은 이 <b>「일정」</b>으로 나눠 관리하세요. <span style="color:#8a6d1a">중복: ${dups.slice(0,6).map(d=>esc(d.title)).join(' · ')}${dups.length>6?' 외':''}</span></div><button class="mile-add" onclick="dedupCalFromMile()">이 일정에서 중복 정리</button></div>`:'';
-  const panel=(TAB==='meetrep')?'':evtPanel();   /* 2026-12-20 요청: 달력 옆 자료 미리보기 */
+  const panel='';   /* 2026-12-22 요청: 「일정·행사 자료」 패널 삭제 (2026-12-20에 넣었던 것) */
   /* 2026-12-20: 연도를 바꿨는데 지난해 행사가 보이던 문제 — 안내로 대신한다 */
   const yrWarn=(TAB==='meetrep'||dataYearOK('mile'))?'':
     `<div class="weeknote" style="margin-bottom:12px"><b>${YEAR}년 행사 일정이 없습니다.</b> 지금 화면의 행사 데이터는 <b>${+DATAYR['mile']||2026}년</b> 것이라 표시하지 않습니다. <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener" style="color:var(--accentInk);font-weight:800;text-decoration:none">${mSheetYear()}년 마스터 시트 ↗</a>의 「중화팀일정」 탭을 채운 뒤 <b>[구글시트 불러오기]</b>를 눌러 주세요. <span style="color:var(--faint)">※ 출장은 날짜에 연도가 있어 그대로 보입니다.</span></div>`;
@@ -12141,25 +12419,32 @@ function corpFinView(){
   return h;
 }
 
-/* ===================== 데일리 PSI 달력 (2026-12-22 요청 · 2차 개편) =====================
+/* ===================== Daily PSI 달력 (2026-12-22 요청 · 2차 개편) =====================
    · 달력은 월~금만, 토요일 자리는 「주간 집계」 칸 (주말 자료는 그 주 집계에 합산)
    · 탭 3개: 중국 PSI(임플란트 판매 증감) / 본사 SCM(PO·출하·수금) / 에비던스(닝보 출고명세)
    · 칸 표기는 G2중화팀 달력과 같은 배지 양식(색 배지 + 내용)
    · 오른쪽 당일 요약: ① 본사 PO·출하·수금 ② SCM 로그 국가별 ③ 법인 임플 판매 ④ 시스템별 임플란트 판매 ⑤ 에비던스 출고
    · 달력 아래 「누적 · 월별 마감 정리」: 월별 영업일·PSI·PO·출하·수금·에비던스 + 연간 누적 */
-let DCAL_Y=0, DCAL_M=0, DCAL_SEL='', DCAL_TAB='psi';
+let DCAL_Y=0, DCAL_M=0, DCAL_SEL='', DCAL_TAB='all';
 let DCAL_SHOW={rg:true,dl:false,det:true};
 try{const o=JSON.parse(localStorage.getItem('wr_dcalshow')||'null'); if(o&&typeof o==='object')DCAL_SHOW=Object.assign(DCAL_SHOW,o);}catch(e){}
 function dcalTog(k){DCAL_SHOW[k]=!DCAL_SHOW[k];try{localStorage.setItem('wr_dcalshow',JSON.stringify(DCAL_SHOW));}catch(e){}render();}
-function dcalTg(k,lb,n){return `<div class="cxs-lb dcal-tg" onclick="dcalTog('${k}')"><span class="ar">${DCAL_SHOW[k]?'▾':'▸'}</span>${lb}${n!=null?` <span class="dcal-cnt">${n}</span>`:''}<span class="dcal-tgb">${DCAL_SHOW[k]?'숨기기':'보기'}</span></div>`;}
-const DCAL_TABS=[['psi','중국 PSI'],['scm','본사 SCM'],['ev','에비던스']];
+function dcalTg(k,lb,n){return `<div class="cxs-lb dcs dcal-tg" onclick="dcalTog('${k}')"><span class="ar">${DCAL_SHOW[k]?'▾':'▸'}</span>${lb}${n!=null?` <span class="dcal-cnt">${n}</span>`:''}<span class="dcal-tgb">${DCAL_SHOW[k]?'숨기기':'보기'}</span></div>`;}
+const DCAL_TABS=[['all','전체'],['psi','중국 PSI'],['scm','본사 SCM'],['ev','에비던스']];
+function dcalOn(k){return DCAL_TAB==='all'||DCAL_TAB===k;}
 function dcalYM(){ if(!DCAL_Y||!DCAL_M){const y=dlyYM(); DCAL_Y=y[0]; DCAL_M=y[1];} return [DCAL_Y,DCAL_M]; }
 function dcalKey(k){ const m=dlyPm(k), d=dlyPd(k); if(!m||!d)return ''; const Y=dlyYearOf(k); return `${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
 function dcalMD(iso){ return (+iso.slice(5,7))+'/'+(+iso.slice(8,10)); }
 function dcalStep(d){ const [y,m]=dcalYM(); let M=m+d,Y=y; if(M<1){M=12;Y--;} if(M>12){M=1;Y++;} DCAL_Y=Y; DCAL_M=M; render(); }
 function dcalToday(){ const y=dlyYM(); DCAL_Y=y[0]; DCAL_M=y[1]; DCAL_SEL=dcalKey(dlyDefDay()); DLY_DAY=dlyDefDay(); render(); }
 function dcalPick(iso){ DCAL_SEL=iso; const k=dcalMD(iso); if(dlyDates().indexOf(k)>=0)DLY_DAY=k; render(); }
-function dcalTab(t){ DCAL_TAB=t; render(); }
+function dcalTab(t){ DCAL_TAB=t;
+  /* 탭을 바꿨는데 고른 날짜에 그 탭 자료가 없으면, 그 탭 자료가 있는 가장 최근 날짜로 옮긴다 */
+  try{ const sel=dcalSel(); const ok=st=>t==='all'?st.has:(t==='psi'?st.hasPsi:(t==='scm'?st.hasScm:st.hasEv));
+    if(!sel||!ok(dcalStat(sel))){ const all=[]; dlyDates().forEach(k=>{const iso=dcalKey(k); if(iso)all.push(iso);}); (EVSHIP||[]).forEach(x=>{const iso=String(x.d||'').slice(0,10); if(/^\d{4}-\d{2}-\d{2}$/.test(iso)&&all.indexOf(iso)<0)all.push(iso);});
+      all.sort(); for(let i=all.length-1;i>=0;i--){ if(ok(dcalStat(all[i]))){ DCAL_SEL=all[i]; DCAL_Y=+all[i].slice(0,4); DCAL_M=+all[i].slice(5,7); break; } } }
+  }catch(e){}
+  render(); }
 function dcalGoDaily(){ const k=dcalMD(DCAL_SEL||''); if(k&&dlyDates().indexOf(k)>=0)DLY_DAY=k; setTab('mreport'); setOVtab('daily'); }
 /* ── 날짜별 집계 (iso 기준 · PSI/SCM은 'M/D' 키, 에비던스는 'YYYY-MM-DD' 키) ── */
 function dcalEv(iso){ const z={paid:0,free:0,kit:0,amt:0,n:0,byDealer:{}};
@@ -12180,20 +12465,20 @@ function dcalSum(list){ const s={psi:0,psiN:0,po:0,ship:0,pay:0,evPaid:0,evFree:
   list.forEach(st=>{ if(!st.has)return; s.days++; s.psi+=st.psi; s.psiN+=st.psiN; s.po+=st.po; s.ship+=st.ship; s.pay+=st.pay;
     s.evPaid+=st.ev.paid; s.evFree+=st.ev.free; s.evKit+=st.ev.kit; s.evAmt+=st.ev.amt; if(st.hasPsi)s.dPsi++; if(st.hasScm)s.dScm++; if(st.hasEv)s.dEv++; });
   return s; }
-function dcalSel(){ if(DCAL_SEL)return DCAL_SEL; const d=dlyDefDay(); return d?dcalKey(d):''; }
+function dcalSel(){ if(DCAL_SEL)return DCAL_SEL; const d=dlyDefDay(); if(d){DCAL_SEL=dcalKey(d);} return DCAL_SEL||''; }
 /* 칸 안 배지 (G2중화팀 달력 양식: 색 배지 + 내용) */
 function dcalChips(st){
   const c=[]; const K=v=>'$'+dlyF0(v)+'K';
-  if(DCAL_TAB==='psi'){
-    if(st.hasPsi){c.push(`<span class="cx-ev dc psi" title="임플란트 판매 ${dlyF0(st.psi)} · ${st.psiN}건"><i class="cxk">PSI</i>${st.psi>0?'+':''}${dlyF0(st.psi)} <small>${st.psiN}건</small></span>`);
-      const top=Object.entries(st.sys).sort((a,b)=>b[1]-a[1]).slice(0,2);
-      top.forEach(([s,v])=>c.push(`<span class="cx-ev dc sy" title="${esc(s)} ${dlyF0(v)}"><i class="cxk">SYS</i>${esc(s)} ${dlyF0(v)}</span>`));}
-  } else if(DCAL_TAB==='scm'){
+  if(dcalOn('psi')){
+    if(st.hasPsi)c.push(`<span class="cx-ev dc psi" title="임플란트 판매 ${dlyF0(st.psi)} · ${st.psiN}건"><i class="cxk">PSI</i>${st.psi>0?'+':''}${dlyF0(st.psi)} <small>${st.psiN}건</small></span>`);
+  }
+  if(dcalOn('scm')){
     if(st.po)c.push(`<span class="cx-ev dc po" title="PO $${dlyF0(st.po*1000)}"><i class="cxk">PO</i>${K(st.po)}</span>`);
     if(st.ship)c.push(`<span class="cx-ev dc sh" title="출하 $${dlyF0(st.ship*1000)}"><i class="cxk">출하</i>${K(st.ship)}</span>`);
     if(st.pay)c.push(`<span class="cx-ev dc py" title="수금 $${dlyF0(st.pay*1000)}"><i class="cxk">수금</i>${K(st.pay)}</span>`);
     if(st.note)c.push(`<span class="cx-ev dc nt" title="${esc(st.note)}"><i class="cxk">비고</i>${esc(st.note.slice(0,12))}</span>`);
-  } else {
+  }
+  if(dcalOn('ev')){
     if(st.ev.paid)c.push(`<span class="cx-ev dc ev" title="유상 출고 ${dlyF0(st.ev.paid)}"><i class="cxk">출고</i>${dlyF0(st.ev.paid)}<small>개</small></span>`);
     if(st.ev.free)c.push(`<span class="cx-ev dc evf" title="무상 샘플 ${dlyF0(st.ev.free)}"><i class="cxk">무상</i>${dlyF0(st.ev.free)}</span>`);
     if(st.ev.kit)c.push(`<span class="cx-ev dc evk" title="KIT ${dlyF0(st.ev.kit)}"><i class="cxk">KIT</i>${dlyF0(st.ev.kit)}</span>`);
@@ -12205,7 +12490,8 @@ function dcalChips(st){
 function dcalWeekCell(stats,wk){
   const s=dcalSum(stats);
   let body='';
-  if(DCAL_TAB==='psi')body=`<div class="dcw-r"><span>PSI 판매</span><b>${s.psi?dlyF0(s.psi):'—'}</b></div><div class="dcw-r"><span>영업일 · 일평균</span><b>${s.dPsi?s.dPsi+'일 · '+dlyF0(s.psi/s.dPsi):'—'}</b></div>`;
+  if(DCAL_TAB==='all')body=`<div class="dcw-r"><span>PSI 판매</span><b>${s.psi?dlyF0(s.psi):'—'}</b></div><div class="dcw-r"><span>PO</span><b>${s.po?'$'+dlyF0(s.po*1000):'—'}</b></div><div class="dcw-r"><span>출하</span><b>${s.ship?'$'+dlyF0(s.ship*1000):'—'}</b></div><div class="dcw-r"><span>수금</span><b>${s.pay?'$'+dlyF0(s.pay*1000):'—'}</b></div><div class="dcw-r"><span>EV 출고</span><b>${s.evPaid?dlyF0(s.evPaid):'—'}</b></div>`;
+  else if(DCAL_TAB==='psi')body=`<div class="dcw-r"><span>PSI 판매</span><b>${s.psi?dlyF0(s.psi):'—'}</b></div><div class="dcw-r"><span>영업일 · 일평균</span><b>${s.dPsi?s.dPsi+'일 · '+dlyF0(s.psi/s.dPsi):'—'}</b></div>`;
   else if(DCAL_TAB==='scm')body=`<div class="dcw-r"><span>PO</span><b>${s.po?'$'+dlyF0(s.po*1000):'—'}</b></div><div class="dcw-r"><span>출하</span><b>${s.ship?'$'+dlyF0(s.ship*1000):'—'}</b></div><div class="dcw-r"><span>수금</span><b>${s.pay?'$'+dlyF0(s.pay*1000):'—'}</b></div>`;
   else body=`<div class="dcw-r"><span>유상 출고</span><b>${s.evPaid?dlyF0(s.evPaid):'—'}</b></div><div class="dcw-r"><span>무상 · KIT</span><b>${(s.evFree||s.evKit)?dlyF0(s.evFree)+' · '+dlyF0(s.evKit):'—'}</b></div><div class="dcw-r"><span>금액(元)</span><b>${s.evAmt?dlyF0(s.evAmt):'—'}</b></div>`;
   return `<div class="calx-d dcw"><div class="dcw-h">${wk?wk+' ':''}주간 집계</div>${s.days?body:'<div class="dcw-emp">자료 없음</div>'}</div>`;
@@ -12213,40 +12499,48 @@ function dcalWeekCell(stats,wk){
 /* 오른쪽 당일 요약 */
 function dcalSide(){
   const iso=dcalSel(); if(!iso)return '';
-  const k=dcalMD(iso), st=dcalStat(iso), wd=dlyWd(k);
+  const k=dcalMD(iso), st=dcalStat(iso), wd=dlyWd(k); const dd=iso.slice(2).replace(/-/g,'.');
   let h=`<div class="calx-sw"><div class="calx-side"><div class="cxs-h"><span class="d">${+iso.slice(5,7)}월 ${+iso.slice(8,10)}일</span><span class="w">${esc(wd)}요일</span><span class="n">${st.has?'당일 요약':'자료 없음'}</span></div><div class="cxs-b">`;
-  if(!st.has){ h+=`<div class="cxs-lb">이 날짜의 데일리 자료가 없습니다</div><div class="dcal-emp">주말·휴일이거나 메일이 아직 안 들어온 날입니다.<br>배지가 있는 날짜를 눌러 주세요.</div>`; return h+'</div></div></div>'; }
+  const hasTab=DCAL_TAB==='all'?st.has:(DCAL_TAB==='psi'?st.hasPsi:(DCAL_TAB==='scm'?st.hasScm:st.hasEv));
+  if(!hasTab){ h+=`<div class="cxs-lb">이 날짜의 ${DCAL_TAB==='all'?'데일리':DCAL_TABS.find(t=>t[0]===DCAL_TAB)[1]} 자료가 없습니다</div><div class="dcal-emp">주말·휴일이거나 메일이 아직 안 들어온 날입니다.<br>배지가 있는 날짜를 눌러 주세요.</div>`; return h+'</div></div></div>'; }
   /* ① 본사 PO · 출하 · 수금 */
-  h+='<div class="cxs-lb">① 본사 PO · 출하 · 수금 (USD)</div><div class="dcal-sum c3">'
+  if(dcalOn('scm')){
+  h+=`<div class="cxs-lb dcs">① 본사 PO · 출하 · 수금 <small>USD · SCM 메일 · ${dd}</small></div><div class="dcal-sum c3">`
     +`<div><span>PO</span><b>${st.po?'$'+dlyF0(st.po*1000):'—'}</b></div>`
     +`<div><span>출하</span><b>${st.ship?'$'+dlyF0(st.ship*1000):'—'}</b></div>`
     +`<div><span>수금</span><b>${st.pay?'$'+dlyF0(st.pay*1000):'—'}</b></div></div>`;
   if(st.note)h+=`<div class="dcal-note">📝 ${esc(st.note)}</div>`;
   /* ② SCM 로그 · 국가별 */
-  h+='<div class="cxs-lb">② SCM 로그 · 국가별 (USD)</div>';
+  h+=`<div class="cxs-lb dcs">② SCM 로그 · 국가별 <small>USD · ${dd}</small></div>`;
   if(st.log){ h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">국가</th><th>PO</th><th>출하</th><th>수금</th></tr></thead><tbody>';
     let any=false; DLY_CTYS.forEach(c=>{const p=dlyPick(st.log.po,c[0]),s=dlyPick(st.log.ship,c[0]),y=dlyPick(st.log.pay,c[0]); if(!p&&!s&&!y)return; any=true;
       h+=`<tr><td class="rl">${esc(c[1])}</td><td class="${p?'dly-a':'dly-z'}">${dlyKf(p)}</td><td class="${s?'dly-a':'dly-z'}">${dlyKf(s)}</td><td class="${y?'dly-a':'dly-z'}">${dlyKf(y)}</td></tr>`;});
     if(!any)h+='<tr><td class="rl dly-z" colspan="4">이 날은 국가별 거래가 없습니다</td></tr>';
     h+=`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyKf(st.po)}</td><td>${dlyKf(st.ship)}</td><td>${dlyKf(st.pay)}</td></tr></tbody></table>`; }
   else h+='<div class="dcal-mini">SCM 메일 로그 없음</div>';
+  }
+  if(dcalOn('psi')){
   /* ③ 법인 임플 판매 */
-  h+='<div class="cxs-lb">③ 법인 임플란트 판매 (PSI 데일리)</div><div class="dcal-sum c3">'
+  h+=`<div class="cxs-lb dcs">③ 법인 임플란트 판매 <small>PSI 데일리 · ${dd}</small></div><div class="dcal-sum c3">`
     +`<div><span>판매 증감</span><b class="${st.psi<0?'neg':''}">${st.hasPsi?(st.psi>0?'+':'')+dlyF0(st.psi):'—'}</b><i>${st.psiN?st.psiN+'건':''}</i></div>`
     +`<div><span>민영</span><b>${st.hasPsi?dlyF0(st.rows.filter(r=>!r.cat).reduce((a,r)=>a+r.v,0)):'—'}</b></div>`
     +`<div><span>국영(集采)</span><b>${st.hasPsi?dlyF0(st.rows.filter(r=>r.cat).reduce((a,r)=>a+r.v,0)):'—'}</b></div></div>`;
   /* ④ 시스템별 */
   const sysList=Object.entries(st.sys).sort((a,b)=>b[1]-a[1]);
-  if(sysList.length){ const mx=Math.max(1,...sysList.map(x=>Math.abs(x[1])));
-    h+='<div class="cxs-lb">④ 시스템별 임플란트 판매 개수</div><table class="ov-tbl dcal-t"><thead><tr><th class="rl">System</th><th>개수</th><th class="rl" style="width:40%">비중</th></tr></thead><tbody>';
-    sysList.forEach(([s,v])=>{h+=`<tr><td class="rl">${esc(s)}</td><td class="${v<0?'cf-bad':'dly-a'}">${v>0?'+':''}${dlyF0(v)}</td><td class="rl"><div class="dcal-bar"><i style="width:${Math.round(Math.abs(v)/mx*100)}%"></i></div></td></tr>`;});
-    h+=`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyF0(st.psi)}</td><td class="rl dly-z">${st.psiN}건</td></tr></tbody></table>`;
-  } else h+='<div class="cxs-lb">④ 시스템별 임플란트 판매 개수</div><div class="dcal-mini">이 날 PSI 증감 없음</div>';
+  if(sysList.length){
+    /* 월누계·년누계 = 같은 시스템 대리상 행의 월누계(dlyMSum)·년누계(y) 합 */
+    const cum={}; ((DAILY_DET&&DAILY_DET.rows)||[]).forEach(r=>{const o=cum[r.sys]=cum[r.sys]||{m:0,y:0}; o.m+=dlyMSum(r); o.y+=(+r.y||0);});
+    const tPos=sysList.reduce((a,x)=>a+Math.max(0,x[1]),0)||1; let tm=0,ty=0;
+    h+=`<div class="cxs-lb dcs">④ 시스템별 임플란트 판매 개수 <small>PSI 데일리 · ${dd}</small></div><table class="ov-tbl dcal-t"><thead><tr><th class="rl">System</th><th>당일</th><th>비중</th><th>월누계</th><th>년누계</th></tr></thead><tbody>`;
+    sysList.forEach(([s,v])=>{const c=cum[s]||{m:0,y:0}; tm+=c.m; ty+=c.y;
+      h+=`<tr><td class="rl">${esc(s)}</td><td class="${v<0?'cf-bad':'dly-a'}">${v>0?'+':''}${dlyF0(v)}</td><td class="dly-z">${v>0?Math.round(v/tPos*100)+'%':'—'}</td><td>${dlyF0(c.m)}</td><td class="dly-z">${dlyF0(c.y)}</td></tr>`;});
+    h+=`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyF0(st.psi)}</td><td>100%</td><td>${dlyF0(tm)}</td><td>${dlyF0(ty)}</td></tr></tbody></table>`;
+  } else h+=`<div class="cxs-lb dcs">④ 시스템별 임플란트 판매 개수 <small>PSI 데일리 · ${dd}</small></div><div class="dcal-mini">이 날 PSI 증감 없음</div>`;
   /* ⑤ 지역별 판매 (토글) — 원본 「지역별 임플란트 현황」 양식을 당일 증감으로 */
   if(st.rows.length){
     const rg={}; st.rows.forEach(r=>{const k2=r.rg||'(지역 미지정)'; const o=rg[k2]=rg[k2]||{prv:0,gov:0,n:0}; if(r.cat)o.gov+=r.v; else o.prv+=r.v; o.n++;});
     const rl=Object.entries(rg).map(([k2,o])=>[k2,o]).sort((a,b)=>(b[1].prv+b[1].gov)-(a[1].prv+a[1].gov));
-    h+=dcalTg('rg','⑤ 지역별 판매 (당일 증감)',rl.length+'개 지역');
+    h+=dcalTg('rg','⑤ 지역별 판매 (당일 증감) <small>PSI 데일리 · '+dd+'</small>',rl.length+'개 지역');
     if(DCAL_SHOW.rg){
       h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">지역</th><th>민영</th><th>국영</th><th>합계</th><th>건</th></tr></thead><tbody>';
       let tp=0,tg=0,tn=0;
@@ -12254,18 +12548,22 @@ function dcalSide(){
       h+=`<tr class="ov-tot-row"><td class="rl">합계</td><td>${dlyF0(tp)}</td><td>${dlyF0(tg)}</td><td>${dlyF0(tp+tg)}</td><td>${tn}</td></tr></tbody></table>`;}
     /* ⑥ 대리상 · 시스템별 당일 증감 (토글 · 기본 접힘) */
     const top=st.rows.slice().sort((a,b)=>b.v-a.v).slice(0,12);
-    h+=dcalTg('dl','⑥ 대리상 · 시스템별 당일 증감',st.rows.length+'건'+(st.rows.length>12?' · 상위 12':''));
+    h+=dcalTg('dl','⑥ 대리상 · 시스템별 당일 증감 <small>PSI 데일리 · '+dd+'</small>',st.rows.length+'건'+(st.rows.length>12?' · 상위 12':''));
     if(DCAL_SHOW.dl)top.forEach(r=>{h+=`<div class="cxs-card dcal-card"><div class="cxs-r"><span class="cxs-nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="cxs-tag ${r.cat?'gov':'prv'}">${r.cat?'국영':'민영'}</span><b class="dcal-v${r.v<0?' neg':''}">${r.v>0?'+':''}${dlyF0(r.v)}</b></div><div class="cxs-lb" style="padding:0">${esc(r.rg)} · ${esc(r.sys)}</div></div>`;});
   }
-  /* ⑤ 에비던스 */
-  if(st.hasEv){ const e=st.ev;
-    h+='<div class="cxs-lb">⑦ 에비던스 출고 (닝보 출고명세)</div><div class="dcal-sum c3">'
+  }
+  /* ⑦ 에비던스 */
+  if(dcalOn('ev')&&(st.hasEv||DCAL_TAB==='ev')){
+   if(!st.hasEv)h+=`<div class="cxs-lb dcs">⑦ 에비던스 출고 <small>닝보 출고명세 · ${dd}</small></div><div class="dcal-mini">이 날 에비던스 출고 없음</div>`;
+   else{ const e=st.ev;
+    h+=`<div class="cxs-lb dcs">⑦ 에비던스 출고 <small>닝보 출고명세 · ${dd}</small></div><div class="dcal-sum c3">`
       +`<div><span>유상</span><b>${dlyF0(e.paid)}</b></div><div><span>무상 · KIT</span><b>${dlyF0(e.free)} · ${dlyF0(e.kit)}</b></div><div><span>금액(元)</span><b>${dlyF0(e.amt)}</b></div></div>`;
     const dl=Object.entries(e.byDealer).sort((a,b)=>b[1]-a[1]).slice(0,6);
     if(dl.length){h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">거래선</th><th>유상 출고</th></tr></thead><tbody>'+dl.map(([d,v])=>`<tr><td class="rl">${esc(d)}</td><td class="dly-a">${dlyF0(v)}</td></tr>`).join('')+'</tbody></table>';}
     const bm={}; (EVSHIP||[]).forEach(x=>{if(String(x.d).slice(0,10)!==iso||evIsKit(x))return; const m2=x.model||x.name||'(型号 없음)'; bm[m2]=(bm[m2]||0)+(+x.qty||0);});
     const ml=Object.entries(bm).sort((a,b)=>b[1]-a[1]).slice(0,6);
     if(ml.length){h+='<table class="ov-tbl dcal-t"><thead><tr><th class="rl">型号</th><th>수량</th></tr></thead><tbody>'+ml.map(([m2,v])=>`<tr><td class="rl">${esc(m2)}</td><td class="dly-a">${dlyF0(v)}</td></tr>`).join('')+'</tbody></table>';}
+   }
   }
   h+=`<button class="pill-btn dcal-go" onclick="dcalGoDaily()">데일리리포트에서 이 날짜 보기 →</button>`;
   return h+'</div></div></div>';
@@ -12322,9 +12620,27 @@ function dcalEvDetail(iso){
   h+='</tbody></table></div>';
   return h;
 }
+function dcalScmDetail(){
+  const [y,m]=dcalYM(), pad=n=>String(n).padStart(2,'0');
+  const list=(DAILY_LOG||[]).filter(l=>{const iso=dcalKey(l.d);return iso.slice(0,7)===`${y}-${pad(m)}`;}).sort((a,b)=>dlyNk(a.d)-dlyNk(b.d));
+  let h=`<div class="seccard cf-card" style="margin-top:12px"><div class="ov-sec dcal-tg2" onclick="dcalTog('det')"><span class="ar">${DCAL_SHOW.det?'▾':'▸'}</span>본사 SCM 일별 로그 <span class="ov-sub">${m}월 · 국가별 PO · 출하 · 수금 (USD) · ${list.length}일</span><button class="tb-b col-tg" data-noppt="1">${DCAL_SHOW.det?'숨기기':'보기'}</button></div>`;
+  if(!DCAL_SHOW.det)return h+'</div>';
+  if(!list.length)return h+'<div class="dcal-mini" style="padding:8px 4px">이 달의 SCM 로그가 없습니다.</div></div>';
+  h+='<table class="ov-tbl dly-t"><thead><tr><th class="rl" rowspan="2">일자</th>'+DLY_CTYS.map(c=>`<th class="gh" colspan="3">${esc(c[1])}</th>`).join('')+'<th class="gh bd-x" colspan="3">합계</th><th class="rl" rowspan="2">비고</th></tr><tr class="sub">'+DLY_CTYS.map(()=>'<th>PO</th><th>출하</th><th>수금</th>').join('')+'<th>PO</th><th>출하</th><th class="bd-x">수금</th></tr></thead><tbody>';
+  const T={}; DLY_CTYS.forEach(c=>T[c[0]]=[0,0,0]); const TT=[0,0,0];
+  list.forEach(l=>{let tp=0,ts=0,tc=0; let row='';
+    DLY_CTYS.forEach(c=>{const p=dlyPick(l.po,c[0]),s2=dlyPick(l.ship,c[0]),y2=dlyPick(l.pay,c[0]); tp+=p;ts+=s2;tc+=y2; T[c[0]][0]+=p;T[c[0]][1]+=s2;T[c[0]][2]+=y2;
+      row+=`<td class="${p?'dly-a':'dly-z'}">${dlyKf(p)}</td><td class="${s2?'dly-a':'dly-z'}">${dlyKf(s2)}</td><td class="${y2?'dly-a':'dly-z'}">${dlyKf(y2)}</td>`;});
+    TT[0]+=tp;TT[1]+=ts;TT[2]+=tc;
+    const iso=dcalKey(l.d);
+    h+=`<tr class="${iso===dcalSel()?'dly-hit':''}"><td class="rl dly-corp" style="cursor:pointer" onclick="dcalPick('${iso}')">${esc(l.d)} (${esc(dlyWd(l.d))})</td>${row}<td class="dly-b">${dlyKf(tp)}</td><td class="dly-b">${dlyKf(ts)}</td><td class="dly-b bd-x">${dlyKf(tc)}</td><td class="rl dly-z">${esc(l.note||'')}</td></tr>`;});
+  h+=`<tr class="ov-tot-row"><td class="rl">${m}월 합계</td>`+DLY_CTYS.map(c=>`<td>${dlyKf(T[c[0]][0])}</td><td>${dlyKf(T[c[0]][1])}</td><td>${dlyKf(T[c[0]][2])}</td>`).join('')+`<td>${dlyKf(TT[0])}</td><td>${dlyKf(TT[1])}</td><td class="bd-x">${dlyKf(TT[2])}</td><td></td></tr></tbody></table></div>`;
+  return h;
+}
 function dcalDetail(){
   const iso=dcalSel(); if(!iso)return '';
   if(DCAL_TAB==='ev')return dcalEvDetail(iso);
+  if(DCAL_TAB==='scm')return dcalScmDetail();
   const k=dcalMD(iso);
   const rows=((DAILY_DET&&DAILY_DET.rows)||[]).map(r=>({rg:r.rg,nm:r.nm,sys:r.sys,cat:r.cat,y:r.y,m:dlyMSum(r),t:(r.d&&r.d[k])||0})).filter(r=>r.t).sort((a,b)=>(b.t-a.t)||(b.m-a.m));
   let h=`<div class="seccard cf-card" style="margin-top:12px"><div class="ov-sec dcal-tg2" onclick="dcalTog('det')"><span class="ar">${DCAL_SHOW.det?'▾':'▸'}</span>대리상 · 시스템별 상세 <span class="ov-sub">${esc(k)} (${esc(dlyWd(k))}) 당일 증감이 있는 대리상 ${rows.length}건 · 년누계 · 월누계 · 당일</span><button class="tb-b col-tg" data-noppt="1">${DCAL_SHOW.det?'숨기기':'보기'}</button></div>`;
@@ -12365,22 +12681,24 @@ function dcalView(){
   });
   g+='</div>';
   const ms=dcalSum(mStats);
-  const tabBar='<div class="dcal-tabs">'+DCAL_TABS.map(t=>`<button class="${DCAL_TAB===t[0]?'on':''}" onclick="dcalTab('${t[0]}')">${t[1]}</button>`).join('')+'</div>';
-  const legend=DCAL_TAB==='psi'?'<span class="dcal-lg"><i class="psi"></i>PSI 판매 증감 <i class="sy"></i>시스템 상위</span>'
-    :(DCAL_TAB==='scm'?'<span class="dcal-lg"><i class="po"></i>PO <i class="sh"></i>출하 <i class="py"></i>수금</span>':'<span class="dcal-lg"><i class="ev"></i>유상 출고 <i class="evf"></i>무상 <i class="evk"></i>KIT</span>');
-  const msum=DCAL_TAB==='psi'?`${m}월 PSI 판매 <b>${dlyF0(ms.psi)}</b> · 자료 ${ms.dPsi}일 · 일평균 <b>${ms.dPsi?dlyF0(ms.psi/ms.dPsi):'—'}</b>`
-    :(DCAL_TAB==='scm'?`${m}월 PO <b>$${dlyF0(ms.po*1000)}</b> · 출하 <b>$${dlyF0(ms.ship*1000)}</b> · 수금 <b>$${dlyF0(ms.pay*1000)}</b>`
-    :`${m}월 유상 출고 <b>${dlyF0(ms.evPaid)}</b> · 무상 ${dlyF0(ms.evFree)} · KIT ${dlyF0(ms.evKit)} · 금액 <b>${dlyF0(ms.evAmt)}元</b>`);
-  const cal='<div class="calx-cal"><div class="calx-top"><div class="calx-tt">'+y+'년 '+m+'월</div>'
+  const tabBar='<div class="dcal-tabbar"><span class="cf-pl">보기</span><div class="dcal-tabs">'+DCAL_TABS.map(t=>`<button class="${DCAL_TAB===t[0]?'on':''}" onclick="dcalTab('${t[0]}')">${t[1]}</button>`).join('')+'</div>'
+    +'<span class="dcal-lg">'+(dcalOn('psi')?'<i class="psi"></i>PSI 판매 증감 ':'')+(dcalOn('scm')?'<i class="po"></i>PO <i class="sh"></i>출하 <i class="py"></i>수금 ':'')+(dcalOn('ev')?'<i class="ev"></i>유상 출고 <i class="evf"></i>무상 <i class="evk"></i>KIT':'')+'</span></div>';
+  const parts=[];
+  if(dcalOn('psi'))parts.push(`PSI 판매 <b>${dlyF0(ms.psi)}</b> · 자료 ${ms.dPsi}일 · 일평균 <b>${ms.dPsi?dlyF0(ms.psi/ms.dPsi):'—'}</b>`);
+  if(dcalOn('scm'))parts.push(`PO <b>$${dlyF0(ms.po*1000)}</b> · 출하 <b>$${dlyF0(ms.ship*1000)}</b> · 수금 <b>$${dlyF0(ms.pay*1000)}</b>`);
+  if(dcalOn('ev'))parts.push(`에비던스 유상 출고 <b>${dlyF0(ms.evPaid)}</b> · 무상 ${dlyF0(ms.evFree)} · KIT ${dlyF0(ms.evKit)} · <b>${dlyF0(ms.evAmt)}元</b>`);
+  const msum=`${m}월 · `+parts.join(' &nbsp;|&nbsp; ');
+  const cal='<div class="calx-cal"><div class="calx-top dcal-top"><div class="calx-tt">'+y+'년 '+m+'월</div>'
     +'<div class="calx-nv"><button onclick="dcalStep(-1)" title="이전달">‹</button><button onclick="dcalStep(1)" title="다음달">›</button></div>'
-    +'<button class="calx-today" onclick="dcalToday()">최신 실적일</button>'+tabBar
-    +`<span class="dcal-ms">${msum}</span>`+legend+'</div>'+g+'</div>';
-  let h=`<div class="sec-h"><h2>데일리 PSI 달력</h2><span class="hint">월~금 달력 + 토요일 자리 주간 집계 · 탭으로 중국 PSI / 본사 SCM / 에비던스 전환 · 날짜를 누르면 오른쪽에 당일 요약 · 데일리리포트와 같은 자료(PSI ${esc((DAILY_PSI&&DAILY_PSI.d)||'')} · 일일보고 ${esc((DAILY_SALES&&DAILY_SALES.d)||'')})</span><span class="line"></span><span class="act"><button class="pill-btn" onclick="dcalGoDaily()">데일리리포트 열기 →</button></span></div>`;
+    +'<button class="calx-today" onclick="dcalToday()">최신 실적일</button>'
+    +`<span class="dcal-ms">${msum}</span></div>`+g+'</div>';
+  let h=`<div class="sec-h dcal-h"><h2>Daily PSI 달력</h2><span class="hint">월~금 달력 + 토요일 자리 주간 집계 · 탭(전체 / 중국 PSI / 본사 SCM / 에비던스)에 따라 달력·당일 요약이 바뀜 · 날짜를 누르면 오른쪽에 당일 요약 · 데일리리포트와 같은 자료 (PSI ${esc((DAILY_PSI&&DAILY_PSI.d)||'')} · 일일보고 ${esc((DAILY_SALES&&DAILY_SALES.d)||'')})</span></div>`+tabBar;
   h+='<div class="calx">'+cal+dcalSide()+'</div>';
   h+=dcalDetail();
+  if(DCAL_TAB==='all'&&sel&&dcalStat(sel).hasEv)h+=dcalEvDetail(sel);
   h+=dcalMonthly();
   h+='<div class="ov-foot">※ PSI = Daily PSI(非集采/集采) 시트의 그날 증감 합(음수는 반품·취소) · PO/출하/수금 = SCM 메일 요약(칸에는 K$, 요약에는 $) · 에비던스 = 닝보 출고명세 일자 기준 · 토·일 자료는 그 주 집계에 포함</div>';
-  return h;
+  return '<div class="dcal-page">'+h+'</div>';
 }
 
 /* ===== 법인예산 내장 데이터 (북경 2026 실행표 0831 · 닝보 2026TOTAL) ===== */
@@ -12391,7 +12709,23 @@ const CORP_BUDGET_EMB=[["북경","영업본부","변동","","交际应酬费","�
    수식: 집행율 = 실적 ÷ 예산 · 예측차 = 예측 − 예산 · 비용율 = 비용 ÷ 매출액(-VAT) · 잔여 = 연간 예산 − 누적 실적
    데이터: 마스터파일 「법인예산」 탭(법인|부서|비용구분|과목코드|과목명|과목(한글)|세부|유형|1~12월) — 없으면 내장 스냅샷 */
 let CORP_BUDGET=CORP_BUDGET_EMB.slice();
-let BG_CORP='중국', BG_TAB='item', BG_M=9, BG_DEPT='', BG_VT='실적', BG_ITEM='', BG_RANGE='cum';
+let BG_CORP='중국', BG_TAB='item', BG_M=8, BG_DEPT='', BG_VT='실적', BG_ITEM='', BG_RANGE='cum';
+/* 실적 마감월: 최신 실행표(9~11월 예측 · 0831 작성)에 실적이 들어 있는 마지막 달 = 8월.
+   실행표의 9~11월 「实际」 칸은 예측값을 그대로 복사한 것이라 실적으로 치지 않는다(2026-12-22 요청: 없는 자료는 「없음」). */
+let BG_ACT_LAST=8;
+/* 드라이브 「법인예산 월별 보고 폴더」(1DUZt9…) 스냅샷 · 2026-12-22 기준 — [월, 폴더ID, [[종류, 파일ID, 제목]…]]
+   종류: nx 닝보 실행표 · bx 북경 실행표 · np 닝보 보고(PPT) · bp 북경 보고(PPT) · pd 마케팅본부 지출 보고(PDF) */
+const BG_FILES=[
+ [1,'11Qq23RfBUQE8i2lleMevboSjIBKgDSUk',[['nx','1-wehBbQ_g-xyHLagU43yhy_HlOZRQ8SM','宁波 25.12 & 26.1~3月 (0106)'],['np','1T9x2gvOYemuQenGwFwIl4LnOxM3A_nqj','1월 닝보 마케팅 지출 예상']]],
+ [2,'1_I3N2_IDCusOBiAWqPHFDoZAIR_6ktsT',[['nx','1sUeC3frZF6OAfub8aDvkiTEvIOLGbnvi','宁波 26.1 & 26.2~4月 (0203)'],['np','1uB9-GqmBee1hJzYCG1GH_MVR_PTFo1Pd','2월 닝보 마케팅 지출 예상']]],
+ [3,'1M7Jb5RvAJNpJWn9Yh44wtXp1gBggTb-0',[['nx','1l1gidD8VtGbfL3QzVBAoCcs_Zsh-QGf5','宁波 26.1 & 26.3'],['np','1ik_nkPQVZM6SL3r7V3naBMlm5BBPpT8J','3월 닝보 마케팅 지출 예상']]],
+ [4,'1s969oa3wUd0W-Ld37cQ8RrSIUwnEBwE-',[['nx','1cc6psqChrwOlzEk3Y0kzgRgFAb4xl1Z0','宁波 26.3 & 26.4~6月 (0403)'],['bx','1e4LByiO18ubzPP3WIHwcPF3GrGGM2vVB','北京 4~6月 (0405)'],['np','1TeLeuAJifLVrZC-2_0X9Hh4kiHs-lKgh','4월 닝보 마케팅 지출 예상'],['bp','1W8C4vbd0OFLEx9A8eKAv3nnsyQfanxGh','4월 북경 마케팅 지출 예상'],['pd','16jTeMt6bR5old-4vVvA0zzjcOqSEwnhY','4월 중국 마케팅본부 예산 지출 보고']]],
+ [5,'15TzR90NeB7Tg-h19CIMerUh1LsjxxKmF',[['nx','1XRAOX6br3WHvgpPiiO1q4tS5I1EUONw4','宁波 26.4 & 26.5~7月 (0507)'],['bx','1GOyS5ONUu8NTP-3xE6GWV5mEpqhnTKpi','北京 5~7月 (0507)'],['np','1cpxAJDBFnjzWGsupFnP7ZCP5JksfOXDG','5월 닝보 마케팅 지출 예상'],['bp','1ZqnJ5EL3rtlEFnlz63UPf3tGKcHcjCa6','5월 북경 마케팅 지출 예상'],['pd','1TS6GRggKE0haobTiQIZPVs-Zn8LkYdP6','5월 중국 마케팅본부 예산 지출 보고']]],
+ [6,'1LrGKTYQ4xNz00jn3fgM1MgA-7yVWtsnb',[['nx','1jsp9idnx8TvAx-WxX0nkQQQ0LC3d_lj-','宁波 2026年 6~8月 (0602)'],['bx','1x-t1MTFqfdTXiDVnScL_g5Im0JXrANiA','北京 6~8月 (0602)'],['np','1-45_QKUrorVaeltjVgS0c3GuOusUxAPk','6월 닝보 마케팅 지출 예상'],['bp','11XRUwyH3kMDVyy5BIkCcgDr--ecqaYwc','6월 북경 마케팅 지출 예상'],['pd','1Je-20hF49RPH0Yzu7VDDU37iviich8S2','6월 중국 마케팅본부 예산 지출 보고']]],
+ [7,'1_nPoEFnY3uB8r4TcHBEZ_ooOrh4PA_j1',[['nx','1cHcOtf8ZlWVWwpGkR7-XRae9aBGcjTeP','宁波 26.6 & 26.7'],['nx','1OMm9fv5FGrPy5BZRIKTHoMvDwcLylwhP','宁波 26.7 & 26.8~10月 (0729)'],['bx','1tQk2lg3ke4O5lXH-sqSn9aa4cuX9i64u','北京 8~10月 (0730)'],['bp','119IxStR1YWz0ZUtFfnJ1ryxO1OJ_Y9G9','7월 북경 마케팅 지출 예상'],['pd','159LXtvJYSJRzs-o-4OFpl0E_p6dCo5K0','7월 중국 마케팅본부 예산 지출 보고']]],
+ [8,'1JHLyAzGefswZ0_dLpBRezG3kn8wvH3C9',[['np','1voE7f5RZVGy4PEU_SQOJlmE_uDNHc6eQ','8월 닝보 마케팅 지출 예상'],['bp','1J6ZZd0GnJ5TzBb-Yj7gzqzMsJL8NUDRi','8월 북경 마케팅 지출 예상'],['pd','1V190aTlqIMIkB1Nm6fQikGKnajkSdoXS','8월 중국 마케팅본부 예산 지출 보고'],['pd','1mSby3Dh-nRXqxSY46P5ME6ikYjd4LRzb','9월 중국 마케팅본부 예산 지출 보고 (0908)']]],
+ [9,'1zrJTOHoDHKgoyWAFOnynj6-GBySq2ztO',[['nx','1SEY8-0ATDZMPtb9Md42pr5DLCygVkpeR','宁波 26.8 & 26.9~11月 (0828~0902)'],['bx','14bOXmzvwvLKMioyJ6YaR3YMYwERxmBOC','北京 9~11月 (0831)'],['np','1jdQFomXf3zdbyC9CurAJXgjd1RlpiCK2','9월 닝보 마케팅 지출 예상'],['bp','1ED66AP5AohPumDOPldvXogrfwizshUS5','9월 북경 마케팅 지출 예상']]]
+];
 const BG_FOLDER='1DUZt9tvxxP1OmcSlDkMC2sExV5iPQgc6';
 const BG_TYPES=['예산','예측','실적'];
 function bgSetCorp(c){BG_CORP=c;BG_DEPT='';render();}
@@ -12401,12 +12735,12 @@ function bgSetDept(d){BG_DEPT=(BG_DEPT===d?'':d);render();}
 function bgSetVT(v){BG_VT=v;render();}
 function bgSetItem(v){BG_ITEM=v;render();}
 function bgSetRange(v){BG_RANGE=v;render();}
-function bgK(v,d){ if(v==null||isNaN(v))return '—'; const k=v/1000; const a=Math.abs(k);
+function bgK(v,d){ if(v==null||isNaN(v))return '<span class="bg-none">없음</span>'; const k=v/1000; const a=Math.abs(k);
   const dd=(d!=null)?d:(a<10?1:0); return k.toLocaleString('en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd}); }
-function bgPct(a,b){ if(!b||a==null)return '—'; return Math.round(a/b*100)+'%'; }
-function bgSign(v){ if(v==null||isNaN(v))return '—'; return (v>0?'+':'')+Math.round(v*100)+'%'; }
+function bgPct(a,b){ if(!b||a==null)return '<span class="bg-none">없음</span>'; return Math.round(a/b*100)+'%'; }
+function bgSign(v){ if(v==null||isNaN(v))return '<span class="bg-none">없음</span>'; return (v>0?'+':'')+Math.round(v*100)+'%'; }
 function bgRows(corp){ return CORP_BUDGET.filter(r=>corp==='중국'?(r[0]==='닝보'||r[0]==='북경'):r[0]===corp); }
-function bgSum(rows,typ,mFrom,mTo){ let s=0,any=false; rows.forEach(r=>{ if(r[7]!==typ)return; for(let m=mFrom;m<=mTo;m++){const v=r[7+m]; if(typeof v==='number'){s+=v;any=true;}} }); return any?s:null; }
+function bgSum(rows,typ,mFrom,mTo){ let s=0,any=false; if(typ==='실적')mTo=Math.min(mTo,BG_ACT_LAST); rows.forEach(r=>{ if(r[7]!==typ)return; for(let m=mFrom;m<=mTo;m++){const v=r[7+m]; if(typeof v==='number'){s+=v;any=true;}} }); return any?s:null; }
 function bgSeries(rows,typ){ const a=[]; for(let m=1;m<=12;m++){a.push(bgSum(rows,typ,m,m));} return a; }
 /* 법인 레벨 과목별 집계: 닝보=전체 행 / 북경=부서 행 합(변동)+전체 고정 · 중국=둘 다. 과목(한글) 기준으로 묶는다 */
 function bgItemRows(corp){
@@ -12432,58 +12766,103 @@ function budgetView(){
   const corps=['중국','닝보','북경'];
   let h=`<div class="sec-h"><h2>법인예산 · 계획</h2><span class="hint">중국법인(닝보 · 북경) 비용 예산 · 3개월 예측 · 실행 — 원본 「3个月预测费用管理执行表」 · 단위 K RMB(천 위안) · 과목별 · 부서별</span><span class="line"></span><span class="act"><a class="pill-btn" href="https://drive.google.com/drive/folders/${BG_FOLDER}" target="_blank" rel="noopener" style="text-decoration:none">월별 보고 폴더 ↗</a></span></div>`;
   h+='<div class="cf-corps">'+corps.map(c=>`<button class="${corp===c?'on':''}" onclick="bgSetCorp('${c}')">${c==='중국'?'<i class="cf-sq"></i>':''}${c}</button>`).join('')+'</div>';
-  h+=`<div class="bg-mbar"><span class="cf-pl">기준월</span>${Array.from({length:12},(_,i)=>i+1).map(m=>`<button class="${m===M?'on':''}" onclick="bgSetM(${m})">${m}월</button>`).join('')}<span class="cf-pn">3개월 예측 창 = ${M}~${M3}월 · 누적 = 1~${M}월</span></div>`;
+  h+=`<div class="bg-mbar"><span class="cf-pl">기준월</span>${Array.from({length:12},(_,i)=>i+1).map(m=>`<button class="${m===M?'on':''}${m>BG_ACT_LAST?' noact':''}" onclick="bgSetM(${m})" title="${m>BG_ACT_LAST?m+'월: 실적 없음(예측만)':m+'월 실적 있음'}">${m}월</button>`).join('')}<span class="cf-pn">3개월 예측 창 = ${M}~${M3}월 · 누적 = 1~${M}월 · 실적 마감 ${BG_ACT_LAST}월${M>BG_ACT_LAST?` · <b class="bg-warn">${M}월 실적 없음 — 예측 기준</b>`:''}</span></div>`;
+  h+=bgFilesPanel();
   if(!bgHasData(corp))return h+`<div class="seccard cf-card cf-soon"><div class="cf-sh">${esc(corp)} 예산 자료가 없습니다</div><div class="cf-ss">마스터파일 「법인예산」 탭에 ${esc(corp)} 행을 넣고 [구글시트 불러오기]를 누르면 표시됩니다.</div></div>`;
   /* KPI */
-  const yB=bgSum(T,'예산',1,12), yF=bgSum(T,'예측',1,12), cB=bgSum(T,'예산',1,M), cF=bgSum(T,'예측',1,M), cA=bgSum(T,'실적',1,M);
+  const Ma=Math.min(M,BG_ACT_LAST); /* 실적이 있는 마지막 달 — 누적 실적·집행율은 여기까지의 예산과 비교 */
+  const yB=bgSum(T,'예산',1,12), yF=bgSum(T,'예측',1,12), cB=bgSum(T,'예산',1,Ma), cF=bgSum(T,'예측',1,Ma), cA=bgSum(T,'실적',1,Ma);
   const mB=bgSum(T,'예산',M,M), mF=bgSum(T,'예측',M,M), mA=bgSum(T,'실적',M,M);
   const qB=bgSum(T,'예산',M,M3), qF=bgSum(T,'예측',M,M3);
-  const sA=bgSum(S,'실적',1,M), sB=bgSum(S,'예산',1,M);
+  const sA=bgSum(S,'실적',1,Ma), sB=bgSum(S,'예산',1,Ma);
   const card=(l,v,s,cls)=>`<div class="om-tile bg-tile${cls?' '+cls:''}"><div class="om-tl">${l}</div><div class="om-tv">${v}</div><div class="om-ts">${s}</div></div>`;
   const rateCls=r=>r==null?'':(r>1.05?'bad':(r>0.95?'warn':'ok'));
   h+='<div class="om-tiles bg-tiles">'
     +card('연간 예산',bgK(yB,0)+'<span class="om-tu">K</span>',`변동 ${bgK(bgSum(T.filter(r=>r[2]==='변동'),'예산',1,12),0)} · 고정 ${bgK(bgSum(T.filter(r=>r[2]==='고정'),'예산',1,12),0)}`)
     +card('연간 예측(전망)',bgK(yF,0)+'<span class="om-tu">K</span>',`예산 대비 ${bgSign(yF!=null&&yB?yF/yB-1:null)} · ${yF!=null&&yB?(yF<=yB?'예산 내':'예산 초과'):'—'}`,rateCls(yF!=null&&yB?yF/yB:null))
-    +card(`1~${M}월 누적 실적`,bgK(cA,0)+'<span class="om-tu">K</span>',`집행율 ${bgPct(cA,cB)} · 예산 ${bgK(cB,0)} · 예측 ${bgK(cF,0)}`,rateCls(cA!=null&&cB?cA/cB:null))
-    +card(`${M}월 당월`,bgK(mA!=null?mA:mF,0)+'<span class="om-tu">K</span>',`예산 ${bgK(mB,0)} · 예측 ${bgK(mF,0)} · 집행율 ${bgPct(mA,mB)}`,rateCls(mA!=null&&mB?mA/mB:null))
+    +card(`1~${Ma}월 누적 실적${M>Ma?' (실적 마감)':''}`,bgK(cA,0)+'<span class="om-tu">K</span>',`집행율 ${bgPct(cA,cB)} · 예산 ${bgK(cB,0)} · 예측 ${bgK(cF,0)}`,rateCls(cA!=null&&cB?cA/cB:null))
+    +card(`${M}월 당월${mA==null?' (실적 없음 · 예측)':''}`,bgK(mA!=null?mA:mF,0)+'<span class="om-tu">K</span>',`예산 ${bgK(mB,0)} · 예측 ${bgK(mF,0)} · 집행율 ${bgPct(mA,mB)}`,rateCls(mA!=null&&mB?mA/mB:null))
     +card(`${M}~${M3}월 3개월 예측`,bgK(qF,0)+'<span class="om-tu">K</span>',`예산 ${bgK(qB,0)} · 차이 ${bgSign(qF!=null&&qB?qF/qB-1:null)}`,rateCls(qF!=null&&qB?qF/qB:null))
-    +card(`매출 대비 비용율 (1~${M}월)`,bgPct(cA,sA),`실적 기준 · 예산 기준 ${bgPct(cB,sB)} · 매출(-VAT) ${bgK(sA,0)}K`)
+    +card(`매출 대비 비용율 (1~${Ma}월)`,bgPct(cA,sA),`실적 기준 · 예산 기준 ${bgPct(cB,sB)} · 매출(-VAT) ${bgK(sA,0)}K`)
     +'</div>';
   /* 탭 */
-  const TABS=[['item','① 항목별'],['dept','② 부서별'],['trend','③ 월별 추이'],['fc','④ 3개월 예측']];
+  /* 2026-12-22 요청: 항목별 + 3개월 예측을 한 탭으로 (월별 추이는 별도 유지) */
+  if(BG_TAB==='fc')BG_TAB='item';
+  const TABS=[['item','① 항목별 · 3개월 예측'],['dept','② 부서별'],['trend','③ 월별 추이']];
   h+='<div class="pm-tabs dly-tabs">'+TABS.map(t=>`<button class="${BG_TAB===t[0]?'on':''}" onclick="bgSetTab('${t[0]}')">${t[1]}</button>`).join('')+'</div>';
-  if(BG_TAB==='item')h+=bgItemTab(corp,M,items,T,S);
+  if(BG_TAB==='item')h+=bgItemTab(corp,M,items,T,S)+bgFcTab(corp,M,M3,items,T,S);
   else if(BG_TAB==='dept')h+=bgDeptTab(corp,M);
-  else if(BG_TAB==='trend')h+=bgTrendTab(corp,M,items,T);
-  else h+=bgFcTab(corp,M,M3,items,T,S);
-  h+='<div class="ov-foot">※ 단위 K RMB(천 위안) · 집행율 = 실적 ÷ 예산 · 예측(전망) = 법인이 매월 갱신하는 3개월 예측값(지난 달은 실적과 같음) · 비용율 = 비용 ÷ 매출액(-VAT) · 북경 변동비는 부서 시트 합, 고정비(인건비)는 법인 합계 · 닝보는 2026년 부서별 시트가 비어 있어 법인 합계만 · 값은 마스터파일 「법인예산」 탭 연동(없으면 내장 스냅샷 · 2026년 8월 말 기준)</div>';
+  else h+=bgTrendTab(corp,M,items,T);
+  h+='<div class="ov-foot">※ 단위 K RMB(천 위안) · 집행율 = 실적 ÷ 예산 · 예측(전망) = 법인이 매월 갱신하는 3개월 예측값(지난 달은 실적과 같음) · 비용율 = 비용 ÷ 매출액(-VAT) · 북경 변동비는 부서 시트 합, 고정비(인건비)는 법인 합계 · 닝보는 2026년 부서별 시트가 비어 있어 법인 합계만 · 값은 마스터파일 「법인예산」 탭 연동(없으면 내장 스냅샷 · 최신 실행표 0831 기준) · 실적 마감 ${BG_ACT_LAST}월 — 그 뒤 달은 예측만, 없는 값은 「없음」</div>';
   return h;
 }
+/* 드라이브 월별 폴더 연동 — 1~12월 자료 현황 (없는 달은 「없음」) */
+let BG_FP=true; try{BG_FP=localStorage.getItem('wr_bgfp')!=='0';}catch(e){}
+function bgTogFP(){BG_FP=!BG_FP;try{localStorage.setItem('wr_bgfp',BG_FP?'1':'0');}catch(e){}render();}
+function bgFilesPanel(){
+  const K={nx:'닝보 실행표',bx:'북경 실행표',np:'닝보 보고',bp:'북경 보고',pd:'본부 PDF'};
+  const byM={}; BG_FILES.forEach(([m,fid,fs])=>{byM[m]={fid,fs};});
+  const months=Array.from({length:12},(_,i)=>i+1);
+  const cnt=BG_FILES.reduce((a,x)=>a+x[2].length,0);
+  let h=`<div class="bg-fp${BG_FP?'':' closed'}"><div class="bg-fp-h" onclick="bgTogFP()"><span class="ar">${BG_FP?'▾':'▸'}</span><b>월별 실행표 · 보고 자료 (드라이브 폴더 연동)</b><span>1~12월 · 폴더 ${BG_FILES.length}개 · 파일 ${cnt}건 · 12/22 기준 · 없는 달은 「없음」</span><a class="pill-btn" href="https://drive.google.com/drive/folders/${BG_FOLDER}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="text-decoration:none;margin-left:auto">폴더 열기 ↗</a></div>`;
+  if(!BG_FP)return h+'</div>';
+  const lnk=(f)=>`<a href="https://drive.google.com/file/d/${f[1]}/view" target="_blank" rel="noopener" title="${esc(f[2])}">${f[0]==='pd'?'PDF':f[0].endsWith('p')?'PPT':'XLSX'}</a>`;
+  h+='<table class="ov-tbl cf-t bg-t bg-fpt"><thead><tr><th class="rl">구분</th>'+months.map(m=>`<th class="${m===BG_M?'bg-on':''}">${m}월</th>`).join('')+'</tr></thead><tbody>';
+  [['nx','닝보 실행표 (xlsx)'],['bx','북경 실행표 (xlsx)'],['np','닝보 지출 보고 (ppt)'],['bp','북경 지출 보고 (ppt)'],['pd','마케팅본부 보고 (pdf)']].forEach(([k,lb])=>{
+    h+=`<tr><td class="rl cf-k">${lb}</td>`+months.map(m=>{const o=byM[m]; const fs=o?o.fs.filter(f=>f[0]===k):[];
+      if(!o)return `<td class="${m===BG_M?'bg-on':''}"><span class="bg-none">${m>9?'폴더 없음':'없음'}</span></td>`;
+      return `<td class="${m===BG_M?'bg-on':''}">${fs.length?fs.map(lnk).join(' '):'<span class="bg-none">없음</span>'}</td>`;}).join('')+'</tr>';});
+  h+=`<tr class="bg-fp-act"><td class="rl cf-k">대시보드 실적 반영</td>${months.map(m=>`<td class="${m===BG_M?'bg-on':''}">${m<=BG_ACT_LAST?'<b class="ok">실적</b>':(m<=11?'<b class="fc">예측</b>':'<span class="bg-none">없음</span>')}</td>`).join('')}</tr>`;
+  h+='</tbody></table>';
+  h+=`<div class="bg-fp-note">※ <b>1~3월 폴더에는 닝보 실행표만 있음(북경 미제출)</b> — 화면의 북경 1~3월 수치는 9월 실행표(0831)에 소급 기재된 값 · 8월 폴더에는 실행표가 없고 보고 PPT·PDF만 있음(8~10월 실행표는 7월 폴더, 0729/0730 작성) · 10~11월은 폴더 자체가 없음 · 실적은 ${BG_ACT_LAST}월까지만 반영하고 9~11월은 예측(실행표의 9~11월 「实际」 칸은 예측 복사값이라 실적으로 보지 않음) · 12월은 예측도 없음 → 「없음」</div></div>`;
+  return h;}
+/* 차트 공통: 불릿(막대 = 실적 · 세로선 = 예산) · 100% 구성 막대 */
+const BG_PAL=['#1e6f5c','#2f9e79','#7cc4a8','#1e3a8a','#4a90d9','#9cc4e4','#9a7a10','#d4a017','#64748b','#94a3b8','#b85042','#e0a899'];
+function bgBullet(list,opt){ /* list: [{lb,a,b,sub}] */
+  opt=opt||{}; const mx=Math.max(1,...list.map(x=>Math.max(x.a||0,x.b||0)));
+  return `<div class="bgb${opt.cls?' '+opt.cls:''}">${list.map(x=>{const r=(x.a!=null&&x.b)?x.a/x.b:null; const c=r==null?'na':(r>1.05?'bad':(r>0.95?'warn':'ok'));
+    return `<div class="bgb-r"><div class="bgb-l" title="${esc(x.lb)}">${esc(x.lb)}</div><div class="bgb-t"><i class="${c}" style="width:${Math.max(0,Math.min(100,(x.a||0)/mx*100)).toFixed(1)}%"></i>${x.b?`<b style="left:${Math.min(100,x.b/mx*100).toFixed(1)}%" title="예산 ${bgK(x.b,0)}K"></b>`:''}</div><div class="bgb-v"><b>${x.a!=null?bgK(x.a,0):'<span class=\"bg-none\">없음</span>'}</b><small class="${c}">${r!=null?Math.round(r*100)+'%':''}</small>${x.sub?`<em>${x.sub}</em>`:''}</div></div>`;}).join('')}</div>`;}
+function bgShare(list,opt){ /* list: [{lb,v}] → 100% 막대 + 범례 */
+  opt=opt||{}; const tot=list.reduce((a,x)=>a+Math.max(0,x.v||0),0)||1;
+  const L=list.map((x,i)=>Object.assign({},x,{p:Math.max(0,x.v||0)/tot,c:BG_PAL[i%BG_PAL.length]}));
+  return `<div class="bgs"><div class="bgs-bar">${L.map(x=>`<i style="width:${(x.p*100).toFixed(2)}%;background:${x.c}" title="${esc(x.lb)} ${bgK(x.v,0)}K · ${Math.round(x.p*100)}%">${x.p>=.07?Math.round(x.p*100)+'%':''}</i>`).join('')}</div>
+    <div class="bgs-lg">${L.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.lb)}<b>${bgK(x.v,0)}</b><small>${Math.round(x.p*100)}%</small></span>`).join('')}</div></div>`;}
 /* ① 항목별 */
 function bgItemTab(corp,M,items,T,S){
   const cell=(v,b)=>`<td class="${b?'bg-b':''}">${bgK(v)}</td>`;
-  const rt=(a,b)=>{const r=(a!=null&&b)?a/b:null; if(r==null)return '<td class="cf-na">—</td>';
-    const w=Math.max(2,Math.min(100,Math.round(r*100))); const c=r>1.05?'bad':(r>0.95?'warn':'ok');
-    return `<td class="bg-rt ${c}"><span>${Math.round(r*100)}%</span><i><b style="width:${w}%"></b></i></td>`;};
-  let h=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 과목별 예산 · 예측 · 실적 <span class="ov-sub">${M}월 당월 / 1~${M}월 누적 / 연간 · K RMB</span></div>`
+  /* 2026-12-22 요청: 집행율 막대 삭제(숫자만) · 비중 열 추가 · 위에 차트 */
+  const rt=(a,b,x)=>{const r=(a!=null&&b)?a/b:null; if(r==null)return `<td class="${x||''} bg-na"><span class="bg-none">없음</span></td>`;
+    const c=r>1.05?'bad':(r>0.95?'warn':'ok'); return `<td class="${x||''} bg-rt2 ${c}">${Math.round(r*100)}%</td>`;};
+  const Ma=Math.min(M,BG_ACT_LAST); const totMA=bgSum(T,'실적',M,M), totCA=bgSum(T,'실적',1,M), totMF=bgSum(T,'예측',M,M);
+  const sh=(v,tot,x)=>`<td class="${x||''} bg-sh">${(v!=null&&tot)?Math.round(v/tot*100)+'%':'<span class="bg-none">—</span>'}</td>`;
+  const V=items.filter(x=>x.kind==='변동'), F=items.filter(x=>x.kind==='고정');
+  /* 차트 ① 과목별 누적 실적(불릿: 막대 = 실적, 선 = 예산) ② 구성(변동/고정 · 상위 과목) */
+  const bl=items.map(x=>({lb:x.ko,a:bgSum(x.rows,'실적',1,Ma),b:bgSum(x.rows,'예산',1,Ma),kind:x.kind})).filter(x=>x.a||x.b).sort((p,q)=>(q.a||0)-(p.a||0));
+  const top=bl.slice(0,10); const rest=bl.slice(10); if(rest.length)top.push({lb:`기타 ${rest.length}과목`,a:rest.reduce((a,x)=>a+(x.a||0),0),b:rest.reduce((a,x)=>a+(x.b||0),0)});
+  const vA=bgSum(T.filter(r=>r[2]==='변동'),'실적',1,Ma)||0, fA=bgSum(T.filter(r=>r[2]==='고정'),'실적',1,Ma)||0;
+  const shareList=bl.slice(0,6).map(x=>({lb:x.lb,v:x.a||0})); const restV=bl.slice(6).reduce((a,x)=>a+(x.a||0),0); if(restV)shareList.push({lb:'기타',v:restV});
+  let h=`<div class="bg-2col"><div class="seccard cf-card"><div class="ov-sec">과목별 1~${Ma}월 실적 vs 예산 <span class="ov-sub">막대 = 실적 · 세로선 = 예산 · % = 집행율 · 상위 10과목 · K RMB</span></div>${totCA==null?'<div class="bg-none-box">실적 없음</div>':bgBullet(top)}<div class="bg-lgd"><i class="ok"></i>95% 이하 <i class="warn"></i>95~105% <i class="bad"></i>105% 초과 <i class="mk"></i>예산</div></div>
+    <div class="seccard cf-card"><div class="ov-sec">비용 구성 <span class="ov-sub">1~${Ma}월 실적 비중 · K RMB</span></div>
+      <div class="bg-sh-h">변동 · 고정</div>${bgShare([{lb:'변동비',v:vA},{lb:'고정비(인건비)',v:fA}])}
+      <div class="bg-sh-h" style="margin-top:12px">과목 상위 6 + 기타</div>${bgShare(shareList)}</div></div>`;
+  h+=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 과목별 예산 · 예측 · 실적 <span class="ov-sub">${M}월 당월 / 1~${M}월 누적 / 연간 · K RMB · 비중 = 과목 실적 ÷ 전체 실적${M>BG_ACT_LAST?` · ${M}월 실적 없음(예측 비중)`:''}</span></div>`
     +'<table class="ov-tbl cf-t bg-t"><thead>'
-    +`<tr><th rowspan="2" class="rl">과목</th><th rowspan="2" class="rl">원문</th><th class="gh bd-x" colspan="4">${M}월 당월</th><th class="gh bd-x" colspan="4">1~${M}월 누적</th><th class="gh" colspan="3">연간</th></tr>`
-    +'<tr class="sub"><th>예산</th><th>예측</th><th>실적</th><th class="bd-x">집행율</th><th>예산</th><th>예측</th><th>실적</th><th class="bd-x">집행율</th><th>예산</th><th>예측</th><th>잔여</th></tr></thead><tbody>';
+    +`<tr><th rowspan="2" class="rl">과목</th><th rowspan="2" class="rl">원문</th><th class="gh bd-x" colspan="5">${M}월 당월</th><th class="gh bd-x" colspan="5">1~${M}월 누적${M>Ma?` <small>(실적·집행율은 1~${Ma}월)</small>`:''}</th><th class="gh" colspan="3">연간</th></tr>`
+    +'<tr class="sub"><th>예산</th><th>예측</th><th>실적</th><th>집행율</th><th class="bd-x">비중</th><th>예산</th><th>예측</th><th>실적</th><th>집행율</th><th class="bd-x">비중</th><th>예산</th><th>예측</th><th>잔여</th></tr></thead><tbody>';
   const row=(lb,cn,rows,cls)=>{
     const mB=bgSum(rows,'예산',M,M),mF=bgSum(rows,'예측',M,M),mA=bgSum(rows,'실적',M,M);
-    const cB=bgSum(rows,'예산',1,M),cF=bgSum(rows,'예측',1,M),cA=bgSum(rows,'실적',1,M);
+    const cB=bgSum(rows,'예산',1,M),cF=bgSum(rows,'예측',1,M),cA=bgSum(rows,'실적',1,M),cBa=bgSum(rows,'예산',1,Ma);
     const yB=bgSum(rows,'예산',1,12),yF=bgSum(rows,'예측',1,12);
     if([mB,mF,mA,cB,cF,cA,yB,yF].every(v=>!v))return '';
     return `<tr class="${cls||''}"><td class="rl cf-k">${esc(lb)}</td><td class="rl bg-cn">${esc(cn||'')}</td>`
-      +cell(mB)+cell(mF)+cell(mA,1)+rt(mA,mB).replace('<td class="','<td class="bd-x ')
-      +cell(cB)+cell(cF)+cell(cA,1)+rt(cA,cB).replace('<td class="','<td class="bd-x ')
+      +cell(mB)+cell(mF)+cell(mA,1)+rt(mA,mB)+(totMA!=null?sh(mA,totMA,'bd-x'):sh(mF,totMF,'bd-x'))
+      +cell(cB)+cell(cF)+cell(cA,1)+rt(cA,cBa)+sh(cA,totCA,'bd-x')
       +cell(yB)+cell(yF)+`<td class="${(yB!=null&&cA!=null&&yB-cA<0)?'cf-bad':''}">${bgK(yB!=null?yB-(cA||0):null)}</td></tr>`;};
-  const V=items.filter(x=>x.kind==='변동'), F=items.filter(x=>x.kind==='고정');
-  h+=`<tr class="bg-grp"><td colspan="13" class="rl">변동비</td></tr>`;
+  h+=`<tr class="bg-grp"><td colspan="15" class="rl">변동비</td></tr>`;
   V.forEach(x=>{h+=row(x.ko,x.cn,x.rows);});
   h+=row('변동비 소계','',T.filter(r=>r[2]==='변동'),'ov-sub-row');
   {const SUB=bgRows(corp).filter(r=>r[2]==='소계'); if(SUB.length&&corp!=='닝보'){const rr=row('재무 汇总 변동비 소계 (참고)','法人汇总',SUB,'bg-ref'); if(rr)h+=rr;}}
-  h+=`<tr class="bg-grp"><td colspan="13" class="rl">고정비</td></tr>`;
+  h+=`<tr class="bg-grp"><td colspan="15" class="rl">고정비</td></tr>`;
   F.forEach(x=>{h+=row(x.ko,x.cn,x.rows);});
   h+=row('고정비 소계','',T.filter(r=>r[2]==='고정'),'ov-sub-row');
   h+=row('합계','',T,'ov-tot-row');
@@ -12491,10 +12870,10 @@ function bgItemTab(corp,M,items,T,S){
   const sM=bgSum(S,'실적',M,M),sBm=bgSum(S,'예산',M,M),sFm=bgSum(S,'예측',M,M), sC=bgSum(S,'실적',1,M),sBc=bgSum(S,'예산',1,M),sFc=bgSum(S,'예측',1,M), sY=bgSum(S,'예산',1,12),sYF=bgSum(S,'예측',1,12);
   const tMb=bgSum(T,'예산',M,M),tMf=bgSum(T,'예측',M,M),tMa=bgSum(T,'실적',M,M),tCb=bgSum(T,'예산',1,M),tCf=bgSum(T,'예측',1,M),tCa=bgSum(T,'실적',1,M),tYb=bgSum(T,'예산',1,12),tYf=bgSum(T,'예측',1,12);
   if(S.length){
-    h+=`<tr class="bg-sales"><td class="rl cf-k">매출액(-VAT)</td><td class="rl bg-cn">销售额</td>${cell(sBm)}${cell(sFm)}${cell(sM,1)}<td class="bd-x cf-na">—</td>${cell(sBc)}${cell(sFc)}${cell(sC,1)}<td class="bd-x cf-na">—</td>${cell(sY)}${cell(sYF)}<td class="cf-na">—</td></tr>`;
+    h+=`<tr class="bg-sales"><td class="rl cf-k">매출액(-VAT)</td><td class="rl bg-cn">销售额</td>${cell(sBm)}${cell(sFm)}${cell(sM,1)}<td class="cf-na">—</td><td class="bd-x cf-na">—</td>${cell(sBc)}${cell(sFc)}${cell(sC,1)}<td class="cf-na">—</td><td class="bd-x cf-na">—</td>${cell(sY)}${cell(sYF)}<td class="cf-na">—</td></tr>`;
     const p=(a,b)=>`<td>${bgPct(a,b)}</td>`;
-    h+=`<tr class="bg-ratio"><td class="rl cf-k">비용율 (비용 ÷ 매출)</td><td class="rl bg-cn">(%)</td>${p(tMb,sBm)}${p(tMf,sFm)}<td class="bg-b">${bgPct(tMa,sM)}</td><td class="bd-x cf-na">—</td>${p(tCb,sBc)}${p(tCf,sFc)}<td class="bg-b">${bgPct(tCa,sC)}</td><td class="bd-x cf-na">—</td>${p(tYb,sY)}${p(tYf,sYF)}<td class="cf-na">—</td></tr>`;}
-  h+='</tbody></table><div class="ov-foot">※ 「재무 汇总 변동비 소계」는 북경 재무 집계표의 변동비 합(2월부터 영업본부 비용이 빠져 있음 — 부서 시트 합과 차이) · 집행율 막대: 95% 이하 초록 · 95~105% 주황 · 105% 초과 빨강 · 잔여 = 연간 예산 − 누적 실적(음수 = 이미 초과) · 중국(합계)은 닝보·북경 과목명이 달라 한글 과목으로 묶음</div></div>';
+    h+=`<tr class="bg-ratio"><td class="rl cf-k">비용율 (비용 ÷ 매출)</td><td class="rl bg-cn">(%)</td>${p(tMb,sBm)}${p(tMf,sFm)}<td class="bg-b">${bgPct(tMa,sM)}</td><td class="cf-na">—</td><td class="bd-x cf-na">—</td>${p(tCb,sBc)}${p(tCf,sFc)}<td class="bg-b">${bgPct(tCa,sC)}</td><td class="cf-na">—</td><td class="bd-x cf-na">—</td>${p(tYb,sY)}${p(tYf,sYF)}<td class="cf-na">—</td></tr>`;}
+  h+='</tbody></table><div class="ov-foot">※ 「재무 汇总 변동비 소계」는 북경 재무 집계표의 변동비 합(2월부터 영업본부 비용이 빠져 있음 — 부서 시트 합과 차이) · 집행율 = 실적 ÷ 예산(95% 이하 초록 · 95~105% 주황 · 105% 초과 빨강) · 비중 = 과목 실적 ÷ 전체 실적 · 잔여 = 연간 예산 − 누적 실적(음수 = 이미 초과) · 중국(합계)은 닝보·북경 과목명이 달라 한글 과목으로 묶음 · 없음 = 실행표에 값 없음</div></div>';
   return h;
 }
 /* ② 부서별 */
@@ -12503,17 +12882,24 @@ function bgDeptTab(corp,M){
   if(!depts.length)return `<div class="seccard cf-card cf-soon"><div class="cf-sh">${esc(corp)} 부서별 자료가 없습니다</div><div class="cf-ss">${corp==='닝보'?'닝보 실행표의 2026년 부서별 시트(2026预算-销售本部 등)가 비어 있습니다 — 법인이 채우면 「법인예산」 탭에 부서 행을 추가해 표시합니다.':'마스터파일 「법인예산」 탭에 부서 행을 넣어 주세요.'}</div></div>`;
   const rng=BG_RANGE, from=rng==='mon'?M:1, to=rng==='year'?12:M, rl=rng==='mon'?M+'월':(rng==='year'?'연간':'1~'+M+'월');
   const DR=d=>bgRows(corp).filter(r=>r[1]===d&&(r[2]==='변동'||r[2]==='고정'));
-  let h=`<div class="bg-sub"><span class="cf-pl">범위</span><span class="cf-seg" style="margin:0">${[['mon',M+'월'],['cum','1~'+M+'월 누적'],['year','연간']].map(t=>`<button class="${rng===t[0]?'on':''}" onclick="bgSetRange('${t[0]}')">${t[1]}</button>`).join('')}</span>`
-    +`<span class="cf-pl" style="margin-left:14px">매트릭스 값</span><span class="cf-seg" style="margin:0">${BG_TYPES.map(t=>`<button class="${BG_VT===t?'on':''}" onclick="bgSetVT('${t}')">${t}</button>`).join('')}</span></div>`;
+  /* 2026-12-22 요청: 매트릭스 값·범위를 각각 한 줄 탭으로 */
+  let h=`<div class="bg-tabrow"><span class="lb">매트릭스 값</span><div class="pm-tabs ev-sub bg-tabs">${BG_TYPES.map(t=>`<button class="${BG_VT===t?'on':''}" onclick="bgSetVT('${t}')">${t}</button>`).join('')}</div></div>`
+    +`<div class="bg-tabrow"><span class="lb">범위</span><div class="pm-tabs ev-sub bg-tabs">${[['mon',M+'월'],['cum','1~'+M+'월 누적'],['year','연간']].map(t=>`<button class="${rng===t[0]?'on':''}" onclick="bgSetRange('${t[0]}')">${t[1]}</button>`).join('')}</div></div>`;
   /* 부서 카드 */
   h+='<div class="bg-dcards">';
-  depts.forEach(d=>{const R=DR(d); const b=bgSum(R,'예산',from,to),f=bgSum(R,'예측',from,to),a=bgSum(R,'실적',from,to); const r=(a!=null&&b)?a/b:null;
+  const toA=Math.min(to,BG_ACT_LAST); const bA=R=>bgSum(R,'예산',from,toA);
+  depts.forEach(d=>{const R=DR(d); const b=bgSum(R,'예산',from,to),f=bgSum(R,'예측',from,to),a=bgSum(R,'실적',from,to); const r=(a!=null&&bA(R))?a/bA(R):null;
     h+=`<div class="bg-dc${BG_DEPT===d?' on':''}" onclick="bgSetDept('${esc(d)}')"><div class="bg-dn">${esc(d)}<span>${corp==='중국'?esc(R[0]?R[0][0]:''):''}</span></div>
       <div class="bg-dv"><b>${bgK(a,0)}</b><small>K 실적</small></div>
       <div class="bg-dm">예산 ${bgK(b,0)} · 예측 ${bgK(f,0)}</div>
       <div class="bg-dbar"><i style="width:${Math.min(100,Math.round((r||0)*100))}%" class="${r==null?'':(r>1.05?'bad':(r>0.95?'warn':'ok'))}"></i></div>
       <div class="bg-dr">집행율 <b>${bgPct(a,b)}</b> · ${rl}</div></div>`;});
   h+='</div>';
+  /* 2026-12-22 요청: 부서별 비중 · 집행율 시각화 */
+  {const dl=depts.map(d=>{const R=DR(d);return {d,a:bgSum(R,'실적',from,to),b:bgSum(R,'예산',from,to),ba:bA(R),f:bgSum(R,'예측',from,to)};});
+   const anyA=dl.some(x=>x.a!=null);
+   h+=`<div class="bg-2col"><div class="seccard cf-card"><div class="ov-sec">부서별 집행율 <span class="ov-sub">${rl}${anyA&&toA<to?` (실적은 ~${toA}월)`:''} · 막대 = ${anyA?'실적':'예측(실적 없음)'} · 세로선 = 예산 · K RMB</span></div>${bgBullet(dl.map(x=>({lb:x.d,a:anyA?x.a:x.f,b:anyA?x.ba:x.b})))}<div class="bg-lgd"><i class="ok"></i>95% 이하 <i class="warn"></i>95~105% <i class="bad"></i>105% 초과 <i class="mk"></i>예산</div></div>
+     <div class="seccard cf-card"><div class="ov-sec">부서별 비중 <span class="ov-sub">${rl} · 예산 vs ${anyA?'실적':'예측'} 구성</span></div><div class="bg-sh-h">예산</div>${bgShare(dl.map(x=>({lb:x.d,v:x.b||0})))}<div class="bg-sh-h" style="margin-top:12px">${anyA?'실적':'예측'}</div>${bgShare(dl.map(x=>({lb:x.d,v:(anyA?x.a:x.f)||0})))}</div></div>`;}
   /* 부서 × 과목 매트릭스 */
   const kos=[]; depts.forEach(d=>DR(d).forEach(r=>{if(kos.indexOf(r[5])<0)kos.push(r[5]);}));
   h+=`<div class="seccard cf-card"><div class="ov-sec">부서 × 과목 <span class="ov-sub">${esc(BG_VT)} · ${rl} · K RMB · 칸을 누르면 아래에 세부(지역·담당) 표시</span></div>`
@@ -12545,21 +12931,26 @@ function bgTrendTab(corp,M,items,T){
   const sel=opts.some(o=>o[0]===BG_ITEM)?BG_ITEM:'';
   const rows=sel?(items.find(x=>(x.kind+'|'+x.ko)===sel)||{rows:[]}).rows:T;
   const B=bgSeries(rows,'예산'),F=bgSeries(rows,'예측'),A=bgSeries(rows,'실적');
-  const mx=Math.max(1,...B.map(v=>v||0),...F.map(v=>v||0),...A.map(v=>v||0))*1.15;
-  const W=760,H=230,L=58,R=16,TP=14,BT=30,base=H-BT,band=(W-L-R)/12,bw=Math.min(22,band*0.3);
+  /* 2026-12-22 요청: 그래프 색·크기 정리 — 예산 = 넓고 옅은 막대(뒤), 실적 = 좁은 틸 막대(앞, 불릿), 예측 = 남색 가는 선 · 높이 고정 */
+  const mx=Math.max(1,...B.map(v=>v||0),...F.map(v=>v||0),...A.map(v=>v||0))*1.12;
+  const W=1000,H=215,L=54,R=14,TP=22,BT=26,base=H-BT,band=(W-L-R)/12,bwB=Math.min(44,band*0.56),bwA=Math.min(20,band*0.26);
   const X=i=>L+band*i+band/2, Y=v=>TP+(base-TP)*(1-(v||0)/mx);
   let g='',yl=''; const step=niceStep(mx,4);
-  for(let v=0;v<=mx;v+=step){g+=`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#eef1f5"/>`;yl+=`<text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#9aa2ad">${bgK(v,0)}</text>`;}
-  let bars='',xl='',lp=[],dots='';
-  for(let i=0;i<12;i++){const cx=X(i),cur=(i+1===M);
-    if(B[i])bars+=`<rect x="${(cx-bw-1).toFixed(1)}" y="${Y(B[i]).toFixed(1)}" width="${bw}" height="${(base-Y(B[i])).toFixed(1)}" fill="#cfd5dc"/>`;
-    if(A[i])bars+=`<rect x="${(cx+1).toFixed(1)}" y="${Y(A[i]).toFixed(1)}" width="${bw}" height="${(base-Y(A[i])).toFixed(1)}" fill="${A[i]>(B[i]||0)*1.05?'#d96565':'#5b8a6e'}"/>`;
-    if(F[i]!=null){lp.push(`${cx.toFixed(1)},${Y(F[i]).toFixed(1)}`);dots+=`<circle cx="${cx.toFixed(1)}" cy="${Y(F[i]).toFixed(1)}" r="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>`;}
-    xl+=`<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="11" font-weight="${cur?'800':'600'}" fill="${cur?'#1e6f5c':'#8b93a0'}">${i+1}월</text>`;}
-  const line=lp.length>1?`<polyline points="${lp.join(' ')}" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4"/>`:'';
-  let h=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 월별 예산 · 예측 · 실적 추이 <span class="ov-sub">K RMB · 막대 = 예산(회색) · 실적(초록, 예산 105% 초과 빨강) · 점선 = 예측</span>`
+  for(let v=0;v<=mx;v+=step){g+=`<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W-R}" y2="${Y(v).toFixed(1)}" stroke="${v?'#eceff3':'#cbd5e1'}"/>`;yl+=`<text x="${L-8}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#8b93a0">${bgK(v,0)}</text>`;}
+  let bars='',xl='',lp=[],dots='',lbl='',cur='';
+  for(let i=0;i<12;i++){const cx=X(i),isC=(i+1===M);
+    if(isC)cur=`<rect x="${(cx-band/2+2).toFixed(1)}" y="${TP-10}" width="${(band-4).toFixed(1)}" height="${(base-TP+10).toFixed(1)}" fill="#f1f7f4"/>`;
+    if(B[i])bars+=`<rect x="${(cx-bwB/2).toFixed(1)}" y="${Y(B[i]).toFixed(1)}" width="${bwB.toFixed(1)}" height="${(base-Y(B[i])).toFixed(1)}" fill="#e3e8ee"/>`;
+    if(A[i]){const over=A[i]>(B[i]||0)*1.05&&B[i]; bars+=`<rect x="${(cx-bwA/2).toFixed(1)}" y="${Y(A[i]).toFixed(1)}" width="${bwA.toFixed(1)}" height="${(base-Y(A[i])).toFixed(1)}" fill="${isC?'#1e6f5c':'#2f9e79'}"/>`;
+      if(over)bars+=`<rect x="${(cx-bwA/2).toFixed(1)}" y="${(Y(A[i])-3).toFixed(1)}" width="${bwA.toFixed(1)}" height="3" fill="#c0392b"/>`;
+      if(isC)lbl+=`<text x="${cx.toFixed(1)}" y="${(Math.min(Y(A[i]),F[i]!=null?Y(F[i]):1e9)-8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${bgK(A[i],0)}</text>`;}
+    if(F[i]!=null){lp.push(`${cx.toFixed(1)},${Y(F[i]).toFixed(1)}`);dots+=`<circle cx="${cx.toFixed(1)}" cy="${Y(F[i]).toFixed(1)}" r="2.6" fill="#1e3a8a"/>`;}
+    xl+=`<text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="${isC?'800':'600'}" fill="${isC?'#1e6f5c':'#8b93a0'}">${i+1}월</text>`;}
+  const line=lp.length>1?`<polyline points="${lp.join(' ')}" fill="none" stroke="#1e3a8a" stroke-width="1.6" stroke-linejoin="round"/>`:'';
+  let h=`<div class="seccard cf-card"><div class="ov-sec">${esc(corp)} · 월별 예산 · 예측 · 실적 추이 <span class="ov-sub">K RMB</span>`
+    +`<span class="bg-lg"><i style="background:#e3e8ee"></i>예산<i style="background:#2f9e79"></i>실적<i class="ln"></i>예측<i style="background:#c0392b;height:3px"></i>예산 105% 초과</span>`
     +`<select class="calx-dd" style="margin-left:auto" onchange="bgSetItem(this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===sel?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`
-    +`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}${yl}${bars}${line}${dots}${xl}</svg>`
+    +`<svg viewBox="0 0 ${W} ${H}" class="bg-svg" preserveAspectRatio="xMidYMid meet">${cur}${g}${yl}${bars}${line}${dots}${lbl}${xl}</svg>`
     +'<table class="ov-tbl cf-t bg-t cf-det" style="margin-top:10px"><thead><tr><th class="rl">구분</th>'+Array.from({length:12},(_,i)=>`<th class="${i+1===M?'bg-on':''}">${i+1}월</th>`).join('')+'<th>연간</th></tr></thead><tbody>';
   const tr=(lb,ser,b)=>`<tr class="${b?'cf-tot':''}"><td class="rl cf-k">${lb}</td>${ser.map((v,i)=>`<td class="${i+1===M?'bg-on':''}">${v!=null?bgK(v):''}</td>`).join('')}<td class="bg-b">${bgK(ser.reduce((a,v)=>a+(v||0),0))}</td></tr>`;
   h+=tr('예산',B)+tr('예측',F)+tr('실적',A,1);
@@ -12609,7 +13000,125 @@ function bgImport(hdr,body,ci,has){
   CORP_BUDGET=out; try{setDataYear('budget');}catch(e){} return out.length;
 }
 
+const CNWK_EMB=[["1CDAvVTLx37kwG2R728HDQ6rGRuiPl5AU",-1,"2026년 03월_법인보고","folder","2026-11-20",0],["157Hh2lUxadcHYsTZoToelyj853wWGm9p",-1,"2026년 04월_법인보고","folder","2026-11-20",0],["1XE4rpNP-4Np8_eHFnZVGRSwvl7pnD51b",-1,"2026년 05월_법인보고","folder","2026-11-20",0],["1X9kjFY7brLMmqrmfTZTnFMAJgDqaBjyx",-1,"2026년 07월_법인보고","folder","2026-11-20",0],["1bH62ypmtekywxZAXb5SpEBZ_Xo7kAQ66",-1,"2026년 10월 2주차(42W-1016)","folder","2026-11-20",0],["1HFO01OtWQLCuCEsr5wr-iuLoR36yh2AA",-1,"2026년 11월 2주차(W46-11-13)","folder","2026-12-22",0],["1F8oiLlL7aU0BjacxJUlCi44Pu3wtr0pu",-1,"2026년 12월 3주차(51W-12-18)","folder","2026-12-18",0],["13uGFpPs4_lJ0VuxPsGa3hqXAPU5AGYeS",-1,"2026년 1월 1주차(01W-0104)","folder","2026-11-20",0],["1VzgThpcWYW2BUNh-VdIEx0b5gJARiwZF",-1,"2026년 1월 2주차(02W-0105)","folder","2026-12-22",0],["17JK5Qtf4bk9fr_SN2T6Os6ipL8j_Ojdi",-1,"2026년 1월 3주차(03W-0115)","folder","2026-12-22",0],["1Xs9ricOU6Mmnhp7LrdZfMuLAtZ3mPtx2",-1,"2026년 1월 4주차(04W-0122)","folder","2026-12-22",0],["1jxLw8OsEwV8_QfQLyWX_Ye4Mbv0zj6PK",-1,"2026년 1월 4주차(04W-0122)","folder","2026-11-20",0],["1axB8jvr9lALLP0ii3GMvYMPcPMqluTF0",-1,"2026년 1월 4주차(05W-0129)","folder","2026-12-22",0],["1NYVj3fzcWE3L_E-Uc3CI2CN4PFplIW45",-1,"2026년 1월 5주차(05W-0129)","folder","2026-12-22",0],["1ImU4BR1CjDB24kx0ltUYr7WcdqsTUISw",-1,"2026년 1월 주간보고(05W-0129)","folder","2026-11-20",0],["1qTYwBrNe20F8B0pKa6akNwkeV69Et2IA",-1,"2026년 1월 주간보고(날짜미상)","folder","2026-11-20",0],["1NuDFz1cI79byVv-Yrx6bbIdsJdLHgC7y",-1,"2026년 2월 1주차(06W-0205)","folder","2026-11-20",0],["1CE9dP8ji5E9TuyETK-8nIaN7W1gSM-mC",-1,"2026년 2월 1주차(06W-0206)","folder","2026-11-20",0],["1pc2b1S4gaPvz_ZRL5B-enjEvWKyXAoEm",-1,"2026년 2월 1주차(06W-0208)","folder","2026-11-20",0],["1qdZlP1-o7JZ5dJjhkPJCg-WZWU6XPH9p",-1,"2026년 2월 1주차(07W-0209)","folder","2026-11-20",0],["1TuQ9yjD2eQ17ckaj7pjPaJu80PjJeOEG",-1,"2026년 2월 2주차(07W-0212)","folder","2026-11-20",0],["1YcC5F3HTT3BNkbeNt-plgHQlEVWLBcnK",-1,"2026년 2월 4주차(09W-0226)","folder","2026-11-20",0],["1QU9GwA2vEXaXfnB78u2XIeXkEsyZakZT",-1,"2026년 2월 4주차(09W-0227)","folder","2026-11-20",0],["1_meAl0OkabpVtd_paeJ8Wjn-aNJ3KeDk",-1,"2026년 2월 주간보고(날짜미상)","folder","2026-11-20",0],["1OpYS5-fkdEkXD8hVdmj5iW0zAMItPkgX",-1,"2026년 3월 2주차(11W-0313)","folder","2026-11-20",0],["1bLJ30Mzi1cH9BWsat4Q9DntNsifNZqrM",-1,"2026년 3월 3주차(12W-0319)","folder","2026-11-20",0],["1K6hnh50RfrKkO2EoSaU_P0Gr3VF5Ggie",-1,"2026년 3월 4주차(13W-0326)","folder","2026-11-20",0],["1o482gcWs3EOhlLRnP26yh-sx40s3Y70t",-1,"2026년 3월 주간보고(10W-0305)","folder","2026-11-20",0],["1zDje-gizOU27pogQFtKL5SoRTXbwb_7j",-1,"2026년 3월 주간보고(12W-0319)","folder","2026-11-20",0],["1owAqIqTndEhtoC1MpK4BHTyOfbVgG7WX",-1,"2026년 3월 주간보고(13W-0326)","folder","2026-11-20",0],["1OYbPEsK2EiXH4IFFimx8DoujfSRCPuDm",-1,"2026년 3월 주간보고(날짜미상)","folder","2026-11-20",0],["1T_titlwi9mP4Nf-vb1q2Vf8vzf4uJLGb",-1,"2026년 4월 2주차(15W-0409)","folder","2026-11-20",0],["1sVWStZgE8it5xBtxoQP036RTM7kOYjFK",-1,"2026년 4월 3주차(16W-0416)","folder","2026-11-20",0],["1KuNtG53RJsU0r5-FD5l38QpSDIXr_8E4",-1,"2026년 4월 3주차(16W-0417)","folder","2026-11-20",0],["1_txjZ-guF0J3C7tAosONsfFLkOF9LlEB",-1,"2026년 4월 3주차_본부장(16W-0416)","folder","2026-11-20",0],["15fZawQ8CegRqhozcAWyaHet582zvVCIX",-1,"2026년 4월 주간보고(14W-0401)","folder","2026-11-20",0],["1tHN_oMZn_TCWtlmiF6zthG8mZcY3Rq_W",-1,"2026년 4월 주간보고(17W-0423)","folder","2026-11-20",0],["1xTfYgWQathpTbUtFU8rYO0aogv5bJw_d",-1,"2026년 4월 주간보고(18W-0429)","folder","2026-11-20",0],["1e_6s4ZyBrwU_VwWlQg2G4OYreaT_qzqR",-1,"2026년 4월 주간보고(날짜미상)","folder","2026-11-20",0],["1xjwD69Ww6iAc1QXxS4Zk3JuFj--4TXZq",-1,"2026년 5월 4주차(22W-0528)","folder","2026-11-20",0],["1OQwvCpeKxwMdXI3wHQ4mbhYD2nd3_KnY",-1,"2026년 5월 주간보고(19W-0507)","folder","2026-11-20",0],["1Y5XC-aY8Z5t1xtJwCHcupS_3GYr0EGZo",-1,"2026년 5월 주간보고(20W-0514)","folder","2026-11-20",0],["1YF_ftWeK35yHncUTa2H_SpQ5p_p5yfMz",-1,"2026년 5월 주간보고(21W-0521)","folder","2026-11-20",0],["15fqtqtcoOxTwIkxMUWPyoJOPV7s6v-mL",-1,"2026년 5월 주간보고(날짜미상)","folder","2026-11-20",0],["1b6wS1nPrBhm-boH3eADJ2puY8rG3Ru59",-1,"2026년 6월 1주차(23W-0605)","folder","2026-11-20",0],["1Nn-HWhSLaod0YO6ssZ5Fy7lRpb_FHhks",-1,"2026년 6월 2주차(24W-0612)","folder","2026-11-20",0],["1mgEzJCofa-Ct8qR_xZKjSTk7dbR-68WE",-1,"2026년 6월 3주차(25W-0618)","folder","2026-11-20",0],["18nduCrdhUuVHUJiSFOqUAmpFdIDpkFsU",-1,"2026년 6월 4주차(26W-0625)","folder","2026-11-20",0],["1TuiBBYYMWN09SAYcIu-vkxpieTGmeVmv",-1,"2026년 7월 1주차(27W-0704)","folder","2026-11-20",0],["1DDS-nDiQWIdzwk2voA4dsalXNb1uYcqn",-1,"2026년 7월 1주차(28W-0709)","folder","2026-11-20",0],["13r-I7jBJ8sVBOZNU9eBIU9K8gsVGKE3n",-1,"2026년 7월 2주차(28W-0710)","folder","2026-11-20",0],["1KynBF56TJYiV-OPaVrogv80EkiJjiGcI",-1,"2026년 7월 3주차(29W-0717)","folder","2026-11-20",0],["1d3KmFlkusDVwm1wu7SOB4uvxDMPBhW79",-1,"2026년 7월 4주차(30W-0723)","folder","2026-11-20",0],["1G3fcyn8epqFUdAfvg6biR5VaXF5x4MbS",-1,"2026년 7월 주간보고(31W-0730)","folder","2026-11-20",0],["1_TO6JxJ4M5SztdAMBAsfrW4m842kXRy5",-1,"2026년 7월 주간보고(날짜미상)","folder","2026-11-20",0],["1XGlCqwapZ2Org3bUKI7LFLT1Eu9o9RHF",-1,"2026년 8월 주간보고(32W-0806)","folder","2026-11-20",0],["1LsKyjfzqdXiOoyL4EFcYsP63xNg0vBmP",-1,"2026년 8월 주간보고(33W-0813)","folder","2026-11-20",0],["1nKpTGXt9I03oeJOa-CPIFgxxqd7gN5f4",-1,"2026년 8월 주간보고(34W-0820)","folder","2026-11-20",0],["1cC8r3PF0HeGR6bSsHCzTL1vD1NxpgYG9",-1,"2026년 8월 주간보고(34W-0821)","folder","2026-11-20",0],["15m9Sqf_2mUPePf6eAaEm0jUGK3sulYXj",-1,"2026년 8월 주간보고(35W-0827)","folder","2026-11-20",0],["16VgNcpGjFqDm4yT6A0f_de7x8BFJY0by",-1,"2026년 8월 주간보고(35W-0828)","folder","2026-11-20",0],["1P8ilw0a2yFdVLGJuZTc0Epqd9JS-u1Gm",-1,"2026년 8월 주간보고(날짜미상)","folder","2026-11-20",0],["1Rv8L2Oa4NyC2H-mesqNRTEfRW2C3CFGT",-1,"2026년 9월 1주차(36W-0902)","folder","2026-11-20",0],["1ehwsfc0a1T0tRcV2YUXS7OZie9JEe6gN",-1,"2026년 9월 2주차(36W-0903)","folder","2026-11-20",0],["1akYusI1gpUV35MC6aP-6zTg11mAiaERQ",-1,"2026년 9월 2주차(37W-0911)","folder","2026-11-20",0],["1RinBTC2ZUnj_9RVVxx9ArxXPO1a_s3lk",-1,"2026년 9월 3주차(37W-0912)","folder","2026-11-20",0],["1S6joD5D9aVMAgKOZf-N9uW-xwZ2VB7N4",-1,"2026년 9월 4주차(W39-0923)","folder","2026-11-20",0],["1e0YLM1lxBo4ki3ggoSxpEdBLNpWOB10J",-1,"2026년 9월 주간보고(38W-0917)","folder","2026-11-20",0],["1D5hGI32IlQHyFRLQ38wIxbonTnp-7wkk",0,"3月第3周周报-本部长","folder","2026-11-20",0],["15boQghNkG4-WEnmF6PgoWBCi6A7-_Rlv",0,"3月第4周本部长-法人周报","folder","2026-11-20",0],["1Zf-v7Z0NLSJTUwwpkCQYB9iweVKqBS0v",0,"3月销售月会","folder","2026-11-20",0],["1Xj4NQ0udpaWWIeYJ8vl_hATxCfn8o8aP",0,"2025년 당사 및 경쟁사 연간보고서 요약 (연결기준).xlsx","xlsx","2026-04-04",8270],["1rBvByKlthCdGuoIqiaHI0vrRRn_r_OnI",0,"2026년 2월 업체별 시장규모(MS) 현황_260316.xlsx","xlsx","2026-03-17",931],["1Y-lHuWNQm9pXqrU4iCzBZNk1DFYA-twT",0,"26年新的激励销售政策_20260308.pptx","pptx","2026-03-08",641],["1c3m1r_csezeR0n-sMttU3OSPHb5X-3YF",0,"BD 进入诊所管理表 PPT_2505-07.pptx","pptx","2026-03-22",657],["1ilaSHbLIRUXdKseFb3wcaiVFNyWW0e-7",0,"[본사_사업계획] ■ 26년 사업계획 최신버전 본사기준_재무제표 조정 250922_유첨_수출목표_PSI.xlsx","xlsx","2026-03-09",2073],["1O0DvU0Q49VgQGI0utsPm0NywLuVfHUSC",0,"■ (26년 2월) 중화 영업본부 매출,GP,비용,이익 실적 보고.xlsx","xlsx","2026-03-12",233],["14U5rAjO5KppPLb7nH6jmKYYQCTSOqGr1",0,"● 2026년 2월 MS 분석- 260317.pptx","pptx","2026-03-17",962],["1lTm6u1a00bdx17FTUHp1QC0QCLxW9r4m",0,"★ BD 讲师管理表_2505-07.xlsx","xlsx","2026-03-22",20],["1cMUnr9KQ8J4rAJFA8u8fasyxYeHsnz10",0,"★ 进入诊所管理表_2505-07.xlsx","xlsx","2026-03-22",25],["1EpfN_G7meZgukP9yWZR7PyqLnfMRagUa",0,"★닝보법인-관리본부3월경영회의-260309.pptx","pptx","2026-03-10",8406],["1-2MzpNpF4Zg6U-j_Xg2WNZJgJ6leZZaO",0,"★북경법인-관리본부3월경영회의-260310 수정.pptx","pptx","2026-03-10",363],["15IW1kgRv7AdxSWPSAzC8iPfKgJkc8vPw",0,"경쟁사 수출 현황_2026년 2월 (G2&G3).xlsx","xlsx","2026-03-20",32],["1jfiulX4wHAitiGUoFErDWZNNW26XT_4t",1,"26년4월 3주차_MS분석","folder","2026-11-20",0],["1W1v6El9LtPbFe9XzLODpcYhPNJZ25NyE",1,"26년4월 3주차_법인주간보고","folder","2026-11-20",0],["18DivSnjdI9Htzhym-g3qdM3YIvfZbsux",1,"4月第3周法人周会-本部长报告","folder","2026-11-20",0],["1RmC8D9H1Af91y8pJKLtNnt2al3R-xf52",1,"♥2026년 3월_4월_마케팅회의보고자료","folder","2026-11-20",0],["1rvHZGNEA784njqjsVcPlNZkUGrbz0dfj",1,"26年华北4月2 周汇报林大盛(0409).pptx","pptx","2026-04-11",991],["10RYpjfEITBN9H9fUdAzv2eepKZEibnHU",1,"26年华北4月4 周汇报林大盛(0424).pptx","pptx","2026-04-25",951],["1hf8sYTnN6HDkMly8b3wWrAlWyzYPZcaO",1,"4.13-16万宁活动方案.pptx","pptx","2026-04-04",1030],["16K6VJ3qSct8Kdziscu2HwCiLSgvglEg7",1,"4.20-23云南活动方案.pptx","pptx","2026-04-04",1346],["1TXKE1RGieOGxaLzClzHAQjW4MGab-CDc",1,"4월 디지털 솔루션 본사&법인 컨센서스 미팅 자료.pptx","pptx","2026-04-23",818],["1jyEdEF7ubVOMXXCuFQPfCu53KpppJ3T9",1,"ARi新品发布会方案3.27.pptx","pptx","2026-04-04",9650],["1R_7xaWxuP5G0l3D8DlxbJnDWPjFstloh",1,"■ 26년 4월 6-16일 출장 세부 일정 (수정).xlsx","xlsx","2026-04-05",21],["1octHuBi6EmLKynEpDT4d5I5eUQCUITKJ",1,"★닝보법인-관리본부4월경영회의-260403.pptx","pptx","2026-04-07",14007],["1pT21HDRNo7XAUFrg3wV7TueSavLT4y_M",1,"代理商激励关注SNS方案4.2.pptx","pptx","2026-04-04",484],["1EufoVJ0xxxiLeuws82Ffs8_6jv6Ca0We",2,"本部长-法人周会报告5.15","folder","2026-11-20",0],["1_bKwkH7qb9vaStRWjiJS0KZ6U79LJvat",2,"26年华北4月及5月汇报林大盛(0505).pptx","pptx","2026-05-05",994],["1fIfHMyzRPTaSm78FTeYVkpTS55Qhl9lf",2,"26年华北5月2周汇报 林大盛(0509).pptx","pptx","2026-05-10",952],["132qrFWzZ8mbXsJdGCSFA_GZnhyWmmN-U",2,"26年华北5月3周汇报林大盛(0514).pptx","pptx","2026-05-15",950],["1Mmt8Muq2DLFazxdM55-vXWElQcIuT7QZ",2,"26年华北5月4周汇报林大盛(0521).pptx","pptx","2026-05-21",853],["16ONCKNv-n0_kAw58u5eqvVFbjZakQqnN",2,"ARi新品发布会方案4.30.pptx","pptx","2026-05-07",12987],["14g8pmrNs5hjNsLNLbT0z0v17BePIbeGA",2,"MEGA'School Online Leaflet.pdf","pdf","2026-05-21",4934],["1NAwcpy1OO5t2u1sQTIfP-G0ZinT-omay",2,"★닝보법인-5월경영회의-260506-1.pptx","pptx","2026-05-07",8994],["1SVep2OXm3ebUGFQm1EPPmrHymD_HcoPv",2,"北京展会方案4.30.pptx","pptx","2026-05-07",34884],["1QSoz13ZytKooXCQIgWJXPXeiKLOIyADs",2,"郑州植得会议话题_260509_v0.1 (1).pptx","pptx","2026-05-17",194],["1giZsM6Km28_nbktzuv0XQn-xTq12N_6Q",3,"26년 7월1주차_20260709","folder","2026-11-20",0],["1IzMz-03ZoN9qXEr8ZHUh08lCVkjvZVaH",3,"2026年半年度报告与计划（战略朱旭奎）.pptx","pptx","2026-07-05",4930],["1ilEyxnw_N3H83zQ4RMC0-pLW_-gOfUoF",3,"2026年半年度报告与计划（营销李苗）.pptx","pptx","2026-07-05",26760],["1SFZDhTnSMeBKn7CZnrkw4KesQKSFXMFa",3,"26年上半年总结及下半年计划（培训方一娜）.pptx","pptx","2026-07-05",44559],["15f2obwipMnBlhnVMfGLXL99NwKiFar7C",3,"26年上半年总结及下半年计划（朴在九）.pptx","pptx","2026-07-05",2469],["1I0jEAjWhphb5vXM4hdcDkkxlFf4c5d2z",4,"26年10月2周市场本部周报1015 - 복사본.ppt","ppt","2026-10-15",12784],["1Xs8rtvh2qna8tjE8DYlTGXmYQqjyiiMc",4,"26年10月2周市场本部周报1015.ppt","ppt","2026-10-15",12787],["1fZWHusm1w9RvuKJsST1jBf_B4YeCr-i6",4,"42W-1016_주간쟁점요약.html","html","2026-10-16",12],["1pXPgbBSDh3W09iHMzIPy3kYrn3GTu_Yr",4,"● 26年 10月 第3周 总部战略 周报.pptx","pptx","2026-10-15",1219],["15urORyMjlntoL9AAOviDiHrIMT49rKk0",4,"北京法人10月第2周 报告  1014(최종).pptx","pptx","2026-10-15",973],["1dfL-b1F_oYVNE1JrtOBQGeX6Z_7jBtCk",4,"培训活动看板周报261015.pptx","pptx","2026-10-15",1356],["1w6pQYNQsSyf2y4xxj7uQT0WGcdp7emkm",4,"宁波总经理 周报10月第2周261015.pptx","pptx","2026-10-15",2731],["1-Nt_Edrw4FTv0o4DRuNTHcvkOavN5pO1",4,"북경법인 10월2주차주간보고서 (북경管理部관리부20261014).pptx","pptx","2026-10-15",225],["1lvZxTetPsmbenAVBuZtAt_BoCSfgPoAL",5,"26年11月2周市场本部周报1112.ppt","ppt","2026-11-12",12276],["1l7v3A_BMx7VmK3MGymIu2TpdXDJk1VSQ",5,"26年代理商及DSO管理汇总表2026.11.12 (1).xlsx","xlsx","2026-11-13",1661],["1ZMbL_DM1AaXgf1RhyYcNv_8_tUexfrqJ",5,"● 26年 11月 第2周 总部战略 周报.pptx","pptx","2026-11-13",1222],["18CnneK4_2Nz8mjTZWLeX2DE_1mMqB3dU",5,"北京法人11月第2周 报告  1111(최종).pptx","pptx","2026-11-12",739],["1fxN51wtqUFeRv-r_FMgsql06eGk-jAj2",5,"宁波总经理 周报11月第2周261112.pptx","pptx","2026-11-12",2611],["1s9upadH7tCjh9e3AUFTY-57t0bSxzjDe",5,"북경법인 11월2주차주간보고서 (북경管理部관리부20261111).pptx","pptx","2026-11-12",225],["1QJHe56DUnaafy3FyDmzEpW9UoF3rYQF9",6,"26年12月3周市场本部周报1217.ppt","ppt","2026-12-18",10744],["1dH3z8hbJQe_etaBjES1IIRb-fyhU3CvO",6,"26年代理商及DSO管理汇总表2026.12.17(1).12.17.xlsx","xlsx","2026-12-18",1693],["1Zdk2NECneCzAseSeD7Lg9rqdr5UUe_yX",6,"● 26年 12月 第3周 总部战略 周报.pptx","pptx","2026-12-18",1182],["1YVKeeBCszdokNlm96dMI4YeHLsAk03P2",6,"北京法人12月第3周 报告  1216(최종).pptx","pptx","2026-12-18",725],["1pj7ttD5cEcggK_wE1WkW5UhY4xgtDuGb",6,"培训活动周报告261217.xlsx","xlsx","2026-12-18",989],["1-QBpaDHg7fLInXKxPNNsuX1L6BSvFZAA",6,"培训活动看板周报261217.pptx","pptx","2026-12-18",673],["1RLzVTtLapLV7eQx6mQib4cZX_B6-hT2Y",6,"宁波总经理 周报12月 第3周261217 (1).pptx","pptx","2026-12-18",2542],["1pje-n0WTzlmXAaztfW2wauSOJUh5Kj6p",6,"북경법인 12월3주차주간보고서 (북경管理部관리부20261216).pptx","pptx","2026-12-18",218],["1bnITn-Xo4NyOFYRxEVNppYhx5Rcmtvvo",7,"1月 法人销售会议报告 260104.pptx","pptx","2026-01-04",773],["1kxHPq0KQlgdh5rjEnCxexFFX4XsEJLgy",8,"1月 法人销售会议报告 260104.pptx","pptx","2026-01-04",773],["1_jzot-EYLFYB0-cVhe0kkViG_Wy_zx-X",8,"25年12月业绩及26年1月计划.ppt","ppt","2026-01-04",7062],["1pWMQAkyZx3noN-RyERL7DL0ZoTK39zPa",8,"26年1月第1周市场本部周报0108.ppt","ppt","2026-01-09",9068],["1N4hds8YBF6-0V9w_NUcSwXDKn0DP5_b_",8,"26年北京法人汇报内容 林大盛部长 0104.pptx","pptx","2026-01-04",432],["1CCM3XS5Fq_wSLqKF-tjmefzxjr2if0j9",8,"26年北京法人汇报内容 林大盛部长 0108.pptx","pptx","2026-01-09",407],["1CMy5moxkbeUgN-ML4JfMEu6JJ-KZqUf0",8,"● 26年1月销售月会 - 总部战略（25年业绩总结）.pptx","pptx","2026-01-04",1176],["10gX0yDHuu8hniEb2-6QbO15sMr1EIAg5",8,"市场本部12月报告260104.pptx","pptx","2026-01-06",15284],["1Owylj_qNzQAPnVyTsBFIukwlsbix27Rf",8,"북경법인 2025년12월 경영보고서 (북경관리부20260103）.pptx","pptx","2026-01-04",302],["1qPFkmrZRKSg3uycKdQG_lZQ1bq8HlgUu",8,"（北京）2026年经营会议1月4日 최종.pptx","pptx","2026-01-04",1867],["1M6YwjctiU41Zri40hj4iBQ71sRKt0tQu",9,"1月第2周法人周会-本部长","folder","2026-11-20",0],["1usYnSFA9MKX-0RhALWzA8vF7hzcHqVoN",9,"100003_Ari  중국.pdf","pdf","2026-01-15",2078],["1XiHKXMQcamQq_9DjsoX_IyRQ80l0oGDb",9,"26年1月第2周市场本部周报0115.ppt","ppt","2026-01-15",8739],["1OGZLalA31uVD_hJgggWqMtPF0WdiiXzR",9,"f21df961-780e-45b6-be01-9ea0a3561f34_홍콩미팅_(1).pdf","pdf","2026-01-16",40],["1U6hVTjZxAl-QhHgx-Zap5n1AM-KkTBjM",9,"● 26年 1月 第2周 总部战略 周报.pptx","pptx","2026-01-15",1193],["1OIjWlpPt8GzEVy3vKjjsqQhPiL5_Ab5b",9,"北京法人第3周周报 250115 (원본2).pptx","pptx","2026-01-15",1322],["1Qlqp6WGXAURcScwd3ib9oKB_YsuhAVwZ",9,"北京法人第3周周报 250115.pptx","pptx","2026-01-15",1322],["1caPfHZvFIgREhRfyeZ8zCx3nqCactjsc",9,"国际申请进入中国国家阶段声明（发明）_Ari  중국.pdf","pdf","2026-01-15",111],["1fdNNzisyxGJHB0LDmoiWPwZSzPXML-So",9,"实 质 审 查 请 求 书_Ari  중국.pdf","pdf","2026-01-15",39],["1m72P4-1rgBYeCC6qCpdxOXtCUBokXnmk",9,"등록원부_특허_Ari 대한민국.pdf","pdf","2026-01-15",1010],["18CPFPr9v-mFSDUpKoD3mT-oAlk0FGrUa",9,"북경법인 1월3주차주간보고서 (북경管理部관리부20260115）.pptx","pptx","2026-01-15",306],["1eh1L89SQneCX41nputlcvIpBscd9tRMl",10,"1月第3周周报-本部长","folder","2026-11-20",0],["183evu8DRH76C2Gfbq6FlBzvA-EoKbQgu",10,"26年1月第3周市场本部周报0122.ppt","ppt","2026-01-23",12016],["1vVxUEK1TL0wYd4hnz3vJXBBXS57lK6iD",10,"● 26年 1月 第3周 总部战略 周报.pptx","pptx","2026-01-23",1195],["1vI24acyfg_vUMGjXkGN9ttfbaTDXyEes",11,"副本北京法人第4周周报 250122(1).pptx","pptx","2026-01-23",5102],["1o1FiR3BK4WUyXOCcHPmZVggKAfTu7d4P",12,"培训活动周报告 260129.pptx","pptx","2026-02-09",13826],["1LJCgMK6Jzdx7iRbxKIubGBShPb1bm6RZ",12,"培训活动周报告 260129.xlsx","xlsx","2026-02-09",19],["1LY6Q7gSo2Z3pVWpZkmVfneixXWg_QjFU",13,"26年1月第4周市场本部周报0129.ppt","ppt","2026-01-30",11568],["1OzfmTOoqhmA_FXu3gnX7v-hmrvqX9F7o",13,"副本北京法人第4周周报 250122(1).pptx","pptx","2026-01-23",5102],["1cDBsEkZpZnRUsq40kYXrmWTiaQ2QSgQR",13,"副本북경법인 1월4주차주간보고서 (북경管理部관리부20260122）.pptx","pptx","2026-01-23",9493],["15IcInj98GxsOCgGtrNFtLA037cJ8N6lQ",13,"宁波法人1月第4周周报26.1.29.pptx","pptx","2026-01-30",2456],["1cLrI4U9OEFmsmlLXcwq8bdS4yFOF_hqV",13,"本部长周报-浙江(3).pptx","pptx","2026-01-23",747],["1ujonEnl8aFs43R--Eygxc8geB2piwpyF",13,"북경법인 1월1주차주간보고서 (북경관리부20260108）.pptx","pptx","2026-01-09",302],["11ZrO0WSo4uO7hQnVQOdi5JztFhDTSt4i",14,"培训活动周报告 260129.pptx","pptx","2026-01-29",13809],["1SHDglUTFv8GOF51ANlTf45CaWTppaPIv",14,"培训活动周报告 260129.xlsx","xlsx","2026-01-29",19],["1JHJ0rX18JAu1ErBm9JO6Y5z6mCMywZVX",15,"100003_Ari  중국.pdf","pdf","2026-01-15",2078],["1o9M7mZpdUDao6ZzGQt3J3kCEi_6xNOZq",15,"1月第2周本部长周报-华东本部.pptx","pptx","2026-01-17",815],["1MtdZ3StX51xubJJ6eg5ZyTmzJhmAWRHu",15,"1月第2周本部长周报-华中本部.pptx","pptx","2026-01-17",673],["180PS1_4U2BVd4-OMMkxmKL-mPShm9VFj",15,"1月第2周本部长周报-华南本部.pptx","pptx","2026-01-17",778],["1qUKcJ26S_EWiaPx1mTdJk12N2SSP9ZJ2",15,"1月第2周本部长周报-华西本部.pptx","pptx","2026-01-17",767],["1knCazwf3q43pNCA8TLWfYqY8JiFpqL4M",15,"1月第2周本部长周报-浙江本部.pptx","pptx","2026-01-17",745],["1gTnjGrTZbr_hziMhRn8-BY5zbc4rItff",15,"26年1月第1周市场本部周报0108.ppt","ppt","2026-01-09",9068],["14FiP4j87WN-_nueQBpugkrlDprxhpYLK",15,"26年1月第2周市场本部周报0115.ppt","ppt","2026-01-15",8736],["1529FNhYN0H6xMMqAvu7wvDQ0iI91Wj52",15,"26年1月第3周市场本部周报0122.ppt","ppt","2026-01-23",12012],["1-7PL64l9uY9zTU0HVvg3JJ-Jz449Eqnn",15,"26年1月第4周市场本部周报0129.ppt","ppt","2026-01-30",11565],["1NKeKq8IrttrcGrKdldTmhkA3Yd2HZJkq",15,"26年北京法人汇报内容 林大盛部长 0104.pptx","pptx","2026-01-04",432],["1WsAip4U-YFkjSqydI-fheiQUTTfj5dkP",15,"26年北京法人汇报内容 林大盛部长 0108.pptx","pptx","2026-01-09",407],["1FCTjVx5E8bAN9aB5j5COSbgofpQSNsZJ",15,"26년 1월 2,3주차 주간보고_박설화.pptx","pptx","2026-01-15",71],["1zsivUKOIeP0qi5t0kQXDMgaWQzgcV606",15,"26년 1월 2주차 주간보고_박설화.pptx","pptx","2026-01-08",62],["1rWM6_ewfskispOWdxYxn7ouinAhbUpuE",15,"26년_01월 1주차 주간보고_박설화(중점추진과제).pptx","pptx","2026-01-11",70],["1cCwVbnoAkcxn7eGYLKZCwIBTTUQd-EUy",15,"f21df961-780e-45b6-be01-9ea0a3561f34_홍콩미팅_(1).pdf","pdf","2026-01-16",40],["1HAGolD-NJe5jgX4G22HPJYuFk3upFtqw",15,"● 26年 1月 第2周 总部战略 周报.pptx","pptx","2026-01-15",1193],["1OnzWxyF5hhnf4etipCf0qJEPWnJg5os0",15,"● 26年 1月 第3周 总部战略 周报.pptx","pptx","2026-01-23",1195],["1yO3nw7LDRwjzLXGWwx2YmTZAtUd7-Naj",15,"副本북경법인 1월4주차주간보고서 (북경管理部관리부20260122）.pptx","pptx","2026-01-23",9493],["1YsW4m0Vzao3AkGy2FbwkyjIL1Hzt_EYo",15,"国际申请进入中国国家阶段声明（发明）_Ari  중국.pdf","pdf","2026-01-15",111],["1gn8lhxCmnK9ct6lY0a14_qLMtUd3NMGt",15,"宁波法人1月第4周周报26.1.29.pptx","pptx","2026-01-30",2456],["1OgBFPAObrrd4RAAlOb3qUYJLPzYeLk93",15,"实 质 审 查 请 求 书_Ari  중국.pdf","pdf","2026-01-15",39],["1kJE1B4RpE9YGQyoxjXIFAeepERFQvCOU",15,"本部长1月第3周周报-华东本部.pptx","pptx","2026-01-30",786],["13pqZgZ-mg4KDKDO5rBfYopJ5EALPvkQ5",15,"本部长1月第3周周报-华中本部.pptx","pptx","2026-01-30",699],["1HBc3O7F5GrNI0QXXtzl02eYPCGGcxbd0",15,"本部长1月第3周周报-华南本部.pptx","pptx","2026-01-30",767],["1Vlk-Dwe-vvBelsGeKkp7dTb67v323JDX",15,"本部长1月第3周周报-华西本部.pptx","pptx","2026-01-30",784],["1fiiGEiKBlHeY2UNgMDe_UuoDgU4A6i1X",15,"本部长1月第3周周报-浙江本部.pptx","pptx","2026-01-30",747],["1GXRp2TG8RUAh35EA5QQvw9ucKhTN_LIm",15,"本部长周报-浙江(3).pptx","pptx","2026-01-23",747],["16VzW7wTiNEMz8upRknyYcw3CyHnE9gDK",15,"등록원부_특허_Ari 대한민국.pdf","pdf","2026-01-15",1010],["1WSkjprQ33kMXzbZcGH-DsaRCqskjBZpj",15,"북경법인 1월1주차주간보고서 (북경관리부20260108）.pptx","pptx","2026-01-09",302],["1gHtwfCCRuktk6mKApc9VU9mf11upC-Bf",15,"북경법인 1월3주차주간보고서 (북경管理部관리부20260115）.pptx","pptx","2026-01-15",306],["16_z6bn_3RH-POSsD52goPuYwhZ-SxJCL",15,"북경법인 2025년12월 경영보고서 (북경관리부20260103）.pptx","pptx","2026-01-04",302],["1agh5jLjlSq0HdzNRexgh4lQ5avp9PzDI",15,"주간회의 2026-01-05 141431 (원본2).png","png","2026-01-05",821],["13MkVeiHlS-OhllkEZ_RZ5uOJ-ifvdNaH",15,"주간회의 2026-01-05 141431.png","png","2026-01-05",821],["1jUC6KGHkuur6BLCeOZmTUmdx99Ft-m6n",16,"260206_ ST Kit  [OL] .pdf","pdf","2026-02-09",950],["1VXgze7l92s5pkzsZs3UqWfSld0A29-_m",16,"260206_ST Standard Kit 중국전용 [OL] .pdf","pdf","2026-02-09",955],["1V0g9qwBFRriQhUoPQGiwg_vDnn1vrli5",16,"26年 1月 第一周周会 汇报 0108.pptx","pptx","2026-01-09",1669],["1WNrNhRDrxCdY-Sk2JDSNvmzjXp-KIh_V",16,"26年2月第1周市场本部周报0205.ppt","ppt","2026-02-09",10954],["1kHc2yVf6ua3IhJrxs0iDHpk3Px1sgByJ",16,"● 26年 2月 第1周 总部战略 周报.pptx","pptx","2026-02-09",1189],["1YKY1S2z15e6b4yaa6und0VXT9BlVpemN",16,"★닝보법인-관리본부2월경영회의-260208.pptx","pptx","2026-02-08",12707],["1kRbcH7BuHNNJk5FJaY95xkP1Ai8o2AyL",16,"★북경법인-관리본부2월경영회의-260209.pptx","pptx","2026-02-09",372],["18fTrbyyFIrSsaVu9WYP0JsnlEVVFKPnG",16,"北京法人2月第1周周报 250205(마감) (원본2).pptx","pptx","2026-02-09",780],["1hz9BXUgkTiJEzSwM2M0jaBH93wPwy7ap",16,"北京法人2月第1周周报 250205(마감).pptx","pptx","2026-02-09",780],["1NtdmMEmii7-xDrR4djml71-P3Hr4APzY",16,"培训活动周报告 260129.pptx","pptx","2026-02-09",13826],["1kBoOEpga17iv6LPfvasMPPv10HIQ1mBt",16,"培训活动周报告 260129.xlsx","xlsx","2026-02-09",19],["1je5diWIqr4vQvHNF_ADBm_fOg6Xd0awm",16,"宁波法人2月第1周周报26.2.5.pptx","pptx","2026-02-06",2489],["1E48m2NGbYrzLRYziMFDq3J6KTYX5dc2K",16,"市场本部1月报告260208★.pptx","pptx","2026-03-05",14318],["1VaSggJF2WS6bswZLxagoYtGXPhfFyzhJ",16,"북경법인 2월1주차주간보고서 (북경管理部관리부20260205.pptx","pptx","2026-02-09",308],["1f_8WuqPWUDV99dK-spHSv_d6lTd3Qwes",16,"（北京）2026年2月 经营会议报告 0202(마감0).pptx","pptx","2026-02-09",1772],["1c6I7ZtVfENxOIXiBWRClQNFxyCoCqJGq",16,"（宁波）26年2月经营会议 .pptx","pptx","2026-02-06",3268],["12Rh4ps50t9u4CoxacuZU7EliPh7UUeuR",17,"260206_ ST Kit  [OL] .pdf","pdf","2026-02-09",950],["1ycuec1ORi4QcR0gnKhqY3TWbM5wAeXCb",17,"260206_ST Standard Kit 중국전용 [OL] .pdf","pdf","2026-02-09",955],["1o3hVDdkTIJrPmamr4M8-xNCJodFSznZV",18,"★닝보법인-관리본부2월경영회의-260208.pptx","pptx","2026-02-08",12707],["14Ax7iXwMfr_f8VRLBOZN6UkLkYGMc0L-",19,"★북경법인-관리본부2월경영회의-260209.pptx","pptx","2026-02-09",372],["1EKbpZBobRrqzkgyX0eLdAEwbhERdirWo",20,"26年 本部长周报资料格式（02.13）.pptx","pptx","2026-02-13",839],["1Nd7QWjpsEUDPuJvksSlEuP0flvQLoQa8",20,"26年2月第2周市场本部周报0212.ppt","ppt","2026-02-13",14832],["1ecaN2kAHJ7cH_ZGJaqMllBND_xKg27bs",20,"● 26年 2月 第2周 总部战略 周报.pptx","pptx","2026-02-13",1232],["1l5IsF7OPeP0az7V1pP2-zJ2EQesQyV83",20,"北京法人2月第2周周报 250212 (원본2).pptx","pptx","2026-02-13",911],["1Ea5UBN18-8OYRQZff5vehhfG7LFuJJ69",20,"北京法人2月第2周周报 250212.pptx","pptx","2026-02-13",911],["1egCtELMjJD5Xcmqbwz6CYVZXvl4ng-n3",20,"华中本部长周报资料_0213_v0.1.pptx","pptx","2026-02-13",682],["1GuZnLlQrW51lsV5V-seHLySnQhyocKUo",20,"培训活动周报告 260212 (원본2).pptx","pptx","2026-02-15",3408],["1gRLqdpYKBq77XnxaHIB7UrMH-pPSFwaI",20,"培训活动周报告 260212 (원본2).xlsx","xlsx","2026-02-26",21],["150ts8kjMi3nnKixa2gnGGpPu-_MWD84e",20,"培训活动周报告 260212.pptx","pptx","2026-02-15",3408],["1zRPWpDdlJG6L-YIFnmCkEqqRyHkNM9Lb",20,"培训活动周报告 260212.xlsx","xlsx","2026-02-26",21],["1rkmHNXCPnnjUEde7fspWAn-DqZH6Iqnn",20,"宁波法人周报2月第2周26.2.12.pptx","pptx","2026-02-14",2707],["1zi9v0GWeQ6s3-X4PLsrRL2Cfyont7FvU",20,"本部长周报-浙江(2周).pptx","pptx","2026-02-13",794],["1ft9oiM8AJmLY6AROK19UkXRDza24fHrD",20,"本部长周报资料格式（0212）.pptx","pptx","2026-02-13",796],["1JVttNHlRtp4jo0pjmNKid02mCv1TZyVe",20,"本部长周报资料格式（更新）2月第3周 V1.pptx","pptx","2026-02-13",1198],["1q-cf0hsduvFf_mdCIqJ6rgZD4yEH-jbJ",20,"북경법인 2월2주차주간보고서 (북경管理部관리부20260212).pptx","pptx","2026-02-13",310],["19vS8XsSxog_Kpdi2YkaCaKzmgQGZ5T4C",21,"培训活动周报告 260226.pptx","pptx","2026-02-26",1174],["1oS-bLMTVRGIAbV6JLnMdoEKYWrnDpvLh",21,"培训活动周报告 260226.xlsx","xlsx","2026-02-26",20],["1xilejwdN0MBBvPz_bSwGJaVPusywcV0R",22,"26年2月第4周市场本部周报0228.ppt","ppt","2026-03-01",14578],["1KapSn2kU4mhxg2hHZT8AV3uEwyCUEg2f",22,"26년 주요지표관리_본사&법인목표통합_신규양식 (최신).xlsx","xlsx","2026-03-21",932],["1T0iePIJFS7RlNotRSzOROO8x2hGVg0eA",22,"● 26年2月销售会议.pptx","pptx","2026-02-20",1672],["17mqzzvmU3HCcfduSAxWrl39OwCRII6xT",22,"北京法人2月 月末报告 250228(마감).pptx","pptx","2026-03-01",732],["1mFKuXMKaYdMrNd37Zq7uRHvU02cI88Ox",22,"培训活动周报告 260226.pptx","pptx","2026-02-26",1174],["1a8jKWhnUA8kMIpHaBIqUeAabscqvrSJX",22,"培训活动周报告 260226.xlsx","xlsx","2026-02-26",20],["108ljPLldPy3BjFa8WYd-BzbcR9MGiVTX",22,"宁波法人月末会议报告26.2.27.pptx","pptx","2026-02-27",2744],["1Zl4mVhPWhcB5kNKB3Y4dX2Z9QKYS7P1T",22,"중국 메가젠 본부별 실적정리_26년_2월.xlsx","xlsx","2026-03-01",63],["1aZwr0Lf8Dr7HvsVkyVyFWQ_7ZZebQlWE",23,"26年 1月 第一周周会 汇报 0108.pptx","pptx","2026-01-09",1669],["1MdLOYdmfldwKjTfxelW1SwzTvMzjS8kk",23,"26年 本部长周报资料格式（02.13）.pptx","pptx","2026-02-13",839],["1Tcyh5KN8mEOT7Id1oz__ie-yzxC4MR3S",23,"26年2月第1周市场本部周报0205.ppt","ppt","2026-02-09",10954],["1-_B_dG03C3JEGJcfIh2F5tFrMRQYOvou",23,"26年2月第2周市场本部周报0212.ppt","ppt","2026-02-13",14832],["1AY-IsOMUgM7s_PMoiYxr2CeztbgYc_RD",23,"26年2月第4周市场本部周报0228.ppt","ppt","2026-03-01",14578],["1vo5M26LCIM8G_bXME1eis5zms4gW7McM",23,"26년 주요지표관리_본사&법인목표통합_신규양식 (최신).xlsx","xlsx","2026-03-21",932],["1Wpd9uM76x10Ql_pI30pH7yPIRLVIzsOi",23,"● 26年 2月 第1周 总部战略 周报.pptx","pptx","2026-02-09",1189],["1Jz_9orq9hhGVt5YkjvxAuP6-UPHMvH5N",23,"● 26年 2月 第2周 总部战略 周报.pptx","pptx","2026-02-13",1232],["11TEnA7462Z-V7Y6rC0ensk1eqQynoPY0",23,"● 26年2月销售会议.pptx","pptx","2026-02-20",1672],["1KzbQf_5ANZfVrWd3Cmo7ZF_KQzr0aFuZ",23,"华中本部长周报资料_0213_v0.1.pptx","pptx","2026-02-13",682],["1pQYzmGyLHqsCkPziHI8XuxEEk13i0MgH",23,"宁波法人2月第1周周报26.2.5.pptx","pptx","2026-02-06",2489],["1jgSUW4WHnOOxCty-EMqQWGf3nkeSKdBM",23,"宁波法人周报2月第2周26.2.12.pptx","pptx","2026-02-14",2707],["1YTz4C3grulygOR1I2RQM5qeKD4S-lcak",23,"本部长周报-浙江(2周).pptx","pptx","2026-02-13",794],["1iYMklmiJyaBiEkSlvsJ2Bi8K1jDuRcek",23,"本部长周报资料格式（0212）.pptx","pptx","2026-02-13",796],["11Cd5gbxKP23tNbdM41kyuAsvRuuqI9Zw",23,"本部长周报资料格式（更新）2月第3周 V1.pptx","pptx","2026-02-13",1198],["1Q0LWs5dSJzdqhsBblV6EypPyCD4PSVIj",23,"북경법인 2월1주차주간보고서 (북경管理部관리부20260205.pptx","pptx","2026-02-09",308],["123_bwG8l0ritH65pLMDA8Ek8L9Ix9_lg",23,"북경법인 2월2주차주간보고서 (북경管理部관리부20260212).pptx","pptx","2026-02-13",310],["1zyKxB0gU1tYJPU0mbkAf5PyVv2Wudp58",23,"중국 메가젠 본부별 실적정리_26년_2월.xlsx","xlsx","2026-03-01",63],["1xF1h1kleOHVpXwX--8WoB3_zbZins_Q_",24,"北京法人3月第2周周报 250313 (원본2).pptx","pptx","2026-03-17",830],["11bk_GKb7LWYtmMRmfwqQa63vV4ClBlat",24,"北京法人3月第2周周报 250313.pptx","pptx","2026-03-17",830],["1f1e5ngLYFJmo-IOYFl2CE1tMOEjTRBE4",25,"北京法人3月第3周周报 250319 Y (원본2).pptx","pptx","2026-03-19",865],["1FCCHkH6eIj5z7LcM4JkTb8RawNxzehXt",25,"北京法人3月第3周周报 250319 Y.pptx","pptx","2026-03-19",865],["1RKxXOa83E6Bt6XMxQQjndtHNd-wz444-",25,"华东本部-本部长周报资料格式（0320）.pptx","pptx","2026-03-20",777],["1fS2_7nnKdwnaKGkXnI-vswOk3W_XGveZ",25,"华中本部长周报资料_0320_v0.1.pptx","pptx","2026-03-20",734],["1vJhT4AGI7Cx9Y0GQc6AY4TOoYRPHgcZP",25,"华南本部-本部长周报3月第3周 v2.pptx","pptx","2026-03-20",765],["1sNQgnLTzj2rN1fgnbdeJMojxtzNwuQ6V",25,"华西本部-26年 本部长周报资料格式（03.19）.pptx","pptx","2026-03-20",865],["1txObEdjpHZzzWRHf37ji3PgF1NxVW7AU",25,"浙江本部-法人周报3月19日.pptx","pptx","2026-03-20",825],["1L77QPP5ugJl5NqCIEMYTQU07Wx4rhpvp",26,"26年 本部长周-华西本部（03.26）.pptx","pptx","2026-04-01",866],["1k0Iu0zyIaLeL7_bvx-lsxBtXjGzP3RmJ",26,"北京法人3月第4周周报 250326 최종 (원본2).pptx","pptx","2026-03-26",859],["11vsm84BC7jvbRrh-Sm3X8Hn9eCIYEu_G",26,"北京法人3月第4周周报 250326 최종.pptx","pptx","2026-03-26",859],["1lTWcfU9uxFnibgamqxJyYkN1pJoKCte3",26,"本部长周报-华东本部（0327）.pptx","pptx","2026-04-01",786],["1eGykXoeSJNIBxQlFnaAuRYPbbaFOUhl9",26,"本部长周报3月第4周-华南本部.pptx","pptx","2026-04-01",774],["1t7ATLd2y3-ePXriR6dZ_CfToyFOiSo8S",26,"本部长周报资料-华中本部_0327_v0.1.pptx","pptx","2026-04-01",758],["1MgQqnHcvJvcqXxmxNl1ID0bnYzV4QhYN",26,"法人周报3月26日-浙江本部.pptx","pptx","2026-04-01",830],["1G9GEMMGWAZuReAVuqv4AGY4Q_ffbKoWz",27,"培训活动周报告 260305 (원본2).pptx","pptx","2026-03-06",28016],["1CLP2gRYfNjWK-7YtN2LGTmIepRuMXWTQ",27,"培训活动周报告 260305 (원본2).xlsx","xlsx","2026-03-06",24],["1m6WPGb1ag9ArEoT1ZVZ1uhgiUHP1Ei7P",27,"培训活动周报告 260305.pptx","pptx","2026-03-06",28016],["1mTEPBsAfe44wtEopKLs94yH0GXQ3Tq8Z",27,"培训活动周报告 260305.xlsx","xlsx","2026-03-06",24],["1Kz5CycorKkXP4XdOwJjFdvM0s7183rm0",28,"培训活动周报告 260319 (원본2).pptx","pptx","2026-03-19",38568],["1-Td_lNme5d1mvASPGRVQdIeUDHM9cGDj",28,"培训活动周报告 260319 (원본2).xlsx","xlsx","2026-03-19",23],["1RUiPiVvL125g_OaSDOFdVnOcmuv6uFzb",28,"培训活动周报告 260319.pptx","pptx","2026-03-19",38568],["1y0l5gAMuT3g3vV7ymEJFNzkD5N6gPqCs",28,"培训活动周报告 260319.xlsx","xlsx","2026-03-19",23],["19Y1gQ-RtOVLWu_UFRCjjFP2HDuwNF9so",29,"培训活动周报告260326 (원본2).pptx","pptx","2026-03-26",14724],["19nwEJ_YLSRaANyUOca7h2A_vcOgb63pK",29,"培训活动周报告260326 (원본2).xlsx","xlsx","2026-03-27",26],["1kTV-EGPoU3ubAgA-6OrXWhr58aPJFGwY",29,"培训活动周报告260326.pptx","pptx","2026-03-26",14724],["1z0oVB1lssMBvIpVmWdP-d076ZpusCqi9",29,"培训活动周报告260326.xlsx","xlsx","2026-03-27",26],["1-i0HGScyH-shyEz180PaMPw6PqjYa7FI",30,"26年 本部长周-华西本部（03.26）.pptx","pptx","2026-04-01",866],["1VQyN6HoYYBfYwKPyIf28y3sq84ysWQ7q",30,"26年3月第3周市场本部周报0319 (원본2).ppt","ppt","2026-03-20",10097],["1lX-BaUXi08ZnbI2ntMUK0v2FcQt464Hy",30,"26年3月第3周市场本部周报0319.ppt","ppt","2026-03-20",10097],["1D1VrSLsj3GDtgzegDNeabbyAtf3sG5hM",30,"26年3月第4周市场本部周报0326 (원본2).ppt","ppt","2026-03-27",10025],["1F8uzobSPHyGF2iXN1jeN8IvOo4i8yuuM",30,"26年3月第4周市场本部周报0326.ppt","ppt","2026-03-27",10025],["1iYB6K7_ayfbcGm77zyEH6iYrRI_Z6Tzc",30,"26年华北3月第2周报汇报资料 林大盛 0313 (원본2).pptx","pptx","2026-03-17",1114],["1dA9AHotbk-xAU_uotu-YAf5McK-BneRT",30,"26年华北3月第2周报汇报资料 林大盛 0313.pptx","pptx","2026-03-17",1114],["1x1JkuhSbhsUJJyHdJexFf1QDYLU0cPVi",30,"● 26年 3月 第3周 总部战略 周报 (원본2).pptx","pptx","2026-03-20",1549],["11O6HVCDRKPqFshZpbdIX_Nq9MXUuhWOj",30,"● 26年 3月 第3周 总部战略 周报.pptx","pptx","2026-03-20",1549],["1hRITyRXN-FKjM6Pa-eDMvoqfAeytI7J_",30,"● 26年 3月 第4周 总部战略 周报 (원본2).pptx","pptx","2026-03-26",1246],["1Pjb4DhJRu55yiCtC7_cvZjVBHgFUyQg6",30,"● 26年 3月 第4周 总部战略 周报.pptx","pptx","2026-03-26",1246],["1mFlxAeVGp4VlLTRFcSMShAqIsRj9dXO4",30,"华东本部-本部长周报资料格式（0320）.pptx","pptx","2026-05-24",699],["19aUbpUG54BAd0xhrpQbYqO67NwKkSGIu",30,"华中本部长周报资料_0320_v0.1.pptx","pptx","2026-03-20",734],["1sf_n1BkOkMbmrUvPICOxscOh2EtuZwg2",30,"华南本部-本部长周报3月第3周 v2.pptx","pptx","2026-05-24",725],["1aWJDm-wyN3K7pYZ3zYH53z5NdE-LLw-P",30,"华西本部-26年 本部长周报资料格式（03.19）.pptx","pptx","2026-03-20",865],["1v8jPg2QXwi8kb1wNA7erqBGN86oo2SpB",30,"宁波法人周报3月第1周26.3.5 (원본2).pptx","pptx","2026-03-05",2552],["1R1LfuZMunKxY9cfw1L1GHfkMpjJAcYA6",30,"宁波法人周报3月第1周26.3.5.pptx","pptx","2026-03-05",2552],["1OgGtkjLpJl1d9xBaVlexIC3Ak-HX34Ti",30,"宁波法人周报3月第2周26.3.12 (원본2).pptx","pptx","2026-03-12",3276],["1gPSTqWcJzFwzPkDvjrH_5wacqjuao-Yr",30,"宁波法人周报3月第2周26.3.12.pptx","pptx","2026-03-12",3276],["1wi1A5heKm815rEmVwhU4CXKBGuXi8LEv",30,"宁波法人周报3月第3周26.3.19 (원본2).pptx","pptx","2026-03-19",3240],["1fljBbNBSC3g8G7BZgPhEaqbp1YEHJ2ls",30,"宁波法人周报3月第3周26.3.19.pptx","pptx","2026-03-19",3240],["1bk6e9GN3R452iVvTOEpS_YIxlfY6cX1-",30,"宁波法人周报3月第4周26.3.26 (원본2).pptx","pptx","2026-03-27",3190],["1g4rnnZ1rKnGGtC7qvjVMKM04XL7ggETZ",30,"宁波法人周报3月第4周26.3.26.pptx","pptx","2026-03-27",3190],["1ojaeWFdNDKDRTEYZZARQ11hVJwedig4O",30,"本部长周报-华东本部（0327）.pptx","pptx","2026-04-01",786],["1UHKNSDOaIHAx_2C5XJGWSD8ac5TgBSTS",30,"本部长周报3月第4周-华南本部.pptx","pptx","2026-04-01",774],["158bPQ7o2L4W7TyvltsFl1bZ2ICqEnTXp",30,"本部长周报资料-华中本部_0327_v0.1.pptx","pptx","2026-04-01",758],["1h0HxrxOaRojdXOsmrIc_SsI3f82Jsgn3",30,"法人周报3月26日-浙江本部.pptx","pptx","2026-04-01",830],["1VQ6ouuu9_YqeAIE7yCmcddm9SZjWPphq",30,"浙江本部-法人周报3月19日 (원본2).pptx","pptx","2026-03-20",825],["1z4-xiYwliwh6LX3MsUbYg2OroSxF5qfC",30,"浙江本部-法人周报3月19日 (원본3).pptx","pptx","2026-03-22",825],["1RUQaQBh7j03-WMCIfonu3a5tfTjeHzAB",30,"浙江本部-法人周报3月19日.pptx","pptx","2026-03-22",825],["1liAcs6h6ToIuuyR7a2Nr-BpnJo5OQYmT",30,"북경법인 3월2주차주간보고서 (북경管理部관리부20260312) (원본2).pptx","pptx","2026-03-17",227],["1F147wu8u9fUZwLM-7oOav4OEqwqCpCzH",30,"북경법인 3월2주차주간보고서 (북경管理部관리부20260312).pptx","pptx","2026-03-17",227],["1TV7LNoCsEf81m3aLITw6eZG1dvYLMukw",30,"북경법인 3월3주차주간보고서 (북경管理部관리부20260319) (원본2).pptx","pptx","2026-03-19",207],["1OC_T_kXsUqdYSG9G4PoVdK5eoXUwmbVE",30,"북경법인 3월3주차주간보고서 (북경管理部관리부20260319).pptx","pptx","2026-03-19",207],["1pxRUx5_okF5AUVhg4Brl7TUiyxON9XRh",30,"북경법인 3월4주차주간보고서 (북경管理部관리부20260326) V (원본2).pptx","pptx","2026-03-26",208],["108yZ0IyHh0BkoArtuGjh5XuhQkaVZODT",30,"북경법인 3월4주차주간보고서 (북경管理部관리부20260326) V.pptx","pptx","2026-03-26",208],["1_3-hJXepR0FxlH3PFTXeb9xxZXCE7D0o",31,"北京法人4月第2周周报 250409 Y.pptx","pptx","2026-04-11",857],["1Gm7Q99-pARCZ8uUm-6ym92rwwlKm1Wi5",32,"2026년 3월 업체별 시장규모(MS) 현황_260416.xlsx","xlsx","2026-04-18",917],["15qVQL7ysb_DLqwNMj-ejWzlGjZEQ8T0B",32,"26年4月第3周市场本部周报0416.ppt","ppt","2026-04-16",11876],["1R_O3icV1qP8mBlfggvjes5xGUdDOr-qd",32,"● 26年 4月 第3周 总部战略 周报.pptx","pptx","2026-04-16",1242],["18XlaFkfy9DCCSv-91MuSu-4LDz71i0Hi",32,"北京法人4月第3周周报 250416 최종 (원본2).pptx","pptx","2026-04-16",743],["18FUVA-0WDb0sPnhej20W5ar0_-4862FD",32,"北京法人4月第3周周报 250416 최종.pptx","pptx","2026-04-16",743],["1-vKW8vXP_faPDM19WwFKGCo5jNVldHIh",32,"培训活动周报告260416 (원본2).xlsx","xlsx","2026-04-16",28],["1tIfLLcqngmvOGQFxqWGWFj6baWu1DCs-",32,"培训活动周报告260416.xlsx","xlsx","2026-04-16",28],["1udvAoOgRG2HU88sjW6s3qDhqwCQyTyCD",32,"宁波法人 周报4月第3周26.04.16.pptx","pptx","2026-04-16",5557],["1BCZE2DNjm5Bm27fK5kRu9AQ_DAbOIbvl",32,"북경법인 4월3주차주간보고서 (북경管理部관리부20260416) 최종.pptx","pptx","2026-04-16",205],["11lE0TnpkVb6dWmPWiELVN2ZNh-Bz9lyN",33,"● 2026년 3월 MS 분석- 260417.pptx","pptx","2026-04-18",970],["1g4Sk1NI-az0eCoL0cThMuLyFpuXIKWaO",34,"26年 本部长周报-华西（04.16）.pptx","pptx","2026-04-17",851],["1H4yHVszhulYuYcUezSKzpbpv6Q0jUonS",34,"本部长周报-华东（0417）.pptx","pptx","2026-04-17",789],["1TIJbuf9KPVEDgc3UbhfYmih-mgtltryf",34,"本部长周报3月第4周-华南 v3.pptx","pptx","2026-04-17",761],["1IwJpUjNbdWrmFLzvfvgrfFZVHl-W8nSo",34,"本部长周报资料-华中_0417_v0.1.pptx","pptx","2026-04-17",722],["1y58x-j270t-5PjFatMItmeGPn4HbNw0g",34,"法人周报-浙江4.16.pptx","pptx","2026-04-17",834],["1XJuOQQwIAxcmjjgK2mxArdXku98NTe5q",35,"培训活动周报告260401 (원본2).xlsx","xlsx","2026-04-03",29],["1wSqeWBOML5FejSlsRVDBl9I6_hjA1ijf",35,"培训活动周报告260401.xlsx","xlsx","2026-04-03",29],["1yC08mFC2nZFTiCA-e_27jJnF2_rfusHf",36,"培训活动周报告260423 (원본2).xlsx","xlsx","2026-04-27",29],["1IOE-XCdEWPAiRhv1KeqPHb1IrxILDWBo",36,"培训活动周报告260423.xlsx","xlsx","2026-04-27",29],["1S1KzcB-dxzBtMOfSmZC0Iq6Lnl_57j_j",37,"培训活动周报告260429 (원본2).xlsx","xlsx","2026-04-30",37],["1v68gkW2VBFfvThobyCzYTlBgEi8d51XM",37,"培训活动周报告260429 (원본3).xlsx","xlsx","2026-04-29",29],["1wG4bl-Ema8j4JumQwhNa5bDfaFzBY15q",37,"培训活动周报告260429.xlsx","xlsx","2026-04-29",29],["1xs-JE7-OL2mJyyrj8nkbMvtSFXOmApgT",38,"2026年3月MS.xlsx","xlsx","2026-04-18",20],["1XoteuXYkgXMPeFzZu81UxDCoNmPnEzgd",38,"26年 本部长周报-华西（04.16）.pptx","pptx","2026-04-17",851],["1hoJuWzE98SsMEnAW0ylWYceJXK9SVkVE",38,"26年4月第2周市场本部周报0411 (원본2).ppt","ppt","2026-04-11",12163],["1Rf2FjG3UOAm84ILHalJJYoYyui_5HZgw",38,"26年4月第2周市场本部周报0411.ppt","ppt","2026-04-11",12163],["1csD45XaDpvr8F7JdwqPOO3-Xg1BLG_AA",38,"26年4月第3周市场本部周报0416.ppt","ppt","2026-04-16",11876],["1_MLMMwqlObkkJMtYU_gFMzTJL0Fwr-WK",38,"26年4月第4周市场本部周报0423 (원본2).ppt","ppt","2026-04-23",11078],["1G_UvyuyIMbgvXIfSL1CVoRjholZ21N5J",38,"26年4月第4周市场本部周报0423.ppt","ppt","2026-04-23",11078],["1voY3w_50QBJcASKA0tFuGZL-wrQ3E9dg",38,"4月第4周周报-本部长 (원본2).zip","zip","2026-04-24",3694],["1jMcxAvJPUjUCO0d-FyC4T5dfx007DklP",38,"4月第4周周报-本部长.zip","zip","2026-04-24",3694],["1r-zZeZcoaF6qH-6oXaGxNb1QH44NIMq0",38,"● 26年 4月 第2周 总部战略 周报 (원본2).pptx","pptx","2026-04-11",1223],["1nh08wDqew1ZyVp9JRuYfZWIebhoN1T_R",38,"● 26年 4月 第2周 总部战略 周报.pptx","pptx","2026-04-11",1223],["1IZnnpPkXY0UMoOjll94xPAqHt6O_GFbb",38,"● 26年 4月 第3周 总部战略 周报.pptx","pptx","2026-04-16",1242],["1nRIAprW4LDxTE1MS2MsWgQCTTklH_RU7",38,"● 26年 4月 第4周 总部战略 周报 (원본2).pptx","pptx","2026-04-23",1251],["1jG-wdVoiTHrRjwUlGUZXbNWmZSiCpi6m",38,"● 26年 4月 第4周 总部战略 周报.pptx","pptx","2026-04-23",1251],["1jipCs5EsxNq1Iv0aKe9VZ4XAREp9V9pI",38,"北京法人 4月第4周周报 0423 최종 (원본2).pptx","pptx","2026-04-25",781],["1DfhGRPijDS8mRSRuifcvuCLm2nSCceXC",38,"北京法人 4月第4周周报 0423 최종.pptx","pptx","2026-04-25",781],["1GDuaoftPU-DKDkH-43lFgEU_U1zeS-K4",38,"宁波法人 周报4月第3周26.04.16.pptx","pptx","2026-04-16",5557],["1jgb_LqMRLDWXCE-5yhQ8g_yCoWRu8BNU",38,"宁波法人 周报4月第4周26.04.23.pptx","pptx","2026-04-23",4852],["1JyZLEVRvr-szFOfQDyYTszvLGfXCOC8q",38,"宁波法人周报4月第2周26.04.09.pptx","pptx","2026-04-11",3136],["1W_r_O1eSA4W6YiK5rfdT6PPITTpeAm1B",38,"本部长周报-华东本部（0410） (1).pptx","pptx","2026-04-12",782],["1pV5ntcPLnyS3PnHBdYetXVQTv2UsO6eP",38,"本部长周报-华东本部（0410） (2).pptx","pptx","2026-04-12",782],["1TGRE3cZgQUMDdZVSgANHg-a2hH9I1uA7",38,"本部长周报-华东本部（0410）.pptx","pptx","2026-04-11",782],["1ZFFqiJHV00nqtqEEKI-nH1YVe9w7Ra-R",38,"本部长周报-华东（0417）.pptx","pptx","2026-04-17",789],["1XEUHEpSRfpqevojmEOJb1EX5T7k3qsg-",38,"本部长周报3月第4周-华南 v3.pptx","pptx","2026-04-17",761],["1vgOuE4I2L_z0zOvBhPqw78HPtkWy-pQR",38,"本部长周报4月第2周-华南本部.pptx","pptx","2026-04-12",774],["1kWo7OY-hhe8sFiH3bR-Biqi_w_1VuBcn",38,"本部长周报资料-华中_0417_v0.1.pptx","pptx","2026-04-17",722],["1r2QRXpU8BufaRKa3A0KZh_DHrRawg_DW",38,"法人周报-浙江4.16.pptx","pptx","2026-04-17",834],["1DEvuPF8qRScL__uTXAG5MosioWjF8kTD",38,"法人周报-浙江本部4.9 (1).pptx","pptx","2026-04-12",837],["1-l4AD7Aptosp8UhSw9RPpAMciVKtTfZn",38,"法人周报-浙江本部4.9.pptx","pptx","2026-04-12",837],["1aNcw2nUsAq7cGrT7u9kiqtIbNyvKSbFD",38,"북경법인 4월3주차주간보고서 (북경管理部관리부20260416) 최종.pptx","pptx","2026-04-16",205],["1bezMEKgtggozYXWqSSpKwn1aoaKMPQu9",38,"북경법인 4월4주차주간보고서 (북경管理部관리부20260423) (원본2).pptx","pptx","2026-04-25",206],["1_1tVjrbtLzSfD1pmXubtdjrXQZfBl1sP",38,"북경법인 4월4주차주간보고서 (북경管理部관리부20260423).pptx","pptx","2026-04-25",206],["1Zqsuw8qjnUJJq06z4uj1MCIB16qDN9v0",39,"26年5月第4周市场本部周报0528.ppt","ppt","2026-06-01",7560],["1y5Cd_C9PKuBFaMyIN2CXOB64N_tTaHNo",39,"北京法人 5月业绩报告 0529 마감.pptx","pptx","2026-06-01",577],["1wmoRGVOlatrWKeteAy8f693CoDyx4gT0",39,"宁波月末会议报告26.5.28.pptx","pptx","2026-05-29",2655],["1E2H1XAzZM3TiP1BLHXeV82vY4I7egRNP",40,"培训活动周报告260507.pptx","pptx","2026-05-07",7357],["1h26vScWmhQKsebyieUrn9bBmoeF-RKJr",40,"培训活动周报告260507.xlsx","xlsx","2026-05-07",34],["11XkUzE_vidFtGmiCZzbd9DniTC02S46c",41,"培训活动周报告260514.xlsx","xlsx","2026-05-15",35],["1efGyEdwIPbfvGEuWeoCAhbjQ-lyEZTq0",42,"培训活动周报告260521.pptx","pptx","2026-05-21",26602],["13mtVJ2bqLvZ0vl1fvje_e42QVJGeATdn",42,"培训活动周报告260521.xlsx","xlsx","2026-05-21",35],["1DT02B8f7JkthNa3645ivCi4Kyk7fJ4PA",43,"26年 华西本部长周报资料格式（05.15）.pptx","pptx","2026-05-14",894],["1qhGoL6GIQzm5C4WfIDUEHGEJ_winqZOt",43,"26年5月第1周市场本部周报0509.ppt","ppt","2026-05-10",10948],["14v6YYn1uQUesAPBsFjK0OtKAmmx6nvoi",43,"26年5月第2周市场本部周报0514.ppt","ppt","2026-05-15",7904],["16ln8W3Tg5vQjty75u7ey4E1REjQkq_Bg",43,"26年5月第3周市场本部周报0521.ppt","ppt","2026-05-22",6890],["1drSe9oSbZGsg0KY_IJTW8q9sGVecVNxB",43,"● 26年 5月 第2周 总部战略 周报 (1).pptx","pptx","2026-05-18",1253],["1e3MOjZpchdXyILDvo7wIJtJ_LqNNsZ9b",43,"● 26年 5月 第2周 总部战略 周报.pptx","pptx","2026-05-15",1253],["1Y68f_fzuTrK8-ta3hwBSVYLd-8HDmG38",43,"● 26年 5月 第3周 总部战略 周报.pptx","pptx","2026-05-21",1240],["1GX1iyzDe7lHx24m3CBwOoajhPvUcUGru",43,"北京法人 5月第2周周报 0508 최종.pptx","pptx","2026-05-10",774],["1Od61INiUL3nVttx7rod2_PIaLwOIOplr",43,"北京法人 5月第3周周报 0514 최종.pptx","pptx","2026-05-15",662],["18b5kHoWBlG9fnGn3WM4dj3bpS1L5U2oA",43,"北京法人 5月第4周周报 0521(최종).pptx","pptx","2026-05-21",670],["1kK-o72z3Z8aRRr4yIfOTbCN85WyGI5UB",43,"华中本部长周报资料_0514_v0.2.pptx","pptx","2026-05-15",952],["1pRF9CNeOIvcYPMCk1RycVdy4bwy93vi6",43,"宁波总经理 周报5月第2周26.0508.pptx","pptx","2026-05-10",4758],["1dX5YOY_TkviDIL_RZ63J4C1kG4oAObVO",43,"宁波总经理 周报5月第3周26.0515.pptx","pptx","2026-05-17",4620],["1r3j2OSxXxRo79mppPDuCuPeIsHgQ755T",43,"宁波总经理 周报5月第4周26.0521.pptx","pptx","2026-05-22",4472],["15YRBclMZ5CIUugm82Ij8TZElLmoYdN80",43,"本部长周报5月第3周-华南.pptx","pptx","2026-05-14",786],["119zzzCMJaE6_JdpV7ns3NQuUtAWFP94d",43,"本部长周报资料格式（华东0515）.pptx","pptx","2026-05-14",782],["174btdnxprfBoPyuZhINwydem-5YRW9VI",43,"法人周会报告5.22.zip","zip","2026-05-22",8192],["1czev1Smg3yvJzN6t-iqqA1ChHXdZl7kw",43,"浙江本部法人周报(5.15).pptx","pptx","2026-05-14",835],["11yWQ5uWgpKv97KRkuG8x5J2t7ZXlt5ih",43,"북경법인 5월2주차주간보고서 (북경管理部관리부20260508.pptx","pptx","2026-05-10",219],["1BoYRI_4hlJDHo48loTe81Ev62LaGE0zx",43,"북경법인 5월3주차주간보고서 (북경管理部관리부20260514.pptx","pptx","2026-05-15",209],["1N6BIicodDGQUnhnx9wpQKZ__vnBYQcUM",43,"북경법인 5월4주차주간보고서 (북경管理部관리부20260521.pptx","pptx","2026-05-21",209],["1win_vREeuIdAF8m-IuWMuCmeyZpW8fm4",44,"6月销售月会","folder","2026-11-20",0],["18B2N9MFsYOOvpveoqgK8OiMnSLJ7035J",44,"26年5月业绩及26年6月计划.ppt","ppt","2026-06-05",19706],["18dJNPVKlCKdN3miyxOqA-c-pQ7T8G3W0",44,"26年华北5月汇报6月业绩预测林大盛0604 수정.pptx","pptx","2026-06-22",871],["1vs6vN503gTqfdO6kPBPp1pGMo6Cs6AZ5",44,"26年华北5月汇报6月业绩预测林大盛0604.pptx","pptx","2026-06-05",871],["15ZnpnDG6uaiHrS-PKUJbFHAdwCuP9SFs",44,"● 26年6月销售月会 - 总部战略.pptx","pptx","2026-06-05",1713],["1hu17wG8UunjWf9Wm-k3-siMk2myccsDF",44,"★북경법인-관리본부5월경영회의-260602.pptx","pptx","2026-06-05",376],["199KX1Cuu4iMJxg4-7vHRlOEcmHEUYwFK",44,"北京法人5月 业绩报告  0603 수정.pptx","pptx","2026-06-22",781],["12llHIltbs4ZGrpeC-oxpHaqTv6dq2ShI",44,"北京法人5月 业绩报告  0603.pptx","pptx","2026-06-05",781],["1Y-3x-ysL_Z-9z7EghGXmZjWba6P3-6-d",44,"市场本部5月报告及6月计划2606.pptx","pptx","2026-06-05",45267],["1nnZXb4JWwfENzwQp4G_t-AUM56CmXkV2",45,"6月第2周法人周会_본부장","folder","2026-11-20",0],["1VRxo-2vFd8LODX8vUqCsCJ8Z59dk96MN",45,"26年6月第1周市场本部周报0612.ppt","ppt","2026-06-12",6092],["1D7_l6jhS7JrfepB7m4uRMgENGQoATfa4",45,"26年华北6月2주차 주간보고서  임대성 0604.pptx","pptx","2026-06-12",986],["1Bx44TN6lLU_ADK-HEEOIeRQv_jfk_yuV",45,"■ 6월 2주차 하부고객 진도표 260610.xlsx","xlsx","2026-06-13",137],["1SpOjFGgwN0-TO4TnAv8L2i42_qibRKJ2",45,"● 26年 6月 第2周 总部战略 周报.pptx","pptx","2026-06-12",1225],["1Eofywxv4cVG1rtjEhAGKbxM4uhlQxN49",45,"● 법인 대리상 정리 Master V3 (version 1).xlsb.xlsx","xlsx","2026-06-15",2231],["1PgTtHDD28CHYJYeKyRY4haoKKHCrCq-y",45,"北京法人 6月第2周周报 0612.pptx","pptx","2026-06-12",744],["1QDsZ7Hf49PikaRgF874WPpFcyjpZ6dCt",45,"培训活动周报告2606011.pptx","pptx","2026-06-12",47971],["1Z9J55wBKwBK3o-bsLabXzKVjjhUMtqS6",45,"培训活动周报告260611.xlsx","xlsx","2026-06-12",35],["1C50Y6aCDZv2Tijsp_jxjxbGTLlYG5pij",45,"宁波总经理 周报6月第2周26.0611.pptx","pptx","2026-06-12",4505],["13MXCEPq9deIIiUjWYzdRVrVqZAzvkRiC",45,"북경법인 6월2주차주간보고서 (북경管理部관리부20260610).pptx","pptx","2026-06-12",210],["1d7VomFwJwUhD0M4aXLIwCnm8h9PCBlpL",46,"26년 6월_4주차 주간보고_중국법인","folder","2026-11-20",0],["1a3PmqSn9Hf7Z4Z4oj8yOKsHzsWiP4YcK",46,"6月_第3周法人周会报告_本部长","folder","2026-11-20",0],["1IdaTgIdxmpRyuESV9RkdGkAhG8Y3NWPB",46,"2026년 5월 업체별 시장규모(MS) 현황_260617.xlsx","xlsx","2026-06-22",968],["1nLtxDXnOqLy9dipQORPebAUNT7uS9YWr",46,"26年6月第3周市场本部周报0617.ppt","ppt","2026-06-18",9361],["1dfO9pOStezlR3dAbOBqakhac8desyDO4",46,"26年华北6月3周汇报资料林大盛0617.pptx","pptx","2026-06-18",1227],["1hPmSHwtUnIgklBdk0GMBZXLwmid1BdYo",46,"■ 6월 12일 - BD客户开发现况.xlsx","xlsx","2026-06-16",391],["16NVVN-UfjmYAgNKV8SlmnOYPR62-6kV0",46,"● 26年 6月 第3周 总部战略 周报.pptx","pptx","2026-06-18",1239],["18dO7nTtrQG3Nv7IyjTHT4qw04C37RCbv",46,"● DSO 정리 Master 6月.xlsx","xlsx","2026-06-16",1049],["1nYBjLYfN-3M1ve3nmaOBf5lYExWKEE_Z",46,"● 법인 대리상 정리 Master V3.xlsx","xlsx","2026-06-15",2260],["1Sur9DGL5Owpp0b8MA5zSx5kfXc76P_zQ",46,"北京法人 6月第3周周报 0617 최종.pptx","pptx","2026-06-18",733],["1hSFux_suhhjN9umMbwA5hWVF3L95Tu7g",46,"培训活动周报告2606017.pptx","pptx","2026-06-23",45045],["1IahYGbr4M0WmOWCAupKnvTF66Nu8YT0k",46,"培训活动周报告260617.xlsx","xlsx","2026-06-23",39],["1eeA-5JW60epzOO44YdT_ABgGr-_RTsrR",46,"宁波总经理 周报6月第3周26.0617.pptx","pptx","2026-06-23",3084],["1fSlrOx9cdkCoBwutt-JXrQ8VjcR0-DuH",46,"가격시뮬레이션_ST_2026-06-16.csv","csv","2026-06-16",1],["1dHEFBy06iqgbuvxMgC2_rHsQfxabBbEf",46,"북경법인 6월3주차주간보고서 (북경管理部관리부20260616).pptx","pptx","2026-06-18",209],["1gaI2opFqBuitRYK9u5pfi70M2OCSmYRI",47,"6月第4周法人周报资料_本部长","folder","2026-11-20",0],["1mc163UmCQOcC-nhsJKEV9rdGXPeBe0qx",47,"26年6月第4周市场本部周报0625.ppt","ppt","2026-06-30",7410],["1DjF8UpeuuYqqL3JHcHycSItrzxQegsx1",47,"26年华北6月4周汇报资料林大盛0624.pptx","pptx","2026-06-25",881],["1jyf2ePvMSV3yMdaT_IOLpwp4rLa1sfaD",47,"● 26年 6月 第4周 总部战略 周报.pptx","pptx","2026-06-30",1266],["1rt-G1Z4st4c8ERMf6BTyitRQzRlks--J",47,"北京法人 6月第4周周报 0624 최종.pptx","pptx","2026-06-25",774],["1wGJnlPS9692MjhsmALXM4oY0O1rxkYaB",47,"培训活动周报告260625.xlsx","xlsx","2026-06-25",41],["1b32GdxMDJnPg3G0vDrrW6h9rEkT4RTl1",47,"宁波总经理 周报6月第4周26.0625.pptx","pptx","2026-06-25",2834],["1MqMjhVajoByyKANhnj_6qTlEfvEGPXqz",47,"북경법인 6월4주차주간보고서 (북경管理部관리부20260624).pptx","pptx","2026-06-25",213],["1FdBTnMIMITgVuBttawntchrSNm_t867e",48,"26年 本部长周报资料-华西（07.03）.pptx","pptx","2026-07-05",944],["1QHdg5X2tj0jK9AvaOai417Fk-V2JsGq2",48,"26年7月第1周市场本部周报0702.ppt","ppt","2026-07-02",8386],["120d2HHiDZN2W0QZss2wWWpfkr6rqzLuQ",48,"26년6월 마케팅활동보고_중화팀_v2.pptx","pptx","2026-07-02",1608],["1XYC0lQA7PCFJYNkcyWJVJj2sN7Qixzm3",48,"● 26年 7月 第1周 总部战略 周报.pptx","pptx","2026-07-02",1739],["1038sS8EUDTRlWvjDR_KhRrTgcvatr0PX",48,"北京法人 7月第1周周报 0702 최종.pptx","pptx","2026-07-03",744],["1-p2ODQJlbZiApSksSuQN9D7NnCrWi_8u",48,"培训活动周报告260604.pptx","pptx","2026-07-10",24392],["1AX4EQkIv6-3AEKePVLem949vne2-fMvK",48,"培训活动周报告260604.xlsx","xlsx","2026-07-11",37],["1k-dxJNtvM5Usr9o6kD1GBwDJWqhV-s10",48,"培训活动周报告260702.xlsx","xlsx","2026-07-02",47],["1HUwdXg-PH9ckWY1zHAc7TlGc7wUeNbjP",48,"本部长周报7月第1周-华南 v2.pptx","pptx","2026-07-05",807],["1s5sl_iFgmFTminhngVDRwDtueOEi-kze",48,"本部长周报资料格式（华东0703）.pptx","pptx","2026-07-05",815],["1PlaqM2RHn7aqwFIu93tw4ZwGRPNMJCG4",48,"本部长销售周会资料_0703-华中_v0.2.pptx","pptx","2026-07-05",711],["12KVKWIx49mKE86DnLEicsyvsAPO1f1qM",48,"북경법인 7월1주차주간보고서 (북경管理部관리부20260702).pptx","pptx","2026-07-03",210],["1mBv5Uwj05vTCotZSc5URCWAwOkI31COJ",48,"（宁波总经理）周报7月第1周.pptx","pptx","2026-07-05",3606],["1v5-lpdr6dhl6Bmy5ioJcntt0wyfHSwRE",49,"培训活动周报告260709-2.pptx","pptx","2026-07-09",1642],["1FHzguiJabs2mkpFPRvM814QlKgGPfiu6",50,"(报告)华中本部长销售周会资料_0710_v0.1.pptx","pptx","2026-07-19",933],["1DQt7wIKoESo7m9t6253ehWosG_UGEwlS",50,"26年 本部长周报资料格式（07.10）.pptx","pptx","2026-07-19",974],["1hlU55qsaxdRL8FD_9GlxHqNohQGI9R9p",50,"本部长周报7月第2周 v3.pptx","pptx","2026-07-19",788],["1apwVBzvD18eXTgWFNii-_gh1IcofAvFI",50,"本部长周报资料格式（华东07010）.pptx","pptx","2026-07-19",846],["1lVxPnblvAWVXihUDot9_2jq905LoW-vI",50,"浙江本部法人周报7.9.pptx","pptx","2026-07-19",830],["1L_FyUax_HoAPhIB1z0bkZd0TbOgIXm9V",51,"26年7月第3周市场本部周报0716.ppt","ppt","2026-07-17",8569],["1yr-taq1kjAr6GYB-S8BEGqZiw2ABiWYE",51,"26年华北7月汇报资料林大盛 0715.pptx","pptx","2026-07-17",971],["1vkD7B6__KhX1tjP8XWva_i-c8tUBFvtD",51,"● 26年 7月 第3周 总部战略 周报.pptx","pptx","2026-07-17",1273],["1jnOhRbRFBWkw97pqOQ89JRbuUHA7Gen6",51,"北京法人 7月第3周周报 0716.pptx","pptx","2026-07-17",799],["1VK8XP5LFy6a1UlDreQ5-RUjk13McoESo",51,"宁波总经理 周报7月第3周26.0716.pptx","pptx","2026-07-17",3013],["1yetNAkFhDT3CrSC3dl-qBNmExrLKSwy1",51,"북경법인 7월3주차주간보고서 (북경管理部관리부20260715).pptx","pptx","2026-07-17",211],["1cNVfmWaXIkzEdIJQ-st4aHuus4LH3WIc",52,"7月第4周法人周报","folder","2026-11-20",0],["1uuZJ_gbd71qGXYVUW--wjozpzi40YLe_",52,"26年7月4周市场本部周报0723.ppt","ppt","2026-08-26",14682],["1psuAUx2Y87L7SjKIfC3WMnPWNVx8iTbH",52,"26年华北7月汇报资料林大盛 0723.pptx","pptx","2026-07-23",985],["1vrMvEbt8dfXHfXs35_DzbKob5bdbS1DI",52,"● 2026년 6월 MS 분석- 260720.pptx","pptx","2026-07-23",975],["16yYPlMRC5DuMaBa_0mMYPkdg42-pRWlC",52,"● 26年 7月 第4周 总部战略 周报.pptx","pptx","2026-07-24",1269],["1ioLOPU0OIsZwpzhZY1b0A5Gprov0e-Do",52,"北京法人 7月第4周周报 0724 최종.pptx","pptx","2026-07-23",800],["1_Q8ObKWF-my_0SvoLXcUIQ3pUZS8xp2a",52,"培训活动周报告260625.xlsx","xlsx","2026-07-23",41],["1mo9GzS7kSeKl0tK2EhC_NO5pHCilvHpL",52,"培训活动周报告260723.pptx","pptx","2026-07-26",45095],["1Hww8m8x8aFf5XoPqCjZpRtj7mZE-TltS",52,"培训活动周报告260723.xlsx","xlsx","2026-07-26",505],["1-6OQo5xZR4CcUDbpWVmiW_J_QsHy0JfY",52,"宁波总经理 周报7月第4周26.0723.pptx","pptx","2026-07-23",3019],["13ni4f0GlmpvXWMhScovCZJ-2eDqRjWUl",52,"북경법인 7월4주차주간보고서 (북경管理部관리부20260724).pptx","pptx","2026-07-23",218],["1w8JNGvpWMY4C9PS7_Px-VosAwbYXSiB8",53,"26W31 培训活动周报告260730.xlsx","xlsx","2026-08-06",545],["1qEqy5qlwAMdj5b1gzX1p2wX9oG9NdKCq",53,"培训活动周报告260730 (1).xlsx","xlsx","2026-08-01",580],["1brZippMBmFsvZqA5rZOUHFK5UtLXheQo",54,"(报告)华中本部长销售周会资料_0710_v0.1.pptx","pptx","2026-07-12",933],["1F8F7A-Mie_NVW74S8zYY9ZG_VCukAFzP",54,"26年 本部长周报资料格式（07.10）.pptx","pptx","2026-07-12",974],["1IvYcJCBGxRcEYB9656VKy9S_9R1TtNO3",54,"26年7月4周市场本部周报0723 (1).ppt","ppt","2026-08-01",13698],["1oDz-RBlk5bDaGwa9G0EY7fJ0iTkIT2cD",54,"26年7月第2周市场本部周报0709.ppt","ppt","2026-07-12",9062],["1aSmMytd6wZ_Kyhl9Z2fzTNIgE6omLAJH",54,"26年华北7月汇报资料林大盛 0709.pptx","pptx","2026-07-10",970],["1cnv4siQTnSKHkivgMCZcK48cWm7mmV9z",54,"北京法人 7月第2周周报 0709 최종.pptx","pptx","2026-07-10",763],["1OBzgVqlOq5cJF3n2EMevU7siqHpotuB4",54,"宁波总经理 周报7月第2周26.0709.pptx","pptx","2026-07-09",2987],["1l9GbS5nmDUyNvpaZfajK7dZ1OSaJWCa3",54,"本部长周报7月第2周 v3.pptx","pptx","2026-07-12",788],["10-yBOGFNKfASK7-nA4hs4ewBKF5ni-E2",54,"本部长周报资料格式（华东07010）.pptx","pptx","2026-07-12",846],["1oUwUYp5i_SlhqBbmpXqabMoF4QVFLMGq",54,"浙江本部法人周报7.9.pptx","pptx","2026-07-12",830],["1Kd107JL0SW8ukW0yxZ-BPC6lWsLO1cja",54,"북경법인 7월2주차주간보고서 (북경管理部관리부20260708).pptx","pptx","2026-07-10",210],["1IOLks92Xs_HhOBfVhAHqB0POrkogzP9t",55,"培训活动周报告260806 (1).pptx","pptx","2026-09-09",49526],["1vjpDJxMKyThNtywuODWCBeD15nAmr0od",55,"培训活动周报告260806 (1).xlsx","xlsx","2026-09-09",586],["1PM16JtbZ72a7qWVLRLf7BlClG-bpEJ0X",55,"培训活动周报告260806.pptx","pptx","2026-08-14",49526],["1qZlET2AOEDZH7My_BDQmwyz8H8lCMRhP",55,"培训活动周报告260806.xlsx","xlsx","2026-08-14",591],["1wA1qyyGm8FzxzovHloeKrE_vlr3YYf_E",56,"W33 培训活动周报告260813.xlsx","xlsx","2026-08-30",607],["1efAAJefIgRrnrjAZvQVgvsJgcIX6bNyD",56,"培训活动周报告260813.pptx","pptx","2026-08-13",9691],["1rrWvT9RFg2BXFIfAjSbpEWQbb6SRAOeh",56,"培训活动周报告260813.xlsx","xlsx","2026-08-13",607],["1A2COaPKUukG3zidqikgg9H53SwkLYqFp",56,"培训活动周报告260813_W33.xlsx","xlsx","2026-08-16",576],["1mf4G6YZ-G3KNxePYDnOIf8xmBmIy779B",57,"W33 培训活动周报告260820.pptx","pptx","2026-08-21",6469],["1HnJ3R8_ZxDEzYhTNt1FbvfsRSijzec9r",57,"W33 培训活动周报告260820.xlsx","xlsx","2026-08-21",619],["1dzzs7irIWSt4eQHqtiWQNiSQZJObpaUR",58,"培训活动周报告 250821.pptx","pptx","2025-09-03",1182],["1hI5rfQwI1kUC5kOxoB28cc92duwWL4_C",59,"W35 培训活动周报告260827.xlsx","xlsx","2026-08-30",605],["1CqAA2fSQyvfgjxyi2QHTIT4vSVycpjD2",59,"培训活动周报告260827.xlsx","xlsx","2026-08-28",605],["1YtELIgSC_C-gPS8tFeBDvMW4ILTXKpPM",60,"培训活动周报告250828.pptx","pptx","2025-09-03",3305],["1T3h-AHQel31IfBr_pqGCK_pqxwYCsPR9",60,"培训活动周报告250828_1.pptx","pptx","2025-09-03",3294],["12Qnrj-aAG4IeGdSLH_uhzVZN59lXl4tT",61,"26年8月1周市场本部周报0807.ppt","ppt","2026-08-10",10138],["1BWY5-j5Xnju_xSJHdXwujry8Yo3GxOlf",61,"26年8月2周市场本部周报0813.ppt","ppt","2026-08-13",12891],["1LGqMvRedfGihK16Dtq408kR2e9yDm5CZ",61,"26年8月3周市场本部周报0820.ppt","ppt","2026-08-21",11456],["1VeEvuKp7S83DDqMbT8GI7yyt-fDvA_M4",61,"26年8月4周市场本部周报0827.ppt","ppt","2026-08-28",12942],["1VGk4YomwEuqQFnZlzSicbX1GfkxmNkz6",61,"● 26年 8月 第2周 总部战略 周报.pptx","pptx","2026-08-13",1205],["1w6h9iUXzSPAnT0Kie0_hOmZfVFw6Ppah",61,"● 26年 8月 第3周 总部战略 周报.pptx","pptx","2026-08-21",1206],["1JaimnyXaPbkCawUbmnwQ706OvKaAq_dj",61,"● 26年 8月 第4周 总部战略 周报.pptx","pptx","2026-08-28",1208],["1AV252WiDnG9LN41hSmkqFdwwbpKhEqTb",61,"北京法人8月第2周 周报  0813 최종.pptx","pptx","2026-08-13",781],["12Y_sxjEB8bU5chX6PcculCdpr7iytChJ",61,"宁波总经理 周报8月第2周26.0813 (1).pptx","pptx","2026-08-14",2831],["1GT2-3ylYpqRCi2R4cKXRj4xprcQof4Qt",61,"宁波总经理 周报8月第2周26.0813.pptx","pptx","2026-08-13",2831],["1VkDSfCUFG_xlxUWQMJ8bRVzZhwsTWp_O",61,"宁波总经理 周报8月第3周26.0820.pptx","pptx","2026-08-21",2848],["1DRXNc6xdnO4VDGV7rxYKB7kxw3OxMzHO",61,"宁波总经理 周报8月第4周26.0827.pptx","pptx","2026-08-28",2859],["1Hg0nn8tdMN1p0TLo5SsLnaTb7XQbdwdO",61,"북경법인 8월2주차주간보고서 (북경管理部관리부20260812).pptx","pptx","2026-08-13",211],["1Wx5jd9cxDm9JIBIBv0cmRBYOAi0vLV2N",61,"북경법인 8월3주차주간보고서 (북경管理部관리부20260819).pptx","pptx","2026-08-21",211],["1WI6d1OvhxBjh44rVUVtT7REkJwVgKDnL",61,"북경법인 8월4주차주간보고서 (북경管理部관리부20260826).pptx","pptx","2026-08-28",211],["1Wo9himONYZ_QaOADtJvarSqtBcmNcsZY",62,"9月销售月会","folder","2026-11-20",0],["1gQZbSKBnR3nNCEPmUyc2oTgCqTfDJQTZ",62,"● 26年9月销售月会 - 总部战略.pptx","pptx","2026-09-03",1709],["1tJ-9XV_WVVbljT3ObRYotE4eIfgZoqKr",62,"市场本部8月报告及9月计划2609.pptx","pptx","2026-09-03",14978],["1f3R9cQr49W_fzc1_sVVmRnL-dbI-PJkx",63,"26年9月2周市场本部周报0910.ppt","ppt","2026-09-11",10938],["1A4AIMkBTEwS2hsoXb3kqPpHU0mz6NFiZ",63,"● 26年 9月 第2周 总部战略 周报.pptx","pptx","2026-09-11",1222],["1lh7eEbbStj6ZYVxDh5_jmdjkRLgOAnv2",63,"培训活动周报告260903.pptx","pptx","2026-09-05",8003],["13yDdFBptsFmiEJIng9GokN4gxn35yv3_",63,"宁波总经理 周报9月第2周26.0910.pptx","pptx","2026-09-10",2789],["1Ozlm5bN5WGpuSYxQ9zvr_w-97Q_wonMO",63,"북경법인 9월2주차주간보고서 (북경管理部관리부20260909).pptx","pptx","2026-09-10",216],["1xK4icADXpPqHYsQdOvZSyomfncWU_IN2",64,"培训活动看板周报260911.pptx","pptx","2026-09-11",1282],["1A46KYu2FA1Z3lRIwOy8wk3qAcPiKb7RY",65,"26年9月3周市场本部周报0917.ppt","ppt","2026-09-17",10475],["14jLZN4BF__0t4BING1m-yyxc7YKgB5-G",65,"● 26年 9月 第3周 总部战略 周报.pptx","pptx","2026-09-17",1221],["1nTzjheHG2dLFG2A1i1hAoCfSssNlNqos",65,"宁波总经理 周报9月第3周26.0917.pptx","pptx","2026-09-17",2690],["1NWlGTWCLbNa5HAhIvxmBlb-VfchLsVK9",65,"法人周会9月第3周-华东本部.pptx","pptx","2026-09-18",861],["1Vq7jehjePsDu5R2rLsG8MGIKVXTQs9bd",65,"法人周会9月第3周-华南本部.pptx","pptx","2026-09-18",793],["1hDKHmJ9fZ7P1B-Jv9Dp_gyy03IQj48KE",65,"法人周会9月第3周-华西本部.pptx","pptx","2026-09-18",1014],["1BnzKm2duh7X_mYfS-pFaDgFlyZp2b8XU",65,"法人周会9月第3周-浙江本部.pptx","pptx","2026-09-18",836],["1A1B1D5lSISfa3Xs_0sCuzhjl3DQlxU4f",66,"宁波总经理 周报9月第4周26.0923.pptx","pptx","2026-09-23",2977],["1xAebD9Jl72w8ANGB8tS-KQZFq4aETIPU",66,"북경법인 9월4주차주간보고서 (북경管理部관리부20260923).pptx","pptx","2026-09-23",219],["14_raiJLfb_QomBLgiG58XZ93OOdodEFf",67,"培训活动周报告260917(1).xlsx","xlsx","2026-09-18",658],["13GkoGUvmheeO6Wb6Jp9aXuHcVGVnq2G5",143,"1月第2周本部长周报-华东本部.pptx","pptx","2026-01-17",815],["178UFWrQ3ubIhrZjfkAf0skvhPxuMdoE5",143,"1月第2周本部长周报-华中本部.pptx","pptx","2026-01-17",673],["1kDFJIiz-gRl920R-6B7tCiZEPEuIGtjW",143,"1月第2周本部长周报-华南本部.pptx","pptx","2026-01-17",778],["1NGd8N_OM66AX5krCjwc5ax4ivZ7v5mIy",143,"1月第2周本部长周报-华西本部.pptx","pptx","2026-01-17",767],["1hSKK4JACDTeFBllqkp0MHnl5sH09-SJY",143,"1月第2周本部长周报-浙江本部.pptx","pptx","2026-01-17",745],["1HGFsmUyN7Rw_1RO128ftKteMVNWdPNul",154,"本部长1月第3周周报-华东本部.pptx","pptx","2026-01-30",786],["1BYgzQmxPFJvm62bME77YPdS7Zrd8xrd3",154,"本部长1月第3周周报-华中本部.pptx","pptx","2026-01-30",699],["1qIecalKOJ7hNsU_Tuy1MRYkLqUGbUbn5",154,"本部长1月第3周周报-华南本部.pptx","pptx","2026-01-30",767],["1F7JNmrxt_POsTTnNCMy8IqWerG_aYvKI",154,"本部长1月第3周周报-华西本部.pptx","pptx","2026-01-30",784],["1zeoet3REogGcbupkukGpfnL0ExFeS7Ge",154,"本部长1月第3周周报-浙江本部.pptx","pptx","2026-01-30",747],["1reWxh30ot5TEujcSf3hPAVBA38zRw6Iq",413,"1、（宁波总经理）26年6月销售月会.pptx","pptx","2026-06-05",5013],["1ahThWBPQrAioaa5Gq_lLMp_6qms-IDYf",413,"2、6月销售月会浙江本部-罗国.pptx","pptx","2026-06-03",1002],["1h7zMGcRJ3DyidpjsAzZUB0U4g41Gk5He",413,"3、6月销售月会华东本部-朱秀婷.pptx","pptx","2026-06-04",4725],["1anPtjwpj4JwnK1eWvniGGVEex1wTmyVp",413,"4、6月销售月会华西本部-黄振泳.pptx","pptx","2026-06-04",1285],["1tRziLZcc22GQ0OqCKDRqFz8jwg6gn4Oi",413,"5、6月销售月会华南本部-尹钟河pptx.pptx","pptx","2026-06-04",925],["1mhgjzSkR6H2muSb9v96a9mcsY-GJ4vDp",413,"6月销售月会华东3大区 -刘裕超.pptx","pptx","2026-06-05",716],["1qeIKyCmBC1qKnfwq66ZcE1qQJNIxn4LH",413,"6月销售月会华东4大区-左中红.pptx","pptx","2026-06-04",1151],["1ubYOTOse1HD7j74gJyITskMaxM-d9yhv",413,"6月销售月会华东5大区-黄友杰.pptx","pptx","2026-06-04",1024],["1xRrZtMmlRZqqRvN-3-5VO_vwJb-ILv_t",413,"6月销售月会华西9大区-徐海龙.pptx","pptx","2026-06-04",982],["1TJtxFJmK2C-9xCG1Dp97EqCm9Ffug-7B",413,"6月销售月会浙江1大区-彭志刚.pptx","pptx","2026-06-05",824],["1R3UuOZtWG3ZVyG4UdHgkON8xpemA7NXi",413,"6月销售月会浙江2大区-马晓俊.pptx","pptx","2026-06-04",868],["1q0winroDpLTfgD9mefLNO8lTVLs7PhLa",422,"华东本部法人周报0612.pptx","pptx","2026-06-11",805],["1N7U_94ObcyeQZRKA-7wWNnzT5wvgLx2p",422,"华南本部法人周报6月第2周.pptx","pptx","2026-06-11",771],["1qP0UwqG-L0gPBDKR_aN3wjptwYwDmJIL",422,"华西本部法人周报06.12.pptx","pptx","2026-06-11",969],["1eLmaBUax8oPDqYyyCiJj-5IzLinGc4KO",422,"宁波总经理 周报6月第2周26.0611.pptx","pptx","2026-06-11",4505],["1pnRfV9jy7s7eYya9nKYbrF5-ZUr3WEEa",422,"浙江本部法人周报6.11.pptx","pptx","2026-06-11",812],["1ZH7NLbleCHMSmGVMvHFsg_ymbcOUEDNp",433,"6月第4周法人周报资料_本部长","folder","2026-11-20",0],["1bqaERLY0hGY-HJC5SPeZ5m6Z_dLw99EH",433,"26年华北6月4周汇报资料林大盛0624.pptx","pptx","2026-06-25",881],["1qicgCfLO09f0k2HaiF-HSYlIUcrdWly1",433,"北京法人 6月第4周周报 0624 최종.pptx","pptx","2026-06-25",774],["1JPPDLktFE9pjr10H-Y1tsJbIXqnD6hbF",433,"북경법인 6월4주차주간보고서 (북경管理部관리부20260624).pptx","pptx","2026-06-25",213],["1KIEJcYi2w2YoNnyo6ZOwoMKbCPzVnXs6",434,"华东本部-本部长周报资料（0618）.pptx","pptx","2026-07-01",829],["1shP7nrxUfBO_MxFNhmT0Thum-uj9zOT6",434,"华中本部-本部长销售周会_0618_v0.2.pptx","pptx","2026-07-01",896],["1aQ676rATSINdDd0B6fRKL2fUed0fESN7",434,"华南本部-本部长周报6月第3周 v1.pptx","pptx","2026-07-01",812],["1_2dFBIssUTBOFS9MnpA6rBYb5Jpsi0Na",434,"华西本部-本部长周报资（06.18）.pptx","pptx","2026-07-01",956],["1m14ORQdlM14-vwh9Fupr7PnUFJv6D_xV",434,"宁波总经理 周报6月第3周26.0617.pptx","pptx","2026-07-01",3084],["1nAZPcT5h5eAsJnb_W6274Mr7EbV4bnTI",434,"浙江本部法人周报6.17.pptx","pptx","2026-07-01",812],["1FK4kkCBccK2rYNnLAJ6X6CUP13NdxnCP",448,"本部长周报-华东0626.pptx","pptx","2026-07-01",831],["1lvF8EITmG0HNXAk8IspC748gRIbAfOR9",448,"本部长周报-华中_0626_v0.2.pptx","pptx","2026-07-01",899],["16gIMLPYFa39lSiQNRwZnluZCS-sS7yTQ",448,"本部长周报-华南0626.pptx","pptx","2026-07-01",784],["1MgFhW9kjt0YoOJgPR4DJUazVHISnFtte",448,"本部长周报-华西（06.26）.pptx","pptx","2026-07-01",963],["1sLBaypV2smWlkW_EyUAUvS1c6dsq05z1",448,"本部长周报-浙江6.25.pptx","pptx","2026-07-01",824],["1L-I6rTi8Q-f7Ljme5X1N3AImzT6Tb5Cm",481,"26年 本部长周报资料-华西（07.24）.pptx","pptx","2026-07-28",995],["19Cp5AQ48JC08QtzMxD_AjI-QLz5ZKJpJ",481,"宁波总经理 周报7月第4周26. 0723.pptx","pptx","2026-07-28",3131],["1DWtayhuCc3uHcAfMJOQ0wjhY6HUFvPgy",481,"本部长周报-浙江本部7.23.pptx","pptx","2026-07-28",819],["1MjsmpgSzgXINgA8E1mdDxvnX03voXMLN",481,"本部长周报7月第4周-华南 v5.pptx","pptx","2026-07-28",890],["1w6ks2zu5VKpEk9alO7iSACbRTgyhpY_R",481,"本部长周报资料（华东0724）-1.pptx","pptx","2026-07-28",838],["1uagIc_gWcvo-kHvnpYwbvjJAcPCRr0Xm",481,"本部长销售周会资料-华中_0724_v0.2.pptx","pptx","2026-07-28",962],["1DPDXC8QbxwXRXr1RDryKxjXFiy-1sI1y",535,"9月销售月会 -3大区.pptx","pptx","2026-09-03",832],["1jAmWYhLn2f0Wy8tVVtqFeof3FEsi52fq",535,"9月销售月会-11大区.pptx","pptx","2026-09-03",859],["1bZ48cXHhL7INdplZRA5KbPRdsFn8yF6V",535,"9月销售月会-1大区.pptx","pptx","2026-09-03",797],["1_uKmrX9uz5h4dwiavbMCJTvSmMR700HX",535,"9月销售月会-2大区.pptx","pptx","2026-09-03",872],["1FIez1-7Bia0KYEDPJXlxSoa2aI-KsiJv",535,"9月销售月会-4大区.pptx","pptx","2026-09-03",2062],["1HcCcv6MeRanJY6g0zsowRGVY7k3RZ38-",535,"9月销售月会-5大区.pptx","pptx","2026-09-03",656],["11WrW8FgV_hRhvm33VkR8TsQf6n-dW6CS",535,"9月销售月会-6大区.pptx","pptx","2026-09-03",1117],["1I4xN_x3lxN5QZgerwvW64iHLEXs2pouI",535,"9月销售月会-7大区.pptx","pptx","2026-09-03",831],["1HCgosXstCSG9BJaeQ7tDCeBd8PDS5LfR",535,"9月销售月会-8大区.pptx","pptx","2026-09-03",910],["1hvlim09BHyNcOazn1plGyXed1s1LubSz",535,"9月销售月会-9大区-徐海龙.pptx","pptx","2026-09-03",1050],["14kZ7pUz2huePx2wFGwUBMSVlsiQee_-z",535,"9月销售月会-华东本部.pptx","pptx","2026-09-03",4203],["1B3GE_N6BJhW39fsZpUo_wUllEgyeD6Ya",535,"9月销售月会-华南本部.pptx","pptx","2026-09-03",920],["1X9PGcPw4NF6L58RYnwir3c8B_tKUdnn9",535,"9月销售月会-华西本部.pptx","pptx","2026-09-03",1517],["1vWbQZqsZtF3ZqA3gVW3X4imJh9gLpqaT",535,"9月销售月会-浙江本部-.pptx","pptx","2026-09-03",1038],["1awuKAmaS1VLRMuUkydoMuKK0xcZAXFkr",535,"（宁波总经理）26年9月销售月会.pptx","pptx","2026-09-03",3749],["113h_wONi1aq-uDxqhTLqvzAErc97aHU9",580,"本部长周报-华东0626.pptx","pptx","2026-07-01",831],["1CHsdBLuVdgCwRcpNxYgmqUu7Mfw_9jml",580,"本部长周报-华中_0626_v0.2.pptx","pptx","2026-07-01",899],["1RpEiAuuHXhFGgkax_z75OYrWH3O2SmYy",580,"本部长周报-华南0626.pptx","pptx","2026-07-01",784],["1VDaq545V4wauaEU_S3uVA_U-ej85INiz",580,"本部长周报-华西（06.26）.pptx","pptx","2026-07-01",963],["1sCwDBdT_TGKO_ihiT4ScCfGFOdkQ0EvB",580,"本部长周报-浙江6.25.pptx","pptx","2026-07-01",824]];
+/* ═══ 중국법인보고 · 법인 주간·월간 보고 아카이브 (드라이브 폴더 13azx… 목차 + 미리보기) — 2026-12-22 요청 ═══
+   행 = [id, 상위행 번호(-1 = 최상위), 이름, 종류(folder/pptx/…), 수정일, KB]
+   내장 스냅샷(CNWK_EMB · 12/22 기준)으로 바로 보이고, [↻ 드라이브 새로고침]을 누르면 구글 로그인 뒤 폴더 전체를 다시 읽어 localStorage에 둔다. */
+const CNWK_FOLDER='13azx-z8Mwd46oZx7j1xqdiAwk0YmYIzJ';
+const CNWK_FOLDER_URL='https://drive.google.com/drive/folders/'+CNWK_FOLDER;
+let CNWK={at:'2026-12-22 스냅샷',rows:CNWK_EMB};
+try{const v=JSON.parse(localStorage.getItem('wr_cnwk')||'null'); if(v&&Array.isArray(v.rows)&&v.rows.length>50)CNWK=v;}catch(e){}
+let CNWK_SEL='', CNWK_M=0, CNWK_CAT='', CNWK_Q='', CNWK_OPEN=null, CNWK_FV=false, CNWK_BUSY=false;
+let CNR_TAB='wk'; try{CNR_TAB=localStorage.getItem('wr_cnrtab')||'wk';}catch(e){}
+function cnrTab(t){CNR_TAB=t;try{localStorage.setItem('wr_cnrtab',t);}catch(e){}render();}
+const CNWK_CATS=[['mon','월회·월보'],['hq','총부전략 주보'],['nb','닝보'],['bj','북경'],['bu','본부별'],['mk','시장본부'],['tr','배훈'],['ms','MS·시장'],['dso','DSO·대리상'],['etc','기타']];
+function cnwkCat(n){n=String(n||'');
+  if(/月会|月末|월말|经营报告|경영보고|月报告|半年度|上半年/.test(n))return 'mon';
+  if(/总部战略/.test(n))return 'hq';
+  if(/培训/.test(n))return 'tr';
+  if(/市场本部|市场部|마케팅/.test(n))return 'mk';
+  if(/\bMS\b|시장규모|경쟁사|市场份额/i.test(n))return 'ms';
+  if(/DSO|代理商|대리상|BD客户|하부고객|客户开发/.test(n))return 'dso';
+  if(/宁波|닝보/.test(n))return 'nb';
+  if(/北京|북경|华北|林大盛/.test(n))return 'bj';
+  if(/华东|华南|华中|华西|浙江|本部长|本部/.test(n))return 'bu';
+  return 'etc';}
+function cnwkMime(ext){ext=String(ext||'').toLowerCase();
+  return ext==='pdf'?'application/pdf':ext==='pptx'?'application/vnd.openxmlformats-officedocument.presentationml.presentation':ext==='ppt'?'application/vnd.ms-powerpoint'
+    :ext==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':ext==='xls'?'application/vnd.ms-excel':ext==='csv'?'text/csv'
+    :(ext==='png'||ext==='jpg'||ext==='jpeg')?'image/'+ext:ext==='html'?'text/html':ext==='zip'?'application/zip':'application/octet-stream';}
+/* 주차 폴더 이름 → {m:월, d:MMDD, w:주차, lbl} */
+function cnwkParse(t){t=String(t||'');
+  const m=(t.match(/(\d{1,2})\s*월/)||[])[1]; let w='',d='';
+  let x=t.match(/\(?\s*(\d{1,2})\s*W\s*-\s*(\d{2})-?(\d{2})\s*\)?/i); if(x){w=x[1];d=x[2]+x[3];}
+  else{x=t.match(/\(?\s*W\s*(\d{1,2})\s*-\s*(\d{2})-?(\d{2})\s*\)?/i); if(x){w=x[1];d=x[2]+x[3];}}
+  const unk=/미상/.test(t);
+  return {m:+m||0,w:+w||0,d:d,unk,key:(d||((m?String(m).padStart(2,'0'):'00')+'00'))};}
+function cnwkTree(){
+  const rows=CNWK.rows||[]; const kids={}; rows.forEach((r,i)=>{(kids[r[1]]=kids[r[1]]||[]).push(i);});
+  const files=(fi,path,out)=>{(kids[fi]||[]).forEach(i=>{const r=rows[i]; if(r[3]==='folder')files(i,path.concat(r[2]),out); else out.push({i,id:r[0],t:r[2],x:r[3],d:r[4],kb:r[5],path:path.join(' / '),cat:cnwkCat(r[2])});});};
+  const weeks=(kids[-1]||[]).map(i=>{const r=rows[i]; const p=cnwkParse(r[2]); const fs=[]; files(i,[],fs); fs.sort((a,b)=>a.path.localeCompare(b.path)||a.t.localeCompare(b.t)); return Object.assign({i,id:r[0],t:r[2],fs},p);});
+  weeks.sort((a,b)=>(b.m-a.m)||(b.key.localeCompare(a.key))||b.t.localeCompare(a.t));
+  return weeks;}
+function cnwkSetM(m){CNWK_M=m;CNWK_OPEN=null;render();}
+function cnwkSetCat(c){CNWK_CAT=(CNWK_CAT===c?'':c);render();}
+function cnwkSetQ(v){CNWK_Q=String(v||'').trim();CNWK_OPEN=null;render();try{const el=document.getElementById('cnwkQ');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}}catch(e){}}
+function cnwkTog(id){CNWK_OPEN=CNWK_OPEN||{};CNWK_OPEN[id]=!CNWK_OPEN[id];render();}
+function cnwkSel(id){CNWK_SEL=(CNWK_SEL===id?'':id);render();try{const el=document.querySelector('.cnwk-r');if(el&&window.innerWidth<1100)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
+function cnwkFV(){CNWK_FV=!CNWK_FV;render();}
+function cnwkStep(dir){const list=(window.__cnwkList||[]); const i=list.indexOf(CNWK_SEL); const j=i+dir; if(j>=0&&j<list.length){CNWK_SEL=list[j];render();}}
+function cnwkPull(){ if(CNWK_BUSY)return; cloudAuth(()=>doCnwkPull()); }
+async function doCnwkPull(){
+  CNWK_BUSY=true;render();
+  try{
+    const all=[]; const queue=[[CNWK_FOLDER,-1]];
+    while(queue.length){
+      const batch=queue.splice(0,6);
+      await Promise.all(batch.map(async([fid,pi])=>{
+        let pt='';
+        do{ const q=encodeURIComponent(`'${fid}' in parents and trashed = false`);
+          const url=`https://www.googleapis.com/drive/v3/files?q=${q}&fields=nextPageToken,files(id,name,mimeType,modifiedTime,size,fileExtension)&pageSize=200&orderBy=name${pt?'&pageToken='+encodeURIComponent(pt):''}`;
+          const res=await fetch(url,{headers:{Authorization:'Bearer '+CLOUD.token}});
+          if(!res.ok)throw new Error('HTTP '+res.status);
+          const j=await res.json();
+          (j.files||[]).forEach(f=>{ if(/^~\$/.test(f.name))return; const isF=f.mimeType==='application/vnd.google-apps.folder';
+            all.push([f.id,pi,f.name,isF?'folder':(f.fileExtension||String(f.mimeType||'').split('/').pop().slice(0,10)),(f.modifiedTime||'').slice(0,10),Math.round((+f.size||0)/1024)]);
+            if(isF)queue.push([f.id,all.length-1]); });
+          pt=j.nextPageToken||'';
+        }while(pt);
+      }));
+    }
+    if(all.length){CNWK={at:new Date().toISOString().slice(0,16).replace('T',' '),rows:all}; try{localStorage.setItem('wr_cnwk',JSON.stringify(CNWK));}catch(e){}
+      toast('법인보고 폴더 '+all.filter(r=>r[3]!=='folder').length+'개 파일 · '+all.filter(r=>r[3]==='folder').length+'개 폴더를 다시 읽었습니다');}
+    else toast('폴더에서 읽은 항목이 없습니다');
+  }catch(e){toast('폴더 읽기 오류: '+((e&&e.message)||e));}
+  CNWK_BUSY=false;render();
+}
+function cnwkView(){
+  const weeks=cnwkTree();
+  const allFiles=weeks.reduce((a,w)=>a+w.fs.length,0);
+  const q=CNWK_Q.toLowerCase();
+  const months=[...new Set(weeks.map(w=>w.m))].filter(Boolean).sort((a,b)=>b-a);
+  const catCnt={}; weeks.forEach(w=>w.fs.forEach(f=>{catCnt[f.cat]=(catCnt[f.cat]||0)+1;}));
+  const match=f=>(!CNWK_CAT||f.cat===CNWK_CAT)&&(!q||f.t.toLowerCase().includes(q)||f.path.toLowerCase().includes(q));
+  const vis=weeks.filter(w=>!CNWK_M||w.m===CNWK_M).map(w=>Object.assign({},w,{vf:w.fs.filter(match)})).filter(w=>w.vf.length||(!q&&!CNWK_CAT));
+  const open=CNWK_OPEN||(()=>{const o={}; if(q||CNWK_CAT)vis.forEach(w=>{if(w.vf.length)o[w.id]=true;}); else if(vis[0])o[vis[0].id]=true; return o;})();
+  const flat=[]; vis.forEach(w=>{if(open[w.id])w.vf.forEach(f=>flat.push(f.id));}); window.__cnwkList=flat;
+  let selF=null,selW=null; weeks.forEach(w=>w.fs.forEach(f=>{if(f.id===CNWK_SEL){selF=f;selW=w;}}));
+  let h=`<div class="sec-h"><h2>법인 주간 · 월간 보고 아카이브</h2><span class="hint">드라이브 「법인보고」 폴더 · 주차 폴더 ${weeks.length}개 · 파일 ${allFiles}건 · ${esc(CNWK.at)} 기준 · 파일을 누르면 오른쪽에서 바로 보입니다</span><span class="line"></span><span class="act"><button class="pill-btn${CNWK_FV?' on':''}" onclick="cnwkFV()">${CNWK_FV?'목차로 보기':'드라이브 폴더 보기'}</button> <a class="pill-btn" href="${CNWK_FOLDER_URL}" target="_blank" rel="noopener" style="text-decoration:none">폴더 열기 ↗</a> <button class="pill-btn" onclick="cnwkPull()">${CNWK_BUSY?'읽는 중…':'↻ 드라이브 새로고침'}</button></span></div>`;
+  if(CNWK_FV){
+    return h+`<div class="cnwk-fv"><div class="mktf-warn" style="border-bottom:1px solid #e3e9f0">구글 드라이브의 폴더 화면을 그대로 띄운 것입니다 — 구글에 로그인돼 있어야 보이고, 파일을 누르면 드라이브 새 창에서 열립니다. 이 화면 안에서 바로 보려면 「목차로 보기」로 돌아가세요.</div><iframe src="https://drive.google.com/embeddedfolderview?id=${CNWK_FOLDER}#list"></iframe></div>`;}
+  /* 필터 */
+  h+=`<div class="cnwk-top"><div class="cnwk-chips"><span class="lb">월</span><button class="${CNWK_M?'':'on'}" onclick="cnwkSetM(0)">전체</button>${months.map(m=>`<button class="${CNWK_M===m?'on':''}" onclick="cnwkSetM(${m})">${m}월</button>`).join('')}</div>
+    <div class="cnwk-chips"><span class="lb">종류</span><button class="${CNWK_CAT?'':'on'}" onclick="cnwkSetCat('')">전체 <span>${allFiles}</span></button>${CNWK_CATS.filter(([k])=>catCnt[k]).map(([k,l])=>`<button class="${CNWK_CAT===k?'on':''}" onclick="cnwkSetCat('${k}')">${l} <span>${catCnt[k]}</span></button>`).join('')}</div>
+    <div class="cnwk-q"><input id="cnwkQ" type="search" placeholder="파일명 검색 (예: 总部战略, 북경, DSO)" value="${esc(CNWK_Q)}" oninput="cnwkSetQ(this.value)"></div></div>`;
+  /* 목차 + 미리보기 */
+  const ico=x=>{const e=String(x||'').toLowerCase(); return e==='pdf'?'PDF':/^pptx?$/.test(e)?'PPT':/^xlsx?$|csv/.test(e)?'XLS':/png|jpe?g/.test(e)?'IMG':e==='html'?'WEB':e==='zip'?'ZIP':'파일';};
+  const kb=k=>k>=1024?(k/1024).toFixed(1).replace(/\.0$/,'')+' MB':(k?k+' KB':'');
+  h+='<div class="cnwk-g"><div class="cnwk-l">';
+  if(!vis.length)h+='<div class="mktf-e">조건에 맞는 자료가 없습니다.</div>';
+  vis.forEach(w=>{const on=!!open[w.id];
+    h+=`<div class="cnwk-w${on?' on':''}"><div class="cnwk-wh" onclick="cnwkTog('${w.id}')"><span class="ar">${on?'▾':'▸'}</span><b>${esc(w.t)}</b><span class="n">${w.vf.length}${w.vf.length!==w.fs.length?'/'+w.fs.length:''}건</span>${w.d?`<span class="dt">${w.d.slice(0,2)}/${w.d.slice(2)}</span>`:''}<a href="https://drive.google.com/drive/folders/${w.id}" target="_blank" rel="noopener" class="fl" onclick="event.stopPropagation()" title="드라이브 폴더">↗</a></div>`;
+    if(on){ let lastPath=null;
+      w.vf.forEach(f=>{ if(f.path!==lastPath){lastPath=f.path; if(f.path)h+=`<div class="cnwk-sub">📁 ${esc(f.path)}</div>`;}
+        const t=ico(f.x); const sel=f.id===CNWK_SEL;
+        h+=`<div class="evtp-r${sel?' on':''}" title="${esc(f.t)}"><span class="evtr-ic t${t}">${t}</span><button class="nm" onclick="cnwkSel('${f.id}')">${esc(f.t)}</button><span class="d">${kb(f.kb)}</span><span class="d">${esc(f.d.slice(5).replace('-','/'))}</span><button class="evtr-btn${sel?' on':''}" onclick="cnwkSel('${f.id}')">${sel?'닫기':'보기'}</button><a class="evtr-btn ic" href="https://drive.google.com/file/d/${f.id}/view" target="_blank" rel="noopener" title="새 창에서 열기">\u2197</a></div>`;});
+      if(!w.vf.length)h+='<div class="mktf-e" style="padding:10px">이 폴더에는 조건에 맞는 파일이 없습니다</div>';}
+    h+='</div>';});
+  h+='</div><div class="cnwk-r">';
+  if(selF){const mime=cnwkMime(selF.x); const noPrev=selF.x==='zip'; const i=flat.indexOf(CNWK_SEL);
+    h+=`<div class="cnwk-ph"><span class="evtr-ic t${ico(selF.x)}">${ico(selF.x)}</span><b title="${esc(selF.t)}">${esc(selF.t)}</b><span class="w">${esc(selW?selW.t:'')}${selF.path?' / '+esc(selF.path):''}</span><span class="nav"><button class="evtr-btn" ${i<=0?'disabled':''} onclick="cnwkStep(-1)">‹ 이전</button><button class="evtr-btn" ${(i<0||i>=flat.length-1)?'disabled':''} onclick="cnwkStep(1)">다음 ›</button></span><a class="evtr-btn" href="https://drive.google.com/file/d/${selF.id}/view" target="_blank" rel="noopener">새 창 ↗</a></div>`;
+    h+=noPrev?`<div class="evtp-ph" style="height:560px">압축(zip) 파일은 미리보기가 없습니다.<br><span>「새 창 ↗」으로 드라이브에서 내려받으세요.</span></div>`
+      :`<iframe src="${drvPrev(selF.id,mime)}" allow="autoplay"></iframe><div class="cnwk-note">미리보기가 비어 있거나 「액세스 필요」로 나오면: 이 브라우저가 폴더 권한이 있는 구글 계정으로 로그인돼 있는지 확인 → 그래도 안 보이면 「새 창 ↗」. PPT는 구글 뷰어 변환본이라 글꼴·애니메이션은 원본과 다를 수 있습니다.</div>`;}
+  else h+=`<div class="evtp-ph" style="height:640px">왼쪽 목차에서 파일을 누르면 여기에서 바로 보입니다.<br><span>주차 폴더 제목을 누르면 접고 펼칩니다 · 월·종류·검색으로 좁힐 수 있습니다</span></div>`;
+  h+='</div></div>';
+  h+=`<div class="ov-foot">※ 목차는 ${esc(CNWK.at)} 기준 스냅샷 — 드라이브에 새 주차 폴더를 올렸으면 <b>[↻ 드라이브 새로고침]</b>(구글 로그인)으로 갱신됩니다(이 기기에 저장) · 종류는 파일명으로 자동 분류 · 「(원본2)」 등 중복 업로드본도 그대로 보입니다 · 폴더 전체는 「드라이브 폴더 보기」 또는 「폴더 열기 ↗」</div>`;
+  return h;}
 function cnRepView(){
+  const tabs=[['wk','법인 주간 · 월간 보고 아카이브'],['plan','2027 사업계획 · 실행계획 자료']];
+  let h=`<div class="pm-tabs gtabs-sm" style="margin-bottom:12px">${tabs.map(([k,l])=>`<button class="${CNR_TAB===k?'on':''}" onclick="cnrTab('${k}')">${l}</button>`).join('')}</div>`;
+  return h+(CNR_TAB==='plan'?cnRepPlanView():cnwkView());}
+function cnRepPlanView(){
   const fs=(CNREP.files||[]).slice().sort((a,b)=>cnRepNo(a.name)-cnRepNo(b.name)||String(a.name).localeCompare(b.name));
   const ORD=['법인 총괄','본부별','법인 월보','정책 · 조직','기타'];
   const by={};fs.forEach(f=>{const g=cnRepGroupOf(f.name);(by[g]=by[g]||[]).push(f);});
@@ -12835,7 +13344,7 @@ function secBox(k,title,sub,bodyFn){
   const on=secIsOpen(k);
   return `<div class="secbox${on?'':' closed'}"><div class="secbox-h" onclick="toggleSec('${k}')"><span class="secbox-cx">${on?'\u25be':'\u25b8'}</span><b>${esc(title)}</b>${sub?`<span class="secbox-sub">${esc(sub)}</span>`:''}<span class="secbox-act">${on?'숨기기':'펼치기'}</span></div>${on?`<div class="secbox-b">${bodyFn()}</div>`:''}</div>`;
 }
-let CALLTAB='mile'; try{CALLTAB=localStorage.getItem('wr_calltab')||'mile';}catch(e){}
+let CALLTAB='cal'; /* 2026-12-22 요청: 달력쪽 탭(달력 / 중화팀 행사 / 출장일정) · 열 때는 항상 달력 */
 function setCalLTab(t){CALLTAB=t;try{localStorage.setItem('wr_calltab',t);}catch(e){}render();}
 let MRSECTAB='year'; try{MRSECTAB=localStorage.getItem('wr_mrsectab')||'year';}catch(e){}
 function setMrSecTab(t){MRSECTAB=t;try{localStorage.setItem('wr_mrsectab',t);}catch(e){}render();}
@@ -12912,9 +13421,20 @@ function calListTabs(){
   return h;
 }
 function viewCalendar(){
-  let html='';
-  html+=secBox('cal_cal','달력',`${YEAR}년 ${MONTH}월 · 행사 · 출장 · 회의`,()=>monthCalendarBody());
-  html+=calListTabs();
+  /* 2026-12-22 요청: 아래에 따로 있던 「중화팀 행사 / 출장일정」 표를 달력 카드의 탭으로 */
+  if(CALLTAB!=='mile'&&CALLTAB!=='trip')CALLTAB='cal';
+  const mm=mileAll().filter(x=>(!MILECTRY||(x.country||'중국')===MILECTRY)&&(!MILEMGR||ownerOf(x)===MILEMGR)&&(MILEMONS.includes(+x.month))).length;
+  const tp=TRIPS.filter(t=>(!MILECTRY||(t.country||'')===MILECTRY)&&(!MILEMGR||(MGRS.find(m=>m.name===t.mgr)||{}).id===MILEMGR)).length;
+  const TABS=[['cal','달력',''],['mile','중화팀 행사',mm],['trip',YEAR+'년 출장일정',tp]];
+  let html='<div class="seccard cal-tabcard" style="padding-top:10px"><div class="cltabs">'
+    +TABS.map(([k,l,n])=>`<button class="cltab${CALLTAB===k?' on':''}" onclick="setCalLTab('${k}')">${esc(l)}${n!==''?`<span class="cln">${n}</span>`:''}</button>`).join('')
+    +'<div class="cltab-act">'+(CALLTAB==='cal'?`<span class="cltab-sub">${YEAR}년 ${MONTH}월 · 행사 · 출장 · 날짜를 누르면 오른쪽에 그날 항목</span>`
+      :CALLTAB==='mile'?`<button class="mile-add mini" onclick="exportMileXlsx()">⬇ 엑셀 내보내기</button>${RO()?'':'<button class="mile-add mini" onclick="addMile()" style="margin-left:5px">＋ 행사 추가</button>'}`
+      :'<span class="cltab-sub">마스터시트 「출장일정」 탭 연동 · 연간 전체 · 목적·연계 프로젝트·결과 편집</span>')
+    +'</div></div>';
+  if(CALLTAB==='cal')html+='<div class="cltab-b">'+monthCalendarBody()+'</div>';
+  else html+=(CALLTAB==='mile'?mileMonBar():tripMonBarY())+'<div class="cltab-b">'+(CALLTAB==='mile'?mileTable():tripPanel('year'))+'</div>';
+  html+='</div>';
   return '<div style="margin-top:-6px">'+html+'</div>'+calModalHTML();
 }
 /* 오른쪽 상세 입력 내용을 표로 정리 · 셀 수정 시 드로어와 동일 데이터(연동) */
@@ -14310,9 +14830,9 @@ function renderMeetRep(){ /* 회의일정보고 = 캘린더 + 회의록(연동) 
 function viewGoals(){
   const isHomeSub=(GOALSUB==='home');
   let html=isHomeSub?`<div class="sec-h"><h2>팀 종합현황</h2><span class="hint">실적·과제·지시·일정 한눈에</span><span class="line"></span>${gymSel()}</div>`
-    :`<div class="sec-h"><h2>중화팀 성과목표</h2><span class="hint">성과목표·담당자 분기목표·R&R + 로드맵</span><span class="line"></span>${gymSel()}</div>`;
+    :GOALSUB==='daily'?'':`<div class="sec-h"><h2>중화팀 성과목표</h2><span class="hint">성과목표·담당자 분기목표·R&R + 로드맵</span><span class="line"></span>${gymSel()}</div>`;
   if(GOALSUB==='story')GOALSUB='goal';
-  {let gtabs=[['home','팀 종합현황'],['goal','성과목표'],['focusq','분기별 중점추진과제'],['kanban','과제진행율'],['road','성장 로드맵'],['mgoal','담당자 분기목표'],['rr','업무 R&R'],['team','중화팀 R&R'],['prr','담당자 R&R'],['kpi','KPI 지표'],['table','통합'],['sched','업무일정'],['ops','지시사항F/U']];
+  {let gtabs=[['daily','데일리리포트'],['home','팀 종합현황'],['goal','성과목표'],['focusq','분기별 중점추진과제'],['kanban','과제진행율'],['road','성장 로드맵'],['mgoal','담당자 분기목표'],['rr','업무 R&R'],['team','중화팀 R&R'],['prr','담당자 R&R'],['kpi','KPI 지표'],['table','통합'],['sched','업무일정'],['ops','지시사항F/U']];
   if(GOALSUB==='meet'||GOALSUB==='report')GOALSUB='goal'; /* 회의일정보고·주요보고=회의일정보고 메뉴 · 업무일정은 팀업무(통합 옆)로 이동(2026-09-05) */
   /* 2026-09-08 요청("팀업무의 탭은 최대한 한줄로"): 탭이 12개라 폭이 좁으면 라벨이 버튼 안에서 두 줄로
      줄바꿈되던 문제 — 각 버튼을 한 줄(nowrap)로 고정하고, 전체가 다 안 들어가면 줄바꿈 대신 가로 스크롤
@@ -14320,6 +14840,7 @@ function viewGoals(){
      5% 축소(다른 화면의 공용 .pm-tabs에는 영향 없음) */
   html+='<div class="pm-tabs gtabs-sm" style="margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden">'+gtabs.map(([k,l])=>`<button class="${GOALSUB===k?'on':''}" style="white-space:nowrap;flex:none" onclick="setGoalSub('${k}')">${l}</button>`).join('')+'</div>';}
   if(GOALSUB==='home')return html+renderHome();
+  if(GOALSUB==='daily')return html+secSafe('데일리리포트',()=>dailyView()); /* 2026-12-22 요청: 업무현황 → 팀업무 맨 앞으로 이동 */
   if(GOALSUB==='kanban')return html+viewKanban(activeRows());
   if(GOALSUB==='focusq')return html+renderQuarterFocus();
   if(GOALSUB==='mgoal')return html+renderMGoals();
@@ -16609,9 +17130,7 @@ async function pptCaptureCal(which){
     /* 2026-09-29: 월간 PPT용 — 「중화팀행사 당월」·「출장일정 당월」은 그 달만 남기고 캡쳐 */
     if(which==='mile'){CALLTAB='mile';MILEMONS=[MONTH];}
     if(which==='trip'){CALLTAB='trip';TRIPMONS=[MONTH];}
-    if(which==='cal'&&typeof secIsOpen==='function'&&!secIsOpen('cal_cal')){
-      try{toggleSec('cal_cal');restoreSec='cal_cal';}catch(e){}
-    }
+    if(which==='cal'){CALLTAB='cal';}
     TAB='calmonth';render();
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     await new Promise(r=>setTimeout(r,300));
