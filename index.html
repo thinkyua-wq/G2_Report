@@ -3990,12 +3990,38 @@ body.vw-mreport .ov-perf2 tbody tr.ov-sub-row td.dav,body.vw-mreport .ov-perf2 t
 .cw-mtbl th,.cw-mtbl td{text-align:center;white-space:nowrap;padding:5px 6px;font-size:12.8px;font-variant-numeric:tabular-nums}.cw-mtbl td small{color:#64748b;font-size:11px}
 .cw-mtbl td.cw-sm{font-size:11.2px;line-height:1.3;white-space:normal;max-width:90px;color:#334155}
 .cw-conv td{background:#fbfcfd;border-top:2px solid #e3e8ee}
-.ds-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 12px}
-.ds-day{background:#fff;border:1px solid #e3e8ee;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit}
-.ds-day .dw{font-size:11.5px;color:var(--dim)}.ds-day .dd{font-size:18px;font-weight:800;color:#111}.ds-day .dn{font-size:11.5px;color:#64748b}
-.ds-day.has{border-color:var(--accent)}.ds-day.on{background:var(--accent);border-color:var(--accent)}.ds-day.on .dw,.ds-day.on .dd,.ds-day.on .dn{color:#fff}.ds-day.tod .dd{text-decoration:underline}
-.ds-mat th,.ds-mat td{text-align:center;padding:6px 8px;font-size:13px}.ds-mat th.on,.ds-mat td.on{background:#eef7f4}
-.ds-dot{display:inline-block;min-width:20px;padding:1px 6px;border-radius:0;background:#1f6f52;color:#fff;font-size:11.5px;font-weight:800;margin:0 1px}.ds-dot.imp{background:#1f4e8c}
+.ds-wrap{background:#fff;border:1px solid #e6ebef;padding:6px 10px 8px;margin:6px 0 4px;overflow:auto}
+.ds-mat{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.ds-mat th{padding:8px 4px 6px;text-align:center;cursor:pointer;border-bottom:2px solid #e6ebef;vertical-align:bottom}.ds-mat th.hq{width:72px;cursor:default}
+.ds-mat th .dw{display:block;font-size:11.5px;color:#64748b;font-weight:700}.ds-mat th .dd{display:block;font-size:20px;font-weight:800;color:#111;line-height:1.15}
+.ds-mat th.on{border-bottom-color:var(--accent)}.ds-mat th.on .dd{color:var(--accentInk)}.ds-mat th.tod .dd{text-decoration:underline;text-underline-offset:3px}
+.ds-mat td{padding:7px 8px;border-bottom:1px solid #eef1f4;vertical-align:top;cursor:pointer;height:44px;font-size:12.6px;color:#111}.ds-mat td.hq{font-weight:800;color:#111;cursor:default}
+.ds-mat td.on{background:#f4f8f6}.ds-mat td.has:hover{background:#eef5f1}
+.ds-mat .ds-first{display:block;color:#475569;font-size:11.6px;line-height:1.35;margin-top:3px;white-space:normal}
+.ds-mat .ds-empty{color:#c3cad3}
+.ds-dot{display:inline-block;min-width:18px;padding:1px 5px;background:#1f6f52;color:#fff;font-size:11px;font-weight:800;margin-right:2px;text-align:center}.ds-dot.imp{background:#1f4e8c}
+.ds-wk{font-size:13px;padding:0 6px;font-variant-numeric:tabular-nums}
+.pill-btn.warn{background:#fff4d6;color:#8a6d1a;border-color:#e9d9a6}
+.ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}@media(max-width:900px){.ds-grid{grid-template-columns:1fr}}
+.ds-card{background:#fff;border:1px solid #e6ebef;padding:14px 16px 12px;display:flex;flex-direction:column;min-height:72px}.ds-card.empty{background:#fafbfc;border-style:dashed}
+.ds-ch{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.ds-ch b{font-size:16px;color:#000}.ds-ch span{font-size:11.6px;color:#64748b}.ds-ch .ds-edbtn{margin-left:auto;font:inherit;font-size:11.8px;font-weight:800;color:var(--accentInk);background:#fff;border:1px solid #cfe0d8;padding:3px 9px;cursor:pointer}.ds-ch .ds-edbtn:hover{background:#f4f8f6}
+.ds-pend{font-style:normal;color:#8a6d1a;font-weight:700}
+.ds-none{color:#94a3b8;font-size:12.6px;padding:6px 0}
+.ds-ind{font-size:12.4px;color:#111;border-top:1px solid #e6ebef;border-bottom:1px solid #e6ebef;padding:6px 0;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.ds-lb{font-size:11.8px;font-weight:800;color:#111;margin:6px 0 3px}.ds-lb.imp{color:var(--accentInk)}
+.ds-ol{margin:0;padding-left:20px;font-size:13.4px;line-height:1.5;color:#111}.ds-ol li{margin:2px 0}.ds-ol li::marker{font-weight:800;color:#64748b}.ds-ol.imp{background:#f4f8f6;padding:7px 10px 7px 28px}.ds-ol.imp li::marker{color:var(--accent)}
+.ds-src{margin-top:auto;padding-top:8px;font-size:11px;color:#94a3b8}
+.ds-ed{grid-column:1/-1;border-color:var(--accent)}
+.ds-f{margin:8px 0}.ds-f label{display:block;font-size:12px;font-weight:800;color:#111;margin-bottom:4px}.ds-f label small{font-weight:600;color:#64748b}
+.ds-f textarea,.ds-in{width:100%;box-sizing:border-box;font:inherit;font-size:13.4px;line-height:1.5;resize:vertical;border:1px solid #d5dbe3;padding:6px 8px;margin-bottom:4px;background:#fff;color:#111}.ds-f textarea:focus,.ds-in:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.ds-f.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ds-act{display:flex;align-items:center;gap:8px;margin-top:6px}.ds-act .ds-hint{font-size:11.5px;color:#64748b;margin-left:4px}
+.ds-edg{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:1000px){.ds-edg{grid-template-columns:1fr}}
+.ds-stat{font-size:13.4px;line-height:1.55;color:#111}.ds-stat p{margin:0 0 6px}
+.ds-rawbtn{align-self:flex-start;font:inherit;font-size:11.8px;font-weight:700;color:#475569;background:none;border:0;padding:6px 0 0;cursor:pointer}
+.ds-rawtx{white-space:pre-wrap;font:inherit;font-size:12.6px;line-height:1.5;color:#334155;background:#f8fafc;border:1px solid #eef1f4;padding:8px 10px;margin:4px 0 0;max-height:360px;overflow:auto}
+.ds-card.wait{border-color:#e9d9a6}.ds-dot.wait{background:#d9a400}
+.ds-grid .ds-card{font-size:13.4px}
 /* ── 2026-12-22: 업무현황 표는 머리글 빼고 흰 바탕 · 일정 화면 양식 · 출장표 높이 · 요약 */
 body.vw-mreport .ov-tbl tbody td,body.vw-mreport .ptable tbody td,body.vw-mreport .cf-t tbody td,body.vw-mreport .bg-t tbody td,body.vw-mreport .mktf table tbody td{background:#fff!important}
 body.vw-mreport .ov-tbl tr.ov-sub-row td *,body.vw-mreport .ov-tbl tr.ov-tot-row td *{background:transparent!important}
@@ -4146,7 +4172,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.24-M477</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.24-M478</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -14005,7 +14031,8 @@ const CNWK2_EMB={"kpi":[{"w":"W52","d":"2026-12-24","corp":"닝보","k":"매출�
    내장 스냅샷 = W52 (12/23~25 메일·폴더 자료). 공개 동기화/구글시트 불러오기 때 시트 값으로 교체. */
 let CNWK2={kpi:CNWK2_EMB.kpi,rows:CNWK2_EMB.rows,edu:CNWK2_EMB.edu,pkg:CNWK2_EMB.pkg,pkgHq:CNWK2_EMB.pkgHq,src:'내장 스냅샷(W52 · 12/25 정리)',at:''};
 let CW_SEC='all'; /* all | kpi | src | pkg | edu | hq */
-let DLYSUM={rows:[],src:'시트 「일일요약」(비어 있음)',at:''};
+const DLYSUM_EMB=[{"d":"2026-12-24","hq":"화서","g":"원문","n":1,"t":"12월 24일 금일중점업무.\n1) 메가젠&화광 27년도 계약 협상 회의록 검토.\n- 회의 안건(27년 화광그룹 메가젠 판매 임무 관련 사항 협상)\n- 화광그룹 중점 문제 토론: 상하이 국제 심포지엄 초청 목표. 100명.\n- 프리미엄살롱, 메가스쿨 27년 메가젠 핵심 3대 솔루션 제품 판매 활성화 논의.\n- 2급 딜러 목표 확대. 사천 외 화광 그룹 판매 활성화 적극 협조.\n- 총 11개 항목 검토 후 서명 원본 전달.\n2) 서안恒瑞医疗/毛俊 총 2차 미팅.\n- 团员 서안 본원 스누콘 팬매 중단 예정. -> ST 대체 협력.\n- 마오 총 메가젠 제품을 높이 평가해 주심. ARi, BCD 협력 진행 의사 표명.\n- 다음주 안캉 연례회 참석 후 团员双宝 부터 접촉 하시로 함.\n- 적극 협력 소통. ARi, BDC 관심도 매우 높으심.\n3) 안소장님 BDC교육 참석.\n4) 27년 본부별 행사교육 참석.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"지표","n":1,"t":"12월 예측 384万(85%) · 식립 3,747개(20%) · 미수금 946.4万 (12/25 주보 기준)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"현황","n":1,"t":"메가젠·骅光(화광) 27년 계약 협상 회의록 11개 항목 검토를 마치고 서명 원본을 전달했다. 합의 골자는 상해 국제심포지엄 초청 100명, 프리미엄 살롱·메가스쿨을 통한 27년 3대 솔루션 판매 활성화, 2급 딜러 목표 확대와 사천 외 지역 화광그룹 판매 협조다.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"현황","n":2,"t":"서안 恒瑞医疗 毛俊 총과 2차 미팅. 团圆 서안 본원이 SNUCON 판매를 중단할 예정이라 ST 대체 협력을 협의했고, 毛 총은 ARi·BDC 협력 의사를 밝혔다. 다음 주 안캉 연례회 뒤 团圆双宝부터 접촉하기로 했다.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"현황","n":3,"t":"안소장 BDC 교육과 27년 본부별 행사교육에 참석. 12월 실적·미수금(946万) 진행 상황은 이날 보고에 없다.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"주요사항","n":1,"t":"화광 27년 계약 11개 항목 서명본 전달 — 상해 심포지엄 100명·2급 딜러 확대가 27년 사천 볼륨(계약 목표 5,256万)의 전제 조건","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"주요사항","n":2,"t":"서안 团圆 본원 SNUCON 중단 → ST 대체 진입 기회, 恒瑞 毛 총이 ARi·BDC에 적극적 — 단 아직 수량·조건 없음","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"주요사항","n":3,"t":"12월 식립 20%·미수금 946万 상황이 일보에서 빠짐 — 월말 추격 보고 누락","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"점검사항","n":1,"t":"화광 계약 서명본의 27년 판매 임무·2급 딜러 수를 본사 27년 KPI 취합본과 대조(화서 본부장, 12/26)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"점검사항","n":2,"t":"团圆 서안 본원 ST 전환 제안서(공급가·초도 수량·KIT) 안캉 연례회 전 준비(9대구 경리, 다음 주 초)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화서","g":"점검사항","n":3,"t":"12월 미수금 회수 진행과 식립 실적을 매일 일보 첫 줄에 포함(본부장, 12/26부터)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"원문","n":1,"t":"화동본부 12월 24일 중점업무 보고드립니다\n1)BDC 安博 화상교육\n-27년도 3대 솔루션 방안\n :가속로딩 솔루션/QVD디지털 무치악 솔루션/ 구치 즉발식립 솔루션\n-BDC 특장점 차별화 교육\n-27년도 프리미엄 라인업 판매확대\n2)4다취 교육팀 주관 회의\n-26년도 교육행사 리뷰 및 27년도 계획\n-27년도 CEO사롱 신청: 수조우야박사DSO\n-계획과 실행의 갭차이 발생, 27년도 보완 요청\n3)면접진행(대면면접)\n-赵前程(남/33세/바이캉터 영업8년)\n-상해 区域经理 응시하였으나, 销售经理가 더 적임\n-경쾌하고 진취,적극적,부지런하면서 추진력이 강점\n-다취경리와 상의후 채용결정 함\n4)명일 일정\n-산동 지루이셩 남총 방문","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"지표","n":1,"t":"12월 매출 310万(48%) · 식립 13,751개(63%) · 수금 152万(19%) (12/25 주보 기준)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"현황","n":1,"t":"BDC 安博 화상교육으로 27년 3대 솔루션(가속로딩 · QVD 디지털 무치악 · 구치 즉시식립)과 BDC 차별점을 공유하고 프리미엄 라인업 확대 방향을 확인했다.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"현황","n":2,"t":"4대구 교육팀 회의에서 26년 교육행사 리뷰와 27년 계획을 다뤘고, 27년 CEO살롱 첫 신청으로 苏州 牙博士 DSO가 올라왔다. 26년은 계획과 실행의 갭이 있었다는 점이 공식 제기돼 27년 보완을 요청했다.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"현황","n":3,"t":"영업 채용 대면면접: 赵前程(남·33세·바이캉터 영업 8년). 상해 区域经理 지원이지만 销售经理가 적임이라는 판단, 대구경리와 상의 후 결정. 명일 산동 지루이셩 남총 방문. 12월 수금(19%)·DSO 진행은 이날 보고에 없다.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"주요사항","n":1,"t":"4대구가 26년 교육 '계획-실행 갭'을 스스로 제기 — 12월 전환율 8.9%(연중 최저)와 같은 맥락, 27년 교육 KPI를 횟수가 아닌 전환으로 바꿀 근거","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"주요사항","n":2,"t":"27년 CEO살롱 1호 신청 苏州 牙博士 DSO — 상해연회(화동 할당 540명, 현재 0) 모객과 연계 가능","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"주요사항","n":3,"t":"채용 후보 赵前程을 区域经理 대신 销售经理로 배치 검토 — 상해 区域 공석은 그대로","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"점검사항","n":1,"t":"4대구 26년 교육 계획 대비 실행 갭을 수치(횟수·참가·신규 전환)로 정리하고 27년 보완안 서면 제출(4대구 경리, 12/31)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"점검사항","n":2,"t":"赵前程 채용 조건·직급 확정 전 바이캉터 재직 레퍼런스 체크와 상해 区域经理 공석 충원 계획 병행(화동 본부장, 12/29)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화동","g":"점검사항","n":3,"t":"12월 수금 19%(152万) 회수 진행을 내일부터 일보에 포함하고 미수 상위 5개사 계획 제출(본부장, 12/29)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"원문","n":1,"t":"12월 24일 화남본부 주요업무내용 보고드립니다.\n1. BDC 안소장님 교육 참석\n2. 惠州远阳口腔 钟总 면담\n   - 자사제품소개 (BD,ARI)\n   - 6주년 행사 계획중이라 자사 제품홍보요청\n   - 钟总은 예전 메가젠EZ 대리상판매도 했었음.\n3. 东莞출장\n   - DSO 东莞莞口（寮步점)방문\n   - 현재 동관에 11개, 불산 2개 27년 추가 1개점 오픈예정\n   - 재무담당 李总 면담\n   - 자사제품홍보 (ST , AO, AR, BD, ARI) 병원수가에 관심\n   - 각 지점 대표원장님 혹은 林总 먼저 미팅진행하고 공급단가 재 상담요청\n   - 林总이 금일 다른지점에 있어 미팅은 못함.\n   - 명일 东莞莞口（黄江店）대표원장님 미팅약속진행\n4. 광서지역 직원면접 (何松）\n   - 현재 코웰메디 영업사원 (귀주, 운남, 사천담당)\n   - 광서남녕에도 본인고객들이 있음.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"지표","n":1,"t":"12월 예측 10대구 177万(81%) · 화남 80万(37%) · BD 3/11 · ARi 0/10 (12/25 주보 기준)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"현황","n":1,"t":"BDC 안소장 교육 참석 후 惠州远阳口腔 钟总 면담: BD·ARi 소개, 6주년 행사에 자사 제품 홍보 요청을 받았다(钟总은 과거 메가젠 EZ 대리상).","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"현황","n":2,"t":"东莞 출장: DSO 莞口 寮步점 방문. 동관 11개·불산 2개, 27년 1개점 추가 예정. 재무 李总에게 ST·AO·AR·BD·ARi를 소개했고 병원 수가에 관심을 보였다. 공급단가는 각 지점 대표원장 또는 林总 미팅 후 재상담하기로 했으며 林总은 부재로 미팅 불발, 명일 黄江점 대표원장 미팅 예정.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"현황","n":3,"t":"광서 직원 면접 何松: 현 코웰메디 영업(귀주·운남·사천), 남녕에도 본인 고객 보유. 12월 실적(예측 80万·37%)은 이날 보고에 없다.","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"주요사항","n":1,"t":"莞口 DSO(동관 11·불산 2·27년 +1) 공급단가 협상 단계 진입 — 수가에 관심, 결정권자 林总 미팅은 아직","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"주요사항","n":2,"t":"惠州远阳 6주년 행사 연계 BD·ARi 홍보 요청 — 전 EZ 대리상이라 진입 장벽 낮음","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"주요사항","n":3,"t":"광서 영업 후보 何松(코웰메디) — 남녕 고객 보유가 장점, 경쟁사 고객 이전 리스크 동반","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"점검사항","n":1,"t":"명일 莞口 黄江점 대표원장 미팅 결과와 林总 일정 확보 여부를 다음 일보에 명시(金容植, 12/25)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"점검사항","n":2,"t":"远阳 6주년 행사 지원 범위(제품·비용·인력) 사전 승인 요청서 제출(화남 본부장, 행사 2주 전)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화남","g":"점검사항","n":3,"t":"何松 채용 시 코웰메디 고객 이전 가능성과 경업 제한 여부 확인 후 면접 2차 진행(본부장, 12/30)","src":"본부장 일보(위챗) 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"원문","n":1,"t":"26년12월24일(목) 화중본부 정정철 이사\n1. 금일 중점업무\n 1) 중국법인&대리상 연구소장님 BDC 교육 참석\n     - BDC 특장점/임상Case/소구점 학습\n 2) 중경지역 현황보고 및 대리상/DSO 방문 사전 보고\n 3) 중경 대리상 勃飞 李总/余总 방문\n     - 26년 실적 Review , 시장현황 의견 교환\n     - 27년 3대 핵심 Solution 중심 Premium 살롱 / QVD 연계 메가스쿨 진행 계획\n     - 27년 기존 중경야보스 용량 유지 , Premium Line-Up 확대\n     - 团圆口腔 : Premium Line-Up+QVD 차별화 접근을 통한 진입 추진\n       --> 한국제품 지속 퇴출단계 , 자사만의 차별화 포인트로 진입 승부\n     - 27년 협력 : 1,100만 합동 및 1,200만 목표로 사업확대 추진\n 4) 중경 야보스 卓总 방문\n     - 26년 지속 신임 및 자사제품 사용에 감사\n     - 27년 차별화된 Solution : Full Mouth / Molar Immidiate / Accerlate Loading + QVD\n       등 차별화 Point 로 지속 야보스 협력 및 지원 제안\n     - AXA Abutement 등 Package 협력 논의\n     - 27년 会销 활동 강화 등 적극 지원 의사 표명\n 5) 중경 야보스 团队 석식 진행","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"지표","n":1,"t":"12월 실적 미기재 · 본부장 주보 미수신(12/25)","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"현황","n":1,"t":"연구소장 BDC 교육(특장점·임상 Case·소구점) 참석 후 중경 현황 보고와 대리상·DSO 방문을 사전 보고했다.","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"현황","n":2,"t":"중경 대리상 勃飞 李总·余总 방문: 26년 실적 리뷰와 시장 의견 교환. 27년은 3대 핵심 솔루션 중심 프리미엄 살롱·QVD 연계 메가스쿨, 중경 야보스 용량 유지 + 프리미엄 라인업 확대, 团圆口腔은 프리미엄+QVD 차별화로 진입 추진(한국 제품 퇴출 흐름). 27년 협력 1,100万 합의, 1,200万 목표.","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"현황","n":3,"t":"중경 야보스 卓总 방문: 26년 신임에 감사, 27년 Full Mouth·Molar Immediate·Accelerate Loading+QVD 차별화 솔루션과 AXA Abutment 패키지 협력 논의, 会销 강화 등 지원 의사 표명. 팀 석식. 12월 실적 수치는 보고에 없다(화중 본부장 주보도 금주 미수신).","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"주요사항","n":1,"t":"勃飞 27년 1,100万 합의(목표 1,200万) — 26년 실적 대비 증감이 적혀 있지 않아 성장률 판단 불가","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"주요사항","n":2,"t":"团圆口腔: 한국 제품 퇴출 흐름 속 프리미엄+QVD 차별화로 진입 승부 — 서안 团圆(화서)과 같은 DSO라 본부 간 조건 통일 필요","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"주요사항","n":3,"t":"야보스 27년 AXA 어버트먼트 패키지·会销 강화 요청 — 지원 예산 근거(ROI) 선행 필요","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"점검사항","n":1,"t":"勃飞 1,100万 합의의 월별 분해와 26년 실적 대비 증감을 27년 계약서 초안에 반영(정정철 이사, 12/31)","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"점검사항","n":2,"t":"团圆 진입 제안서(프리미엄 라인업+QVD, 공급조건)를 화서 9대구와 공통안으로 작성(7대구·9대구 경리, 1월 2주)","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-24","hq":"화중","g":"점검사항","n":3,"t":"야보스 AXA 패키지 가격·会销 지원 예산의 본사 승인 필요 여부 확인 후 지원 범위 회신(팀장, 12/29)","src":"정정철 이사 일보 12/24","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"원문","n":1,"t":"북경법인 销售总经理 日报 · 보고인 林大盛 · 보고일 2026-12-23\n당일 문제사항: 1) 荷马口腔 植体折断 문제 계속 F/U\n당일 업무: 1-1/2/3대구 대구경리·성구경리 오프라인 회의 — 27년 계약 진행·핵심제품 시장 커버리지·시장교육·会销 방향 / 2-각 지역 12월 실적 F/U / 3-4월 상해 행사 공립병원 의사 참가 F/U\n一 매출(万元·颗): 12월 매출 1대구 32/235(13.5%) 2대구 45/96(47.0%) 3대구 75/190(39.4%) 합계 152/521(29.2%, 예측 400·76.8%) / 수량 2,937·1,471·2,811 = 7,219/18,700(38.6%, 예측 17,000·90.9%) / 수금 40·55·65 = 159/521(30.6%, 예측 400) / 1~12월 매출 4,102/6,123(67.0%) 수량 170,290/220,000(77.4%) 수금 4,052/6,123(66.2%)\n二 전략제품: BDC 0 / BD 12월 진입 6/14(42.9%) 누계 338/290(116.6%) 판매 184/2,012(9.1%) 누계 4,738/15,480(30.6%) 대리상 구매 당월 520 누계 4,325 / ARi 진입 4/17(23.5%) 누계 21/200(10.5%) 판매 14/340(4.1%) 누계 139/1,820(7.6%) 구매 7·269\n三 당월 중점과제: 1 中科领军/瑞泰/首口附一 S급 DSO 개발(정상) — 中科领军 VBP 이후 협력 희망·시용 BD/ARi 제공, 瑞泰 원구 구매 소통 완료·VBP 가격 대기, 首口附一 총원 林总 3회 소통·소량 사용 중 / 2 荷马口腔 曾总 목요일 미팅(정상) — AO 파절 이의 제기에 교체 대응, 27년 중점 협력·고단가 임플란트 진입 / 3 각 지역 실적·계약 F/U(위험) — 1차 계약금액 소통 중, 정책 확정 후 2차 협상 가능\n四 본주 일정: 22(화) 북경 대리상 美乐达医疗 刘刚 — 美呀口腔·27년 계약 / 23(수) 1·2·3대구 경리회의 / 24(목) 荷马口腔 曾总 / 25(금) 劲松口腔·极简口腔 — 27년 협력·연말 답례\n五 시장·경품 동향: (예시 행만 기재)","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"지표","n":1,"t":"12월 매출 152/521万(29.2%) · 수량 7,219/18,700(38.6%) · 수금 159万(30.6%) · BD 진입 6/14 · ARi 4/17","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"현황","n":1,"t":"12월 23일 기준 북경 매출 152万/521万(29.2%), 수량 7,219/18,700개(38.6%), 수금 159万(30.6%). 월 예측은 매출 400万(76.8%)·수량 17,000개(90.9%)로 수량 대비 금액이 크게 낮다. 1대구가 32/235(13.5%)로 가장 부진, 2대구 47%, 3대구 39%. 연누계 매출 67.0%·수량 77.4%·수금 66.2%.","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"현황","n":2,"t":"전략제품: BD는 진입 누계 338/290(116.6%)이지만 12월 판매 184/2,012(9.1%)·연 4,738/15,480(30.6%)로 진입 대비 사용이 안 따라오고, ARi는 진입 21/200(10.5%)·판매 139/1,820(7.6%), BDC는 0.","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"현황","n":3,"t":"중점과제: S급 DSO 3곳(中科领军·瑞泰·首口附一)이 모두 VBP 가격 확정을 기다리는 상태, 荷马口腔은 AO 파절 이의 제기 대응 중이며 24일 曾总 미팅에서 27년 프리미엄 전환을 논의. 각 지역 27년 계약은 1차 금액만 소통, 정책 확정 전 2차 협상 불가(위험 표시).","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"주요사항","n":1,"t":"12월 매출 29%·수금 31%, 1대구 13.5% — 예측 400万도 76.8%라 월 미달 확정적, 수량 90.9%와의 격차는 단가·믹스 하락 신호","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"주요사항","n":2,"t":"荷马口腔 AO 파절 클레임 진행 중 — 24일 曾总 미팅이 27년 고단가 전환과 맞물려 있어 처리 결과가 거래 지속을 좌우","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"주요사항","n":3,"t":"S급 DSO 3곳 전부 VBP 가격 대기 → 1월 진입 지연 위험, 27년 계약 2차 협상도 정책 확정 대기","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"점검사항","n":1,"t":"荷马 파절 건 원인 조사·교환 처리 결과와 曾总 미팅 결론을 25일 일보에 보고(林大盛·품질 담당, 12/25)","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"점검사항","n":2,"t":"1대구 12월 13.5% 원인(대리상 발주 지연 여부)과 월말 회수 가능액을 대구별로 확인(林大盛, 12/26)","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"},{"d":"2026-12-23","hq":"북경","g":"점검사항","n":3,"t":"VBP 정책 확정 전 27년 계약 2차 협상을 시작할지(1차 금액 기준 가계약 등) 본사 방침 결정(팀장, 12/29)","src":"林大盛 销售总经理 日报 12/23(캡처)","by":"2026-12-25 08:36:21"}];
+let DLYSUM={rows:DLYSUM_EMB,src:'내장 스냅샷(12/23~24 입력분) · 시트 「일일요약」 동기화',at:''};
 let CW_WK='', CW_MODE='m', CW_HQ='', DS_DAY='', DS_WKOFF=0;
 try{CW_MODE=localStorage.getItem('wr_cwmode')||'m';}catch(e){}
 const CW_PCT=v=>{ if(v==null||v==='')return null; if(typeof v==='number')return v>1.5?v/100:v; const s=String(v).trim(); if(!s)return null; const n=parseFloat(s.replace(/[,%\s]/g,'')); if(isNaN(n))return null; return /%$/.test(s)?n/100:(n>1.5?n/100:n); };
@@ -14211,39 +14238,129 @@ function cnWklyView(){
   h+=`<div class="ov-foot" style="margin-top:12px">※ 매주: 메일 4종(목·수 도착)과 법인주회 폴더의 본부장 주보를 읽어 「법인주보」·「법인주보KPI」 탭에 주차별로 추가 → 이 화면은 주차 버튼으로 전환 · 중국법인 KPI 월별 상세는 G2법인관리 › 중국법인KPI</div>`;
   return h;
 }
-/* ─ 일일보고 (본부별 · 월~금) ─ */
-function dsDates(){ return [...new Set((DLYSUM.rows||[]).map(r=>r.d))].sort(); }
+/* ─ 일일보고 (본부별 · 월~금) — 2026-12-25 M478: 화면에서 직접 입력 → 마스터 시트 「일일요약」에 바로 기록 → 즉시 표시
+   "노션은 이제 안 쓰고 내가 직접 넣을 예정 · 여기다가 등록하면 구글에도 등록하고 바로 끌어올 수 있게"
+   · 저장 = Sheets API append (웹앱 모드는 Code.gs 프록시, GitHub Pages 모드는 구글 로그인 토큰) · 같은 날짜·본부를 다시 저장하면 새 묶음이 추가되고
+     화면은 「작성」 시각이 가장 최근인 묶음만 보여 준다(지우지 않으므로 이력이 남음)
+   · 로그인/네트워크가 안 되면 브라우저에 보관(미전송)했다가 [미전송 올리기]로 다시 보냄 */
+const DS_TAB='일일요약';
+const DS_HQS=['절강','화동','화중','화서','화남','북경'];
+let DS_EDIT=null;            /* {d,hq} 편집 중인 카드 */
+let DS_PEND=[]; try{DS_PEND=JSON.parse(localStorage.getItem('wr_dsum_pend')||'[]')||[];}catch(e){}
+let DS_LOCAL=[]; try{DS_LOCAL=JSON.parse(localStorage.getItem('wr_dsum_local')||'[]')||[];}catch(e){}
+function dsAllRows(){ /* 시트에서 읽은 것 + 이 브라우저에서 방금 저장한 것(시트 반영 전) */
+  const seen=new Set((DLYSUM.rows||[]).map(r=>r.d+'|'+r.hq+'|'+r.by));
+  return (DLYSUM.rows||[]).concat(DS_LOCAL.filter(r=>!seen.has(r.d+'|'+r.hq+'|'+r.by)));
+}
+function dsLatest(rows){ /* (일자,본부)별로 「작성」이 가장 최근인 묶음만 */
+  const mx={}; rows.forEach(r=>{const k=r.d+'|'+r.hq; if(!(k in mx)||String(r.by||'')>String(mx[k]||''))mx[k]=r.by||'';});
+  return rows.filter(r=>String(r.by||'')===String(mx[r.d+'|'+r.hq]||''));
+}
+function dsDates(){ return [...new Set(dsLatest(dsAllRows()).map(r=>r.d))].sort(); }
 function dsMonday(iso){ const d=new Date(iso+'T00:00:00'); const dn=(d.getDay()+6)%7; d.setDate(d.getDate()-dn); return d; }
 function dsIso(d){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
-function dsSetDay(iso){DS_DAY=iso;render();}
-function dsStep(n){ const base=DS_DAY||dsDates().pop()||dsIso(TODAY); const m=dsMonday(base); m.setDate(m.getDate()+7*n); DS_DAY=dsIso(m); render(); }
+function dsSetDay(iso){DS_DAY=iso;DS_EDIT=null;render();}
+function dsStep(n){ const base=DS_DAY||dsIso(TODAY); const m=dsMonday(base); m.setDate(m.getDate()+7*n); DS_DAY=dsIso(m); DS_EDIT=null; render(); }
+function dsOpen(d,hq){DS_EDIT={d,hq};render();setTimeout(()=>{const el=document.querySelector('.ds-ed textarea');if(el)el.focus();},50);}
+function dsClose(){DS_EDIT=null;render();}
+function dsSplit(){ /* 원문 붙여넣기 → 줄 단위로 주요사항 칸 채우기 */
+  const raw=(document.getElementById('ds-raw')||{}).value||''; const lines=raw.split(/\n+/).map(x=>x.replace(/^\s*[-·•\d.)]+\s*/,'').trim()).filter(x=>x.length>3);
+  for(let i=0;i<3;i++){const el=document.getElementById('ds-m'+i); if(el&&!el.value&&lines[i])el.value=lines[i];}
+  if(lines.length>3)toast('원문 '+lines.length+'줄 중 앞 3줄을 주요사항에 넣었습니다 · 나머지는 직접 고르세요');
+}
+const DS_IMP=g=>g==='점검사항'||g==='개선방안';
+async function dsSave(){
+  if(!DS_EDIT)return; const {d,hq}=DS_EDIT; const g=id=>((document.getElementById(id)||{}).value||'').replace(/\r/g,'').trim();
+  const raw=g('ds-raw'), stat=g('ds-stat'), src=g('ds-src'), ind=g('ds-ind');
+  const lines=id=>g(id).split(/\n+/).map(x=>x.replace(/^\s*(?:[-·•]|\d+[.)])\s*/,'').trim()).filter(Boolean);
+  const main=lines('ds-main').slice(0,3), imp=lines('ds-imp').slice(0,3);
+  if(!raw&&!stat&&!main.length&&!imp.length){toast('원문·현황·주요사항 중 하나는 적어 주세요');return;}
+  const by=new Date().toISOString().slice(0,19).replace('T',' ');
+  const rows=[];
+  if(raw)rows.push({d,hq,g:'원문',n:1,t:raw,src,by});
+  if(ind)rows.push({d,hq,g:'지표',n:1,t:ind,src,by});
+  if(stat)stat.split(/\n{2,}/).map(x=>x.trim()).filter(Boolean).forEach((t,i)=>rows.push({d,hq,g:'현황',n:i+1,t,src,by}));
+  main.forEach((t,i)=>rows.push({d,hq,g:'주요사항',n:i+1,t,src,by}));
+  imp.forEach((t,i)=>rows.push({d,hq,g:'점검사항',n:i+1,t,src,by}));
+  DS_LOCAL=DS_LOCAL.concat(rows); try{localStorage.setItem('wr_dsum_local',JSON.stringify(DS_LOCAL.slice(-800)));}catch(e){}
+  DS_EDIT=null; render();
+  const ok=await dsPush(rows);
+  const needSum=raw&&!main.length;
+  if(ok){toast(hq+' '+d+' 저장 · 시트 「일일요약」 기록'+(needSum?' · 원문만 올렸으니 18:35 자동 요약(현황·주요사항·점검사항)을 기다리거나 직접 채우세요':''));}
+  else{DS_PEND=DS_PEND.concat(rows); try{localStorage.setItem('wr_dsum_pend',JSON.stringify(DS_PEND));}catch(e){} toast('화면에는 반영했지만 시트 기록은 보류(미전송 '+DS_PEND.length+'건) · 로그인 후 [미전송 올리기]'); render();}
+}
+function dsPush(rows){ /* true = 시트 기록 성공 */
+  return new Promise(res=>{
+    if(!cloudAvailable()){res(false);return;}
+    let done=false; const fin=v=>{if(!done){done=true;res(v);}};
+    setTimeout(()=>fin(false),25000);
+    try{cloudAuth(async()=>{try{
+      const vals=rows.map(r=>[r.d,r.hq,r.g,r.n,r.t,r.src||'',r.by||'']);
+      const url='https://sheets.googleapis.com/v4/spreadsheets/'+MREPORT_SHEET_ID+'/values/'+encodeURIComponent(DS_TAB+'!A1')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS';
+      const r=await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+CLOUD.token,'Content-Type':'application/json'},body:JSON.stringify({values:vals})});
+      if(!r.ok){let t='';try{t=await r.text();}catch(e){} throw new Error('HTTP '+r.status+' '+t.slice(0,120));}
+      fin(true);
+    }catch(e){console.warn('일일요약 기록 실패',e);fin(false);}},true);}catch(e){fin(false);}
+  });
+}
+async function dsFlush(){ if(!DS_PEND.length)return; const rows=DS_PEND.slice(); const ok=await dsPush(rows); if(ok){DS_PEND=[];try{localStorage.setItem('wr_dsum_pend','[]');}catch(e){} toast('미전송 '+rows.length+'건을 시트에 올렸습니다'); render();} else toast('아직 올리지 못했습니다 · 구글 로그인 상태를 확인하세요'); }
+let DS_RAWOPEN={}; function dsRaw(k){DS_RAWOPEN[k]=!DS_RAWOPEN[k];render();}
+function dsCard(day,hq,items,canEdit){
+  const main=items.filter(r=>r.g==='주요사항').sort((a,b)=>a.n-b.n), imp=items.filter(r=>DS_IMP(r.g)).sort((a,b)=>a.n-b.n), ind=items.filter(r=>r.g==='지표'), stat=items.filter(r=>r.g==='현황').sort((a,b)=>a.n-b.n), raw=items.filter(r=>r.g==='원문');
+  const by=items.map(r=>r.by).sort().pop()||'', src=items.map(r=>r.src).filter(Boolean)[0]||'';
+  const pend=items.some(r=>DS_PEND.includes(r)); const k=day+'|'+hq; const waiting=raw.length&&!main.length&&!stat.length;
+  let h=`<div class="ds-card${items.length?'':' empty'}${waiting?' wait':''}"><div class="ds-ch"><b>${esc(hq)}${/법인/.test(hq)?'':'본부'}</b>${items.length?`<span>${esc(by.slice(5,16))} 입력${pend?' · <i class="ds-pend">시트 미전송</i>':''}${waiting?' · <i class="ds-pend">요약 대기(18:35 자동)</i>':''}</span>`:'<span>미입력</span>'}${canEdit?`<button class="ds-edbtn" onclick="dsOpen('${day}','${esc(hq)}')">${items.length?'수정':'+ 입력'}</button>`:''}</div>`;
+  if(!items.length){h+=`<div class="ds-none">이 날 ${esc(hq)} 보고가 아직 없습니다${canEdit?' — [+ 입력]에 원문을 붙여넣으면 됩니다':''}</div></div>`;return h;}
+  if(ind.length)h+=`<div class="ds-ind">${ind.map(r=>esc(r.t)).join('<br>')}</div>`;
+  if(stat.length)h+=`<div class="ds-lb">현황</div><div class="ds-stat">${stat.map(r=>`<p>${esc(r.t).replace(/\n/g,'<br>')}</p>`).join('')}</div>`;
+  if(main.length)h+=`<div class="ds-lb">주요사항</div><ol class="ds-ol">${main.map(r=>`<li>${esc(r.t)}</li>`).join('')}</ol>`;
+  if(imp.length)h+=`<div class="ds-lb imp">주요 점검사항</div><ol class="ds-ol imp">${imp.map(r=>`<li>${esc(r.t)}</li>`).join('')}</ol>`;
+  if(raw.length)h+=`<button class="ds-rawbtn" onclick="dsRaw('${esc(k)}')">${DS_RAWOPEN[k]?'원문 접기 ▴':'원문 보기 ▾'}</button>${DS_RAWOPEN[k]?`<pre class="ds-rawtx">${esc(raw.map(r=>r.t).join('\n\n'))}</pre>`:''}`;
+  if(src)h+=`<div class="ds-src">${esc(src)}</div>`;
+  return h+'</div>';
+}
+function dsEditor(day,hq,items){
+  const main=items.filter(r=>r.g==='주요사항').sort((a,b)=>a.n-b.n).map(r=>r.t), imp=items.filter(r=>DS_IMP(r.g)).sort((a,b)=>a.n-b.n).map(r=>r.t), ind=(items.find(r=>r.g==='지표')||{}).t||'', src=(items.find(r=>r.src)||{}).src||'';
+  const stat=items.filter(r=>r.g==='현황').sort((a,b)=>a.n-b.n).map(r=>r.t).join('\n\n'), raw=items.filter(r=>r.g==='원문').map(r=>r.t).join('\n\n');
+  const ta=(id,v,rows,ph)=>`<textarea id="${id}" rows="${rows}" placeholder="${ph}" oninput="this.style.height='auto';this.style.height=(this.scrollHeight+2)+'px'">${esc(v||'')}</textarea>`;
+  const inp=(id,v,ph)=>`<input id="${id}" class="ds-in" placeholder="${ph}" value="${esc(v||'').replace(/"/g,'&quot;')}">`;
+  return `<div class="ds-card ds-ed"><div class="ds-ch"><b>${esc(hq)}${/법인/.test(hq)?'':'본부'} · ${esc(day)}</b><span>원문만 붙여넣고 저장해도 됩니다 — 18:35에 현황·주요사항·점검사항을 자동으로 채웁니다(직접 쓰면 그대로 반영)</span></div>
+    <div class="ds-edg">
+      <div class="ds-f"><label>원문 <small>본부 일일보고 전문 — 위챗·메일 내용을 그대로 붙여넣기</small></label>${ta('ds-raw',raw,10,'예)\n1. 영업\n  1) 杭州人民 BD 30개 재구매 · 12월 누계 6,294\n  2) …\n2. 관리\n3. 명일 일정')}</div>
+      <div>
+        <div class="ds-f"><label>현황 <small>자유 서술 · 문단은 빈 줄로 구분</small></label>${ta('ds-stat',stat,5,'예) 12월 매출 310万(48%)·식립 13,751개(63%)·수금 152万(19%). DSO는 상해 67%·강소 47%·산동 52%. 华尔康 S급 진입 OA 신청, 鼎植 27년 1월 정식 진입 협의 중.')}</div>
+        <div class="ds-f"><label>주요사항 <small>3건 이하 · 한 줄에 하나</small></label>${ta('ds-main',main.join('\n'),4,'1. 수금 19%로 매출 48%보다 크게 처짐 — 연말 미수 회수가 관건\n2. BD 15%·ARi 4%로 전략제품 12월 정지\n3. …')}</div>
+        <div class="ds-f"><label>주요 점검사항 <small>3건 이하 · 누가 · 무엇을 · 언제까지</small></label>${ta('ds-imp',imp.join('\n'),4,'1. 미수금 상위 5개사 회수 계획 12/29까지(대구경리)\n2. 中喜 ARi 첫 수술 동행 일정 확정(朱理事)\n3. …')}</div>
+        <div class="ds-f two"><div><label>지표 한 줄 <small>(선택)</small></label>${inp('ds-ind',ind,'예) 식립 1,204개(20%) · DSO 2/2 · BD 7/12')}</div><div><label>출처 <small>(선택)</small></label>${inp('ds-src',src,'예) 위챗 본부 일보 12/26 · 本部长')}</div></div>
+      </div>
+    </div>
+    <div class="ds-act"><button class="pill-btn on" onclick="dsSave()">저장</button><button class="pill-btn" onclick="dsClose()">취소</button><span class="ds-hint">같은 날·같은 본부를 다시 저장하면 최신 내용으로 바뀌고 이전 입력은 시트에 이력으로 남습니다</span></div></div>`;
+}
 function cnDailyView(){
-  const all=DLYSUM.rows||[]; const dates=dsDates();
+  const all=dsLatest(dsAllRows()); const dates=dsDates();
   const day=DS_DAY||dates[dates.length-1]||dsIso(TODAY);
   const mon=dsMonday(day); const days=[0,1,2,3,4].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return dsIso(d);});
   const dow=['월','화','수','목','금'];
-  const hqs=CW_HQ_ORDER.concat([...new Set(all.map(r=>r.hq))].filter(x=>x&&!CW_HQ_ORDER.includes(x)));
+  const hqs=DS_HQS.concat([...new Set(all.map(r=>r.hq))].filter(x=>x&&!DS_HQS.includes(x)));
   const wkLabel=(()=>{try{return 'W'+isoWeekNum(days[0]);}catch(e){return '';}})();
-  let h=`<div class="sec-h"><h2>일일보고 · 본부별</h2><span class="hint">월~금 본부별 일일보고 원본을 올리면 주요사항(3건 이하)과 주요 개선방안으로 정리해 여기에 쌓입니다 — ${esc(DLYSUM.src)}${DLYSUM.at?' · '+esc(DLYSUM.at):''}</span><span class="line"></span>
-    <span class="act"><button class="pill-btn" onclick="dsStep(-1)">‹ 전주</button><b style="font-size:13px;padding:0 6px">${esc(wkLabel)} · ${esc(days[0].slice(5))}~${esc(days[4].slice(5))}</b><button class="pill-btn" onclick="dsStep(1)">다음주 ›</button></span></div>`;
-  /* 요일 버튼 + 본부×요일 점 */
-  h+=`<div class="ds-days">${days.map((d,i)=>{const n=all.filter(r=>r.d===d).length; return `<button class="ds-day${d===day?' on':''}${n?' has':''}${d===dsIso(TODAY)?' tod':''}" onclick="dsSetDay('${d}')"><span class="dw">${dow[i]}</span><span class="dd">${+d.slice(8,10)}</span><span class="dn">${n?all.filter(r=>r.d===d&&r.g==='주요사항').length+'건':'—'}</span></button>`;}).join('')}</div>`;
-  h+=`<div class="bg-mx2"><table class="ov-tbl ds-mat"><thead><tr><th style="text-align:left">본부</th>${days.map((d,i)=>`<th class="${d===day?'on':''}">${dow[i]} ${+d.slice(8,10)}</th>`).join('')}</tr></thead><tbody>`;
-  hqs.forEach(x=>{ h+=`<tr><td style="text-align:left;font-weight:700">${esc(x)}</td>${days.map(d=>{const it=all.filter(r=>r.d===d&&r.hq===x); const m=it.filter(r=>r.g==='주요사항').length,i2=it.filter(r=>r.g==='개선방안').length; return `<td class="${d===day?'on':''}" onclick="dsSetDay('${d}')" style="cursor:pointer">${m?`<span class="ds-dot">${m}</span>${i2?`<span class="ds-dot imp">${i2}</span>`:''}`:'<span class="dim">·</span>'}</td>`;}).join('')}</tr>`; });
+  const canEdit=!RO();
+  let h=`<div class="sec-h"><h2>일일보고</h2><span class="hint">본부별 · 월~금 · [+ 입력] → 시트 「일일요약」 기록 → 바로 표시 · 현황 → 주요사항 → 점검사항</span><span class="line"></span>
+    <span class="act">${DS_PEND.length?`<button class="pill-btn warn" onclick="dsFlush()">미전송 ${DS_PEND.length}건 올리기</button>`:''}<button class="pill-btn" onclick="dsStep(-1)">‹ 전주</button><b class="ds-wk">${esc(wkLabel)} · ${esc(days[0].slice(5).replace('-','/'))}~${esc(days[4].slice(5).replace('-','/'))}</b><button class="pill-btn" onclick="dsStep(1)">다음주 ›</button></span></div>`;
+  /* 주간 매트릭스: 요일 × 본부 — 칸을 누르면 그 날·본부로 */
+  h+=`<div class="ds-wrap"><table class="ds-mat"><thead><tr><th class="hq"></th>${days.map((d,i)=>`<th class="${d===day?'on':''}${d===dsIso(TODAY)?' tod':''}" onclick="dsSetDay('${d}')"><span class="dw">${dow[i]}</span><span class="dd">${+d.slice(8,10)}</span></th>`).join('')}</tr></thead><tbody>`;
+  hqs.forEach(x=>{ h+=`<tr><td class="hq">${esc(x)}</td>${days.map(d=>{const it=all.filter(r=>r.d===d&&r.hq===x); const m=it.filter(r=>r.g==='주요사항').length,i2=it.filter(r=>DS_IMP(r.g)).length; const first=(it.find(r=>r.g==='주요사항')||it.find(r=>r.g==='현황')||it.find(r=>r.g==='원문')||{}).t||'';
+      return `<td class="${d===day?'on':''}${it.length?' has':''}" onclick="dsSetDay('${d}')" title="${esc(first.slice(0,300))}">${it.length?`${m?`<span class="ds-dot">${m}</span>`:'<span class="ds-dot wait">원문</span>'}${i2?`<span class="ds-dot imp">${i2}</span>`:''}<span class="ds-first">${esc(first.slice(0,28))}${first.length>28?'…':''}</span>`:'<span class="ds-empty">·</span>'}</td>`;}).join('')}</tr>`; });
   h+='</tbody></table></div>';
   const today=all.filter(r=>r.d===day);
-  h+=`<div class="ov-sec" style="margin-top:18px">${esc(day)} (${dow[days.indexOf(day)]||''}) 본부별 요약 <span class="ov-sub">${today.length?today.filter(r=>r.g==='주요사항').length+'건 · 개선방안 '+today.filter(r=>r.g==='개선방안').length+'건':'자료 없음'}</span></div>`;
-  if(!today.length){
-    h+=`<div class="weeknote">이 날짜의 본부별 일일보고 정리가 아직 없습니다.<br><b>올리는 방법</b> — ① 본부별 일일보고 원본(캡처·텍스트·파일)을 드라이브 폴더 「G2_일일보고 원본」에 날짜 폴더(예: 12-26)로 넣거나 ② 채팅에 붙여넣기 → 본부별 주요사항(3건 이하)·주요 개선방안으로 정리해 마스터 시트 「일일요약」에 추가 → 이 화면에 자동 표시.<br>
-      ※ 노션 일일보고 자동 정리(매일 10:52)는 12월 들어 노션에 보고가 등록되지 않아 「미등록」만 쌓이고 있습니다 — 입구를 이 폴더로 바꾸면 그 작업이 여기로 쓰게 됩니다.</div>`;
-    return h;
-  }
-  h+='<div class="cw-grid three">';
-  hqs.filter(x=>today.some(r=>r.hq===x)).forEach(x=>{ const it=today.filter(r=>r.hq===x).map(r=>Object.assign({},r,{f:r.src})); h+=cwCard(x+(/법인|본부/.test(x)?'':'본부'),day,it,''); });
+  const di=days.indexOf(day);
+  h+=`<div class="ov-sec" style="margin-top:18px">${esc(day.replace(/-/g,'.'))} (${di>=0?dow[di]:''}) 본부별 <span class="ov-sub">${today.length?'입력 '+new Set(today.map(r=>r.hq)).size+'개 본부 · 주요사항 '+today.filter(r=>r.g==='주요사항').length+'건 · 점검사항 '+today.filter(r=>DS_IMP(r.g)).length+'건':'아직 입력 없음'}${canEdit?' — 각 카드의 [+ 입력]으로 등록':''}</span></div>`;
+  h+='<div class="ds-grid">';
+  if(DS_EDIT&&DS_EDIT.d===day&&hqs.includes(DS_EDIT.hq))h+=dsEditor(day,DS_EDIT.hq,today.filter(r=>r.hq===DS_EDIT.hq));
+  hqs.forEach(x=>{ if(DS_EDIT&&DS_EDIT.d===day&&DS_EDIT.hq===x)return; const it=today.filter(r=>r.hq===x); h+=dsCard(day,x,it,canEdit); });
   h+='</div>';
+  h+=`<div class="ov-foot" style="margin-top:12px">※ <a href="${MREPORT_SHEET_URL}" target="_blank" rel="noopener">시트 「일일요약」 열기 ↗</a> · 열: 일자 | 본부 | 구분(원문/현황/지표/주요사항/점검사항) | 순번 | 내용 | 출처 | 작성 — 시트에서 직접 행을 추가해도 같은 규칙으로 읽습니다(열은 이름으로 인식) · 원문만 있는 날은 18:35 자동 요약이 현황·주요사항·점검사항을 채움 · 주간보고 작성 때 이 주의 입력을 본부별로 모아 씁니다</div>`;
   return h;
 }
-
 function cnRepView(){
   const tabs=[['wkly','법인 주간보고'],['daily','일일보고'],['wk','법인 보고 자료(주차별)'],['plan','2027 사업계획 · 실행계획 자료']];
   let h=`<div class="pm-tabs gtabs-sm" style="margin-bottom:12px">${tabs.map(([k,l])=>`<button class="${CNR_TAB===k?'on':''}" onclick="cnrTab('${k}')">${l}</button>`).join('')}</div>`;
