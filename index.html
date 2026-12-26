@@ -189,8 +189,10 @@ select.ctl-in{cursor:pointer;padding-right:26px;appearance:none;
 .zh{font-family:"Microsoft YaHei","微软雅黑","Pretendard",sans-serif}
 /* ---------- section head ---------- */
 .sec-h{display:flex;align-items:center;gap:10px;margin:26px 0 13px}
-.sec-h h2{font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:var(--accentInk);padding-left:11px;border-left:4px solid var(--accent)}
-.sec-h .hint{font-size:12.7px;color:var(--dim);font-weight:600}
+.sec-h h2{font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:var(--accentInk);padding-left:11px;border-left:4px solid var(--accent);white-space:nowrap;flex:0 0 auto}
+.sec-h .hint{font-size:12px;color:var(--dim);font-weight:600;flex:1 1 auto;min-width:0;line-height:1.4}
+.sec-h .act{flex:0 0 auto;display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;white-space:nowrap;margin-left:auto}
+.sec-h .act .pill-btn{white-space:nowrap}
 .sec-h .line{flex:1;height:1px;background:var(--ln)}
 
 /* ---------- R&R person board ---------- */
@@ -1661,8 +1663,11 @@ tr.gsub .gsub-t::before{content:'└';color:#b6bdc7;margin-right:6px;font-size:1
    나머지 7곳(.mr-st·.mr-tw·.mr-tbl·.tmrow·.mf-sumbar·.mo-tile)은 다른 화면이라 그대로 두었다. */
 /* 2026-09-15 요청: 둥근 네모 → 각진 네모 */
 .om-tile{background:#fff;border:1px solid #e7ebf0;border-radius:0;padding:12px 15px 11px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.om-tl{font-size:13.2px;color:var(--dim);font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.om-tv{font-size:28.6px;font-weight:900;color:var(--ink);margin-top:5px;letter-spacing:-.01em}
+.om-tl{font-size:12px;color:var(--dim);font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.om-tv{font-size:23px;font-weight:900;color:var(--ink);margin-top:4px;letter-spacing:-.01em;white-space:nowrap}
+.om-tv small{font-size:11.5px;font-weight:700}
+.om-tf{font-size:11.8px;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.om-tile{padding:10px 13px 9px}
 .om-tu{font-size:13.2px;font-weight:700;color:var(--faint);margin-left:4px}
 .om-ts{font-size:12.1px;color:var(--faint);margin-top:4px}
 /* 2026-09-12 요청: 본사실적 지역별 수출·수금 타일을 카드 1개로 합치고(수출 위/수금 아래 + 구분선),
@@ -3418,7 +3423,8 @@ body,input,select,textarea,button,table{font-size:inherit}
 .mf-rh{display:block;font-size:9.9px;font-weight:700;color:var(--faint,#98a2b3);margin-top:1px}
 .mftbl .mf-rescell{background:#fbfdfc}
 .mftbl .rr-cell.mf-res{background:#fbfdfc;color:#1e6f5c;font-weight:700}
-.mftbl .rr-cell.mf-tk{font-weight:400;font-size:90%}
+.mftbl .rr-cell{font-size:95%}.mftbl td,.mftbl th{font-size:95%}
+.mftbl .rr-cell.mf-tk{font-weight:400;font-size:100%}
 .mftbl .rr-cell.mf-res::placeholder{color:#b9c6c1;font-weight:600}
 .mftbl .rr-cell.mf-res:focus{background:#fff}
 /* 담당자별 KPI 카드 글자 10% 확대 (2026-12-22 요청) */
@@ -3438,7 +3444,7 @@ body,input,select,textarea,button,table{font-size:inherit}
 .mk-w{flex:none;font-size:10.8px;font-weight:800;border-radius:4px;padding:1px 6px;background:#eef1f4;color:#64748b}
 .mk-w.w핵심{background:#fdecea;color:#c0392b}
 .mk-w.w주요{background:#fdf4e3;color:#9a7a10}
-.mo-li.mk-flat .mk-t{flex:1;min-width:0;font-size:12.2px;font-weight:400;color:#0f172a;line-height:1.5;word-break:keep-all;white-space:normal;overflow:visible;text-overflow:clip}
+.mo-li.mk-flat .mk-t{flex:1;min-width:0;font-size:12.8px;font-weight:400;color:#0f172a;line-height:1.5;word-break:keep-all;white-space:normal;overflow:visible;text-overflow:clip}
 .mk-du{flex:none;font-size:12.1px;font-weight:700;color:var(--faint,#98a2b3);font-variant-numeric:tabular-nums}
 
 
@@ -3795,7 +3801,9 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .hub-panel{margin-top:12px;border:1px solid #e3e8ee;border-radius:10px;overflow:hidden;background:#fff}.hub-ph{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #eef1f4;font-size:12px}.hub-ph b{font-size:13px}.hub-ph span{color:#64748b;flex:1;min-width:0}.hub-ph code{font-size:11px;background:#f1f5f9;padding:1px 4px;border-radius:4px}.hub-ph a,.hub-ph button{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #cbd5e1;border-radius:5px;padding:3px 9px;background:#fff;color:#334155;cursor:pointer;text-decoration:none}
 .hub-panel iframe{width:100%;height:78vh;border:0;display:block}
 #rnav button.hub{background:#1f4d44;color:#fff;border-color:#1f4d44}#rnav button.hub.on{background:#163a33}#rnav button.hub .ic{color:#fff}
-.hub-quick{display:flex;gap:5px;padding:4px 10px 8px}.hub-quick button{flex:1;font:inherit;font-size:11.5px;font-weight:800;padding:4px 0;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}.hub-quick button.hq-cn{border-color:#bcdcd6;background:#e7f3f0;color:#1b4b45}.hub-quick button.hq-tw{border-color:#f0d6ae;background:#fdf3e4;color:#8a5a12}.hub-quick button.hq-hk{border-color:#c7d2fe;background:#eef2ff;color:#3730a3}
+#rnav .hub-quick{display:flex;gap:6px;padding:6px 10px 10px;margin:0}
+#rnav .hub-quick button,#rnav .hub-quick button.on{flex:1 1 0;display:flex;align-items:center;justify-content:center;width:auto;min-width:0;margin:0;padding:7px 0;text-align:center;font:inherit;font-size:13px;font-weight:800;letter-spacing:0;line-height:1;border-radius:8px;border:0;color:#fff;cursor:pointer;box-shadow:none}
+#rnav .hub-quick button.hq-cn{background:#1f4d44}#rnav .hub-quick button.hq-tw{background:#8a5a12}#rnav .hub-quick button.hq-hk{background:#3730a3}#rnav .hub-quick button:hover{filter:brightness(1.12)}
 @media (max-width:980px){.hub-cards,.hub-apps,.hub-apps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.hub-cards,.hub-apps,.hub-apps.four{grid-template-columns:1fr}}
 .mk-ok{color:#0f766e}.mk-evl{text-align:left;color:#475569;font-size:11.5px;white-space:normal;max-width:120px}.mk-cal td b{color:#0f172a}.mk-cal small{color:#0f766e;font-weight:700}
@@ -4243,7 +4251,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M485</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M486</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -14353,12 +14361,19 @@ const HUB_LINKS_DEF=[
 const HUB_KIND_ORDER=['전략','가격정책','메가젠제품','PM'];
 const HUB_KIND_COL={'전략':'#1f4d44','가격정책':'#8a5a12','메가젠제품':'#3730a3','PM':'#0f5f8a'};
 let HUB_SHEET=[], HUB_LOCAL=[], HUB_PANEL=''; try{HUB_LOCAL=JSON.parse(localStorage.getItem('wr_hublinks')||'[]')||[];}catch(e){}
-function hubImportLinks(hdr,body,ci,has){ const S=(r,i)=>i<0?'':String(r[i]==null?'':r[i]).trim(); const out=[]; body.forEach(r=>{const nm=S(r,ci('이름')),url=S(r,ci('주소')); if(!nm)return; out.push({name:nm,url,year:+(S(r,ci('연도')).replace(/[^0-9]/g,''))||0,kind:S(r,ci('구분'))||'기타',desc:S(r,ci('설명'))});}); HUB_SHEET=out; return out.length; }
-function hubLinks(){ const all=HUB_LINKS_DEF.concat(HUB_SHEET,HUB_LOCAL); const seen={}; return all.filter(l=>{const k=(l.name+'|'+(l.year||0)).toLowerCase(); if(seen[k]){ if(l.url&&!seen[k].url)seen[k].url=l.url; return false;} seen[k]=l; return true;}); }
+function hubImportLinks(hdr,body,ci,has){ const S=(r,i)=>i<0?'':String(r[i]==null?'':r[i]).trim(); const out=[]; body.forEach(r=>{const nm=S(r,ci('이름')),url=S(r,ci('주소')); if(!nm)return; out.push({name:nm,url,year:+(S(r,ci('연도')).replace(/[^0-9]/g,''))||0,kind:S(r,ci('구분'))||'기타',desc:S(r,ci('설명')),frame:/^(y|yes|예|o|true|1)$/i.test(S(r,ci('프레임')))});}); HUB_SHEET=out; return out.length; }
+function hubLinks(){ const all=HUB_LINKS_DEF.concat(HUB_SHEET,HUB_LOCAL); const seen={}; return all.filter(l=>{const k=(l.name+'|'+(l.year||0)).toLowerCase(); if(seen[k]){ if(l.url&&!seen[k].url)seen[k].url=l.url; if(l.frame)seen[k].frame=true; return false;} seen[k]=l; return true;}); }
 function hubAddLink(){ const name=prompt('바로가기 이름 (예: 법인관리 전략 2027)'); if(!name)return; const url=prompt('주소 (https://…)'); if(!url)return; const y=prompt('연도 (공통이면 비움)',String(YEAR)); const kind=prompt('구분 (전략 / 가격정책 / 메가젠제품 / PM)','전략')||'기타';
   HUB_LOCAL=HUB_LOCAL.filter(l=>!(l.name===name&&(+(l.year)||0)===(+(y)||0))).concat([{name,url,year:+(y)||0,kind,desc:'이 기기에서 추가'}]); try{localStorage.setItem('wr_hublinks',JSON.stringify(HUB_LOCAL));}catch(e){} render(); toast('바로가기 추가 — 모든 기기에서 보려면 마스터 시트 「바로가기」 탭(이름|주소|연도|구분|설명)에 적어 주세요'); }
 function hubDelLink(name,year){ HUB_LOCAL=HUB_LOCAL.filter(l=>!(l.name===name&&(+(l.year)||0)===(+(year)||0))); try{localStorage.setItem('wr_hublinks',JSON.stringify(HUB_LOCAL));}catch(e){} render(); }
-function hubPanel(url){ HUB_PANEL=(HUB_PANEL===url?'':url); render(); if(HUB_PANEL)setTimeout(()=>{const el=document.querySelector('.hub-panel');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},50); }
+let HUB_WIN=null;
+function hubFrameOK(l){ return !!(l&&(l.frame||!/script\.google\.com/.test(l.url||''))); }
+function hubPanel(url){ const l=hubLinks().find(x=>x.url===url)||{url};
+  if(!hubFrameOK(l)){ /* Apps Script 웹앱: 프레임 차단 → 대시보드 오른쪽에 붙는 별도 창(같은 창 재사용) */
+    const W=Math.min(1100,Math.round(screen.availWidth*0.55)), H=Math.round(screen.availHeight*0.92), L=screen.availWidth-W, T=0;
+    try{ if(HUB_WIN&&!HUB_WIN.closed){HUB_WIN.location.href=url;HUB_WIN.focus();} else HUB_WIN=window.open(url,'g2hubpanel',`width=${W},height=${H},left=${L},top=${T},menubar=no,toolbar=no,location=no,status=no`); }catch(e){ window.open(url,'_blank'); }
+    if(!HUB_WIN)window.open(url,'_blank'); toast('웹앱을 오른쪽 창에 띄웠습니다 · 이 화면 안에 끼우려면 그 Apps Script의 doGet 에 setXFrameOptionsMode(ALLOWALL) 추가 후 시트 「바로가기」 프레임 열에 Y'); return; }
+  HUB_PANEL=(HUB_PANEL===url?'':url); render(); if(HUB_PANEL)setTimeout(()=>{const el=document.querySelector('.hub-panel');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},50); }
 /* 법인 카드 숫자 */
 function hubCnCard(corp){ /* 법인주보KPI 최신 주차 (당월·연누계) */
   const ws=(typeof cwWeeks==='function')?cwWeeks():[]; const wk=ws[0]||''; const k=(CNWK2.kpi||[]).filter(r=>r.w===wk&&r.corp===corp); const g=n=>k.find(r=>r.k===n);
@@ -14386,13 +14401,13 @@ function hubView(inCorp){
   h+='</div>';
   /* ② 전략·정책 앱 */
   const links=hubLinks().filter(l=>!l.year||l.year===Y).sort((a,b)=>{const ia=HUB_KIND_ORDER.indexOf(a.kind),ib=HUB_KIND_ORDER.indexOf(b.kind);return (ia<0?99:ia)-(ib<0?99:ib);});
-  h+=`<div class="hub-lb">② 전략 · 정책 앱 <small>${Y}년 + 연도 공통 · 기본은 새 탭 · [패널]은 이 화면 안에서 (웹앱이 프레임을 허용할 때만 보임)</small><button class="pill-btn" style="margin-left:auto" onclick="hubAddLink()">＋ 바로가기 추가</button></div><div class="hub-apps">`;
+  h+=`<div class="hub-lb">② 전략 · 정책 앱 <small>${Y}년 + 연도 공통 · [패널] = 이 화면 안 · [옆 창] = Apps Script 웹앱(프레임 차단)을 오른쪽 별도 창에 · 새 탭도 가능</small><button class="pill-btn" style="margin-left:auto" onclick="hubAddLink()">＋ 바로가기 추가</button></div><div class="hub-apps">`;
   /* 구분(전략·가격정책·메가젠제품·PM)마다 타일 하나 — 그 안에 링크를 줄로 */
   const kinds=[...new Set(links.map(l=>l.kind||'기타'))];
   kinds.forEach(k=>{ const ls=links.filter(l=>(l.kind||'기타')===k); const col=HUB_KIND_COL[k]||'#334155'; const ic=k==='메가젠제품'?'제품':(k==='가격정책'?'가격':k.slice(0,2)); const any=ls.some(l=>l.url);
     h+=`<div class="hub-a${any?'':' dim'}"><div class="ic" style="background:${any?col:'#94a3b8'}" title="${esc(k)}">${esc(ic)}</div><div class="bd"><div class="t">${esc(k)}${ls.length>1?` <small>${ls.length}개</small>`:''}</div>`;
     ls.forEach(l=>{ const local=HUB_LOCAL.some(x=>x.name===l.name&&(+(x.year)||0)===(+(l.year)||0));
-      h+=`<div class="hub-ln"><span class="nm">${esc(l.name)}${l.year?` <small>${l.year}</small>`:''}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(l.url)}')">${HUB_PANEL===l.url?'닫기':'패널'}</button>`:'<span class="wait">등록 대기</span>'}${local?`<button onclick="hubDelLink('${esc(l.name)}',${l.year||0})" title="이 기기에서 지우기">삭제</button>`:''}</div>`; });
+      h+=`<div class="hub-ln"><span class="nm">${esc(l.name)}${l.year?` <small>${l.year}</small>`:''}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(l.url)}')" title="${hubFrameOK(l)?'이 화면 안에 패널로':'Apps Script 웹앱은 프레임이 막혀 오른쪽 별도 창으로 엽니다'}">${hubFrameOK(l)?(HUB_PANEL===l.url?'닫기':'패널'):'옆 창'}</button>`:'<span class="wait">등록 대기</span>'}${local?`<button onclick="hubDelLink('${esc(l.name)}',${l.year||0})" title="이 기기에서 지우기">삭제</button>`:''}</div>`; });
     h+='</div></div>'; });
   h+=`<div class="hub-a dim"><div class="ic" style="background:#94a3b8">＋</div><div class="bd"><div class="t">바로가기 추가</div><div class="d">이름 · 주소 · 연도 · 구분 — 마스터 시트 「바로가기」 탭에 적으면 모든 기기에서 보임</div></div></div></div>`;
   if(HUB_PANEL)h+=`<div class="hub-panel"><div class="hub-ph"><b>${esc((links.find(l=>l.url===HUB_PANEL)||{}).name||'')}</b><span>프레임에서 빈 화면이면 웹앱이 끼워넣기를 막은 것 — Apps Script doGet 에 <code>.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)</code> 한 줄 추가하거나 새 탭으로 여세요</span><a href="${esc(HUB_PANEL)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(HUB_PANEL)}')">닫기</button></div><iframe src="${esc(HUB_PANEL)}" allow="clipboard-read; clipboard-write"></iframe></div>`;
