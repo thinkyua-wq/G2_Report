@@ -3786,8 +3786,8 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .hub-lb{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#1f4d44;margin:14px 0 8px}.hub-lb small{font-weight:600;color:#64748b;font-size:11.6px}
 .hub-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .hub-c{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:13px 15px;cursor:pointer;min-width:0;transition:box-shadow .15s}.hub-c:hover{box-shadow:0 3px 10px rgba(16,24,40,.08);border-color:#cfe3dc}
-.hub-c .h{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#0f172a}.hub-c .h i{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:5px;background:#e7f3f0;color:#1b4b45}
-.hub-c.tw .h i{background:#fdf3e4;color:#8a5a12}.hub-c.hk .h i{background:#eef2ff;color:#3730a3}.hub-c .go{margin-left:auto;font-size:11px;color:#1f4d44;border:1px solid #cfe3dc;background:#f2f9f6;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.hub-c .h{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#0f172a}.hub-c .h i{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:5px;background:#1f4d44;color:#fff}
+.hub-c.tw .h i{background:#8a5a12;color:#fff}.hub-c.hk .h i{background:#475569;color:#fff}.hub-c.cn .h i{background:#1f4d44;color:#fff}.hub-c .go{margin-left:auto;font-size:11px;color:#1f4d44;border:1px solid #cfe3dc;background:#f2f9f6;padding:2px 8px;border-radius:6px;white-space:nowrap}
 .hub-c .v{font-size:25px;font-weight:800;margin:7px 0 2px;letter-spacing:-.01em;white-space:nowrap}.hub-c .v small{font-size:11.5px;color:#64748b;font-weight:600;margin-left:5px}
 .hub-c .m{font-size:12px;color:#334155;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hub-c .m b.r.ok{color:#0f766e}.hub-c .m b.r.mid{color:#b45309}.hub-c .m b.r.low{color:#b42318}.hub-c .m.dim{white-space:normal}
 .hub-c .s{font-size:11px;color:#94a3b8;margin-top:4px}
@@ -3800,10 +3800,13 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .hub-ln a,.hub-ln button,.hub-ln .wait{font:inherit;font-size:11px;font-weight:700;border:1px solid #cbd5e1;border-radius:5px;padding:2px 8px;color:#334155;background:#fff;cursor:pointer;text-decoration:none;white-space:nowrap}.hub-ln .wait{color:#94a3b8;border-style:dashed;cursor:default}.hub-ln a:hover,.hub-ln button:hover{background:#f1f5f9}
 .hub-panel{margin-top:12px;border:1px solid #e3e8ee;border-radius:10px;overflow:hidden;background:#fff}.hub-ph{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #eef1f4;font-size:12px}.hub-ph b{font-size:13px}.hub-ph span{color:#64748b;flex:1;min-width:0}.hub-ph code{font-size:11px;background:#f1f5f9;padding:1px 4px;border-radius:4px}.hub-ph a,.hub-ph button{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #cbd5e1;border-radius:5px;padding:3px 9px;background:#fff;color:#334155;cursor:pointer;text-decoration:none}
 .hub-panel iframe{width:100%;height:78vh;border:0;display:block}
+#rnav .mnu-vis{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.02em;padding:1px 6px;border-radius:4px;flex:none}
+#rnav .mnu-vis.pv{background:#334155;color:#fff}#rnav .mnu-vis.pb{background:#e2e8f0;color:#475569}#rnav button.on .mnu-vis.pb{background:#cbd5e1}#rnav button.hub .mnu-vis.pv{background:rgba(255,255,255,.22)}
+#rnav button .cnt+.mnu-vis{margin-left:6px}
 #rnav button.hub{background:#1f4d44;color:#fff;border-color:#1f4d44}#rnav button.hub.on{background:#163a33}#rnav button.hub .ic{color:#fff}
 #rnav .hub-quick{display:flex;gap:6px;padding:6px 10px 10px;margin:0}
 #rnav .hub-quick button,#rnav .hub-quick button.on{flex:1 1 0;display:flex;align-items:center;justify-content:center;width:auto;min-width:0;margin:0;padding:7px 0;text-align:center;font:inherit;font-size:13px;font-weight:800;letter-spacing:0;line-height:1;border-radius:8px;border:0;color:#fff;cursor:pointer;box-shadow:none}
-#rnav .hub-quick button.hq-cn{background:#1f4d44}#rnav .hub-quick button.hq-tw{background:#8a5a12}#rnav .hub-quick button.hq-hk{background:#3730a3}#rnav .hub-quick button:hover{filter:brightness(1.12)}
+#rnav .hub-quick button.hq-cn{background:#1f4d44}#rnav .hub-quick button.hq-tw{background:#8a5a12}#rnav .hub-quick button.hq-hk{background:#475569}#rnav .hub-quick button:hover{filter:brightness(1.12)}
 @media (max-width:980px){.hub-cards,.hub-apps,.hub-apps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.hub-cards,.hub-apps,.hub-apps.four{grid-template-columns:1fr}}
 .mk-ok{color:#0f766e}.mk-evl{text-align:left;color:#475569;font-size:11.5px;white-space:normal;max-width:120px}.mk-cal td b{color:#0f172a}.mk-cal small{color:#0f766e;font-weight:700}
@@ -4251,7 +4254,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M486</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M487</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4821,9 +4824,9 @@ const MENU=[['hub','G2 법인 허브','허브'],   /* M485: 맨 위 · 팀장(�
   ['corp','G2법인관리','법인'],   /* 2026-12-25 M479: 일정·출장 아래로 · 팀장(이유아) 전용 */
   ['evid','PM 에비던스','EV'],
   ['action','PLAUD회의','회의'],   /* 2026-12-14 · 팀원도 열람 (게스트 제외) */
-  ['goals','팀업무 ★','목표']   /* 이유아 로그인 전용 */
+  ['goals','팀 운영관리','운영']   /* 이유아 로그인 전용 · M487: 「팀업무 ★」→「팀 운영관리」 */
 ]; /* 'meetrep'(G2업무일정관리(이유아)) 메뉴 삭제 요청(2026-09-05)으로 제거 — setTab()에서도 항상 home으로 돌리도록 처리 */
-const MENULB={hub:'G2 법인 허브',corp:'G2법인관리',action:'PLAUD회의 · 액션트래커',evid:'PM 에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'주간 · 월간보고',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'G2중화팀 일정 · 출장',dcal:'데일리PSI캘린더',goals:'팀업무',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
+const MENULB={hub:'G2 법인 허브',corp:'G2법인관리',action:'PLAUD회의 · 액션트래커',evid:'PM 에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'주간 · 월간보고',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'G2중화팀 일정 · 출장',dcal:'데일리PSI캘린더',goals:'팀 운영관리',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
 /* ===== 화면 보기(팀장/팀원) · 팀원=본인 스코프 + 전체 보기 토글 ===== */
 let VROLE='lead'; try{VROLE=localStorage.getItem('wr_vrole')||'lead';}catch(e){}
 let MEMBERID=''; try{MEMBERID=localStorage.getItem('wr_memberid')||'';}catch(e){}
@@ -5927,7 +5930,7 @@ function render(){
   applyMemberScope();
   const menuItems=((VROLE==='member')?MENU.filter(([k])=>(GUEST?GUEST_TABS:MEMBER_TABS).includes(k)):MENU.filter(([k])=>k!=='home')/* 팀장: 팀종합현황은 팀업무 첫 탭으로 이동, 좌측메뉴에서 제거(2026-09-05) */).filter(([k])=>k!=='meetrep'||LOGINUID==='lee').filter(([k])=>k!=='action'||!GUEST).filter(([k])=>k!=='goals'||(LOGINUID==='lee'&&!GUEST)).filter(([k])=>!LEAD_ONLY_TABS.includes(k)||(LOGINUID==='lee'&&!GUEST));
   document.getElementById('rnav').innerHTML=menuItems.map(([k,l,ic])=>
-    `<button class="${TAB===k?'on':''}${k==='hub'?' hub':''}" onclick="setTab('${k}')" title="${esc(l)}"><span class="ic">${ic||'•'}</span><span class="mnu-lb">${l}</span>${cnt[k]!==''?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('')
+    `<button class="${TAB===k?'on':''}${k==='hub'?' hub':''}" onclick="setTab('${k}')" title="${esc(l)}${(LOGINUID==='lee'&&!GUEST)?(LEAD_ONLY_TABS.includes(k)?' · 비공개(팀장만)':' · 공용(팀원 공개)'):''}"><span class="ic">${ic||'•'}</span><span class="mnu-lb">${l}</span>${cnt[k]!==''?`<span class="cnt">${cnt[k]}</span>`:''}${(LOGINUID==='lee'&&!GUEST)?`<span class="mnu-vis ${LEAD_ONLY_TABS.includes(k)?'pv':'pb'}">${LEAD_ONLY_TABS.includes(k)?'비공개':'공용'}</span>`:''}</button>`).join('')
     +((LOGINUID==='lee'&&!GUEST)?`<div class="hub-quick" title="법인별 매출현황 바로가기">${HUB_CORPS.map(c=>`<button class="hq-${c.cls}" onclick="hubGo('${c.id}')" title="${esc(c.name)} 매출현황">${c.short}</button>`).join('')}</div>`:'');
   // period control: 연도 · 월 · 주
   const perbar=document.querySelector('.tbar-per');
