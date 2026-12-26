@@ -2789,6 +2789,9 @@ body,input,select,textarea,button,table{font-size:inherit}
 .ev-iss-top{margin:0 0 10px;padding:8px 14px}
 .ev-iss-top .ev-sh{margin-bottom:4px;padding-bottom:4px;border-bottom:0}
 .ev-issl div{font-size:13px;color:#000;line-height:1.5}
+.ev-stack{display:block}.ev-stack .ev-2b{padding:4px 0 10px}.ev-stack .ev-2b.iss{background:#fffbeb;border-top:1px solid #f1e3b8;margin-top:6px;padding:10px 12px}
+.ev-dt th,.ev-dt td{font-size:12.6px;padding:5px 8px;vertical-align:top}.ev-dt td.rl{text-align:left}.ev-dt td.ev-old{color:#64748b;white-space:normal;max-width:260px}.ev-dt td.ev-new{color:#0f172a;white-space:normal;max-width:460px;line-height:1.45}.ev-dt b.zh{font-size:13px}
+.ev-k{display:inline-block;font-size:10.8px;font-weight:800;padding:1px 7px;border-radius:5px;background:#e2e8f0;color:#334155;white-space:nowrap}.ev-k.pg{background:#1f4d44;color:#fff}.ev-k.pr{background:#8a5a12;color:#fff}.ev-k.du{background:#334155;color:#fff}.ev-k.nw{background:#3730a3;color:#fff}
 .ev-issl small{color:var(--dim)}
 @media(max-width:900px){.ev-wrap{overflow-x:auto}.ev-tbl.ev-fit{table-layout:auto;min-width:900px}}
 .ev-tiles .om-tile{padding:8px 12px}.ev-tiles .om-tv{font-size:21px;line-height:1.2}.ev-tiles .om-tl{font-size:11.5px}.ev-tiles .om-ts{font-size:11px}
@@ -3792,6 +3795,7 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .hub-c .m{font-size:12px;color:#334155;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hub-c .m b.r.ok{color:#0f766e}.hub-c .m b.r.mid{color:#b45309}.hub-c .m b.r.low{color:#b42318}.hub-c .m.dim{white-space:normal}
 .hub-c .s{font-size:11px;color:#94a3b8;margin-top:4px}
 .hub-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hub-apps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hub-apps.kinds .hub-a{padding:11px 12px}.hub-apps.kinds .hub-a .ic{width:34px;height:34px;font-size:11.5px}.hub-apps.kinds .hub-ln{gap:4px}.hub-apps.kinds .hub-ln a,.hub-apps.kinds .hub-ln button{padding:2px 6px;font-size:10.5px}
 .hub-a{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;min-width:0}.hub-a.dim{opacity:.6;border-style:dashed}
 .hub-a .ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:12.5px;flex:none}
 .hub-a .bd{min-width:0;flex:1}.hub-a .t{font-size:13.2px;font-weight:800;color:#0f172a}.hub-a .t small{font-size:10.5px;color:#64748b;font-weight:700;margin-left:4px}.hub-a .d{font-size:11.6px;color:#64748b;margin-top:2px;line-height:1.45}
@@ -4254,7 +4258,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M487</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M489</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -4820,14 +4824,15 @@ let PMET='법인매출', PBUMON='전체', PMON=6;
 const MENU=[['hub','G2 법인 허브','허브'],   /* M485: 맨 위 · 팀장(이유아) 전용 · 비공개 */
   ['home','팀 종합현황','홈'],
   ['mreport','주간 · 월간보고','보고'],   /* 2026-12-23: 업무현황 → 주간 · 월간보고 */
-  ['calmonth','G2중화팀 일정 · 출장','일정'],
+  ['calmonth','일정 · 출장','일정'],
   ['corp','G2법인관리','법인'],   /* 2026-12-25 M479: 일정·출장 아래로 · 팀장(이유아) 전용 */
   ['evid','PM 에비던스','EV'],
   ['action','PLAUD회의','회의'],   /* 2026-12-14 · 팀원도 열람 (게스트 제외) */
   ['goals','팀 운영관리','운영']   /* 이유아 로그인 전용 · M487: 「팀업무 ★」→「팀 운영관리」 */
 ]; /* 'meetrep'(G2업무일정관리(이유아)) 메뉴 삭제 요청(2026-09-05)으로 제거 — setTab()에서도 항상 home으로 돌리도록 처리 */
-const MENULB={hub:'G2 법인 허브',corp:'G2법인관리',action:'PLAUD회의 · 액션트래커',evid:'PM 에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'주간 · 월간보고',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'G2중화팀 일정 · 출장',dcal:'데일리PSI캘린더',goals:'팀 운영관리',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
+const MENULB={hub:'G2 법인 허브',corp:'G2법인관리',action:'PLAUD회의 · 액션트래커',evid:'PM 에비던스 · Evidence 영업관리',home:'팀 종합현황',meetrep:'G2업무일정관리(이유아)',overview:'중화팀 관리 현황판',mreport:'주간 · 월간보고',rr:'업무현황',kanban:'과제진행율',calendar:'중화팀 행사 · 2026 중점시장활동',calmonth:'일정 · 출장',dcal:'데일리PSI캘린더',goals:'팀 운영관리',perf:'회사 성과관리',sales:'실적 현황',separate:'등록관리 · 별도 등록'};
 /* ===== 화면 보기(팀장/팀원) · 팀원=본인 스코프 + 전체 보기 토글 ===== */
+const PAGES_ED=(typeof window.__PAGES_ED!=='undefined')?!!window.__PAGES_ED:false; /* M489: GitHub Pages 판이면 true — 주간·월간보고·일정·출장만 */
 let VROLE='lead'; try{VROLE=localStorage.getItem('wr_vrole')||'lead';}catch(e){}
 let MEMBERID=''; try{MEMBERID=localStorage.getItem('wr_memberid')||'';}catch(e){}
 let VALL=false;
@@ -5744,7 +5749,13 @@ function evViewWeek(dateKey){
   const ship=evShipTotal(S.date);const stockT=EVSTOCK.rows.reduce((a,b)=>a+(b.qty||0),0);
   /* 직전 표와 비교(변경 사항) */
   const prevKey=evDsoDates().filter(k=>k<S.date).slice(-1)[0]||'';const prev=prevKey?EVDSO[prevKey]:null;
-  const diffs=[];if(prev){rows.forEach(r=>{const p=prev.find(x=>x.dso===r.dso);if(!p){diffs.push({dso:r.dso,t:'신규 등록'});return;}const ch=[];if((p.prog||'')!==(r.prog||''))ch.push(`진도 ${p.prog||'-'} → <b>${r.prog||'-'}</b>`);if((p.status||'')!==(r.status||''))ch.push(`현황 「${esc(String(r.status||'').slice(0,60))}${String(r.status||'').length>60?'…':''}」`);if((p.price||'')!==(r.price||''))ch.push(`报价 ${p.price||'-'} → <b>${r.price||'-'}</b>`);if((p.due||'')!==(r.due||''))ch.push(`목표일 ${p.due||'-'} → ${r.due||'-'}`);if(ch.length)diffs.push({dso:r.dso,t:ch.join(' · '),r});});}
+  const diffs=[];const NV=v=>{const t=String(v==null?'':v).replace(/\s+/g,' ').trim();return /^[-–—·]*$/.test(t)?'':t;};
+  if(prev){rows.forEach(r=>{const p=prev.find(x=>x.dso===r.dso);if(!p){diffs.push({dso:r.dso,r,ch:[{k:'신규',a:'',b:'신규 등록'}]});return;}const ch=[];
+    if(NV(p.prog)!==NV(r.prog))ch.push({k:'진도',a:NV(p.prog),b:NV(r.prog)});
+    if(NV(p.status)!==NV(r.status)&&NV(r.status))ch.push({k:'현황',a:NV(p.status),b:NV(r.status)});
+    if(NV(p.price)!==NV(r.price))ch.push({k:'报价',a:NV(p.price),b:NV(r.price)});
+    if(NV(p.due)!==NV(r.due))ch.push({k:'목표일',a:NV(p.due),b:NV(r.due)});
+    if(ch.length)diffs.push({dso:r.dso,r,ch});});}
   if(isFinal)h+=evSec('wsum','주간 요약 · 전주 대비 변화 · 이번 주 일보 이슈 · 차주 일정',evWeekSummary(wk.iso,S));
   {let hp='';
   hp+=`<div class="om-tiles ev-tiles" style="grid-template-columns:repeat(${isFinal?4:6},1fr);margin-bottom:10px">
@@ -5757,8 +5768,12 @@ function evViewWeek(dateKey){
   h+=evSec('wtiles','요약 타일 · 목표·계약·협상·출고·재고',hp);}
   /* 직전 표 대비 변경 + 이슈 · 결정 필요 — 한 네모에 좌우로 (2026-12-22 요청) */
   {const iss=rows.filter(r=>!/계약\s*완료|签/.test(r.prog)&&(EV_ISSUE_RE.test(r.status)||/희망|希望/.test(r.status)));
-  const hp=`<div class="ev-sec ev-2box"><div class="ev-2b"><div class="ev-sh"><b>직전 표 대비 변경 (${diffs.length})</b><span class="hint" style="margin-left:6px">${prevKey?evFmtDate(prevKey)+' → '+evFmtDate(S.date):'비교할 직전 표 없음'}</span></div>${diffs.length?`<div class="ev-issl">${diffs.map(d=>`<div>▲ <b class="zh">${esc(d.dso)}</b> — ${d.t}</div>`).join('')}</div>`:'<div class="foot-note">직전 표와 같음 (진도·현황·报价·목표일 변경 없음)</div>'}</div>
-    <div class="ev-2b iss"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 협상·대기·요청이 걸린 건</span></div>${iss.length?`<div class="ev-issl">${iss.map(r=>`<div>□ <b class="zh">${esc(r.dso)}</b> <small>(${esc(r.hq)} · ${esc(r.dealer)})</small> — ${esc(r.status)}${r.price?` · 报价 ${esc(r.price)}`:''}${r.due?` · 목표 ${esc(r.due)}`:''}</div>`).join('')}</div>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>'}</div></div>`;
+  const KC={'진도':'pg','현황':'st','报价':'pr','목표일':'du','신규':'nw'}; const cut=(t,n)=>{t=String(t||'');return t.length>n?`<span title="${esc(t)}">${esc(t.slice(0,n))}…</span>`:esc(t);};
+  const tgt=r=>'';
+  const dT=diffs.length?`<table class="ov-tbl ev-dt"><thead><tr><th style="text-align:left">DSO</th><th>본부 · 대리상</th><th>항목</th><th style="text-align:left">이전</th><th></th><th style="text-align:left">이번 표</th></tr></thead><tbody>${diffs.map(d=>d.ch.map((c,i)=>`<tr>${i===0?`<td class="rl" rowspan="${d.ch.length}"><b class="zh">${esc(d.dso)}</b> ${tgt(d.r)}</td><td class="dim" rowspan="${d.ch.length}">${esc(d.r&&d.r.hq||'')}${d.r&&d.r.dealer?' · '+esc(d.r.dealer):''}</td>`:''}<td><span class="ev-k ${KC[c.k]||''}">${c.k}</span></td><td class="rl ev-old">${c.a?cut(c.a,70):'<span class="dim">—</span>'}</td><td class="dim">→</td><td class="rl ev-new">${c.k==='현황'?cut(c.b,140):`<b>${c.b?esc(c.b):'<span class="dim">—</span>'}</b>`}</td></tr>`).join('')).join('')}</tbody></table>`:'<div class="foot-note">직전 표와 같음 (진도·현황·报价·목표일 변경 없음)</div>';
+  const iT=iss.length?`<table class="ov-tbl ev-dt"><thead><tr><th style="text-align:left">DSO</th><th>본부 · 대리상</th><th>진도</th><th style="text-align:left">현황 (걸린 것)</th><th>报价</th><th>목표</th></tr></thead><tbody>${iss.map(r=>`<tr><td class="rl"><b class="zh">${esc(r.dso)}</b> ${tgt(r)}</td><td class="dim">${esc(r.hq||'')}${r.dealer?' · '+esc(r.dealer):''}</td><td>${esc(r.prog||'')}</td><td class="rl ev-new">${cut(r.status,160)}</td><td>${r.price?esc(r.price):'<span class="dim">—</span>'}</td><td>${r.due?esc(r.due):'<span class="dim">—</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="foot-note">자동으로 잡힌 이슈가 없습니다.</div>';
+  const hp=`<div class="ev-sec ev-stack"><div class="ev-2b"><div class="ev-sh"><b>직전 표 대비 변경 (${diffs.length}개소)</b><span class="hint" style="margin-left:6px">${prevKey?evFmtDate(prevKey)+' → '+evFmtDate(S.date):'비교할 직전 표 없음'} · 빈칸↔'-' 는 변경으로 보지 않음</span></div>${dT}</div>
+    <div class="ev-2b iss"><div class="ev-sh"><b>이슈 · 결정 필요 (${iss.length})</b><span class="hint" style="margin-left:6px">계약 미완료 DSO 중 협상·대기·요청이 걸린 건</span></div>${iT}</div></div>`;
   h+=evSec('wiss','직전 표 대비 변경 · 이슈 · 결정 필요',hp);}
   /* DSO 파이프라인은 독립 하위 탭(evViewPipe) · 원본 진척표는 2026-12-22 요청으로 삭제 */
   return h;}
@@ -5904,7 +5919,7 @@ function render(){
   if(!USERS[LOGINUID]){if(lr){lr.innerHTML=loginScreen();lr.style.display='';}return;}
   if(lr){lr.innerHTML='';lr.style.display='none';}
   // 권한: 팀원(member)은 「중화팀 관리 현황판」만 · 게스트(비로그인)는 그중에서도 팀종합현황·업무현황만
-  if(VROLE==='member'&&!(GUEST?GUEST_TABS:MEMBER_TABS).includes(TAB))TAB='mreport';
+  if(VROLE==='member'&&!(GUEST?GUEST_TABS:MEMBER_TABS).includes(TAB))TAB='mreport';if(PAGES_ED&&!MEMBER_TABS.includes(TAB))TAB='mreport';
   document.body.classList.toggle('vw-mreport',TAB==='mreport'||TAB==='hub'||(TAB==='corp'&&CORPTAB!=='dcal'));   /* 법인관리의 표도 업무현황과 같은 흰 바탕 */
   /* 2026-12-22 요청: 출장일정 칸 높이를 글자에 맞게 — 렌더 직후 textarea 높이를 내용에 맞춘다 */
   try{requestAnimationFrame(()=>{document.querySelectorAll('.triptbl textarea.trip-tx').forEach(ta=>{try{autogrow(ta);}catch(e){}});});}catch(e){}
@@ -5928,10 +5943,10 @@ function render(){
   renderRailRole();
   renderRailCal();
   applyMemberScope();
-  const menuItems=((VROLE==='member')?MENU.filter(([k])=>(GUEST?GUEST_TABS:MEMBER_TABS).includes(k)):MENU.filter(([k])=>k!=='home')/* 팀장: 팀종합현황은 팀업무 첫 탭으로 이동, 좌측메뉴에서 제거(2026-09-05) */).filter(([k])=>k!=='meetrep'||LOGINUID==='lee').filter(([k])=>k!=='action'||!GUEST).filter(([k])=>k!=='goals'||(LOGINUID==='lee'&&!GUEST)).filter(([k])=>!LEAD_ONLY_TABS.includes(k)||(LOGINUID==='lee'&&!GUEST));
+  const menuItems=((VROLE==='member')?MENU.filter(([k])=>(GUEST?GUEST_TABS:MEMBER_TABS).includes(k)):MENU.filter(([k])=>k!=='home')/* 팀장: 팀종합현황은 팀업무 첫 탭으로 이동, 좌측메뉴에서 제거(2026-09-05) */).filter(([k])=>k!=='meetrep'||LOGINUID==='lee').filter(([k])=>k!=='action'||!GUEST).filter(([k])=>k!=='goals'||(LOGINUID==='lee'&&!GUEST)).filter(([k])=>!LEAD_ONLY_TABS.includes(k)||(LOGINUID==='lee'&&!GUEST&&!PAGES_ED));
   document.getElementById('rnav').innerHTML=menuItems.map(([k,l,ic])=>
-    `<button class="${TAB===k?'on':''}${k==='hub'?' hub':''}" onclick="setTab('${k}')" title="${esc(l)}${(LOGINUID==='lee'&&!GUEST)?(LEAD_ONLY_TABS.includes(k)?' · 비공개(팀장만)':' · 공용(팀원 공개)'):''}"><span class="ic">${ic||'•'}</span><span class="mnu-lb">${l}</span>${cnt[k]!==''?`<span class="cnt">${cnt[k]}</span>`:''}${(LOGINUID==='lee'&&!GUEST)?`<span class="mnu-vis ${LEAD_ONLY_TABS.includes(k)?'pv':'pb'}">${LEAD_ONLY_TABS.includes(k)?'비공개':'공용'}</span>`:''}</button>`).join('')
-    +((LOGINUID==='lee'&&!GUEST)?`<div class="hub-quick" title="법인별 매출현황 바로가기">${HUB_CORPS.map(c=>`<button class="hq-${c.cls}" onclick="hubGo('${c.id}')" title="${esc(c.name)} 매출현황">${c.short}</button>`).join('')}</div>`:'');
+    `<button class="${TAB===k?'on':''}${k==='hub'?' hub':''}" onclick="setTab('${k}')" title="${esc(l)}${(LOGINUID==='lee'&&!GUEST)?(LEAD_ONLY_TABS.includes(k)?' · 비공개(팀장만)':' · 공용(팀원 공개)'):''}"><span class="ic">${ic||'•'}</span><span class="mnu-lb">${l}</span>${cnt[k]!==''?`<span class="cnt">${cnt[k]}</span>`:''}${(LOGINUID==='lee'&&!GUEST&&!PAGES_ED)?`<span class="mnu-vis ${LEAD_ONLY_TABS.includes(k)?'pv':'pb'}">${LEAD_ONLY_TABS.includes(k)?'비공개':'공용'}</span>`:''}</button>`).join('')
+    +((LOGINUID==='lee'&&!GUEST&&!PAGES_ED)?`<div class="hub-quick" title="법인별 매출현황 바로가기">${HUB_CORPS.map(c=>`<button class="hq-${c.cls}" onclick="hubGo('${c.id}')" title="${esc(c.name)} 매출현황">${c.short}</button>`).join('')}</div>`:'');
   // period control: 연도 · 월 · 주
   const perbar=document.querySelector('.tbar-per');
   if(perbar){
@@ -14361,7 +14376,7 @@ const HUB_LINKS_DEF=[
  {name:'MGG Tour',url:'https://thinkyua-wq.github.io/MGG_tour/',year:0,kind:'메가젠제품',desc:'GitHub Pages · 메가젠 제품 투어'},
  {name:'BD 프리미엄',url:'https://thinkyua-wq.github.io/mgg_pm/',year:0,kind:'PM',desc:'GitHub Pages · BD 프리미엄 PM'}
 ];
-const HUB_KIND_ORDER=['전략','가격정책','메가젠제품','PM'];
+const HUB_KIND_ORDER=['전략','가격정책','PM','메가젠제품'];
 const HUB_KIND_COL={'전략':'#1f4d44','가격정책':'#8a5a12','메가젠제품':'#3730a3','PM':'#0f5f8a'};
 let HUB_SHEET=[], HUB_LOCAL=[], HUB_PANEL=''; try{HUB_LOCAL=JSON.parse(localStorage.getItem('wr_hublinks')||'[]')||[];}catch(e){}
 function hubImportLinks(hdr,body,ci,has){ const S=(r,i)=>i<0?'':String(r[i]==null?'':r[i]).trim(); const out=[]; body.forEach(r=>{const nm=S(r,ci('이름')),url=S(r,ci('주소')); if(!nm)return; out.push({name:nm,url,year:+(S(r,ci('연도')).replace(/[^0-9]/g,''))||0,kind:S(r,ci('구분'))||'기타',desc:S(r,ci('설명')),frame:/^(y|yes|예|o|true|1)$/i.test(S(r,ci('프레임')))});}); HUB_SHEET=out; return out.length; }
@@ -14370,7 +14385,7 @@ function hubAddLink(){ const name=prompt('바로가기 이름 (예: 법인관리
   HUB_LOCAL=HUB_LOCAL.filter(l=>!(l.name===name&&(+(l.year)||0)===(+(y)||0))).concat([{name,url,year:+(y)||0,kind,desc:'이 기기에서 추가'}]); try{localStorage.setItem('wr_hublinks',JSON.stringify(HUB_LOCAL));}catch(e){} render(); toast('바로가기 추가 — 모든 기기에서 보려면 마스터 시트 「바로가기」 탭(이름|주소|연도|구분|설명)에 적어 주세요'); }
 function hubDelLink(name,year){ HUB_LOCAL=HUB_LOCAL.filter(l=>!(l.name===name&&(+(l.year)||0)===(+(year)||0))); try{localStorage.setItem('wr_hublinks',JSON.stringify(HUB_LOCAL));}catch(e){} render(); }
 let HUB_WIN=null;
-function hubFrameOK(l){ return !!(l&&(l.frame||!/script\.google\.com/.test(l.url||''))); }
+function hubFrameOK(l){ return true; } /* M488: 전부 패널(iframe)로 — Apps Script 웹앱은 doGet 에 ALLOWALL 을 넣어야 보임(패널 머리글에 안내) */
 function hubPanel(url){ const l=hubLinks().find(x=>x.url===url)||{url};
   if(!hubFrameOK(l)){ /* Apps Script 웹앱: 프레임 차단 → 대시보드 오른쪽에 붙는 별도 창(같은 창 재사용) */
     const W=Math.min(1100,Math.round(screen.availWidth*0.55)), H=Math.round(screen.availHeight*0.92), L=screen.availWidth-W, T=0;
@@ -14404,7 +14419,7 @@ function hubView(inCorp){
   h+='</div>';
   /* ② 전략·정책 앱 */
   const links=hubLinks().filter(l=>!l.year||l.year===Y).sort((a,b)=>{const ia=HUB_KIND_ORDER.indexOf(a.kind),ib=HUB_KIND_ORDER.indexOf(b.kind);return (ia<0?99:ia)-(ib<0?99:ib);});
-  h+=`<div class="hub-lb">② 전략 · 정책 앱 <small>${Y}년 + 연도 공통 · [패널] = 이 화면 안 · [옆 창] = Apps Script 웹앱(프레임 차단)을 오른쪽 별도 창에 · 새 탭도 가능</small><button class="pill-btn" style="margin-left:auto" onclick="hubAddLink()">＋ 바로가기 추가</button></div><div class="hub-apps">`;
+  h+=`<div class="hub-lb">② 전략 · 정책 앱 <small>${Y}년 + 연도 공통 · [패널] = 이 화면 안 · [옆 창] = Apps Script 웹앱(프레임 차단)을 오른쪽 별도 창에 · 새 탭도 가능</small><button class="pill-btn" style="margin-left:auto" onclick="hubAddLink()">＋ 바로가기 추가</button></div><div class="hub-apps four kinds">`;
   /* 구분(전략·가격정책·메가젠제품·PM)마다 타일 하나 — 그 안에 링크를 줄로 */
   const kinds=[...new Set(links.map(l=>l.kind||'기타'))];
   kinds.forEach(k=>{ const ls=links.filter(l=>(l.kind||'기타')===k); const col=HUB_KIND_COL[k]||'#334155'; const ic=k==='메가젠제품'?'제품':(k==='가격정책'?'가격':k.slice(0,2)); const any=ls.some(l=>l.url);
@@ -14412,8 +14427,8 @@ function hubView(inCorp){
     ls.forEach(l=>{ const local=HUB_LOCAL.some(x=>x.name===l.name&&(+(x.year)||0)===(+(l.year)||0));
       h+=`<div class="hub-ln"><span class="nm">${esc(l.name)}${l.year?` <small>${l.year}</small>`:''}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(l.url)}')" title="${hubFrameOK(l)?'이 화면 안에 패널로':'Apps Script 웹앱은 프레임이 막혀 오른쪽 별도 창으로 엽니다'}">${hubFrameOK(l)?(HUB_PANEL===l.url?'닫기':'패널'):'옆 창'}</button>`:'<span class="wait">등록 대기</span>'}${local?`<button onclick="hubDelLink('${esc(l.name)}',${l.year||0})" title="이 기기에서 지우기">삭제</button>`:''}</div>`; });
     h+='</div></div>'; });
-  h+=`<div class="hub-a dim"><div class="ic" style="background:#94a3b8">＋</div><div class="bd"><div class="t">바로가기 추가</div><div class="d">이름 · 주소 · 연도 · 구분 — 마스터 시트 「바로가기」 탭에 적으면 모든 기기에서 보임</div></div></div></div>`;
-  if(HUB_PANEL)h+=`<div class="hub-panel"><div class="hub-ph"><b>${esc((links.find(l=>l.url===HUB_PANEL)||{}).name||'')}</b><span>프레임에서 빈 화면이면 웹앱이 끼워넣기를 막은 것 — Apps Script doGet 에 <code>.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)</code> 한 줄 추가하거나 새 탭으로 여세요</span><a href="${esc(HUB_PANEL)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(HUB_PANEL)}')">닫기</button></div><iframe src="${esc(HUB_PANEL)}" allow="clipboard-read; clipboard-write"></iframe></div>`;
+  h+=`</div>`;
+  if(HUB_PANEL)h+=`<div class="hub-panel"><div class="hub-ph"><b>${esc((links.find(l=>l.url===HUB_PANEL)||{}).name||'')}</b><span>${/script\.google\.com/.test(HUB_PANEL)?'빈 화면이면 이 웹앱의 Apps Script <code>doGet</code> 반환 HtmlOutput 에 <code>.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)</code> 을 붙이고 「배포 관리 → 새 버전」으로 다시 배포하면 바로 여기 보입니다':'이 화면 안에서 바로 보입니다'}</span><a href="${esc(HUB_PANEL)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(HUB_PANEL)}')">닫기</button></div><iframe src="${esc(HUB_PANEL)}" allow="clipboard-read; clipboard-write"></iframe></div>`;
   /* ③ 같은 자리 화면 */
   const tiles=[['KPI','중국법인KPI','닝보·북경 월별 KPI · 3개월 예측',()=>"setTab('corp');setCorpTab('cfin')"],['MKT','중국법인 마케팅','26년 실적 · 27년 계획 · 월별 관리',()=>"setTab('corp');setCorpTab('mkt')"],['PSI','데일리 PSI 캘린더','PO·출하·수금 일별 · 본사중화팀',()=>"setTab('corp');setCorpTab('dcal')"],['TW','대만법인KPI','대만법인 · TBMS 월별',()=>"setTab('corp');setCorpTab('twkpi')"],
     ['예산','법인예산 · 계획','예산 vs 집행 · 3개월 예측',()=>"setTab('corp');setCorpTab('budget')"],['비용','중화팀 비용관리','본부 비용 · 출장비',()=>"setTab('corp');setCorpTab('cost')"],['주보','법인 주간보고','주간/월간 · 출처별 · 본부별 · 자료',()=>"setTab('mreport');setOVtab('cnrep');cnrTab('wkly')"],['과제','중점추진과제','월별 · 담당자별 · 결과',()=>"setTab('mreport');setOVtab('focus')"]];
@@ -17364,7 +17379,7 @@ function toggleDataMenu(e){if(e)e.stopPropagation();const m=document.getElementB
 function closeDataMenu(){const m=document.getElementById('dataMenu');if(m)m.classList.add('hide');}
 document.addEventListener('click',e=>{const dd=e.target.closest&&e.target.closest('.tb-dd');if(!dd)closeDataMenu();});
 function toggleDone(v){HIDEDONE=v;render();}
-function setTab(t){try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}if(t==='calendar')t='calmonth';if(t==='rr')t='mreport';if(t==='dcal'){t='corp';CORPTAB='dcal';}if(t==='meetrep')t='home';if(t==='action'&&GUEST)t='home';if(t==='evid')EVINIT=false;/* 에비던스는 열 때마다 최종 업로드분부터 */if(t==='goals'&&(LOGINUID!=='lee'||GUEST))t='home';if(LEAD_ONLY_TABS.includes(t)&&(LOGINUID!=='lee'||GUEST))t='mreport';/* M479: 팀장 전용 메뉴 *//* 메뉴 삭제됨 — 항상 홈으로 */TAB=(VROLE==='member'&&!MEMBER_TABS.includes(t))?'mreport':t;if(TAB==='mreport'||TAB==='home')gotoCurMonthDefault();else if(TAB==='rr'){if(RRTAB==='focus')RRTAB='tcards';gotoThisWeek();}else if(TAB==='calendar'||TAB==='calmonth'){gotoTodayDefault();MILEMGR='';MILECTRY='';CALKIND='';try{localStorage.setItem('wr_calkind','');}catch(e){}}render();}
+function setTab(t){try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}if(t==='calendar')t='calmonth';if(t==='rr')t='mreport';if(t==='dcal'){t='corp';CORPTAB='dcal';}if(t==='meetrep')t='home';if(t==='action'&&GUEST)t='home';if(t==='evid')EVINIT=false;/* 에비던스는 열 때마다 최종 업로드분부터 */if(t==='goals'&&(LOGINUID!=='lee'||GUEST))t='home';if(LEAD_ONLY_TABS.includes(t)&&(PAGES_ED||LOGINUID!=='lee'||GUEST))t='mreport';/* M479: 팀장 전용 메뉴 *//* 메뉴 삭제됨 — 항상 홈으로 */TAB=(VROLE==='member'&&!MEMBER_TABS.includes(t))?'mreport':t;if(TAB==='mreport'||TAB==='home')gotoCurMonthDefault();else if(TAB==='rr'){if(RRTAB==='focus')RRTAB='tcards';gotoThisWeek();}else if(TAB==='calendar'||TAB==='calmonth'){gotoTodayDefault();MILEMGR='';MILECTRY='';CALKIND='';try{localStorage.setItem('wr_calkind','');}catch(e){}}render();}
 function toggleRail(force){const open=(force===undefined)?!document.body.classList.contains('rail-open'):force;document.body.classList.toggle('rail-open',open);}
 function resetFilters(){document.getElementById('fCountry').value='';document.getElementById('fMgr').value='';document.getElementById('fQ').value='';render();}
 function exportXlsx(){
