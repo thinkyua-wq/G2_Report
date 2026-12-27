@@ -3177,6 +3177,20 @@ body,input,select,textarea,button,table{font-size:inherit}
 .wk2-c{min-width:0}
 .wk2-c.nxt{border-left:1px dashed var(--ln,#e3e8ee);padding-left:16px}
 .wk2-h{display:flex;align-items:center;gap:7px;margin:4px 0 6px;font-size:12.4px;font-weight:800;color:#1f2933}
+/* M491: 주간보고 「중화팀」 카드 */
+.tmf-card{grid-column:1/-1}.tmf-wrap{overflow-x:auto;padding:4px 10px 10px}
+.tmf-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.6px;word-break:keep-all}
+.tmf-t th{background:#1f4d44;color:#fff;font-weight:700;font-size:12.2px;padding:7px 9px;text-align:left;white-space:nowrap}
+.tmf-t td{padding:8px 9px;border-bottom:1px solid var(--ln2,#f1efeb);vertical-align:top;color:#1f2933;line-height:1.45}
+.tmf-t .c1{width:96px}.tmf-t .c2{width:24%}.tmf-t .c3{width:54px;text-align:center}.tmf-t th.c3{text-align:center}
+.tmf-t td.c1{border-right:1px solid var(--ln2,#f1efeb)}.tmf-t td.c1 .av{display:inline-flex;width:22px;height:22px;font-size:10px;margin-right:5px;vertical-align:middle}.tmf-t td.c1 small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.tmf-tt{font-weight:600}.tmf-cat{display:inline-block;margin-top:4px;font-size:10.8px;color:var(--dim);background:#f1f3f5;border-radius:5px;padding:1px 6px}
+.tmf-ls div{position:relative;padding-left:0}.tmf-ls div+div{margin-top:3px}.tmf-em{color:var(--faint);font-size:11.6px}
+.nametabs .tmf-btn{font-weight:800}.nametabs .tmf-btn.on{background:#1f4d44;color:#fff;border-color:#1f4d44}
+/* M493: 표 머리글·이름 앞 원형 이니셜은 흰 글씨 — 상위 규칙(.pcol-body…, th 색 지정)에 덮이지 않게 */
+.rr .pcol .pcol-body .tmf-t thead th,.pcol-body .tmf-t thead th,.tmf-t thead th{color:#fff!important;background:#1f4d44!important}
+.rr .pcol .pcol-body .tmf-t td.c1 .av,.tmf-t td.c1 .av{color:#fff!important}
+@media(max-width:700px){.tmf-t{min-width:720px}}
 .wk2-h .bar{width:3px;height:13px;border-radius:2px;background:#2f9e79;flex:none}
 .wk2-c.nxt .wk2-h .bar{background:#4a90d9}
 .wk2-h.etc .bar{background:#b6bdc7}
@@ -4261,7 +4275,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M490 · pages</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M493 · pages</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -10636,7 +10650,8 @@ function viewRR(rows){
   if(RRTAB==='table'){RRTAB='work';}
   if(RRTAB==='kanban')return html+viewKanban(rows);
   if(RRTAB==='report'){RRTAB='work';}
-  const grpSel=`<span class="pl">보기</span><select class="per-dd" onchange="setRRgroup(this.value)">`+[['mgr','이름별'],['area','지역별'],['cat','R&R별'],['prio','중요도별']].map(([k,l])=>`<option value="${k}" ${RRGROUP===k?'selected':''}>${l}</option>`).join('')+'</select>';
+  /* M493 요청: 「보기 이름별▾」 드롭다운 삭제 — 주간보고는 항상 담당자 칩(중화팀·전체·이름) 기준 */
+  RRGROUP='mgr'; const grpSel='';
   let rrtabs='';
   if(RRGROUP==='cat'){const order=[...new Set([].concat(...Object.values(MGRCATS)))];const present=order.filter(c=>rows.some(r=>(r.cat||'')===c));const hasMisc=rows.some(r=>!r.cat);
     rrtabs=`<button class="${CATSEL.length?'':'on'}" onclick="toggleCatTab('')">전체</button>`+present.map(c=>`<button class="${CATSEL.includes(c)?'on':''}" onclick="toggleCatTab('${esc(c)}')">${esc(c)}</button>`).join('')+(hasMisc?`<button class="${CATSEL.includes('__misc')?'on':''}" onclick="toggleCatTab('__misc')">미분류</button>`:'');
@@ -10644,7 +10659,7 @@ function viewRR(rows){
     rrtabs=`<button class="${PRIOSEL.length?'':'on'}" onclick="togglePrioTab('')">전체</button>`+pk_present.map(pk=>`<button class="${PRIOSEL.includes(pk)?'on':''}" onclick="togglePrioTab('${pk}')">${pk} 중요도</button>`).join('');
   }else if(RRGROUP==='area'){const ar_present=AREA_ORDER.filter(a=>rows.some(r=>rowArea(r)===a));
     rrtabs=`<button class="${AREASEL.length?'':'on'}" onclick="toggleAreaTab('')">전체</button>`+ar_present.map(a=>`<button class="${AREASEL.includes(a)?'on':''}" onclick="toggleAreaTab('${esc(a)}')">${esc(a)}</button>`).join('');
-  }else{rrtabs=`<button class="${MGRSEL.length?'':'on'}" onclick="toggleMgrTab('')">전체</button>`+mgrsOrdered().map(m=>{const n=rows.filter(r=>r.mgr===m.id).length;if(mgrChipSkip(m,n,MGRSEL.includes(m.id)))return '';return `<button class="${MGRSEL.includes(m.id)?'on':''}" onclick="toggleMgrTab('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('');}
+  }else{rrtabs=(PERIOD==='week'?`<button class="tmf-btn ${TEAMSEL?'on':''}" onclick="toggleTeamTab()"><span class="mtav" style="background:#1f4d44">팀</span>중화팀${(()=>{const n=rows.filter(focusOf).length;return n?`<span class="mtn">${n}</span>`:'';})()}</button>`:'')+`<button class="${(MGRSEL.length||TEAMSEL)?'':'on'}" onclick="toggleMgrTab('')">전체</button>`+mgrsOrdered().map(m=>{const n=rows.filter(r=>r.mgr===m.id).length;if(mgrChipSkip(m,n,MGRSEL.includes(m.id)))return '';return `<button class="${MGRSEL.includes(m.id)?'on':''}" onclick="toggleMgrTab('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('');}
   html+=`<div class="rr-ctrlbar">${grpSel}<div class="nametabs inline">${rrtabs}</div></div>`;
   if(wkYearOff())return html+yearNoDataNote();
   if(PERIOD==='week'&&!rows.length)return html+weekEmptyNote();
@@ -10669,6 +10684,7 @@ function viewRR(rows){
     return html;
   }
   /* 담당자별 카드(네모칸) — 기존 「통합」·지역별 보기와 동일한 .pcol 카드 그리드 재사용(2026-09-05) · 내 KPI 표는 접힌 채로, 과제는 기존 cardFold 상세 형식 그대로 */
+  if(TEAMSEL&&PERIOD==='week'){return html+'<div class="rr rr-solo">'+teamCard(rows)+'</div>';}
   html+='<div class="rr rr-solo">';
   mgrsOrdered().forEach(m=>{
     if(MGRSEL.length){if(!MGRSEL.includes(m.id))return;}else if(fm&&m.id!==fm)return;
@@ -11195,6 +11211,41 @@ function cardFold(r,showMgr,mode,inGrp){
 function setTaskPrio(ti,v){ if(roBlock())return; const t=TASKS[ti]; if(!t)return;
   t.priority=({'상':'높음','중':'중간','하':'낮음'}[v]||'중간'); try{PRIO[ti]=t.priority;}catch(e){}
   saveTasks(); render(); }
+/* M491: 이 과제가 선택 주차의 「중점」인지 — 시트 「중점」 열(담당자별 2건) 기준 */
+function focusOf(r){ const c=wkAt(r.t,W); if(c&&c.fo!=null)return !!c.fo;
+  try{const iso=(WEEKS[W]&&WEEKS[W].iso)||0;const wr=(WKREPORT[String(iso)]||[]);
+    const nrm=y=>String(y||'').replace(/\s+/g,'').replace(/[()\u00b7,]/g,'').toLowerCase();
+    const f=wr.find(x=>x.m===r.mgr&&nrm(x.t)===nrm(r.label));return !!(f&&f.fo);}catch(e){return false;}}
+let TEAMSEL=false; /* 주간보고 「중화팀」 보기 */
+function toggleTeamTab(){TEAMSEL=!TEAMSEL;if(TEAMSEL){MGRSEL=[];const el=document.getElementById('fMgr');if(el)el.value='';}render();}
+function teamFocusRows(rows){const ord={};mgrsOrdered().forEach((m,i)=>ord[m.id]=i);return rows.filter(focusOf).sort((a,b)=>(ord[a.mgr]-ord[b.mgr])||sortRows(a,b));}
+/* 중화팀 카드: 담당자별 중점 과제(시트 「중점」 열) · 금주 실적 / 차주 계획 */
+function teamCard(rows){
+  const list=teamFocusRows(rows); const wk=WEEKS[W]||{};
+  const avg=list.length?Math.round(list.reduce((a,r)=>a+r.p,0)/list.length):0, doneN=list.filter(r=>r.p>=100).length;
+  const byM={}; list.forEach(r=>{(byM[r.mgr]=byM[r.mgr]||[]).push(r);});
+  const nl=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const lines=arr=>arr.length?'<div class="tmf-ls">'+arr.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>':'<span class="tmf-em">미기입</span>';
+  let body='';
+  if(!list.length)body='<div class="wk2-e" style="padding:18px 14px">이 주차 시트의 「중점」 열에 표시된 과제가 없습니다 · 마스터 「주간보고」 탭 맨 끝 「중점」 열에 담당자별 2건씩 표시 후 [구글시트 불러오기]</div>';
+  else{
+    body='<div class="tmf-wrap"><table class="tmf-t"><thead><tr><th class="c1">담당</th><th class="c2">중점추진과제</th><th class="c3">진행</th><th class="c4">금주 실적</th><th class="c5">차주 계획</th></tr></thead><tbody>';
+    mgrsOrdered().forEach(m=>{const rs=byM[m.id]; if(!rs)return;
+      rs.forEach((r,i)=>{const pc=r.p>=100?'#2e7d52':(r.p>=50?'#1f2933':'#b3781c');
+        body+='<tr>'+(i===0?`<td class="c1" rowspan="${rs.length}"><span class="av" style="background:${m.color}">${esc(m.ini)}</span><b>${esc(m.name)}</b><small>${esc(m.title)}</small></td>`:'')
+          +`<td class="c2"><div class="tmf-tt">${rowTitleHTML(r)}</div>${r.cat?`<span class="tmf-cat">${esc(r.cat)}</span>`:''}</td>`
+          +`<td class="c3"><b style="color:${pc}">${r.p}%</b></td>`
+          +`<td class="c4">${lines(nl(r.note))}</td><td class="c5">${lines(wkNxLines(nextOf(r)))}</td></tr>`;});});
+    body+='</tbody></table></div>';
+  }
+  return `<div class="pcol tmf-card">
+    <div class="pcol-h"><div class="av" style="background:#1f4d44">팀</div>
+      <div style="min-width:0"><div class="nm">중화팀<span>주간 중점 · 팀 보고</span></div>
+        <div class="meta">${esc(wk.name||'')} ${wk.range?'('+esc(wk.range)+')':''} · 담당자별 중점 과제 ${list.length}건 · 마스터 「주간보고」 「중점」 열 기준</div></div>
+      <div class="pavg"><div class="n" style="color:#1f4d44">${avg}%</div><div class="t">중점 ${list.length} · 완료 ${doneN}</div></div></div>
+    <div class="pcol-body">${body}</div>
+  </div>`;
+}
 function nextOf(r){ const c=wkAt(r.t,W); if(c&&c.nx!=null)return c.nx;
   try{const iso=(WEEKS[W]&&WEEKS[W].iso)||0;const wr=(WKREPORT[String(iso)]||[]);
     const nrm=y=>String(y||'').replace(/\s+/g,'').replace(/[()\u00b7,]/g,'').toLowerCase();
@@ -15961,7 +16012,7 @@ function toggleHMTasks(){HMTASKS=!HMTASKS;try{localStorage.setItem('wr_hmtasks',
    0건이면 만들지 않는다(선택 중이면 남긴다). 과거 주차(김유진 ~W36 · 장민훈 ~W39)에는 그대로 나온다. */
 function mgrChipSkip(m,n,on){return !on&&!n&&WK_HIDE_IF_EMPTY.includes(m.id);}
 function personTabs(sel,fn,counts){const isOn=id=>Array.isArray(sel)?sel.includes(id):sel===id;const any=Array.isArray(sel)?sel.length>0:!!sel;return `<div class="nametabs inline"><button class="${any?'':'on'}" onclick="${fn}('')">전체</button>`+mgrsOrdered().map(m=>{const n=counts?counts(m):0;if(mgrChipSkip(m,n,isOn(m.id)))return '';return `<button class="${isOn(m.id)?'on':''}" onclick="${fn}('${m.id}')"><span class="mtav" style="background:${m.color}">${esc(m.ini)}</span>${esc(m.name)}${n?`<span class="mtn">${n}</span>`:''}</button>`;}).join('')+'</div>';}
-function toggleMgrTab(id){if(id===''){MGRSEL=[];}else{MGRSEL=(MGRSEL.length===1&&MGRSEL[0]===id)?[]:[id];}const el=document.getElementById('fMgr');if(el)el.value='';render();}
+function toggleMgrTab(id){TEAMSEL=false;if(id===''){MGRSEL=[];}else{MGRSEL=(MGRSEL.length===1&&MGRSEL[0]===id)?[]:[id];}const el=document.getElementById('fMgr');if(el)el.value='';render();}
 function toggleCatTab(c){if(c===''){CATSEL=[];}else{const i=CATSEL.indexOf(c);if(i>=0)CATSEL.splice(i,1);else CATSEL.push(c);}render();}
 function togglePrioTab(p){if(p===''){PRIOSEL=[];}else{const i=PRIOSEL.indexOf(p);if(i>=0)PRIOSEL.splice(i,1);else PRIOSEL.push(p);}render();}
 /* 담당자의 기본 지역(국가) — 과제 행에 country가 없을 때만 쓰는 폴백 */
@@ -18304,7 +18355,7 @@ function importG2Master(wb,scope,yr){
     //   주차 헤더가 없어도 이 탭 특유의 조합(담당자+R&R+이번주업무결과, 거래처 없음)이면 같은 탭으로 인식해 A열을 주차값으로 폴백한다.
     if(((has('주차'))||(has('R&R')&&has('이번주업무결과')))&&has('담당자')&&!has('거래처')){
       if(scope!=='week')return;
-      const cW=ci('주차')>=0?ci('주차'):0,cN=ci('담당자'),cG=ci('구분'),cR=ci('R&R'),cB=ci('대분류'),cT=(ci('중점추진과제')>=0?ci('중점추진과제'):ci('핵심과제')),cK=(hdr.findIndex(h=>h.includes('KPI관리'))>=0?hdr.findIndex(h=>h.includes('KPI관리')):ci('KPI')),cKL=hdr.findIndex(h=>h.includes('KPI항목')||h.includes('KPI연결')),cSt=ci('시작일'),cD=ci('완료예정일'),cP=ci('우선순위'),cPr=ci('진행율'),cStx=ci('상태'),cNo=hdr.findIndex(h=>h.includes('업무결과')||h.includes('진행사항')),cNx=hdr.findIndex(h=>h.includes('차주'));
+      const cW=ci('주차')>=0?ci('주차'):0,cN=ci('담당자'),cG=ci('구분'),cR=ci('R&R'),cB=ci('대분류'),cT=(ci('중점추진과제')>=0?ci('중점추진과제'):ci('핵심과제')),cK=(hdr.findIndex(h=>h.includes('KPI관리'))>=0?hdr.findIndex(h=>h.includes('KPI관리')):ci('KPI')),cKL=hdr.findIndex(h=>h.includes('KPI항목')||h.includes('KPI연결')),cSt=ci('시작일'),cD=ci('완료예정일'),cP=ci('우선순위'),cPr=ci('진행율'),cStx=ci('상태'),cNo=hdr.findIndex(h=>h.includes('업무결과')||h.includes('진행사항')),cNx=hdr.findIndex(h=>h.includes('차주')),cFo=hdr.findIndex(h=>String(h||'').replace(/\s/g,'')==='중점'); /* M491: 「중점」 열 = 담당자별 주간 중점(팀 보고용) */
       const byW={};
       let lastW=null,skipWk=0,skipNm=0,skipT=0;
       const skipNmSamples=[],skipWkSamples=[],skipTSamples=[]; /* 어떤 행이 왜 빠졌는지 실제 값을 보여주기 위한 표본 */
@@ -18329,7 +18380,7 @@ function importG2Master(wb,scope,yr){
         }
         let due=g2fulldate(r[cD]);
         let st0=(cSt>=0?g2fulldate(r[cSt]):'');
-        (byW[w]=byW[w]||[]).push({m:nm,g:String(r[cG]||'').trim(),rr:String(r[cR]||'').trim(),big:String(r[cB]||'').trim(),t,k:String(r[cK]||'').trim(),st:st0,due,pri:String(r[cP]||'').trim(),p:g2pct(r[cPr]),stx:normStatus(cStx>=0?r[cStx]:''),note:String(r[cNo]||'').trim(),nx:String(r[cNx]||'').trim(),kl:(cKL>=0?String(r[cKL]||'').trim():'')});});
+        (byW[w]=byW[w]||[]).push({m:nm,g:String(r[cG]||'').trim(),rr:String(r[cR]||'').trim(),big:String(r[cB]||'').trim(),t,k:String(r[cK]||'').trim(),st:st0,due,pri:String(r[cP]||'').trim(),p:g2pct(r[cPr]),stx:normStatus(cStx>=0?r[cStx]:''),note:String(r[cNo]||'').trim(),nx:String(r[cNx]||'').trim(),kl:(cKL>=0?String(r[cKL]||'').trim():''),fo:(cFo>=0&&!!String(r[cFo]||'').trim())});});
       Object.keys(byW).forEach(w=>{WKREPORT[String(w)]=byW[w];});
       if(Object.keys(byW).length){
         saveWKREPORT();mergeWeeklyTasks(true);saveTasks();
@@ -19475,6 +19526,39 @@ function pptMonthPeople(P,o){
     });
   }catch(e){console.error('월간 PPT 담당자 슬라이드 실패',m&&m.name,e);}});
 }
+/* M491: 중화팀 주간 중점 장 — 담당 | 중점추진과제 | 진행 | 금주 실적 | 차주 계획 · 넘치면 다음 장 (계속) */
+function pptTeamFocus(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES}){
+  const list=teamFocusRows(activeRows()); if(!list.length)return;
+  const wk=WEEKS[W]||{}; const COLW=[1.25,3.0,0.7,3.64,3.64]; const THEAD=0.36, HEAD=1.25, FS=10.5;
+  const nlArr=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const prepped=list.map(r=>{const res=nlArr(r.note), plan=wkNxLines(nextOf(r)).map(x=>'- '+x);
+    const lines=Math.max(pptLineCount(rowTitle(r),COLW[1],11,true)+(r.cat?1:0),
+      res.reduce((a,x)=>a+pptWrapLines(x,COLW[3],FS,false).length,0)||1,
+      plan.reduce((a,x)=>a+pptWrapLines(x,COLW[4],FS,false).length,0)||1, pptLineCount((mgrById(r.mgr)||{}).name||'',COLW[0],11,true));
+    return {r,res,plan,h:pptRowHFromLines(lines)};});
+  const pages=[]; let cur=[], used=0;
+  prepped.forEach(p=>{const avail=BOTTOM-HEAD-THEAD; if(cur.length&&used+p.h>avail){pages.push(cur);cur=[];used=0;} cur.push(p); used+=p.h;});
+  if(cur.length)pages.push(cur);
+  const avg=Math.round(list.reduce((a,r)=>a+r.p,0)/list.length), doneN=list.filter(r=>r.p>=100).length;
+  pages.forEach((pg,pi)=>{
+    const sl=P.addSlide(); sl.background={color:'FFFFFF'}; mgBrandChrome(sl); PAGES.push(sl);
+    sl.addShape(P.ShapeType.ellipse,{x:0.55,y:0.32,w:0.56,h:0.56,fill:{color:'1F4D44'},line:{type:'none'}});
+    sl.addText('팀',{x:0.55,y:0.32,w:0.56,h:0.56,fontFace:F,fontSize:18,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+    sl.addText('중화팀 · 주간 중점'+(pages.length>1?`  (${pi+1}/${pages.length})`:''),{x:1.28,y:0.3,w:10.5,h:0.56,fontFace:F,fontSize:25,bold:true,color:DG,valign:'middle'});
+    sl.addText(`${wk.name||''} ${wk.range?'('+wk.range+')':''} · 담당자별 중점 과제 ${list.length}건 · 완료 ${doneN} · 평균 진행률 ${avg}%`,{x:0.55,y:0.9,w:11.7,h:0.3,fontFace:F,fontSize:13.5,color:MUT});
+    const th=['담당','중점추진과제','진행','금주 실적','차주 계획'].map(h=>({text:h,options:{bold:true,color:'FFFFFF',fill:{color:'1F4D44'},align:'center',valign:'middle',fontSize:12.5}}));
+    const tr=[th], hs=[THEAD]; let prevM=null;
+    pg.forEach(p=>{const r=p.r, m=mgrById(r.mgr)||{};
+      tr.push([
+        {text:(prevM===r.mgr)?'':((m.name||'')+(m.title?'\n'+m.title:'')),options:{align:'center',bold:true,color:INK,valign:'top',fontSize:11}},
+        {text:[{text:rowTitle(r),options:{bold:true,color:INK,fontSize:11}}].concat(r.cat?[{text:'\n'+r.cat,options:{color:MUT,fontSize:9.5}}]:[]),options:{align:'left',valign:'top'}},
+        {text:r.p+'%',options:{align:'center',bold:true,color:pptPC(r.p),valign:'top',fontSize:11.5}},
+        {text:p.res.join('\n')||'미기입',options:{align:'left',color:p.res.length?'333333':'9AA0AB',valign:'top',fontSize:FS}},
+        {text:p.plan.join('\n')||'미기입',options:{align:'left',color:p.plan.length?'333333':'9AA0AB',valign:'top',fontSize:FS}}]);
+      hs.push(p.h); prevM=r.mgr;});
+    sl.addTable(tr,{x:0.55,y:HEAD,w:12.23,colW:COLW,rowH:hs,fontFace:F,fontSize:11,valign:'top',border:{type:'solid',color:LN,pt:1}});
+  });
+}
 async function buildDeckBase64(kind){
   if(kind==='evid')return await buildEvidDeckBase64();
   const MONTHLY=(kind==='month');
@@ -19505,6 +19589,8 @@ async function buildDeckBase64(kind){
     s.addImage({data:MG_LOGO_B64,x:10.365,y:6.62,w:2.618,h:0.528});
   }
 
+  /* M491 요청: 주간 덱 첫 본문 장 = 「중화팀」 담당자별 주간 중점(시트 「중점」 열) */
+  if(!MONTHLY){try{pptTeamFocus(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES});}catch(e){console.error('중화팀 중점 슬라이드 실패',e);}}
   /* ===== 2·3·4페이지 · 본사실적 / 현지실적 / BD·ARi 탭 전체 캡쳐 (2026-09-15 요청) =====
      각 장에 해당 탭 화면만 꽉 채워 넣는다. 제목·부제 없이 캡쳐 이미지 + 태그라인 + 페이지번호만. */
   /* 2026-12-14 요청: 본사실적은 「핵심지표 카드 + 실적상세표」 한 장 · 「년간 실적그래프」 한 장으로 나눠
@@ -19632,7 +19718,7 @@ async function buildDeckBase64(kind){
       ch.forEach(c=>{const r=c.r; tr.push([
         {text:c.contd?'':(r.cat||''),options:{align:'center',color:INK,valign:'middle'}},
         {text:c.contd?'':(r.country||''),options:{align:'center',color:INK,valign:'middle'}},
-        {text:rowTitle(r)+(c.contd?' (계속)':''),options:{align:'left',color:c.contd?MUT:INK,bold:!c.contd,valign:'top'}},
+        {text:(focusOf(r)&&!c.contd?'★ ':'')+rowTitle(r)+(c.contd?' (계속)':''),options:{align:'left',color:c.contd?MUT:INK,bold:!c.contd,valign:'top'}},
         {text:c.contd?'':((r.due&&isDate(r.due))?r.due:(r.due||'상시')),options:{align:'center',color:MUT,fontSize:11,valign:'middle'}},
         {text:c.contd?'':(r.p+'%'),options:{align:'center',color:pptPC(r.p),bold:true,valign:'middle'}},
         {text:c.note||'',options:{align:'left',color:'333333',fontSize:11,valign:'top'}}]);});
@@ -20153,6 +20239,7 @@ function mergeWeeklyTasks(force){
       (wkMatched[key]=wkMatched[key]||new Set()).add(t);(wkMgrs[key]=wkMgrs[key]||new Set()).add(r.m);everMatched.add(t);
       if(force||!t.wk[key])t.wk[key]={p:pnum(r.p),note:r.note||''};
       if(r.kl&&t.wk[key])t.wk[key].kl=r.kl;
+      if(t.wk[key])t.wk[key].fo=!!r.fo;   /* M491: 「중점」 열 */
       if(r.kl)t.kl=r.kl;
       if(r.stx&&t.wk[key])t.wk[key].sx=r.stx;   // 시트 「상태」 → 주차별 상태
       if(r.big)t.big=r.big; // 시트 대분류 → 과제진행율 그룹
