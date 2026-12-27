@@ -49,6 +49,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
+/* M495 요청: 중국어(한자)는 전부 Microsoft YaHei — 한자 범위만 담당하는 로컬 폰트를 스택 맨 앞에 둬 DOM 수정 없이 전역 적용 (YaHei 없는 기기는 다음 글꼴로 자연 폴백) */
+@font-face{font-family:"YaHeiCJK";src:local("Microsoft YaHei"),local("微软雅黑"),local("MicrosoftYaHei");unicode-range:U+4E00-9FFF,U+3400-4DBF,U+3000-303F,U+FF01-FF5E,U+2E80-2EFF,U+F900-FAFF}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --accent:#5b8a6e; --accent2:#7a9c8a; --accentSoft:#e6efe9; --accentInk:#3f6b52;
@@ -69,8 +71,8 @@
   --sh:0 1px 2px rgba(24,25,32,.05); --sh2:0 6px 22px rgba(24,25,32,.10);
 }
 html,body,input,select,textarea,button,table{
-  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif}
-.num,.n,td.n,.kpi-rt,.kpi-mr,.tile .n,.ov-perf td:not(.rl),.kpitbl td input,.kpitbl td.kpi-mc,.kv-n,.pcol-h .pct,.rr-pct,.pm-num,.ov-num,.rcal-d,.rcal-tt,.hm-num,.hm-date,.prog b,.wc-p{font-family:Arial,"Helvetica Neue",Helvetica,"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;font-variant-numeric:tabular-nums}
+  font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif}
+.num,.n,td.n,.kpi-rt,.kpi-mr,.tile .n,.ov-perf td:not(.rl),.kpitbl td input,.kpitbl td.kpi-mc,.kv-n,.pcol-h .pct,.rr-pct,.pm-num,.ov-num,.rcal-d,.rcal-tt,.hm-num,.hm-date,.prog b,.wc-p{font-family:"YaHeiCJK",Arial,"Helvetica Neue",Helvetica,"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;font-variant-numeric:tabular-nums}
 input[type=number]{font-family:Arial,Helvetica,sans-serif}
 html,body{background:var(--bg);color:var(--ink);
   font-size:16.9px;line-height:1.5;-webkit-text-size-adjust:100%}
@@ -253,12 +255,12 @@ select.ctl-in{cursor:pointer;padding-right:26px;appearance:none;
 .nxw-t.cell-ok{background:#e8f7f0}
 /* ── 과제상세 · 주요활동 : 맑은 고딕 10pt(13.3px) 검정 통일 ── */
 .rr .pcol .wcard,.rr .pcol .wcard *,.rr .pcol .pcol-body,.rr .pcol .pcol-body *,.rr .pcol .mfb,.rr .pcol .mfb *{
-  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;
+  font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;
   font-size:13.2px!important;line-height:1.6!important;color:#000!important}
 .rr .pcol .pcol-body,.rr .pcol .pcol-body *{font-weight:400!important}
 .rr .pcol .mfb .mfb-h,.rr .pcol .mfb .mfb-h *{font-weight:800!important}
 .rr .pcol .actp,.rr .pcol .actp *{
-  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;
+  font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;
   font-size:13.2px!important;line-height:1.5!important;color:#000!important}
 .rr .pcol .wc-cat,.rr .pcol .chip,.rr .pcol .st-sel,.rr .pcol .pri-b,.rr .pcol .pri-sel,.rr .pcol .mfb-cat{font-size:10.6px!important;line-height:1.45!important;font-weight:700!important}
 .rr .pcol .wc-mgr i{font-size:9.4px!important;color:#fff!important}
@@ -277,7 +279,7 @@ select.ctl-in{cursor:pointer;padding-right:26px;appearance:none;
 .rr .pcol .pri-b.p중,.rr .pcol .pri-sel.p중{color:#9a7a10!important}
 .rr .pcol .pri-b.p하,.rr .pcol .pri-sel.p하{color:#667085!important}
 /* 지시사항만 파란색 */
-.rr .pcol .asgline,.rr .pcol .asgline *{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;font-size:13.2px!important;line-height:1.6!important;color:#1c4e80!important}
+.rr .pcol .asgline,.rr .pcol .asgline *{font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;font-size:13.2px!important;line-height:1.6!important;color:#1c4e80!important}
 .rr .pcol .asgline,.rr .pcol .asgline *{font-weight:400!important}
 .rr .pcol .asgline .asg-cat{font-size:10.6px!important;font-weight:700!important}
 .rr .pcol .actp tr.ap-s i,.rr .pcol .actp tr.ap-s em{font-size:11.6px!important}
@@ -617,7 +619,7 @@ table.mcal td.mcal-day.sel{outline:2px solid var(--tl);outline-offset:-2px;backg
 .md-ev.mile .me-info{display:block;font-size:10.5px;font-weight:500;opacity:.95;margin-top:1px}
 .mile-noday .md-ev.mile{color:#fff;display:inline-block}
 /* 중화팀 행사 상세표 = 출장일정(.ptable.triptbl) 표와 글자크기·폰트 완전 동일 (2026-09-05 요청) */
-.ptable.triptbl{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;font-size:13.6px;border:1px solid #cbd5e1}
+.ptable.triptbl{font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;font-size:13.6px;border:1px solid #cbd5e1}
 .ptable.triptbl th{background:#eef0f3;color:var(--ink);font-weight:800;font-size:12.5px;padding:7px 5px;white-space:nowrap;border:1px solid #cbd5e1}
 /* 2026-09-29 요청("국가에 글자 줄바꿈하고, 나머지도 다"): 셀 안에서 한글 단어가
    중간에서 끊기던 문제(예: 「부산수어」→「부산수 / 어」, 「한국 대구/부산」이 한 줄에 눌림).
@@ -627,7 +629,7 @@ table.mcal td.mcal-day.sel{outline:2px solid var(--tl);outline-offset:-2px;backg
 .ptable.triptbl td{border:1px solid #cbd5e1;padding:7px 6px;text-align:center;vertical-align:middle;color:#000;font-size:13.6px;line-height:1.45;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .ptable.triptbl th{word-break:keep-all}
 .ptable.triptbl td.rl{text-align:left}
-.ptable.rept.miletbl,.ptable.rept.miletbl td{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;letter-spacing:normal;font-size:13.6px;border:1px solid #cbd5e1;font-variant-numeric:tabular-nums}
+.ptable.rept.miletbl,.ptable.rept.miletbl td{font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;letter-spacing:normal;font-size:13.6px;border:1px solid #cbd5e1;font-variant-numeric:tabular-nums}
 .ptable.rept.miletbl th,.ptable.rept.miletbl td{border:1px solid #cbd5e1;text-align:center;vertical-align:middle!important;color:#000;font-weight:400}
 .ptable.rept.miletbl thead th{background:#eef0f3;color:var(--ink);font-weight:800;font-size:12.5px;padding:7px 4px;white-space:nowrap}
 .ptable.rept.miletbl th.sortable{cursor:pointer}
@@ -914,11 +916,11 @@ table.mcal td.mcal-day.sel{outline:2px solid var(--tl);outline-offset:-2px;backg
 .ptable.sched td{padding:0 6px!important;height:34px;font-size:13.6px}
 .ptable.sched tr{height:34px}
 .ptable.sched td.schtask,.ptable.sched td.schtask b,.ptable.sched td.mgrcell{font-size:13.6px;font-weight:400!important}
-.ptable.sched td,.ptable.sched td *{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;color:#000!important}
+.ptable.sched td,.ptable.sched td *{font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;color:#000!important}
 .ptable.sched td.schtask,.ptable.sched td.mgrcell,.ptable.sched td.schtask *{font-size:13.6px!important}
 .ptable.sched td.ctry-p{text-align:center;font-size:13.6px}
 /* 헤더 15% 확대 · 검정 */
-.ptable.sched thead th,.ptable.sched thead th *{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;font-size:14px!important;color:#000!important}
+.ptable.sched thead th,.ptable.sched thead th *{font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;font-size:14px!important;color:#000!important}
 .ptable.sched thead th .gmhead span{font-size:12px!important;color:#5a6672!important}
 .ptable.sched thead th .gmhead span.gnow{color:#e5484d!important}
 .ptable.sched thead th span[style*="color:var(--faint)"]{color:#5a6672!important}
@@ -1352,7 +1354,7 @@ table.mcal td.mcal-day.sel{outline:2px solid var(--tl);outline-offset:-2px;backg
    (요청 2026-09-05: "둥근네모 말고 내부 다 검정색" · "출장일정표와 동일하게 양식수정") —
    각진 사각 테두리, 회색(진초록 아님) 헤더, 본문 전부 검정으로 맞춤 */
 .ov-tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #cbd5e1;border-radius:0}
-.ov-tbl thead th{background:#eef0f3;color:var(--ink);font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;font-size:12.5px;font-weight:800;padding:7px 5px;text-align:center;white-space:nowrap;border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1}
+.ov-tbl thead th{background:#eef0f3;color:var(--ink);font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;font-size:12.5px;font-weight:800;padding:7px 5px;text-align:center;white-space:nowrap;border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1}
 .ov-tbl thead th:last-child{border-right:0}
 .ov-tbl tbody td{font-size:13.6px;color:#000;padding:7px 6px;text-align:center;border-bottom:1px solid #cbd5e1;border-right:1px solid #cbd5e1;font-variant-numeric:tabular-nums}
 .ov-tbl tbody td:last-child{border-right:0}
@@ -1369,7 +1371,7 @@ table.mcal td.mcal-day.sel{outline:2px solid var(--tl);outline-offset:-2px;backg
 .ov-tbl tr.ov-sub-row td,.ov-tbl tr.ov-sub-row td b,.ov-tbl tr.ov-sub-row td *{background:#e9ecef;font-weight:800}
 .ov-tbl tr.ov-sub-row td b{background:transparent}
 /* 실적 현황: 숫자 맑은 고딕 · 굵게 없음 */
-.ov-perf tbody td{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;font-weight:400}
+.ov-perf tbody td{font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;font-weight:400}
 .ov-perf tbody tr.ov-sub-row td,.ov-perf tbody tr.ov-tot-row td{font-weight:800}
 .ov-perf tbody td.ov-pc{font-weight:400}
 .ov-perf tbody td b{font-weight:400}
@@ -1878,7 +1880,7 @@ body.rail-min .shell{grid-template-columns:58px minmax(0,1fr)}
 .trip-tx.res{color:#1e6f5c;font-weight:600}
 .trip-tx.cell-ok{background:#e8f7f0;border-color:#7dd0ae}
 .ptable.triprollup,.ptable.triprollup th,.ptable.triprollup td,.ptable.triprollup td *,.ptable.triprollup th *{
-  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;font-size:13.2px!important;line-height:1.55!important;color:#000!important}
+  font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif!important;font-size:13.2px!important;line-height:1.55!important;color:#000!important}
 .ptable.triprollup td,.ptable.triprollup th{padding:6px 8px}
 .ptable.triprollup th{font-weight:700!important}
 .ptable.triprollup td,.ptable.triprollup td b,.ptable.triprollup td *{font-weight:400!important}
@@ -2062,7 +2064,7 @@ body.rail-min .shell{grid-template-columns:58px minmax(0,1fr)}
 .kt.kt-pv th:nth-child(6){width:9%}.kt.kt-pv th:nth-child(7){width:10.8%}.kt.kt-pv th:nth-child(8){width:9%}
 .kt.kt-pv th:nth-child(9),.kt.kt-pv th:nth-child(10){width:8%}
 
-.kt th,.kt td{border:1px solid #e6ebef;padding:5px 6px;text-align:center;font-size:12.1px;line-height:1.6;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt th,.kt td{border:1px solid #e6ebef;padding:5px 6px;text-align:center;font-size:12.1px;line-height:1.6;font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kt th{background:#eef2f5;font-weight:800}
 .kt th:first-child,.kt td.l{text-align:left}
 .kt td.l{font-weight:700}
@@ -2216,7 +2218,7 @@ body.rail-min .rnav button .ic{display:block;font-size:11.6px;font-weight:800;le
 .chartbox h4 .lg{font-size:12.1px;color:var(--dim);font-weight:600}
 .ptable-wrap{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;box-shadow:var(--sh)}
 /* megagen-ui 표 표준: 회색 머리글 · 1px 그리드 · 맑은 고딕 · tabular-nums */
-.ptable{width:100%;border-collapse:collapse;font-size:14.9px;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;border:1px solid #cbd5e1;border-radius:0;background:#fff;font-variant-numeric:tabular-nums}
+.ptable{width:100%;border-collapse:collapse;font-size:14.9px;font-family:"YaHeiCJK","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif,Arial,sans-serif;border:1px solid #cbd5e1;border-radius:0;background:#fff;font-variant-numeric:tabular-nums}
 .ptable th,.ptable td{border:1px solid #cbd5e1;padding:8px 10px;text-align:center;vertical-align:middle;color:#000}
 .ptable thead th{background:#e2e8f0;font-weight:700;color:#334155;font-size:14.3px;white-space:nowrap}
 .ptable td.rl{text-align:left;padding-left:10px;white-space:nowrap;font-size:14.9px;color:#000;font-weight:400}
@@ -4275,7 +4277,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M493 · pages</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M495 · pages</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -8371,7 +8373,7 @@ function renderLocalPerf(){
     const hh=Math.max(2,Math.round(Math.min(v,100)/100*H));
     return `<div class="lp-bar" style="height:${hh}px"><em>${v}%</em><i style="height:100%;background:${color}"></i></div>`;
   };
-  let chartHtml=`<div class="seccard" style="padding-top:10px">`
+  let chartHtml=`<div class="seccard" style="padding-top:10px" data-pptsec="lchart">`
    +`<div class="ov-sec">목표 대비 달성율 <span class="ov-sub">법인별 · ${MONTH}월 / 누적(1~${MONTH}월) / 연간 · 세로축 = 26년 목표 대비 달성율(%) · 통화가 달라도 비교되도록 금액이 아닌 달성율로 표시</span></div>`
    +`<div class="lp-legend"><span><i class="lp-dot" style="background:${LP_S1}"></i>현지 매출</span><span><i class="lp-dot" style="background:${LP_S2}"></i>현지 수금</span></div>`
    +'<div class="om-charts om-charts4">';
@@ -19115,7 +19117,7 @@ async function pptCaptureEvid(evtab,opts){
 /* 에비던스 주간보고 덱 — 주간보고와 같은 양식(MEGAGEN 표지 + 브랜드 + 페이지번호) */
 async function buildEvidDeckBase64(){
   const G='2D3194',DG='1B1D58',MUT='6B7280',F='맑은 고딕';
-  const P=new PptxGenJS(); P.defineLayout({name:'WR',width:13.33,height:7.5}); P.layout='WR';
+  const P=new PptxGenJS(); P.defineLayout({name:'WR',width:13.33,height:7.5}); P.layout='WR'; pptYaHei(P);
   const PAGES=[], PNUMY=7.01, BOTTOM=6.88;
   {
     const s0=P.addSlide(); s0.background={color:'FFFFFF'};
@@ -19266,6 +19268,27 @@ function pptCoverTitle(kind){
 }
 /* 양식 원본의 날짜 표기 규칙(YYMM-DD, 예 2608-30)을 그대로 따르되 값은 \uae08\uc77c \ub0a0\uc9dc */
 function pptCoverDate(){const d=new Date();const p2=n=>String(n).padStart(2,'0');return `${String(d.getFullYear()).slice(2)}${p2(d.getMonth()+1)}-${p2(d.getDate())}`;}
+/* M495 요청: PPT 안의 중국어(한자)는 전부 Microsoft YaHei — addText/addTable 을 가로채 한자 구간만 별도 런으로 쪼갠다 */
+const PPT_CJK_RE=/[\u4e00-\u9fff\u3400-\u4dbf]/;
+function pptCjkRuns(t,base){
+  if(typeof t!=='string'||!PPT_CJK_RE.test(t))return null;
+  const re=/[\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff01-\uff5e]+/g; const out=[]; let last=0,m;
+  while((m=re.exec(t))){ if(m.index>last)out.push({text:t.slice(last,m.index),options:Object.assign({},base||{})}); out.push({text:m[0],options:Object.assign({},base||{},{fontFace:'Microsoft YaHei'})}); last=re.lastIndex; }
+  if(last<t.length)out.push({text:t.slice(last),options:Object.assign({},base||{})});
+  return out;
+}
+function pptCjkText(t){
+  if(typeof t==='string'){const r=pptCjkRuns(t);return r||t;}
+  if(Array.isArray(t)){const rs=[];t.forEach(x=>{const r=(x&&typeof x.text==='string')?pptCjkRuns(x.text,x.options):null;if(r){if(x.options&&x.options.breakLine)r[r.length-1].options.breakLine=true;rs.push(...r);}else rs.push(x);});return rs;}
+  return t;
+}
+function pptYaHei(P){
+  const orig=P.addSlide.bind(P);
+  P.addSlide=function(){const sl=orig.apply(P,arguments);const aT=sl.addText.bind(sl),aTb=sl.addTable.bind(sl);
+    sl.addText=function(t,o){return aT(pptCjkText(t),o);};
+    sl.addTable=function(rows,o){const R=(rows||[]).map(row=>(row||[]).map(c=>{if(c&&typeof c==='object'&&!Array.isArray(c))return Object.assign({},c,{text:pptCjkText(c.text)});if(typeof c==='string'){const r=pptCjkRuns(c);return r?{text:r}:c;}return c;}));return aTb(R,o);};
+    return sl;};
+}
 function mgBrandChrome(sl,{logo}={}){
   sl.addImage({data:MG_ICON_B64,x:0.14,y:0.14,w:0.3,h:0.459});
   if(logo){
@@ -19570,7 +19593,7 @@ async function buildDeckBase64(kind){
     }
   }catch(e){}
   const G='2D3194',DG='1B1D58',INK='222222',MUT='6B7280',LN='D7DCE8',F='맑은 고딕';
-  const P=new PptxGenJS(); P.defineLayout({name:'WR',width:13.33,height:7.5}); P.layout='WR';
+  const P=new PptxGenJS(); P.defineLayout({name:'WR',width:13.33,height:7.5}); P.layout='WR'; pptYaHei(P);
   const rows=activeRows();
   const byM={}; MGRS.forEach(m=>byM[m.id]=[]); rows.forEach(r=>{if(byM[r.mgr])byM[r.mgr].push(r);});
   const people=MGRS.filter(m=>byM[m.id].length);
@@ -19589,20 +19612,24 @@ async function buildDeckBase64(kind){
     s.addImage({data:MG_LOGO_B64,x:10.365,y:6.62,w:2.618,h:0.528});
   }
 
-  /* M491 요청: 주간 덱 첫 본문 장 = 「중화팀」 담당자별 주간 중점(시트 「중점」 열) */
-  if(!MONTHLY){try{pptTeamFocus(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES});}catch(e){console.error('중화팀 중점 슬라이드 실패',e);}}
   /* ===== 2·3·4페이지 · 본사실적 / 현지실적 / BD·ARi 탭 전체 캡쳐 (2026-09-15 요청) =====
      각 장에 해당 탭 화면만 꽉 채워 넣는다. 제목·부제 없이 캡쳐 이미지 + 태그라인 + 페이지번호만. */
   /* 2026-12-14 요청: 본사실적은 「핵심지표 카드 + 실적상세표」 한 장 · 「년간 실적그래프」 한 장으로 나눠
      각각 페이지를 꽉 채운다(그래프는 크게). 현지실적은 종전대로 한 장. */
   const monthOpt=MONTHLY?{month:pptRepMonth()}:null;
-  const CAPTABS=[
+  /* M494 요청(주간): ① 본사실적 = 핵심지표+실적상세표 1장 ② 현지실적 = 핵심지표+현지 매출·수금 상세(누적) 1장 ③ 중화팀 ④ 일정·출장 ⑤ 달력 ⑥ 담당자별 */
+  const CAPTABS=MONTHLY?[
     ['main','본사실적 · 핵심지표/상세표',{hide:['[data-pptsec="chart"]']}],
     ['main','본사실적 · 년간 실적그래프',{sel:'#pptMainCapture',hide:['[data-pptsec="table"]'],
       style:[['#pptMainCapture','width:1180px;max-width:1180px'],
              ['#pptMainCapture .om-charts4','grid-template-columns:repeat(2,minmax(0,1fr));gap:14px']]}],
     ['local','현지실적',null]
+  ]:[
+    ['main','본사실적 · 핵심지표/상세표',{hide:['[data-pptsec="chart"]']}],
+    ['local','현지실적 · 핵심지표/상세표',{hide:['[data-pptsec="lchart"]','.lp-note']}]
   ];
+  const svLp={seg:(typeof LPSEG!=='undefined'?LPSEG:null),s25:(typeof SHOWLP25!=='undefined'?SHOWLP25:null)};
+  if(!MONTHLY){try{LPSEG='c';SHOWLP25=false;}catch(e){}} /* 주간 현지실적 장은 누적 구간 · 25년 열 숨김 */
   for(const [capTab,capName,extra] of CAPTABS){
     /* 2026-12-22 요청: 현지실적 앞에 「중점추진과제 · 담당자별 결과」 장 */
     if(MONTHLY&&capTab==='local'){try{pptMonthFocus(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES,rm:pptRepMonth()});}catch(e){console.error('월간 중점추진과제 슬라이드 실패',e);}}
@@ -19619,6 +19646,8 @@ async function buildDeckBase64(kind){
     }
   }
 
+  if(!MONTHLY){try{if(svLp.seg!=null)LPSEG=svLp.seg;if(svLp.s25!=null)SHOWLP25=svLp.s25;}catch(e){}}
+  if(!MONTHLY){try{pptTeamFocus(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES});}catch(e){console.error('중화팀 중점 슬라이드 실패',e);}}
   const pptHx=c=>String(c||'#6b7280').replace('#','')||'6B7280';
   /* 2026-12-22 요청: 인원별 장 앞에 월별보고 「핵심 지표 · 담당자별 주요내용」 카드 한 장 */
   if(MONTHLY){try{
@@ -19629,6 +19658,7 @@ async function buildDeckBase64(kind){
       sl.addImage({data:cap.dataUrl,x:0.55+(maxW-w)/2,y:0.98,w,h});}
   }catch(e){console.error('월간 핵심지표 카드 장 실패',e);}}
   if(MONTHLY){try{pptMonthPeople(P,{F,G,DG,INK,MUT,LN,BOTTOM,PAGES,rm:pptRepMonth()});}catch(e){console.error('월간 담당자 슬라이드 실패',e);}}
+  if(!MONTHLY)await addCalPages();   /* M494: 주간 덱 = 중화팀 → 일정·출장 → 달력 → 담당자별 */
   (MONTHLY?[]:people).forEach(m=>{const list=sortByKpiOrder(m.name,byM[m.id]);
     /* 담당자별 슬라이드 첫 장에 웹 카드 헤더(아바타·이름·직함·카테고리/지역 칩·과제·완료·주의·평균)를
        그대로 재현하고, 그 아래 "내 KPI" 표 → 과제표 순으로 배치(2026-09-08 요청: 웹 「담당자 카드」와
@@ -19733,6 +19763,7 @@ async function buildDeckBase64(kind){
   /* 2026-12-14 요청: 「실적 현황 · 거래처별 수출·수금」 장은 본사실적 상세표와 내용이 겹쳐 삭제 */
   /* ── 맨 뒤: 중화팀 일정·행사·출장 (2026-09-20 요청) ──
      1장 = 상단 KPI 카드(행사·출장·회의 목록) · 1장 = 달력만. 제목 한 줄만 얹고 나머지는 캡쳐 그대로. */
+  async function addCalPages(){   /* 함수 선언(호이스팅) — 주간은 담당자 장 앞에서 먼저 호출 */
   const CALPAGES=MONTHLY
     ? [['cal',`${YEAR}년 ${MONTH}월 G2중화팀 일정 · 출장 달력`],
        ['mile',`${MONTH}월 중화팀 행사`],
@@ -19765,6 +19796,8 @@ async function buildDeckBase64(kind){
     if(h>maxH){h=maxH;w=h*cap.w/cap.h;}
     sl.addImage({data:cap.dataUrl,x:x0+(maxW-w)/2,y:y0,w,h});
   }
+  }
+  if(MONTHLY)await addCalPages();
   /* 2026-12-22 요청: 월간 덱 맨 끝 = 중화팀 조직도 */
   if(MONTHLY){try{
     const svOpen=SECOPEN['org_chart']; SECOPEN['org_chart']=true;
