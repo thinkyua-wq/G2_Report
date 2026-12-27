@@ -3812,6 +3812,9 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .hub-c .m{font-size:12px;color:#334155;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hub-c .m b.r.ok{color:#0f766e}.hub-c .m b.r.mid{color:#b45309}.hub-c .m b.r.low{color:#b42318}.hub-c .m.dim{white-space:normal}
 .hub-c .s{font-size:11px;color:#94a3b8;margin-top:4px}
 .hub-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hub-apps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hub-apps.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.hub-apps.five .hub-a{padding:9px 10px;gap:8px}.hub-apps.five .hub-a .ic{width:30px;height:30px;font-size:11px}.hub-apps.five .hub-a .t{font-size:12.6px}.hub-apps.five .hub-ln{gap:3px;margin-top:5px;font-size:11.4px}.hub-apps.five .hub-ln a,.hub-apps.five .hub-ln button{padding:2px 5px;font-size:10px}
+.hub-apps.five .hub-ln{flex-wrap:wrap;row-gap:2px}.hub-apps.five .hub-ln .nm{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}.hub-apps.five .hub-ln+.hub-ln{margin-top:7px;padding-top:6px;border-top:1px dashed #edf0f3}
 .hub-apps.kinds .hub-a{padding:11px 12px}.hub-apps.kinds .hub-a .ic{width:34px;height:34px;font-size:11.5px}.hub-apps.kinds .hub-ln{gap:4px}.hub-apps.kinds .hub-ln a,.hub-apps.kinds .hub-ln button{padding:2px 6px;font-size:10.5px}
 .hub-a{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;min-width:0}.hub-a.dim{opacity:.6;border-style:dashed}
 .hub-a .ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:12.5px;flex:none}
@@ -3828,8 +3831,9 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 #rnav .hub-quick{display:flex;gap:6px;padding:6px 10px 10px;margin:0}
 #rnav .hub-quick button,#rnav .hub-quick button.on{flex:1 1 0;display:flex;align-items:center;justify-content:center;width:auto;min-width:0;margin:0;padding:7px 0;text-align:center;font:inherit;font-size:13px;font-weight:800;letter-spacing:0;line-height:1;border-radius:8px;border:0;color:#fff;cursor:pointer;box-shadow:none}
 #rnav .hub-quick button.hq-cn{background:#1f4d44}#rnav .hub-quick button.hq-tw{background:#8a5a12}#rnav .hub-quick button.hq-hk{background:#475569}#rnav .hub-quick button:hover{filter:brightness(1.12)}
-@media (max-width:980px){.hub-cards,.hub-apps,.hub-apps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.hub-cards,.hub-apps,.hub-apps.four{grid-template-columns:1fr}}
+@media (max-width:1280px){.hub-apps.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.hub-cards,.hub-apps,.hub-apps.four,.hub-apps.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.hub-cards,.hub-apps,.hub-apps.four,.hub-apps.five{grid-template-columns:1fr}}
 .mk-ok{color:#0f766e}.mk-evl{text-align:left;color:#475569;font-size:11.5px;white-space:normal;max-width:120px}.mk-cal td b{color:#0f172a}.mk-cal small{color:#0f766e;font-weight:700}
 .dcal-lg i.sy{background:#64748b}.dcal-lg i.ev{background:#2d5f86}.dcal-lg i.evf{background:#94a3b8}.dcal-lg i.evk{background:#c9821a}
 .dcal-sum.c3{grid-template-columns:1fr 1fr 1fr}
@@ -4277,7 +4281,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M495 · pages</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M498 · pages</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -5690,10 +5694,11 @@ function evDsoDates(){return Object.keys(EVDSO).filter(k=>/^\d{4}-\d{2}-\d{2}$/.
    세 탭이 날짜·주차·전체누적으로 기준이 달라 "지금 상황"이 한 군데 모이지 않던 문제를 메운다.
    ① 연간 진도(목표 대비) ② 이번 주 변화(전주 대비) ③ 지금 처리할 일 */
 /* 2026-12-22: 단독 탭이 되면서 접기(EVOV)는 없앰 · 세 카드의 틀을 통일(제목 띠 → 큰 숫자 한 줄 → 항목표) */
-function evShipRange(a,b){const z={qty:0,free:0,kit:0,amt:0,n:0};
+function evShipRange(a,b){const z={qty:0,free:0,kit:0,amt:0,n:0}; const nos=new Set();
   (EVSHIP||[]).forEach(x=>{if(x.d<a||x.d>b)return;
     if(evIsKit(x))z.kit+=x.qty; else if(evIsFree(x))z.free+=x.qty; else z.qty+=x.qty;
-    z.amt+=(+x.amt||0); z.n++;});
+    z.amt+=(+x.amt||0); nos.add(x.no||(x.d+'|'+(x.dealer||x.agent||'')));});
+  z.n=nos.size; /* M497: 출고 건수 = 单号(출고 전표) 기준 — 행(형명) 수가 아님 */
   return z;}
 function evOverview(){
   const iso=(WEEKS[W]&&WEEKS[W].iso)||0;
@@ -5732,8 +5737,8 @@ function evOverview(){
       </div>
       <div class="evov2-c">
         <div class="evov2-t">② 이번 주 변화 <small>${wkLb||'주차'} · 전주 대비</small></div>
-        <div class="evov2-big"><b>${cur.qty.toLocaleString()}<small>개</small></b><span class="d">${d(cur.qty,prv.qty)}</span></div>
-        ${kv([['출고 건수',cur.n+'건'],['전주 출고',prv.qty.toLocaleString()+'개'],['금액',cur.amt.toLocaleString()+'元 '+d(cur.amt,prv.amt)],['무상·샘플',cur.free.toLocaleString()+'개'],['KIT',cur.kit+'set']])}
+        <div class="evov2-big"><b>${cur.qty.toLocaleString()}<small>개</small></b><span class="d">${d(cur.qty,prv.qty)}</span><small style="margin-left:8px;font-size:11.5px;color:var(--dim);font-weight:600">이번주 유상 출고</small></div>
+        ${kv([['이번주 출고건수',cur.n+'건 '+d(cur.n,prv.n)],['이번주 판매금액',cur.amt.toLocaleString()+'元 '+d(cur.amt,prv.amt)],['전주 출고',prv.qty.toLocaleString()+'개 · '+prv.amt.toLocaleString()+'元'],['무상·샘플',cur.free.toLocaleString()+'개'],['KIT',cur.kit+'set']])}
         <div class="evov2-lnk"><a href="#" onclick="setEvTab('ship');return false">출고 상세 →</a><a href="#" onclick="setEvTab('week');return false">DSO 진척 →</a><a href="#" onclick="setEvTab('pipe');return false">영업진행현황 →</a></div>
       </div>
     </div>
@@ -14433,8 +14438,8 @@ const HUB_CORPS=[
 function hubGo(id){const c=HUB_CORPS.find(x=>x.id===id); if(c)c.go();}
 /* 바로가기(앱) 목록: 기본값 + 시트 「바로가기」 탭(이름|주소|연도|구분|설명) + 이 기기에서 추가한 것 */
 const HUB_LINKS_DEF=[]/* pages 판: 제거됨 */;
-const HUB_KIND_ORDER=['전략','가격정책','PM','메가젠제품'];
-const HUB_KIND_COL={'전략':'#1f4d44','가격정책':'#8a5a12','메가젠제품':'#3730a3','PM':'#0f5f8a'};
+const HUB_KIND_ORDER=['법인영업관리','전략','가격정책','PM','메가젠제품']; /* M498: 법인영업관리 타일을 맨 앞에 */
+const HUB_KIND_COL={'법인영업관리':'#7a1f2b','전략':'#1f4d44','가격정책':'#8a5a12','메가젠제품':'#3730a3','PM':'#0f5f8a'};
 let HUB_SHEET=[], HUB_LOCAL=[], HUB_PANEL=''; try{HUB_LOCAL=JSON.parse(localStorage.getItem('wr_hublinks')||'[]')||[];}catch(e){}
 function hubImportLinks(hdr,body,ci,has){ const S=(r,i)=>i<0?'':String(r[i]==null?'':r[i]).trim(); const out=[]; body.forEach(r=>{const nm=S(r,ci('이름')),url=S(r,ci('주소')); if(!nm)return; out.push({name:nm,url,year:+(S(r,ci('연도')).replace(/[^0-9]/g,''))||0,kind:S(r,ci('구분'))||'기타',desc:S(r,ci('설명')),frame:/^(y|yes|예|o|true|1)$/i.test(S(r,ci('프레임')))});}); HUB_SHEET=out; return out.length; }
 function hubLinks(){ const all=HUB_LINKS_DEF.concat(HUB_SHEET,HUB_LOCAL); const seen={}; return all.filter(l=>{const k=(l.name+'|'+(l.year||0)).toLowerCase(); if(seen[k]){ if(l.url&&!seen[k].url)seen[k].url=l.url; if(l.frame)seen[k].frame=true; return false;} seen[k]=l; return true;}); }
@@ -14476,10 +14481,11 @@ function hubView(inCorp){
   h+='</div>';
   /* ② 전략·정책 앱 */
   const links=hubLinks().filter(l=>!l.year||l.year===Y).sort((a,b)=>{const ia=HUB_KIND_ORDER.indexOf(a.kind),ib=HUB_KIND_ORDER.indexOf(b.kind);return (ia<0?99:ia)-(ib<0?99:ib);});
-  h+=`<div class="hub-lb">② 전략 · 정책 앱 <small>${Y}년 + 연도 공통 · [패널] = 이 화면 안 · [옆 창] = Apps Script 웹앱(프레임 차단)을 오른쪽 별도 창에 · 새 탭도 가능</small><button class="pill-btn" style="margin-left:auto" onclick="hubAddLink()">＋ 바로가기 추가</button></div><div class="hub-apps four kinds">`;
-  /* 구분(전략·가격정책·메가젠제품·PM)마다 타일 하나 — 그 안에 링크를 줄로 */
+  h+=`<div class="hub-lb">② 전략 · 정책 앱 <small>${Y}년 + 연도 공통 · [패널] = 이 화면 안 · [옆 창] = Apps Script 웹앱(프레임 차단)을 오른쪽 별도 창에 · 새 탭도 가능</small><button class="pill-btn" style="margin-left:auto" onclick="hubAddLink()">＋ 바로가기 추가</button></div>`;
+  /* 구분(법인영업관리·전략·가격정책·PM·메가젠제품)마다 타일 하나 — 그 안에 링크를 줄로 · M498: 타일이 5개면 너비를 줄여 한 줄 */
   const kinds=[...new Set(links.map(l=>l.kind||'기타'))];
-  kinds.forEach(k=>{ const ls=links.filter(l=>(l.kind||'기타')===k); const col=HUB_KIND_COL[k]||'#334155'; const ic=k==='메가젠제품'?'제품':(k==='가격정책'?'가격':k.slice(0,2)); const any=ls.some(l=>l.url);
+  h+=`<div class="hub-apps kinds ${kinds.length>=5?'five':'four'}">`;
+  kinds.forEach(k=>{ const ls=links.filter(l=>(l.kind||'기타')===k); const col=HUB_KIND_COL[k]||'#334155'; const ic=k==='메가젠제품'?'제품':(k==='가격정책'?'가격':(k==='법인영업관리'?'영업':k.slice(0,2))); const any=ls.some(l=>l.url);
     h+=`<div class="hub-a${any?'':' dim'}"><div class="ic" style="background:${any?col:'#94a3b8'}" title="${esc(k)}">${esc(ic)}</div><div class="bd"><div class="t">${esc(k)}${ls.length>1?` <small>${ls.length}개</small>`:''}</div>`;
     ls.forEach(l=>{ const local=HUB_LOCAL.some(x=>x.name===l.name&&(+(x.year)||0)===(+(l.year)||0));
       h+=`<div class="hub-ln"><span class="nm">${esc(l.name)}${l.year?` <small>${l.year}</small>`:''}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(l.url)}')" title="${hubFrameOK(l)?'이 화면 안에 패널로':'Apps Script 웹앱은 프레임이 막혀 오른쪽 별도 창으로 엽니다'}">${hubFrameOK(l)?(HUB_PANEL===l.url?'닫기':'패널'):'옆 창'}</button>`:'<span class="wait">등록 대기</span>'}${local?`<button onclick="hubDelLink('${esc(l.name)}',${l.year||0})" title="이 기기에서 지우기">삭제</button>`:''}</div>`; });
@@ -18990,7 +18996,7 @@ async function doKpiPull(silent){
   }catch(e){if(!silent)toast('KPI 불러오기 오류: '+((e&&e.message)||e));setSyncErr('KPI 불러오기 오류: '+((e&&e.message)||e));}
 }
 /* ============ 구글 슬라이드(PPT) 생성 → 중화팀업무보고 폴더 저장 ============ */
-const WRFOLDER='1m89LgxdjzL-8HyVPo1ibqzAVqquPv4J1';
+const WRFOLDER='1taugEHIqBwOEinhSBgnxKCtpsHm7j3B7' /* M496: 구글 PPT 저장 폴더 = 드라이브 「05_주간·실행보고」 (예전 폴더 ID는 삭제돼 루트로 떨어지던 문제 수정) */;
 function pptWLabel(){const wk=WEEKS[W]||{name:'',range:''};return `${YEAR}년 ${MONTH}월 · ${wk.name}${wk.range?' ('+wk.range+')':''}`;}
 function pptPC(p){return p>=100?'2E7D52':(p>=50?'222222':'B3781C');}
 /* 담당자별 「내 KPI」 표를 PPT용 데이터로 변환 · 웹 화면의 kpiStripFor()와 같은 열 구성(2026-09-05 요청) */
@@ -19098,6 +19104,8 @@ async function pptCaptureEvid(evtab,opts){
     if(opts.keep&&opts.keep.length){
       el.querySelectorAll('.evsec').forEach(n=>{const k=n.dataset&&n.dataset.k;
         if(!opts.keep.includes(k)){secHid.push([n,n.style.display]);n.style.display='none';}});}
+    /* M497: opts.hide — 선택자에 맞는 요소를 카피에서 뺀다 (예: 한눈에의 ④⑤ 블록) */
+    if(opts.hide&&opts.hide.length){opts.hide.forEach(q=>{el.querySelectorAll(q).forEach(n=>{secHid.push([n,n.style.display]);n.style.display='none';});});}
     /* opts.width — 카피 폭을 줄여 세로비율을 높이면 슬라이드 한 장을 거의 다 채운다 */
     const prevWid=[el.style.width,el.style.maxWidth];
     if(opts.width){el.style.width=opts.width+'px';el.style.maxWidth=opts.width+'px';}
@@ -19107,7 +19115,8 @@ async function pptCaptureEvid(evtab,opts){
       el.querySelectorAll(q).forEach(n=>{hid.push([n,n.style.display]);n.style.display='none';});});
     const undo=[]; try{capFlattenTA(el,undo);}catch(e){}
     let canvas=null;
-    try{canvas=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,ignoreElements:x=>!!(x&&x.dataset&&x.dataset.noppt==='1')});}
+    const target=(opts.sel&&el.querySelector(opts.sel))||el; /* M497: opts.sel — 페이지 안의 한 요소만 카피 */
+    try{canvas=await html2canvas(target,{backgroundColor:'#ffffff',scale:2,ignoreElements:x=>!!(x&&x.dataset&&x.dataset.noppt==='1')});}
     finally{if(tabs)tabs.style.display=(prevDisp==null?'':prevDisp);hid.forEach(([n,d])=>{n.style.display=(d==null?'':d);});secHid.forEach(([n,d])=>{n.style.display=(d==null?'':d);});el.style.width=prevWid[0]||'';el.style.maxWidth=prevWid[1]||'';undo.forEach(f=>{try{f();}catch(e){}});}
     if(!canvas)return null;
     return {dataUrl:canvas.toDataURL('image/png'),w:canvas.width,h:canvas.height};
@@ -19128,10 +19137,17 @@ async function buildEvidDeckBase64(){
     s0.addText(pptCoverDate(),{x:7.30,y:5.68,w:2.34,h:0.36,fontFace:F,fontSize:18,bold:true,color:'000000',align:'center',valign:'middle'});
     s0.addImage({data:MG_LOGO_B64,x:10.365,y:6.62,w:2.618,h:0.528});
   }
-  /* 주간현황(DSO)·출고·재고는 요청된 두 섹션만 · 최종일자 기준 · 화면 전체로 크게 */
-  const EVPAGES=[['daily','일일 업무보고 · 에비던스',null],
-                 ['week','Evidence 주간 현황 (DSO)',{keep:['wtiles','wiss'],width:1460}],
-                 ['ship','Evidence PSI · 출고 · 재고',{keep:['stiles','sdealer'],width:1460}]];
+  /* M497 요청: 에비던스 주간보고 구성 — ① 한눈에(연간 진도·이번 주 변화·처리할 일) ② PSI 판매·출고 요약·대리상별 누적 ③ DSO 직전 표 대비 변경·이슈 ④ 진입목표 고객 ⑤ Evidence PSI(판매) 상세 ⑥ 최신 일일 업무보고 · 모두 최종일자 기준 */
+  const wkLb=(WEEKS[W]&&WEEKS[W].name)||'';
+  const EVPAGES=[
+    ['ov',`에비던스 한눈에 · ${wkLb} · 연간 진도 · 이번 주 변화 · 지금 처리할 일`,{hide:['.evov2-ship','.ev-page .sec-h'],width:1460}],
+    ['ov','Evidence PSI 판매 · 출고 요약 · 대리상별 누적 출고',{hide:['.evov2-g','.evov2-g2:not(.evov2-ship)','.ev-page .sec-h'],width:1460}],
+    ['week','Evidence 주간 현황 (DSO) · 요약 · 직전 표 대비 변경',{keep:['wtiles','wiss'],hide:['.ev-2b.iss'],width:1460}],
+    ['week','Evidence 주간 요약 · 이슈 · 결정 필요',{keep:['wsum','wiss'],hide:['.ev-2b:not(.iss)'],width:1460}],
+    ['tgt','진입목표 고객정보 · 대리상 경유 Evidence 진입 목표 DSO',{hide:['.ev-page .sec-h','.evtg-grid ~ .seccard'],width:1460}],
+    ['tgt','진입목표 고객 · DSO별 목표 · 경쟁 브랜드 · 진도',{sel:'.evtg-grid ~ .seccard',width:1460}],
+    ['ship','Evidence PSI (판매) · 지역별 · 시스템별 · 대리상별',{sel:'.evi-mail',width:1460}],
+    ['daily','일일 업무보고 · 에비던스 (최신일)',null]];
   const SLOTR=12.23/(BOTTOM-0.98);   /* 슬라이드 내용 영역 가로/세로 비율 */
   for(const [evtab,title,opt] of EVPAGES){
     let cap=await pptCaptureEvid(evtab,opt);
@@ -19140,7 +19156,7 @@ async function buildEvidDeckBase64(){
     if(opt&&opt.width&&cap&&cap.h){
       const r=cap.w/cap.h;
       if(r>SLOTR*1.1||r<SLOTR*0.9){
-        const nw=Math.max(760,Math.min(1700,Math.round(opt.width*(SLOTR/r))));
+        const nw=Math.max(760,Math.min(2000,Math.round(opt.width*(SLOTR/r))));
         if(Math.abs(nw-opt.width)>40){
           const c2=await pptCaptureEvid(evtab,Object.assign({},opt,{width:nw}));
           if(c2&&c2.h&&Math.abs(c2.w/c2.h-SLOTR)<Math.abs(r-SLOTR))cap=c2;}}}
