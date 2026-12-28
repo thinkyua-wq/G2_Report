@@ -3813,8 +3813,8 @@ table.ov-tbl.dcal-t{width:100%;font-size:12px;margin-bottom:8px}
 .hub-c .s{font-size:11px;color:#94a3b8;margin-top:4px}
 .hub-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hub-apps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hub-apps.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.hub-apps.five .hub-a{padding:9px 10px;gap:8px}.hub-apps.five .hub-a .ic{width:30px;height:30px;font-size:11px}.hub-apps.five .hub-a .t{font-size:12.6px}.hub-apps.five .hub-ln{gap:3px;margin-top:5px;font-size:11.4px}.hub-apps.five .hub-ln a,.hub-apps.five .hub-ln button{padding:2px 5px;font-size:10px}
-.hub-apps.five .hub-ln{flex-wrap:wrap;row-gap:2px}.hub-apps.five .hub-ln .nm{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}.hub-apps.five .hub-ln+.hub-ln{margin-top:7px;padding-top:6px;border-top:1px dashed #edf0f3}
+/* M499: 5열 타일 — 항목 한 줄(이름+버튼) · 글자 +5% · 아이콘·여백을 줄여 폭 확보 */
+.hub-apps.five .hub-a{padding:9px 9px;gap:7px}.hub-apps.five .hub-a .ic{width:26px;height:26px;font-size:10.5px;border-radius:7px}.hub-apps.five .hub-a .t{font-size:13.2px}.hub-apps.five .hub-ln{gap:3px;margin-top:5px;font-size:12px;flex-wrap:nowrap}.hub-apps.five .hub-ln .nm{letter-spacing:-.01em}.hub-apps.five .hub-ln .nm small{display:none} /* 연도는 섹션 제목(2026년 + 연도 공통)에 있으므로 좁은 타일에선 생략 */.hub-apps.five .hub-ln a,.hub-apps.five .hub-ln button{padding:1px 4px;font-size:10.5px;flex:none;white-space:nowrap}.hub-apps.five .hub-ln a .lt{display:none}.hub-apps.five .hub-ln a{padding:1px 7px;font-weight:800}.hub-apps.five .hub-a .ic{width:24px;height:24px;font-size:10px}.hub-apps.five .hub-a{gap:6px}
 .hub-apps.kinds .hub-a{padding:11px 12px}.hub-apps.kinds .hub-a .ic{width:34px;height:34px;font-size:11.5px}.hub-apps.kinds .hub-ln{gap:4px}.hub-apps.kinds .hub-ln a,.hub-apps.kinds .hub-ln button{padding:2px 6px;font-size:10.5px}
 .hub-a{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;min-width:0}.hub-a.dim{opacity:.6;border-style:dashed}
 .hub-a .ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:12.5px;flex:none}
@@ -4264,10 +4264,8 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
 .sec-h .act .pill-btn.on{background:#1e6f5c;color:#fff;border-color:#1e6f5c}
 .tw-t td{color:#000}
 </style>
-<style id="gate-css">#gate{position:fixed;inset:0;z-index:99999;background:#1f4d44;display:flex;align-items:center;justify-content:center;font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif}#gate .gb{background:#fff;border-radius:14px;padding:28px 30px;width:min(360px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.35)}#gate h1{font-size:17px;margin:0 0 4px;color:#1f4d44}#gate p{font-size:12.5px;color:#555;margin:0 0 14px}#gate input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #cfd6d3;border-radius:8px}#gate button{margin-top:10px;width:100%;font-size:14px;font-weight:700;padding:10px;border:0;border-radius:8px;background:#1f4d44;color:#fff;cursor:pointer}#gate .er{color:#c0392b;font-size:12px;min-height:16px;margin-top:6px}</style>
 </head>
 <body>
-<div id="gate"><form class="gb" onsubmit="return gateTry(event)"><h1>G2 중화지역보고</h1><p>팀 전용 페이지입니다. 접근 코드를 입력하세요.</p><input id="gate_in" type="password" autocomplete="off" placeholder="접근 코드" autofocus><div class="er" id="gate_er"></div><button type="submit">열기</button></form></div>
 <div class="mtopbar">
   <button class="mt-burger" onclick="toggleRail()" aria-label="메뉴 열기">☰</button>
   <div class="mt-logo brand-ic"><svg viewBox="0 0 24 24" width="62%" height="62%" fill="currentColor" aria-hidden="true"><path d="M3.4 4.2 12 11.3V4.2h.2L20.6 11a1.3 1.3 0 0 1 0 2l-8.4 6.8H12v-7.1L3.4 19.8A.8.8 0 0 1 2.1 19V5a.8.8 0 0 1 1.3-.8Z"/><rect x="20.2" y="4.2" width="2.6" height="15.6" rx="1.1"/></svg></div>
@@ -4281,7 +4279,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M498 · pages</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M500 · pages</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -14488,7 +14486,7 @@ function hubView(inCorp){
   kinds.forEach(k=>{ const ls=links.filter(l=>(l.kind||'기타')===k); const col=HUB_KIND_COL[k]||'#334155'; const ic=k==='메가젠제품'?'제품':(k==='가격정책'?'가격':(k==='법인영업관리'?'영업':k.slice(0,2))); const any=ls.some(l=>l.url);
     h+=`<div class="hub-a${any?'':' dim'}"><div class="ic" style="background:${any?col:'#94a3b8'}" title="${esc(k)}">${esc(ic)}</div><div class="bd"><div class="t">${esc(k)}${ls.length>1?` <small>${ls.length}개</small>`:''}</div>`;
     ls.forEach(l=>{ const local=HUB_LOCAL.some(x=>x.name===l.name&&(+(x.year)||0)===(+(l.year)||0));
-      h+=`<div class="hub-ln"><span class="nm">${esc(l.name)}${l.year?` <small>${l.year}</small>`:''}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(l.url)}')" title="${hubFrameOK(l)?'이 화면 안에 패널로':'Apps Script 웹앱은 프레임이 막혀 오른쪽 별도 창으로 엽니다'}">${hubFrameOK(l)?(HUB_PANEL===l.url?'닫기':'패널'):'옆 창'}</button>`:'<span class="wait">등록 대기</span>'}${local?`<button onclick="hubDelLink('${esc(l.name)}',${l.year||0})" title="이 기기에서 지우기">삭제</button>`:''}</div>`; });
+      h+=`<div class="hub-ln"><span class="nm">${esc(l.name)}${l.year?` <small>${l.year}</small>`:''}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="새 탭에서 열기"><span class="lt">새 탭 </span>↗</a><button onclick="hubPanel('${esc(l.url)}')" title="${hubFrameOK(l)?'이 화면 안에 패널로':'Apps Script 웹앱은 프레임이 막혀 오른쪽 별도 창으로 엽니다'}">${hubFrameOK(l)?(HUB_PANEL===l.url?'닫기':'패널'):'옆 창'}</button>`:'<span class="wait">등록 대기</span>'}${local?`<button onclick="hubDelLink('${esc(l.name)}',${l.year||0})" title="이 기기에서 지우기">삭제</button>`:''}</div>`; });
     h+='</div></div>'; });
   h+=`</div>`;
   if(HUB_PANEL)h+=`<div class="hub-panel"><div class="hub-ph"><b>${esc((links.find(l=>l.url===HUB_PANEL)||{}).name||'')}</b><span>${/script\.google\.com/.test(HUB_PANEL)?'빈 화면이면 이 웹앱의 Apps Script <code>doGet</code> 반환 HtmlOutput 에 <code>.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)</code> 을 붙이고 「배포 관리 → 새 버전」으로 다시 배포하면 바로 여기 보입니다':'이 화면 안에서 바로 보입니다'}</span><a href="${esc(HUB_PANEL)}" target="_blank" rel="noopener">새 탭 ↗</a><button onclick="hubPanel('${esc(HUB_PANEL)}')">닫기</button></div><iframe src="${esc(HUB_PANEL)}" allow="clipboard-read; clipboard-write"></iframe></div>`;
@@ -20420,6 +20418,5 @@ try{mileFixDates();}catch(e){}
 setTimeout(()=>{publicSyncMaster(true).catch(()=>{});},50); /* 로그인·게스트 구분 없이 구글시트가 공개돼 있으면 조용히 최신 데이터로 맞춘다 */
 /* (정리됨) 캘린더는 이제 마스터 구글시트 「일정」 탭 기반으로 관리 · 노션 캘린더 저장소 자동 동기화는 더 이상 실행하지 않음 */
 </script>
-<script>const GATE_H='3391fb4f2d97e8530299240574fc64ee878286193692525a11031611cd7de594';function gateOk(){try{return localStorage.getItem('wr_gate')===GATE_H;}catch(e){return false;}}function gateDrop(){const g=document.getElementById('gate');if(g)g.remove();const c=document.getElementById('gate-css');if(c)c.remove();}function gateTry(ev){if(ev)ev.preventDefault();const v=(document.getElementById('gate_in').value||'').trim();if(v&&typeof sha256hex==='function'&&sha256hex(v)===GATE_H){try{localStorage.setItem('wr_gate',GATE_H);}catch(e){}gateDrop();}else{document.getElementById('gate_er').textContent='코드가 맞지 않습니다';}return false;}window.addEventListener('DOMContentLoaded',function(){if(window.__AUTOLOGIN_OK){try{localStorage.setItem('wr_gate',GATE_H);}catch(e){}}if(gateOk()||window.__AUTOLOGIN_OK)gateDrop();});</script>
 </body>
 </html>
