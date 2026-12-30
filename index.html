@@ -3077,9 +3077,14 @@ body,input,select,textarea,button,table{font-size:inherit}
 .orgc-note{margin-top:8px;text-align:right;font-size:12.2px;font-weight:700;color:#4b5563}
 .evm-rr{display:block!important;grid-template-columns:none!important}.evm-rr .pcol{width:100%!important;max-width:none!important;min-width:0}.evm-week .kt{width:100%;table-layout:auto}.evm-week .kt td,.evm-week .kt th{white-space:nowrap}.evm-week .wk2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rr .pcol .pcol-body .evm-stg.s1,.rr .pcol .pcol-body .evm-stg.s2,.rr .pcol .pcol-body .evm-stg.s3,.rr .pcol .pcol-body .evm-stg.s4,.rr .pcol .pcol-body .evm-stg.s5,.evm-stg.s1,.evm-stg.s2,.evm-stg.s3,.evm-stg.s4,.evm-stg.s5{color:#fff!important}.evm-stg.s0{background:#e5e7eb;color:#374151!important}.rr .pcol .pcol-body .evm-mv,.evm-mv{color:#b45309!important;font-weight:800!important}.rr .pcol .pcol-body .evm-new,.evm-new{color:#1d4ed8!important;font-weight:800!important}.rr .pcol .pcol-body .evm-nx,.evm-nx{color:#b42318!important;font-weight:800!important}.rr .pcol .pcol-body .evm-ul b{font-weight:800!important}.evm-dso tr.evm-off td{color:#6b7280}.evm-fun{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px 22px;padding:4px 2px}@media(max-width:900px){.evm-fun{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}.evm-fr{display:grid;grid-template-columns:78px 34px minmax(120px,1.2fr) 52px 3fr;align-items:center;gap:8px;font-size:12.5px}.evm-fr b{font-size:15px;text-align:right}.evm-fb{height:10px;background:#eef1f4;border-radius:5px;overflow:hidden}.evm-fb i{display:block;height:100%;background:#1f4d44}.evm-fr em{font-style:normal;font-weight:800;color:#334155;text-align:right}.evm-fr small{color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evm-tg .evtg-hd .evm-stg{font-size:11.5px;padding:3px 8px}@media (max-width:760px){.evm-fr{grid-template-columns:70px 28px 1fr 46px}.evm-fr small{display:none}}
 .pg-evonly #railCalSec{display:none!important}
+/* M536: 접근코드 EVIDENCE2027(PM 에비던스 전용) — 왼쪽 메뉴판(레일)·모바일 메뉴 숨기고 본문 전체 폭 */
+.pg-evonly .shell{grid-template-columns:minmax(0,1fr)!important}.pg-evonly .rail,.pg-evonly .rail-ov,.pg-evonly .mtopbar,.pg-evonly .drawer{display:none!important}.pg-evonly .main{padding-top:18px}.pg-evonly .avatars{display:none!important}
+/* M537: PM 에비던스 화면에서만 오른쪽 상단 「저장」·「메뉴」 숨김 */
+body.tab-evm .tbar-data button[onclick="cloudSave()"],body.tab-evm .tbar-data .tb-dd{display:none!important}
 .bp-ab{display:flex;gap:14px;align-items:baseline;margin:2px 0 4px}.bp-ab div{display:flex;flex-direction:column}.bp-ab small{font-size:10.5px;color:#64748b;font-weight:800}.bp-ab b{font-size:19px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums}.bp-ab div+div b{color:#1e6f5c}
 .bp-same{color:#94a3b8;font-size:11.5px}.bp-ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:6px 0;font-size:13px;line-height:1.55}.bp-ck span{flex:none;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;color:#fff}.bp-ck.warn{background:#fff7ed}.bp-ck.warn span{background:#c2410c}.bp-ck.info{background:#f1f5f9}.bp-ck.info span{background:#475569}
 .bp-kt td{white-space:nowrap}
+.evm-miss{color:#b45309!important;font-weight:700}
 .mkr-yrbar{display:flex;margin:2px 0 6px}.mkr-yrbar .cf-seg button{font-size:12.5px;padding:4px 14px}
 .dq-t4,.dq-t5,.dq-t6{display:grid;gap:12px}.dq-t4{grid-template-columns:repeat(4,minmax(0,1fr))}.dq-t5{grid-template-columns:repeat(5,minmax(0,1fr))}.dq-t6{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:1280px){.dq-t5,.dq-t6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.dq-t4,.dq-t5,.dq-t6{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -4365,7 +4370,7 @@ body.vw-mreport .cx-t tbody td,body.vw-mreport .cx-mt tbody td,body.vw-mreport .
     <button class="rail-toggle" onclick="toggleRailMin()" title="메뉴 접기/펼치기" aria-label="메뉴 접기">◀</button>
     <div class="rail-brand">
       <div class="logo brand-ic logo4"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4b8b"/><stop offset="1" stop-color="#c8146a"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f28c00"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bcf3a"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect x="14" y="16" width="38" height="38" rx="9" fill="url(#lgP)"/><rect x="44" y="6" width="26" height="26" rx="7" fill="url(#lgO)" opacity=".95"/><rect x="60" y="26" width="16" height="16" rx="5" fill="url(#lgG)"/><rect x="34" y="38" width="52" height="52" rx="12" fill="url(#lgB)" opacity=".92"/></svg></div>
-      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M533 · pages</span></p></div>
+      <div style="min-width:0"><h1>G2 중화지역보고</h1><p>G2 中华팀 · 해외영업본부 <span id="appVer" style="opacity:.55;font-size:9.9px;font-weight:700;letter-spacing:.02em">build 26.12.26-M537 · pages</span></p></div>
     </div>
     <div class="rail-role" id="railRole"></div>
     <div class="rail-sec rail-persec" id="railPer"><h4 onclick="railSecToggle('per')" title="누르면 접기/펼치기">기간 <span class="rs-arr">▾</span></h4><div class="rs-body" id="perbarHost"></div></div>
@@ -6111,7 +6116,7 @@ function render(){
   if(!USERS[LOGINUID]){if(lr){lr.innerHTML=loginScreen();lr.style.display='';}return;}
   if(lr){lr.innerHTML='';lr.style.display='none';}
   // 권한: 팀원(member)은 「중화팀 관리 현황판」만 · 게스트(비로그인)는 그중에서도 팀종합현황·업무현황만
-  if(VROLE==='member'&&!(GUEST?GUEST_TABS:MEMBER_TABS).includes(TAB))TAB='mreport';if(PAGES_ED&&!MEMBER_TABS.includes(TAB))TAB='mreport';if(pagesEv())TAB='evm';document.body.classList.toggle('pg-evonly',pagesEv());
+  if(VROLE==='member'&&!(GUEST?GUEST_TABS:MEMBER_TABS).includes(TAB))TAB='mreport';if(PAGES_ED&&!MEMBER_TABS.includes(TAB))TAB='mreport';if(pagesEv())TAB='evm';document.body.classList.toggle('pg-evonly',pagesEv());document.body.classList.toggle('tab-evm',TAB==='evm');
   document.body.classList.toggle('vw-mreport',TAB==='mreport'||TAB==='hub'||(TAB==='corp'&&CORPTAB!=='dcal'));   /* 법인관리의 표도 업무현황과 같은 흰 바탕 */
   /* 2026-12-22 요청: 출장일정 칸 높이를 글자에 맞게 — 렌더 직후 textarea 높이를 내용에 맞춘다 */
   try{requestAnimationFrame(()=>{document.querySelectorAll('.triptbl textarea.trip-tx').forEach(ta=>{try{autogrow(ta);}catch(e){}});});}catch(e){}
@@ -14726,7 +14731,7 @@ function viewDQ27(){
       +`<tr class="ov-tot-row"><td class="rl cf-k" colspan="3">${dqL('합계','合计')}</td><td class="bd-x">${K('n')}</td><td>${Math.round(K('dan')/K('dpn')*100)}%</td><td>${dqW(K('cost'))}</td><td>${dqW(K('sales'))}</td><td>${Math.round(K('salA')/K('salT')*100)}%</td><td>${(K('sales')/K('cost')).toFixed(1)}${dqL('배','倍')}</td><td>${K('newc')}</td><td class="bd-x">${n27}</td><td>${dqW(b27)}</td><td>${dqW(b27/n27)}</td><td>${g.salon} / ${g.course} / ${g.cons+g.acad}</td><td>${dqSum(ST,s=>s.tbd||0)}/${dqSum(ST.filter(s=>s.tbd!=null),s=>s.n)}</td><td>${dqSum(ST,s=>s.over.length)}</td><td>${dqSum(ST,s=>s.dso27)}/${dqSum(ST,s=>s.dso+s.dir)}</td></tr></tbody></table></div>
       <div class="ov-foot">${dqL('※ 26년 회수 · 비용 · 매출은 각 보고서 「26年活动总览」 요약 값(제3자 · DSO 활동 포함) · 실행률 · 매출목표는 대리상 활동 기준 · 27년은 일정표 행을 직접 합산','※ 26年场次·费用·销售取自各报告「26年活动总览」（含第三方、DSO）· 执行率、销售达成按经销商活动 · 27年按排期表逐行合计')}</div></div>`;
     h+=`<div class="seccard cf-card"><div class="ov-sec">${dqL('27년 월별 활동 분포','27年月度活动分布')} <span class="ov-sub">${dqL('칸 = 활동 수 · 진할수록 많음 · 칸을 누르면 그 달 일정으로 이동','格内=场次 · 颜色越深越多 · 点击查看当月排期')}</span></div>${dqHeat()}</div>`;
-    h+=`<div class="seccard cf-card"><div class="ov-sec">${dqL('점검 · 계획을 승인하기 전에 확인할 것','检查 · 审批计划前需确认')} <span class="ov-sub">${dqL('8개 보고서 숫자를 서로 대조해 자동으로 찾은 것 + 원본 자료 오류','8份报告数据交叉核对自动发现 + 原始资料错误')}</span></div>${dqChecks().map(([k,t])=>`<div class="bp-ck ${k}"><span>${k==='warn'?dqL('확인 필요','需确认'):dqL('참고','参考')}</span><div>${t}</div></div>`).join('')}</div>`;
+    /* M534 요청: 「점검 · 계획을 승인하기 전에 확인할 것」 카드 삭제 */
     return h; }
   if(DQ_TAB==='plan'){
     let rows=P27.filter(x=>(!DQ_R||x._r===DQ_R)&&(DQ_TY==='all'||dqG(x)===DQ_TY)&&(!DQ_M||x.m===DQ_M));
@@ -14811,7 +14816,7 @@ const BP27=BP27_EMB;
 /* ═══ 27 사업계획 (2026-12-30 M527 요청 · 팀장 전용) ═══
    원본 2개: 「법인 로우데이터 - 27년 사업계획 (26년 매출 예상 수정) - 본사목표 최종」(A) · 「… 최종」(B)
    두 파일을 시트·항목 이름으로 읽어(파이썬 추출, 행·열 고정 위치 아님) 그대로 담았고, 화면 숫자·차이·점검은 여기서 계산한다. */
-let BP_TAB='sum', BP_V='hq', BP_CORP='중국';
+let BP_TAB='kpi', BP_V='hq', BP_CORP='중국';
 function bpSetTab(t){BP_TAB=t;render();} function bpSetV(v){BP_V=v;render();} function bpSetCorp(c){BP_CORP=c;render();}
 const bpM=(v,d)=>v==null||v===''||isNaN(v)?'<span class="bg-none">—</span>':(v/1e6).toLocaleString('en-US',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d});
 const bpN=v=>v==null||v===''||isNaN(v)?'<span class="bg-none">—</span>':Math.round(v).toLocaleString();
@@ -14833,8 +14838,8 @@ function bpVN(v){return v==='hq'?'A · 본사목표 최종':'B · 최종';}
 function viewBP27(){
   if(typeof BP27==='undefined'||!BP27||!BP27.items||!BP27.items.hq)return '<div class="weeknote">27 사업계획 자료가 없습니다 (팀장 전용 · 공개판에는 포함되지 않음).</div>';
   const D=BP27;
-  const TABS=[['sum','요약 · 버전 비교'],['kpi','KPI'],['item','품목 · 단가'],['mon','월별 계획'],['pl','P&L · 재무'],['reg','지역 · 대리상'],['dso','전략제품 · DSO'],['mkt','마케팅 · 자금']];
-  if(!TABS.some(t=>t[0]===BP_TAB))BP_TAB='sum';
+  const TABS=[['kpi','KPI'],['item','품목 · 단가'],['mon','월별 계획'],['pl','P&L · 재무'],['reg','지역 · 대리상'],['dso','전략제품 · DSO'],['mkt','마케팅 · 자금']];
+  if(!TABS.some(t=>t[0]===BP_TAB))BP_TAB='kpi'; /* M534 요청: 「요약 · 버전 비교」 탭 · 「점검 · 버전 간 정합성」 삭제 */
   let h=`<div class="sec-h"><h2>27 사업계획 · 중국법인</h2><span class="hint">2가지 버전 — <b>A</b> 본사목표 최종 · <b>B</b> 최종 · 같은 항목끼리 나란히 · 차이는 B − A</span><span class="line"></span><span class="act"><span class="cf-pn">팀장 전용 · 공개판 제외</span></span></div>`;
   h+='<div class="pm-tabs dly-tabs">'+TABS.map(t=>`<button class="${BP_TAB===t[0]?'on':''}" onclick="bpSetTab('${t[0]}')">${t[1]}</button>`).join('')+'</div>';
   const vpick=()=>`<span class="evp-tabs" style="margin-left:auto">${['hq','corp'].map(v=>`<button class="${BP_V===v?'on':''}" onclick="bpSetV('${v}')">${bpVN(v)}</button>`).join('')}</span>`;
@@ -14854,7 +14859,6 @@ function viewBP27(){
       +card('북경 판매수량',qa[1],qb[1],bpN,'')
       +'</div>';
     const ck=bpChecks();
-    h+=`<div class="seccard cf-card"><div class="ov-sec">점검 · 버전 간 정합성 <span class="ov-sub">두 파일을 같은 항목끼리 대조해 자동으로 찾은 것</span></div>${ck.map(([k,t])=>`<div class="bp-ck ${k}"><span>${k==='warn'?'확인 필요':'참고'}</span><div>${t}</div></div>`).join('')}</div>`;
     /* 무엇이 다른가: 시트별 */
     const cmp=[['법인 판매수량','합계',qa,qb,bpN],['법인 매출 (RMB)','합계',aa,ab,v=>bpM(v)+'M']];
     h+=`<div class="seccard cf-card"><div class="ov-sec">A vs B 핵심 차이 <span class="ov-sub">닝보 · 북경 · 합계</span></div><div class="ov-wrap"><table class="ov-tbl cf-t bg-t"><thead><tr><th class="rl">항목</th><th class="rl">법인</th><th>26년 예상</th><th class="bd-x">A 본사목표 최종</th><th>B 최종</th><th>차이 (B−A)</th><th>A 성장률</th><th>B 성장률</th></tr></thead><tbody>`
@@ -20134,7 +20138,10 @@ function evmKpiCards(rows,M){
     const cA=evmCum(S,'act',M), cT=S.type==='stock'?S.yrT:evmCum(S,'tgt',M), cr=evmRate(cA,cT), cg=evmGr(cA,S.type==='stock'?S.y25[M-1]:evmCum(S,'y25',M));
     const auto=S.auto.act[M-1]&&ac;
     return `<div class="hub-c cn" onclick="evmGo('${S.key}')"><div class="h"><i>Evidence</i>${esc(S.l)}<span class="go">상세 →</span></div>`
-      +`<div class="v">${(ac==null||ac===0)?'0':esc(evmNum(ac))}<small>${esc(S.u)} · ${M}월</small></div>`
+      +(()=>{ if(ac==null||ac===''){ let lm=0; for(let k=M-1;k>=1;k--){const v=S.act[k-1]; if(v!=null&&v!==''){lm=k;break;}} /* M535: 그 달이 비어 있으면 0 대신 마지막 입력 달 값 + 미입력 표시 */
+        if(lm)return `<div class="v">${esc(evmNum(S.act[lm-1]))}<small>${esc(S.u)} · ${lm}월</small></div><div class="m evm-miss" title="시트 「KPI_월별」 ${Y} 실적 ${M}월 칸이 비어 있음">${M}월 미입력 · ${lm}월 값</div>`;
+        return `<div class="v"><span style="color:var(--faint)">미입력</span><small>${esc(S.u)} · ${M}월</small></div>`; }
+      return `<div class="v">${ac===0?'0':esc(evmNum(ac))}<small>${esc(S.u)} · ${M}월</small></div>`; })()
       +`<div class="m" title="목표 ${esc(evmNum(tg)||'—')} · 달성 ${rt==null?'—':esc(cfDPct(rt))} · 전년 ${esc(evmNum(S.y25[M-1])||'—')}">목표 ${esc(evmNum(tg)||'—')} · 달성 <b class="r ${rc(rt)}">${rt==null?'—':esc(cfDPct(rt))}</b>${S.y25[M-1]?` · 전년 ${esc(evmNum(S.y25[M-1]))}${gr!=null?` (${esc(cfDSign(gr))})`:''}`:''}</div>`
       +`<div class="m" title="${S.type==='stock'?'누적 · 연간 목표':'연누계'} ${esc(evmNum(cA)||'—')} / ${esc(evmNum(cT)||'—')}">${S.type==='stock'?'누적':'누계'} ${esc(evmNum(cA)||'0')} / ${esc(evmNum(cT)||'—')}${cr!=null?` (<b class="r ${rc(cr)}">${esc(cfDPct(cr))}</b>)`:''}${cg!=null?` · 성장 ${esc(cfDSign(cg))}`:''}</div>`
       +`<div class="s">${M}월 · ${auto?(S.key==='dso'?'진척표 계약 DSO 자동':'출고명세 자동 집계'):'시트 KPI_월별'}${S.type==='stock'?' · 누적(월말)':(S.key==='col'?' · 그 달 누계':'')}</div></div>`; }).join('')+'</div>';
